@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Portal Kesiapan, Roadmap, &amp; Progres SATUSEHAT — SIMRS Jasmine RSJD Lampung</title>
+    <link rel="stylesheet" href="assets/css/app.css?v=20261210c">
+</head>
+<body class="aud-all">
+    <header class="topbar no-print" id="topToolbar">
+        <div class="tb-main-row">
+            <div class="tb-brand">
+                <div>
+                    <div class="tb-title">Kesiapan, Roadmap, &amp; Progres SATUSEHAT &mdash; SIMRS Jasmine</div>
+                    <div class="tb-sub" id="tbMetaSub">Kode Fasyankes 1000266393 &bull; 0 PII &bull; Memuat data...</div>
+                </div>
+            </div>
+
+            <div class="tb-search-group">
+                <input type="search" id="globalSearchInp" class="search-input" placeholder="Cari kata / kode / modul / tabel (highlight otomatis)...">
+                <span id="searchHitCounter" class="hit-badge">0 / 0</span>
+                <button type="button" id="btnSearchPrev" class="btn btn-dark btn-sm" title="Hasil Sebelumnya">&#9650;</button>
+                <button type="button" id="btnSearchNext" class="btn btn-dark btn-sm" title="Hasil Berikutnya">&#9660;</button>
+                <button type="button" id="btnSearchClear" class="btn btn-dark btn-sm hidden" title="Bersihkan Pencarian">&times;</button>
+            </div>
+
+            <div class="tb-controls">
+                <label class="aud-select-wrap" title="Pilih Tampilan Penjelasan">
+                    <span class="aud-select-lbl">Penjelasan:</span>
+                    <select id="selAudMode" class="aud-select" aria-label="Pilih Tampilan Penjelasan">
+                        <option value="all" selected>Semua</option>
+                        <option value="nonteknis">Manajemen (Non-Teknis)</option>
+                        <option value="teknis">Tim IT (Teknis)</option>
+                    </select>
+                </label>
+                <button type="button" id="btnToggleAllChaps" class="btn btn-dark btn-sm" data-all-collapsed="0">Tutup Semua Bab</button>
+                <button type="button" id="btnPrintDoc" class="btn btn-emerald btn-sm">&#128424; Cetak / PDF</button>
+            </div>
+        </div>
+
+        <div class="tb-ctrl-bar">
+            <div class="ctrl-group tb-ctrl-left">
+                <span id="reviewerIdentityBadge" class="hit-badge reviewer-identity-pill" title="Identitas pencatat aktif yang tercatat otomatis pada stabilo &amp; komentar">&#128100; Pencatat: Peninjau Lokal (RSJD Lampung)</span>
+            </div>
+
+            <div class="tb-ctrl-right">
+                <div class="ctrl-group">
+                    <label class="ctrl-chk" title="Tampilkan atau sembunyikan seluruh stabilo bawaan dan stabilo pribadi">
+                        <input type="checkbox" id="chkShowHl" checked>
+                        <span>Tampilkan Stabilo</span>
+                    </label>
+                    <span id="hlStatusBadge" class="hit-badge" style="color:#86efac;">0 stabilo</span>
+                </div>
+
+                <div class="ctrl-group">
+                    <button type="button" id="btnAnnIo" class="btn btn-dark btn-sm" title="Unduh cadangan JSON atau muat JSON stabilo &amp; komentar dari rekan rapat">&#8645; Simpan/Muat Catatan JSON</button>
+                </div>
+
+                <div class="ctrl-group">
+                    <label class="ctrl-chk" title="Tampilkan atau sembunyikan gambar bukti SS dan Bab 6 Lampiran Pendukung">
+                        <input type="checkbox" id="chkShowLampiran" checked>
+                        <span>Tampilkan Lampiran</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="layout-shell">
+        <button type="button" id="btnTocShow" class="toc-reopen-tab no-print" title="Tampilkan Panel Daftar Isi" aria-label="Tampilkan Panel Daftar Isi">&raquo;</button>
+        <aside class="toc-sidebar no-print" id="tocSidebar">
+            <div class="toc-head">
+                <div class="toc-head-title">
+                    <strong>Daftar Isi</strong>
+                    <span class="badge-zero-pii">0 PII</span>
+                </div>
+                <div style="display:flex; gap:4px; align-items:center;">
+                    <button type="button" id="btnTocExpandAll" class="toc-head-btn" title="Tampilkan semua item sub-bab">+ Sub</button>
+                    <button type="button" id="btnTocCollapseAll" class="toc-head-btn" title="Sembunyikan semua item sub-bab">&minus; Sub</button>
+                    <button type="button" id="btnTocHide" class="toc-head-btn toc-slide-btn" title="Sembunyikan Daftar Isi ke sisi kiri" aria-label="Sembunyikan Daftar Isi ke sisi kiri">&laquo;</button>
+                </div>
+            </div>
+            <nav id="tocNav" class="toc-nav">
+                <div style="padding:12px; color:#64748b; font-size:12px;">Menyusun daftar isi...</div>
+            </nav>
+        </aside>
+
+        <main class="main-content" id="mainContent">
+            <div class="hero-card" id="heroBanner">
+                <div style="padding:18px; color:#475569;">Memuat data live dari <code>data/satusehat_portal_data.json</code>...</div>
+            </div>
+            <div id="chaptersRoot"></div>
+
+            <footer class="spinoff-footer" id="spinoffFooter">
+                <div class="spinoff-footer-main">
+                    <strong>TIM IT - Rakhmat Dedi G - RSJD Provinsi Lampung</strong>
+                    <span class="footer-sep">&bull;</span>
+                    <span>Portal Mandiri Kesiapan, Roadmap, &amp; Progres SATUSEHAT &mdash; SIMRS Jasmine</span>
+                </div>
+                <div class="spinoff-footer-meta">
+                    <span>&copy; 2026 Rumah Sakit Jiwa Daerah Provinsi Lampung</span>
+                    <span class="footer-sep">&bull;</span>
+                    <span>Kode Fasyankes 1000266393 &bull; Internal Non-PII (0 PII)</span>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <div id="imgLightbox" class="lightbox-backdrop hidden no-print" role="dialog" aria-modal="true">
+        <div class="lightbox-box">
+            <div class="lightbox-head">
+                <strong id="lbTitle" class="lb-title-txt">Pratinjau Gambar Bukti (0 PII)</strong>
+                <div class="lb-zoom-bar">
+                    <button type="button" id="btnLbZoomOut" class="btn btn-dark btn-sm" title="Perkecil (Zoom Out)">&#8722;</button>
+                    <span id="lbZoomPct" class="hit-badge" style="color:#fff; min-width:54px; text-align:center;">Pas</span>
+                    <button type="button" id="btnLbZoomIn" class="btn btn-dark btn-sm" title="Perbesar (Zoom In)">+</button>
+                    <button type="button" id="btnLbZoom100" class="btn btn-dark btn-sm" title="Ukuran Asli 100%">100%</button>
+                    <button type="button" id="btnLbZoomFit" class="btn btn-dark btn-sm active" title="Sesuaikan Lebar Layar">Pas Layar</button>
+                    <button type="button" id="btnCloseLb" class="btn btn-danger btn-sm">&times; Tutup</button>
+                </div>
+            </div>
+            <div class="lightbox-body" id="lightboxBody">
+                <div class="lightbox-stage">
+                    <img id="lbImg" src="" alt="Bukti visual 0 PII" class="fit-mode" draggable="false">
+                </div>
+            </div>
+            <div class="lightbox-foot">
+                <span id="lbCap"></span>
+                <span class="lb-hint">Tips: Klik + / &minus;, putar roda mouse, atau klik ganda gambar untuk zoom; seret gambar saat diperbesar.</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="annModal" class="lightbox-backdrop hidden no-print" role="dialog" aria-modal="true">
+        <div class="ann-modal-box">
+            <div class="lightbox-head">
+                <strong id="annModalTitle">Identitas Peninjau / Catatan</strong>
+                <button type="button" id="btnCloseAnnModal" class="btn btn-dark btn-sm">&times; Tutup</button>
+            </div>
+            <div class="ann-modal-body" id="annModalBody"></div>
+            <div class="ann-modal-foot" id="annModalFoot"></div>
+        </div>
+    </div>
+
+    <div id="pdfLightbox" class="lightbox-backdrop hidden no-print" role="dialog" aria-modal="true">
+        <div class="lightbox-box">
+            <div class="lightbox-head">
+                <strong id="pdfLbTitle" class="lb-title-txt">Pratinjau Dokumen PDF Resmi (0 PII)</strong>
+                <div class="lb-zoom-bar">
+                    <a id="btnPdfOpenNew" href="#" target="_blank" rel="noopener" class="btn btn-teal btn-sm">&#8599; Buka Tab Baru / Unduh</a>
+                    <button type="button" id="btnClosePdfLb" class="btn btn-danger btn-sm">&times; Tutup</button>
+                </div>
+            </div>
+            <div class="lightbox-body" style="padding:0; display:flex;">
+                <iframe id="pdfLbFrame" src="about:blank" title="Pratinjau PDF Resmi" style="width:100%; height:100%; border:0; background:#334155;"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <div id="refReturnWrap" class="ref-return-wrap hidden no-print" aria-live="polite">
+        <button type="button" id="btnRefReturn" class="btn-ref-return" title="Kembali ke bagian tempat Anda menekan sitasi/bukti sebelumnya">
+            <span class="ref-ret-arrow">&#8617;</span>
+            <span id="refReturnLabel">Kembali ke Item Asal</span>
+        </button>
+        <button type="button" id="btnRefReturnClose" class="btn-ref-return-close" title="Sembunyikan tombol kembali">&times;</button>
+    </div>
+
+    <button type="button" id="btnBackToTop" class="btn-back-to-top no-print" title="Kembali ke Atas" aria-label="Kembali ke Atas">&#8593;</button>
+
+    <script src="assets/js/sb_print_highlighter.js?v=20261210c"></script>
+    <script src="assets/js/app.js?v=20261210c"></script>
+</body>
+</html>
