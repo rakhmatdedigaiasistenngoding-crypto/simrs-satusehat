@@ -93,11 +93,12 @@
         }
 
         _createPopovers() {
-            // 1. Popover saat menyeleksi teks baru (4 warna + catatan opsional + pratinjau teks di HP)
+            // 1. Popover saat menyeleksi teks baru (4 warna + catatan opsional + pratinjau teks & pencatat)
             this.selPopover = document.createElement('div');
             this.selPopover.className = 'sb-hl-popover no-print';
             this.selPopover.style.display = 'none';
-            let html = '<div class="sb-hl-preview-txt"></div>';
+            let html = '<div class="sb-hl-author-bar"><span class="sb-hl-author-tag">&#128100; Pencatat: <b class="sb-hl-sel-author"></b></span></div>';
+            html += '<div class="sb-hl-preview-txt"></div>';
             html += '<div class="sb-hl-pop-row"><span class="sb-hl-pop-lbl">Stabilo:</span>';
             this.cfg.colorPalette.forEach((c) => {
                 html += '<button type="button" class="sb-hl-swatch" data-color="' + c.key + '" title="' + c.label + '" style="background:' + c.hex + '; border-color:' + c.border + ';"></button>';
@@ -105,15 +106,23 @@
             html += '<button type="button" class="sb-hl-close-btn" data-action="cancel" title="Batal">&times;</button></div>';
             html += '<div class="sb-hl-note-row"><input type="text" class="sb-hl-note-input" maxlength="500" placeholder="Catatan opsional (lalu klik warna)..."></div>';
             this.selPopover.innerHTML = html;
+            this.selAuthorEl = this.selPopover.querySelector('.sb-hl-sel-author');
             this.selPreviewEl = this.selPopover.querySelector('.sb-hl-preview-txt');
             this.selNoteInput = this.selPopover.querySelector('.sb-hl-note-input');
+            this._syncAuthorBanner();
             document.body.appendChild(this.selPopover);
 
-            // 2. Popover saat mengklik highlight yang sudah ada (ganti warna / tambah-edit catatan / hapus)
+            // 2. Popover saat mengklik highlight yang sudah ada (info Pembuat + Unit + Waktu, ganti warna, catatan, hapus)
             this.editPopover = document.createElement('div');
             this.editPopover.className = 'sb-hl-edit-popover no-print';
             this.editPopover.style.display = 'none';
-            let eHtml = '<div class="sb-hl-pop-row"><span class="sb-hl-pop-lbl">Ubah / Hapus:</span>';
+            let eHtml = '<div class="sb-hl-meta-info">' +
+                '<div class="sb-hl-meta-row">&#128100; <b class="sb-hl-edit-name">-</b> <span class="sb-hl-edit-unit-pill"></span></div>' +
+                '<div class="sb-hl-meta-time"></div>' +
+                '<div class="sb-hl-edit-quote"></div>' +
+            '</div>';
+            eHtml += '<div class="sb-hl-edit-controls">';
+            eHtml += '<div class="sb-hl-pop-row"><span class="sb-hl-pop-lbl">Ubah / Hapus:</span>';
             this.cfg.colorPalette.forEach((c) => {
                 eHtml += '<button type="button" class="sb-hl-swatch" data-color="' + c.key + '" title="Ganti ke ' + c.label + '" style="background:' + c.hex + '; border-color:' + c.border + ';"></button>';
             });
@@ -121,9 +130,35 @@
             eHtml += '<button type="button" class="sb-hl-close-btn" data-action="close-edit" title="Tutup">&times;</button></div>';
             eHtml += '<div class="sb-hl-note-editor"><textarea class="sb-hl-note-textarea" rows="2" maxlength="2000" placeholder="Tambah atau ubah catatan pada teks ini..."></textarea>';
             eHtml += '<div class="sb-hl-note-actions"><button type="button" class="sb-hl-save-note-btn" data-action="save-note">Simpan Catatan</button></div></div>';
+            eHtml += '</div>';
+            eHtml += '<div class="sb-hl-locked-footer hidden"><span style="color:#fcd34d; font-size:11px;">&#128274; Catatan/Stabilo milik peninjau lain (hanya baca)</span><button type="button" class="sb-hl-close-btn" data-action="close-edit" title="Tutup">&times;</button></div>';
             this.editPopover.innerHTML = eHtml;
+            this.editNameEl = this.editPopover.querySelector('.sb-hl-edit-name');
+            this.editUnitEl = this.editPopover.querySelector('.sb-hl-edit-unit-pill');
+            this.editTimeEl = this.editPopover.querySelector('.sb-hl-meta-time');
+            this.editQuoteEl = this.editPopover.querySelector('.sb-hl-edit-quote');
+            this.editControlsEl = this.editPopover.querySelector('.sb-hl-edit-controls');
+            this.editLockedFootEl = this.editPopover.querySelector('.sb-hl-locked-footer');
             this.editNoteTextarea = this.editPopover.querySelector('.sb-hl-note-textarea');
             document.body.appendChild(this.editPopover);
+        }
+
+        _currentAuthorParts() {
+            const nm = String(this.cfg.authorName || '').trim() || 'Peninjau Lokal';
+            const un = String(this.cfg.authorUnit || '').trim() || 'RSJD Lampung';
+            return { name: nm, unit: un, label: nm + ' (' + un + ')' };
+        }
+
+        _syncAuthorBanner() {
+            if (!this.selAuthorEl) return;
+            const a = this._currentAuthorParts();
+            this.selAuthorEl.textContent = a.label;
+        }
+
+        setAuthor(name, unit) {
+            this.cfg.authorName = String(name || '').trim();
+            this.cfg.authorUnit = String(unit || '').trim();
+            this._syncAuthorBanner();
         }
 
         _bindEvents() {
@@ -141,10 +176,23 @@
 
             this._onContainerMouseUp = (e) => {
                 if (!this.stabiloMode) return;
-                if (e.target && e.target.closest && e.target.closest('.sb-hl-popover, .sb-hl-edit-popover')) return;
-                setTimeout(() => this._handleTextSelection(), 10);
+                if (e.target && e.target.closest && e.target.closest('.sb-hl-popover, .sb-hl-edit-popover, .comments-slot, input, textarea, select')) return;
+                setTimeout(() => this._handleTextSelection(), 15);
             };
             this.container.addEventListener('mouseup', this._onContainerMouseUp);
+            this._onDocMouseUp = (e) => {
+                if (!this.stabiloMode) return;
+                if (e.target && e.target.closest && (
+                    this.container.contains(e.target) ||
+                    e.target.closest('.sb-hl-popover, .sb-hl-edit-popover, .comments-slot, input, textarea, select')
+                )) {
+                    return;
+                }
+                const sel = window.getSelection();
+                if (!sel || sel.isCollapsed || sel.toString().trim().length < 2) return;
+                setTimeout(() => this._handleTextSelection(), 15);
+            };
+            document.addEventListener('mouseup', this._onDocMouseUp);
 
             // Dukungan layar sentuh HP (Android / iOS): touchend + selectionchange ter-debounce
             this._scheduleSelectionCheck = (delayMs) => {
@@ -312,6 +360,7 @@
             if (this.btnOthers && this._onBtnOthersClick) this.btnOthers.removeEventListener('click', this._onBtnOthersClick);
             if (this.btnClear && this._onBtnClearClick) this.btnClear.removeEventListener('click', this._onBtnClearClick);
             if (this.container && this._onContainerMouseUp) this.container.removeEventListener('mouseup', this._onContainerMouseUp);
+            if (this._onDocMouseUp) document.removeEventListener('mouseup', this._onDocMouseUp);
             if (this.container && this._onContainerTouchEnd) this.container.removeEventListener('touchend', this._onContainerTouchEnd);
             if (this.container && this._onContainerClick) this.container.removeEventListener('click', this._onContainerClick);
             if (this._onSelectionChange) document.removeEventListener('selectionchange', this._onSelectionChange);
@@ -472,15 +521,36 @@
                 return;
             }
             popEl.classList.remove('sb-hl-mobile-sheet');
-            const popW = popEl.offsetWidth || 260;
-            const popH = popEl.offsetHeight || 72;
+            const popW = popEl.offsetWidth || 275;
+            const popH = popEl.offsetHeight || 90;
+            const topbar = document.getElementById('topToolbar');
+            const minTopY = window.scrollY + (topbar ? Math.round(topbar.getBoundingClientRect().bottom) : 0) + 8;
             let top = window.scrollY + rect.top - popH - 8;
-            if (top < window.scrollY + 8) {
-                top = window.scrollY + rect.bottom + 8;
+            if (top < minTopY) {
+                top = Math.max(minTopY, window.scrollY + rect.bottom + 8);
             }
             const left = Math.max(8, Math.min(window.scrollX + rect.left + (rect.width / 2) - (popW / 2), window.scrollX + document.documentElement.clientWidth - popW - 12));
             popEl.style.top = top + 'px';
             popEl.style.left = left + 'px';
+        }
+
+        _parseAuthorParts(hl, mark) {
+            let nm = hl ? String(hl.participant_name || '').trim() : '';
+            let un = hl ? String(hl.participant_unit || '').trim() : '';
+            const rawLbl = String((hl && hl.author_label) || (mark && mark.getAttribute('data-hl-author')) || '').trim();
+            if ((!nm || !un) && rawLbl) {
+                const m = rawLbl.match(/^(.+?)\s*\(([^()]+)\)\s*$/);
+                if (m) {
+                    if (!nm) nm = m[1].trim();
+                    if (!un) un = m[2].trim();
+                } else if (!nm) {
+                    nm = rawLbl;
+                }
+            }
+            if (!nm && hl && hl.is_owner_seed) nm = 'Tim Pengembang / Pemilik';
+            if (!nm) nm = 'Peninjau Lokal';
+            if (!un) un = 'RSJD Lampung';
+            return { name: nm, unit: un, label: nm + ' (' + un + ')' };
         }
 
         _formatAuthorLabel(hl) {
@@ -498,20 +568,29 @@
             const hlId = mark.getAttribute('data-hl-id');
             const item = this.highlights.find((h) => String(h.id_highlight) === String(hlId));
             const isLocked = mark.getAttribute('data-hl-locked') === '1' || (item && item.is_locked);
-            if (isLocked) {
-                const who = (item ? this._formatAuthorLabel(item) : '') || mark.getAttribute('data-hl-author') || 'Pemilik / Peserta lain';
-                this._updateStatus('Terkunci (milik ' + who + ')');
-                return;
-            }
-            this._showEditPopover(mark);
+            this._showEditPopover(mark, isLocked, item);
         }
 
-        _showEditPopover(mark) {
+        _showEditPopover(mark, isLocked, item) {
             this.selPopover.style.display = 'none';
             this.activeEditMarkId = mark.getAttribute('data-hl-id');
-            const item = this.highlights.find((h) => String(h.id_highlight) === String(this.activeEditMarkId));
+            const rec = item || this.highlights.find((h) => String(h.id_highlight) === String(this.activeEditMarkId));
+            const auth = this._parseAuthorParts(rec, mark);
+            if (this.editNameEl) this.editNameEl.textContent = auth.name;
+            if (this.editUnitEl) this.editUnitEl.textContent = auth.unit;
+            if (this.editTimeEl) {
+                const ts = rec && rec.created_at ? String(rec.created_at) : '';
+                this.editTimeEl.textContent = ts ? ('Dibuat: ' + ts) : 'Tersimpan di catatan rapat lokal';
+            }
+            if (this.editQuoteEl) {
+                const qSrc = (rec && rec.exact_text) ? String(rec.exact_text) : (mark.textContent || '');
+                const qShort = qSrc.length > 70 ? (qSrc.slice(0, 67) + '...') : qSrc;
+                this.editQuoteEl.textContent = qShort ? ('"' + qShort + '"') : '';
+            }
+            if (this.editControlsEl) this.editControlsEl.classList.toggle('hidden', Boolean(isLocked));
+            if (this.editLockedFootEl) this.editLockedFootEl.classList.toggle('hidden', !isLocked);
             if (this.editNoteTextarea) {
-                this.editNoteTextarea.value = item && item.note_text ? String(item.note_text) : '';
+                this.editNoteTextarea.value = rec && rec.note_text ? String(rec.note_text) : '';
             }
             const rect = mark.getBoundingClientRect();
             this._positionPopover(this.editPopover, rect);
@@ -521,16 +600,68 @@
             const sel = window.getSelection();
             if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
 
-            const range = sel.getRangeAt(0);
-            const rawText = sel.toString();
-            const exactText = rawText.replace(/\s+/g, ' ').trim();
-            if (exactText.length < 2) return;
+            let range = sel.getRangeAt(0).cloneRange();
+            if (!this.container.contains(range.commonAncestorContainer) && !range.intersectsNode(this.container)) {
+                return;
+            }
+            const startEl = (range.startContainer.nodeType === Node.ELEMENT_NODE) ? range.startContainer : range.startContainer.parentElement;
+            if (startEl && startEl.closest && startEl.closest('.sb-hl-popover, .sb-hl-edit-popover, .comments-slot, .no-print, input, textarea, select')) {
+                return;
+            }
 
-            const startSec = this._findSectionElement(range.startContainer);
-            const endSec = this._findSectionElement(range.endContainer);
+            let startSec = this._findSectionElement(range.startContainer);
+            let endSec = this._findSectionElement(range.endContainer);
+
+            // Pulihkan seleksi jika ujung blok sedikit keluar batas bagian atau bersilangan antar sub-kotak
+            if (startSec && !endSec) {
+                try {
+                    const secEnd = document.createRange();
+                    secEnd.selectNodeContents(startSec);
+                    range.setEnd(secEnd.endContainer, secEnd.endOffset);
+                    endSec = startSec;
+                } catch (e) {}
+            } else if (!startSec && endSec) {
+                try {
+                    const secStart = document.createRange();
+                    secStart.selectNodeContents(endSec);
+                    range.setStart(secStart.startContainer, secStart.startOffset);
+                    startSec = endSec;
+                } catch (e) {}
+            } else if (startSec && endSec && startSec !== endSec) {
+                if (startSec.contains(endSec)) {
+                    startSec = endSec;
+                    try {
+                        const rS = document.createRange();
+                        rS.selectNodeContents(endSec);
+                        if (range.compareBoundaryPoints(Range.START_TO_START, rS) < 0) {
+                            range.setStart(rS.startContainer, rS.startOffset);
+                        }
+                    } catch (e) {}
+                } else if (endSec.contains(startSec)) {
+                    endSec = startSec;
+                    try {
+                        const rE = document.createRange();
+                        rE.selectNodeContents(startSec);
+                        if (range.compareBoundaryPoints(Range.END_TO_END, rE) > 0) {
+                            range.setEnd(rE.endContainer, rE.endOffset);
+                        }
+                    } catch (e) {}
+                } else {
+                    try {
+                        const clampR = document.createRange();
+                        clampR.selectNodeContents(startSec);
+                        range.setEnd(clampR.endContainer, clampR.endOffset);
+                        endSec = startSec;
+                    } catch (e) {}
+                }
+            }
+
             if (!startSec || !endSec || startSec !== endSec) {
                 return;
             }
+
+            const exactText = range.toString().replace(/\s+/g, ' ').trim();
+            if (exactText.length < 2) return;
 
             const scopeCode = startSec.getAttribute(this.cfg.scopeAttr);
             const sectionKey = startSec.getAttribute(this.cfg.sectionAttr);
@@ -538,7 +669,7 @@
 
             const ctx = this._extractQuoteContext(startSec, range);
             this.pendingSelection = {
-                range: range.cloneRange(),
+                range: range,
                 sectionEl: startSec,
                 scopeCode: scopeCode,
                 sectionKey: sectionKey,
@@ -546,6 +677,7 @@
                 prefixText: ctx.prefix,
                 suffixText: ctx.suffix
             };
+            this._syncAuthorBanner();
             if (this.selPreviewEl) {
                 const prev = exactText.length > 65 ? (exactText.slice(0, 62) + '...') : exactText;
                 this.selPreviewEl.textContent = '"' + prev + '"';
@@ -649,11 +781,17 @@
             const p = this.pendingSelection;
             if (!p) return;
 
+            if (!this.isVisible) {
+                this.setVisibility(true);
+                const chk = document.getElementById('chkShowHl');
+                if (chk) chk.checked = true;
+            }
+
             const cleanNote = String(noteText || '').trim();
             const tempId = 'tmp_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
-            const authorLabel = (this.cfg.authorName || this.cfg.authorUnit)
-                ? (String(this.cfg.authorName || '').trim() + (this.cfg.authorUnit ? ' (' + String(this.cfg.authorUnit).trim() + ')' : ''))
-                : '';
+            const auth = this._currentAuthorParts();
+            const authorLabel = auth.label;
+            const nowStr = new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Jakarta' });
 
             const marks = this._wrapRangeInMarks(p.range, color, tempId, {
                 isLocked: false,
@@ -663,7 +801,16 @@
             this._hidePopovers();
             try { window.getSelection().removeAllRanges(); } catch (e) {}
 
-            if (!marks.length) return;
+            if (!marks.length) {
+                const stEl = (p.range.startContainer.nodeType === Node.ELEMENT_NODE) ? p.range.startContainer : p.range.startContainer.parentElement;
+                const existingMark = stEl && stEl.closest ? stEl.closest('mark.sb-hl[data-hl-id]') : null;
+                if (existingMark) {
+                    this._onMarkClicked(existingMark);
+                } else {
+                    this._updateStatus('Pilih teks isi paragraf/tabel yang belum ter-stabilo', true);
+                }
+                return;
+            }
             this._updateStatus('Menyimpan...');
 
             const payload = {
@@ -675,10 +822,12 @@
                 suffix_text: p.suffixText,
                 color: color,
                 note_text: cleanNote,
-                source_type: 'manual'
+                source_type: 'manual',
+                participant_name: auth.name,
+                participant_unit: auth.unit,
+                author_label: authorLabel,
+                created_at: nowStr
             };
-            if (this.cfg.authorName) payload.participant_name = this.cfg.authorName;
-            if (this.cfg.authorUnit) payload.participant_unit = this.cfg.authorUnit;
 
             this._adapterSave(payload)
                 .then((res) => {
@@ -695,9 +844,10 @@
                             suffix_text: p.suffixText,
                             color: color,
                             note_text: cleanNote || null,
-                            participant_name: this.cfg.authorName || '',
-                            participant_unit: this.cfg.authorUnit || '',
+                            participant_name: auth.name,
+                            participant_unit: auth.unit,
                             author_label: (res.author_label || authorLabel),
+                            created_at: (res.created_at || nowStr),
                             is_locked: false,
                             source_type: 'manual'
                         });
@@ -934,6 +1084,15 @@
                         li.appendChild(authSpan);
                         li.appendChild(document.createTextNode(' '));
                     }
+                    li.style.cursor = 'pointer';
+                    li.setAttribute('title', 'Klik untuk lihat teks stabilo & pembuatnya');
+                    li.addEventListener('click', () => {
+                        const mk = this.container.querySelector('mark.sb-hl[data-hl-id="' + CSS.escape(String(entry.id_highlight)) + '"]');
+                        if (mk) {
+                            mk.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            setTimeout(() => this._onMarkClicked(mk), 220);
+                        }
+                    });
 
                     const quoteSpan = document.createElement('span');
                     quoteSpan.className = 'sb-hl-note-quote';

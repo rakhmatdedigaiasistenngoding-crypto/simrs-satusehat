@@ -22,7 +22,7 @@
 
     const urlParams = new URLSearchParams(global.location.search);
     const savedPrefs = loadJsonLs(LS_PREF_KEY, {});
-    const savedRev = loadJsonLs(LS_REV_KEY, { name: 'Peninjau Lokal', unit: 'RSJD Lampung' });
+    const savedRev = loadJsonLs(LS_REV_KEY, { name: '', unit: '' });
     const paramRevName = (urlParams.get('reviewer') || urlParams.get('user') || '').trim();
     const paramRevUnit = (urlParams.get('unit') || '').trim();
 
@@ -44,8 +44,8 @@
         tocCollapsed: (savedPrefs.tocCollapsed && typeof savedPrefs.tocCollapsed === 'object') ? savedPrefs.tocCollapsed : {},
         tocPanelHidden: savedPrefs.tocPanelHidden === true,
         reviewer: {
-            name: String(paramRevName || savedRev.name || 'Peninjau Lokal'),
-            unit: String(paramRevUnit || savedRev.unit || 'RSJD Lampung')
+            name: String(paramRevName || (savedRev && savedRev.name) || '').trim(),
+            unit: String(paramRevUnit || (savedRev && savedRev.unit) || '').trim()
         },
         highlighter: null,
         activeChapId: 'chap-1',
@@ -70,11 +70,56 @@
         });
     }
 
+    function getActiveReviewer() {
+        const nm = String(STATE.reviewer.name || '').trim() || 'Peninjau Lokal';
+        const un = String(STATE.reviewer.unit || '').trim() || 'RSJD Lampung';
+        return {
+            name: nm,
+            unit: un,
+            label: nm + ' (' + un + ')',
+            isCustom: Boolean(String(STATE.reviewer.name || '').trim() || String(STATE.reviewer.unit || '').trim())
+        };
+    }
+
+    function parseRecordAuthor(rec) {
+        let nm = rec ? String(rec.participant_name || '').trim() : '';
+        let un = rec ? String(rec.participant_unit || '').trim() : '';
+        const raw = rec ? String(rec.author_label || '').trim() : '';
+        if ((!nm || !un) && raw) {
+            const m = raw.match(/^(.+?)\s*\(([^()]+)\)\s*$/);
+            if (m) {
+                if (!nm) nm = m[1].trim();
+                if (!un) un = m[2].trim();
+            } else if (!nm) {
+                nm = raw;
+            }
+        }
+        if (!nm) nm = 'Peninjau Lokal';
+        if (!un) un = 'RSJD Lampung';
+        return { name: nm, unit: un, label: nm + ' (' + un + ')' };
+    }
+
     function renderReviewerBadge() {
+        const inpNm = $('inpReviewerName');
+        const inpUn = $('inpReviewerUnit');
+        if (inpNm && document.activeElement !== inpNm && inpNm.value !== STATE.reviewer.name) {
+            inpNm.value = STATE.reviewer.name;
+        }
+        if (inpUn && document.activeElement !== inpUn && inpUn.value !== STATE.reviewer.unit) {
+            inpUn.value = STATE.reviewer.unit;
+        }
+        const eff = getActiveReviewer();
         const badge = $('reviewerIdentityBadge');
-        if (!badge) return;
-        const unitPart = STATE.reviewer.unit ? ' (' + STATE.reviewer.unit + ')' : '';
-        badge.innerHTML = '&#128100; Pencatat: ' + esc(STATE.reviewer.name + unitPart);
+        if (badge) {
+            badge.textContent = (eff.isCustom ? 'Aktif: ' : 'Default: ') + eff.label;
+        }
+        document.querySelectorAll('.comment-form-author-lbl').forEach((el) => {
+            el.textContent = eff.name + ' \u2022 Unit: ' + eff.unit;
+        });
+        document.querySelectorAll('.comment-form textarea').forEach((ta) => {
+            const sc = ta.getAttribute('data-cmt-scope') || '';
+            ta.setAttribute('placeholder', 'Tulis catatan untuk ' + sc + ' (Pembuat: ' + eff.label + ')...');
+        });
     }
 
     function applyToggleBodyClasses() {
@@ -124,17 +169,24 @@
             save: (payload) => {
                 const list = loadJsonLs(LS_HL_KEY, []);
                 const uid = 'SS_HL_' + Date.now() + '_' + Math.floor(Math.random() * 900 + 100);
-                const authorLabel = STATE.reviewer.name + (STATE.reviewer.unit ? ' (' + STATE.reviewer.unit + ')' : '');
+                const eff = getActiveReviewer();
+                const stamp = new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Jakarta' });
                 const rec = Object.assign({}, payload, {
                     id_highlight: uid,
-                    participant_name: STATE.reviewer.name,
-                    participant_unit: STATE.reviewer.unit,
-                    author_label: authorLabel,
-                    created_at: new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Jakarta' })
+                    participant_name: eff.name,
+                    participant_unit: eff.unit,
+                    author_label: eff.label,
+                    created_at: stamp
                 });
                 list.push(rec);
                 saveJsonLs(LS_HL_KEY, list);
-                return Promise.resolve({ status: 'success', id_highlight: uid, note_text: rec.note_text || null, author_label: authorLabel });
+                return Promise.resolve({
+                    status: 'success',
+                    id_highlight: uid,
+                    note_text: rec.note_text || null,
+                    author_label: eff.label,
+                    created_at: stamp
+                });
             },
             update: (payload) => {
                 const list = loadJsonLs(LS_HL_KEY, []);
@@ -142,6 +194,7 @@
                 if (item) {
                     if (payload.color !== undefined) item.color = payload.color;
                     if (payload.note_text !== undefined) item.note_text = payload.note_text || null;
+                    item.updated_at = new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Jakarta' });
                     saveJsonLs(LS_HL_KEY, list);
                 }
                 return Promise.resolve({ status: 'success' });
@@ -166,17 +219,18 @@
             STATE.highlighter = null;
         }
         if (typeof global.SimrsPrintHighlighter !== 'function') return;
+        const eff = getActiveReviewer();
         const initialHls = loadJsonLs(LS_HL_KEY, []);
         STATE.highlighter = new global.SimrsPrintHighlighter({
             moduleKey: 'simrs_satusehat',
             containerSelector: '#chaptersRoot',
             scopeAttr: 'data-hl-scope',
             sectionAttr: 'data-hl-section',
-            cardSelector: '.item-card, .se-clause-card',
+            cardSelector: '.item-card, .se-clause-card, .subchap-block, .bib-card, .tem-row-card',
             notesSlotAttr: 'data-hl-notes-slot',
             syncUrlParams: false,
-            authorName: STATE.reviewer.name,
-            authorUnit: STATE.reviewer.unit,
+            authorName: eff.name,
+            authorUnit: eff.unit,
             initialHighlights: initialHls,
             initiallyVisible: STATE.showHl,
             initiallyNotesVisible: true,
@@ -201,15 +255,28 @@
         const all = loadJsonLs(LS_CMT_KEY, []);
         const list = all.filter((c) => String(c.scope_code) === String(sc));
         const isOpenComposer = slot.getAttribute('data-composer-open') === '1';
+        const eff = getActiveReviewer();
 
         let itemsHtml = '';
         list.forEach((c) => {
-            itemsHtml += '<div class="comment-item">' +
+            const auth = parseRecordAuthor(c);
+            itemsHtml += '<div class="comment-item" data-cmt-id="' + esc(c.id) + '" title="Klik komentar untuk melihat detail nama &amp; unit pembuat">' +
                 '<div class="comment-meta">' +
-                    '<span><span class="comment-author-pill">' + esc(c.author_label || 'Peninjau') + '</span> &bull; ' + esc(c.created_at || '') + '</span>' +
+                    '<span>' +
+                        '<span class="comment-author-pill">&#128100; ' + esc(auth.name) + '</span>' +
+                        '<span class="comment-unit-pill">' + esc(auth.unit) + '</span>' +
+                        ' &bull; ' + esc(c.created_at || '-') +
+                        '<span class="comment-click-hint">(klik untuk detail)</span>' +
+                    '</span>' +
                     '<button type="button" class="btn btn-outline btn-sm no-print" data-del-cmt="' + esc(c.id) + '" style="padding:1px 6px; font-size:10.5px;">Hapus</button>' +
                 '</div>' +
                 '<div class="comment-body">' + esc(c.note_text || '') + '</div>' +
+                '<div class="comment-creator-detail">' +
+                    '<span><b>Pembuat:</b> ' + esc(auth.name) + '</span>' +
+                    '<span><b>Unit / Bagian:</b> ' + esc(auth.unit) + '</span>' +
+                    '<span><b>Waktu Catat:</b> ' + esc(c.created_at || '-') + '</span>' +
+                    '<span><b>Bagian / Kode:</b> <code>' + esc(sc) + '</code></span>' +
+                '</div>' +
             '</div>';
         });
 
@@ -220,16 +287,20 @@
             '</div>' +
             itemsHtml +
             (isOpenComposer
-                ? '<div class="comment-form no-print">' +
-                    '<textarea rows="2" maxlength="2000" placeholder="Tulis catatan atau keputusan untuk ' + esc(sc) + ' (' + esc(STATE.reviewer.name + ' - ' + STATE.reviewer.unit) + ')..."></textarea>' +
-                    '<button type="button" class="btn btn-teal btn-sm btn-save-cmt">Simpan</button>' +
+                ? '<div class="comment-form-wrap no-print">' +
+                    '<div class="comment-form-author">&#128100; Pencatat Aktif: <span class="comment-form-author-lbl">' + esc(eff.name + ' \u2022 Unit: ' + eff.unit) + '</span></div>' +
+                    '<div class="comment-form">' +
+                        '<textarea rows="2" maxlength="2000" data-cmt-scope="' + esc(sc) + '" placeholder="Tulis catatan untuk ' + esc(sc) + ' (Pembuat: ' + esc(eff.label) + ')..."></textarea>' +
+                        '<button type="button" class="btn btn-teal btn-sm btn-save-cmt">Simpan</button>' +
+                    '</div>' +
                   '</div>'
                 : '') +
         '</div>';
 
         const btnTog = slot.querySelector('.btn-toggle-cmt-form');
         if (btnTog) {
-            btnTog.addEventListener('click', () => {
+            btnTog.addEventListener('click', (e) => {
+                e.stopPropagation();
                 slot.setAttribute('data-composer-open', isOpenComposer ? '0' : '1');
                 renderCommentSlotEl(slot);
                 const ta = slot.querySelector('textarea');
@@ -238,29 +309,49 @@
         }
         const btnSave = slot.querySelector('.btn-save-cmt');
         const ta = slot.querySelector('textarea');
+        const saveNewComment = () => {
+            if (!ta) return;
+            const txt = ta.value.trim();
+            if (!txt) { ta.focus(); return; }
+            const curAuth = getActiveReviewer();
+            const rows = loadJsonLs(LS_CMT_KEY, []);
+            rows.push({
+                id: 'CMT_' + Date.now() + '_' + Math.floor(Math.random() * 900 + 100),
+                scope_code: sc,
+                participant_name: curAuth.name,
+                participant_unit: curAuth.unit,
+                author_label: curAuth.label,
+                note_text: txt,
+                created_at: new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Jakarta' })
+            });
+            saveJsonLs(LS_CMT_KEY, rows);
+            slot.setAttribute('data-composer-open', '0');
+            renderCommentSlotEl(slot);
+        };
         if (btnSave && ta) {
-            btnSave.addEventListener('click', () => {
-                const txt = ta.value.trim();
-                if (!txt) return;
-                const rows = loadJsonLs(LS_CMT_KEY, []);
-                rows.push({
-                    id: 'CMT_' + Date.now() + '_' + Math.floor(Math.random() * 900 + 100),
-                    scope_code: sc,
-                    author_label: STATE.reviewer.name + (STATE.reviewer.unit ? ' (' + STATE.reviewer.unit + ')' : ''),
-                    note_text: txt,
-                    created_at: new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Jakarta' })
-                });
-                saveJsonLs(LS_CMT_KEY, rows);
-                slot.setAttribute('data-composer-open', '0');
-                renderCommentSlotEl(slot);
+            btnSave.addEventListener('click', saveNewComment);
+            ta.addEventListener('keydown', (e) => {
+                if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                    e.preventDefault();
+                    saveNewComment();
+                }
             });
         }
         slot.querySelectorAll('[data-del-cmt]').forEach((db) => {
-            db.addEventListener('click', () => {
+            db.addEventListener('click', (e) => {
+                e.stopPropagation();
                 const cid = db.getAttribute('data-del-cmt');
                 const next = loadJsonLs(LS_CMT_KEY, []).filter((c) => String(c.id) !== String(cid));
                 saveJsonLs(LS_CMT_KEY, next);
                 renderCommentSlotEl(slot);
+            });
+        });
+        slot.querySelectorAll('.comment-item').forEach((itemEl) => {
+            itemEl.addEventListener('click', (e) => {
+                if (e.target && e.target.closest && e.target.closest('button')) return;
+                const sel = global.getSelection ? global.getSelection().toString() : '';
+                if (sel && sel.trim().length > 0) return;
+                itemEl.classList.toggle('is-cmt-open');
             });
         });
     }
@@ -356,7 +447,7 @@
             '<div class="item-head">' +
                 '<div class="item-title-wrap">' +
                     '<span class="item-code-pill">' + esc(sc) + '</span>' +
-                    '<span class="item-title">' + esc(it.judul) + '</span>' +
+                    '<span class="item-title" data-hl-scope="' + esc(sc) + '" data-hl-section="judul">' + esc(it.judul) + '</span>' +
                 '</div>' +
                 '<div class="item-meta-right">' +
                     '<span class="badge badge-' + bCls + '">' + esc(it.status_label) + '</span>' +
@@ -428,9 +519,9 @@
         const citeBtn = (doc, anchor, label) => '<button type="button" class="cite-pill doc-' + esc(doc) + '" data-cite-doc="' + esc(doc) + '" data-cite-anchor="' + esc(anchor) + '">&#128214; ' + esc(label) + '</button>';
 
         // Sub-bab 1.1: Latar Belakang & Intisari Surat Edaran (murni fokus isi SE, bebas PHP 8.4/bug internal)
-        const sub1Html = '<div class="subchap-block" id="chap1-sub-1" data-toc-target="chap1-sub-1" data-toc-chap="chap-1">' +
-            '<div class="subchap-head"><span class="subchap-num">1.1</span><h3>Latar Belakang &amp; Intisari Surat Edaran Dirjen Keslan No. RS.01.04/D/8399/2026</h3></div>' +
-            '<p class="subchap-intro">Kementerian Kesehatan RI menerbitkan Surat Edaran Dirjen Kesehatan Lanjutan Nomor <code>RS.01.04/D/8399/2026</code> pada 4 Desember 2026 tentang <em>Penguatan Penyelenggaraan Rekam Medis Elektronik (RME) Terintegrasi Platform SATUSEHAT serta Kesesuaian Data Pelayanan dan Klaim JKN pada Rumah Sakit</em>. Regulasi ini menegaskan masa peralihan s.d. <b>31 Desember 2026</b> dan pemberlakuan penuh per <b>1 Januari 2027</b> bagi seluruh rumah sakit, termasuk RSJD Provinsi Lampung.</p>' +
+        const sub1Html = '<div class="subchap-block" id="chap1-sub-1" data-toc-target="chap1-sub-1" data-toc-chap="chap-1" data-hl-scope="BAB1-1">' +
+            '<div class="subchap-head"><span class="subchap-num">1.1</span><h3 data-hl-scope="BAB1-1" data-hl-section="judul">Latar Belakang &amp; Intisari Surat Edaran Dirjen Keslan No. RS.01.04/D/8399/2026</h3></div>' +
+            '<p class="subchap-intro" data-hl-scope="BAB1-1" data-hl-section="intro">Kementerian Kesehatan RI menerbitkan Surat Edaran Dirjen Kesehatan Lanjutan Nomor <code>RS.01.04/D/8399/2026</code> pada 4 Desember 2026 tentang <em>Penguatan Penyelenggaraan Rekam Medis Elektronik (RME) Terintegrasi Platform SATUSEHAT serta Kesesuaian Data Pelayanan dan Klaim JKN pada Rumah Sakit</em>. Regulasi ini menegaskan masa peralihan s.d. <b>31 Desember 2026</b> dan pemberlakuan penuh per <b>1 Januari 2027</b> bagi seluruh rumah sakit, termasuk RSJD Provinsi Lampung.</p>' +
             '<div class="intisari-box" data-hl-scope="BAB1-SE-INTISARI" data-hl-section="intisari">' +
                 '<div class="intisari-title">&#128161; Intisari Surat Edaran RS.01.04/D/8399/2026 (Fokus Regulasi)</div>' +
                 '<span class="sb-hl-yellow">Surat Edaran mewajibkan setiap rumah sakit menyelenggarakan RME yang terisi lengkap tepat waktu (hari pelayanan sama, DPJP maksimal 1x24 jam RJ/IGD &amp; 2x24 jam Ranap), mengintegrasikan penuh 6 modul utama RS dan 10 Resource FHIR SATUSEHAT hingga 100%, serta memastikan 100% kesesuaian data antara RME, SATUSEHAT, dan klaim E-Klaim JKN sebagai syarat pemenuhan mutu dan Akreditasi Paripurna sebelum efektif 1 Januari 2027.</span>' +
@@ -444,11 +535,14 @@
                 citeBtn('bib', 'bib-kmk-1596-2024', 'Pustaka: KMK 1596/2024 (Akreditasi)') +
                 '<button type="button" class="cite-pill doc-lamp" data-lamp-anchor="lamp-l1">&#128206; Unduh PDF Resmi (L1)</button>' +
             '</div>' +
+            '<div data-hl-notes-slot="BAB1-SE-INTISARI"></div>' +
+            commentFooterHtml('BAB1-1') +
         '</div>';
 
         // Sub-bab 1.2: Rincian Pokok Permintaan dalam Surat Edaran (seluruh kode M1..M6 / R1..R12 klik-lompat!)
-        const sub2Html = '<div class="subchap-block" id="chap1-sub-2" data-toc-target="chap1-sub-2" data-toc-chap="chap-1">' +
-            '<div class="subchap-head"><span class="subchap-num">1.2</span><h3>Rincian Pokok Permintaan dalam Surat Edaran</h3></div>' +
+        const sub2Html = '<div class="subchap-block" id="chap1-sub-2" data-toc-target="chap1-sub-2" data-toc-chap="chap-1" data-hl-scope="BAB1-2">' +
+            '<div class="subchap-head"><span class="subchap-num">1.2</span><h3 data-hl-scope="BAB1-2" data-hl-section="judul">Rincian Pokok Permintaan dalam Surat Edaran</h3></div>' +
+            '<div data-hl-scope="BAB1-2" data-hl-section="pokok_se">' +
             '<p class="subchap-intro">Berdasarkan naskah lengkap Surat Edaran pada Bab 5, kewajiban rumah sakit terbagi menjadi empat kelompok ketentuan utama yang menjadi kerangka evaluasi pada Bab 2 (Kelompok 6 Modul) dan Bab 3 (Kelompok 10 Resource FHIR serta kepatuhan pendukung). Seluruh chip kode (<code>M1&ndash;M6</code>, <code>R1&ndash;R12</code>) dapat diklik untuk langsung melompat ke uraiannya:</p>' +
             '<div class="se-demand-list">' +
                 '<div class="se-demand-card">' +
@@ -479,6 +573,8 @@
                     '<div class="se-demand-desc">Kemenkes mewajibkan sinkronisasi <b>100%</b> antara data RME klinis, payload SATUSEHAT, dan klaim BPJS/E-Klaim JKN serta ekosistem rujukan/SIRS sebagai instrumen evaluasi Akreditasi Paripurna mulai <b>1 Januari 2027</b> (' + codeJumpBtn('lamp', 'item-R12', 'R12') + ', ' + codeJumpBtn('bib', 'bib-pmk-3-2023', 'PMK 3/2023') + ').</div>' +
                 '</div>' +
             '</div>' +
+            '</div>' +
+            commentFooterHtml('BAB1-2') +
         '</div>';
 
         // Sub-bab 1.3: Gambaran Kondisi & Perkembangan Riil SIMRS Saat Ini (dengan tombol lompat pada SEMUA kode!)
@@ -544,8 +640,9 @@
             '</tr>';
         }).join('');
 
-        const sub3Html = '<div class="subchap-block" id="chap1-indikator" data-toc-target="chap1-indikator" data-toc-chap="chap-1">' +
-            '<div class="subchap-head"><span class="subchap-num">1.3</span><h3>Gambaran Kondisi &amp; Perkembangan Riil SIMRS Saat Ini (Baseline 75% vs Target 100%)</h3></div>' +
+        const sub3Html = '<div class="subchap-block" id="chap1-indikator" data-toc-target="chap1-indikator" data-toc-chap="chap-1" data-hl-scope="BAB1-3">' +
+            '<div class="subchap-head"><span class="subchap-num">1.3</span><h3 data-hl-scope="BAB1-3" data-hl-section="judul">Gambaran Kondisi &amp; Perkembangan Riil SIMRS Saat Ini (Baseline 75% vs Target 100%)</h3></div>' +
+            '<div data-hl-scope="BAB1-3" data-hl-section="indikator_riil">' +
             '<p class="subchap-intro">Berdasarkan rapor resmi Kemenkes per November 2026 (Bab 5B), RSJD Provinsi Lampung (<code>1000266393</code>) tercatat mencapai <b>75%</b> namun masih memiliki kekosongan pada 4 resource utama (<code>Procedure</code>, <code>Specimen</code>, <code>DiagnosticReport</code>, dan <code>AllergyIntolerance</code>) serta celah di IGD/Ranap/Radiologi. Tabel bernomor di bawah merangkum kondisi empiris terkini dari database lokal (<code>0 PII</code>) beserta tombol kode klik-lompat menuju rincian masing-masing modul/resource:</p>' +
             '<div class="db-sync-strip">' +
                 '<span>&#128338; <b>Snapshot Portal Terakhir:</b> <code>' + esc(m.generated_at || '-') + '</code></span>' +
@@ -556,7 +653,9 @@
             '<h4 style="margin:14px 0 6px; font-size:13.5px; color:#0f766e;">Ringkasan Status 5 Alur Kerja Progres SATUSEHAT (Tersaring Khusus Scope SATUSEHAT)</h4>' +
             '<p class="subchap-intro" style="margin-bottom:8px;">Catatan struktural: Rincian teknis 5 jalur pekerjaan (<code>PRG-01</code>, <code>PRG-02</code>, <code>PRG-03</code>, <code>PRG-04</code>, <code>PRG-07</code>) bersinggungan langsung dengan evaluasi modul di Bab 2&ndash;4 sehingga disajikan ringkas di sini agar tidak berulang, sementara uraian lengkap Non-Teknis &amp; Teknis ditempatkan di <b>Lampiran L5</b>. Alat eksternal seperti Web Portal dan modul MPP v2.1 di luar lingkup kesiapan SATUSEHAT tidak dimasukkan ke daftar skor.</p>' +
             '<div class="table-wrap"><table class="data-table"><thead><tr><th style="width:42px;">No</th><th>Kode</th><th>Judul Jalur Pekerjaan &amp; Cakupan</th><th>Progres Saat Ini</th><th>Rincian Lengkap &amp; Bab Terkait</th></tr></thead><tbody>' + prgSummaryRows + '</tbody></table></div>' +
+            '</div>' +
             renderMediaStripHtml(['ss_satusehat_manajemen_gap_nov2026']) +
+            commentFooterHtml('BAB1-3') +
         '</div>';
 
         return '<div class="chap-intro"><b>Pengantar Bab 1:</b> Bab pendahuluan ini menyajikan dasar regulasi dari Kementerian Kesehatan (Sub-bab 1.1), pemetaan poin kewajiban yang diminta dalam Surat Edaran sebagai jembatan menuju Bab 2 dan Bab 3 (Sub-bab 1.2), serta potret kondisi riil SIMRS Jasmine berdasarkan penarikan data terbaru (Sub-bab 1.3).</div>' +
@@ -573,7 +672,7 @@
                         '<div>&#128295; <b>Rincian Bertahap (' + phases.length + ' Fase) &mdash; Default Terlipat</b></div>' +
                         '<button type="button" class="btn btn-outline btn-sm" data-phases-toggle="0">+ Buka Semua Fase (' + phases.length + ')</button>' +
                     '</div>' +
-                    (t.summary_html ? '<div class="phase-intro-note">' + t.summary_html + '</div>' : '') +
+                    (t.summary_html ? '<div class="phase-intro-note" data-hl-scope="' + esc(sc) + '" data-hl-section="summary">' + t.summary_html + '</div>' : '') +
                     '<div class="phase-list">' + phases.map((ph) =>
                         '<div class="phase-acc is-collapsed" id="' + esc(ph.id) + '" data-toc-target="' + esc(t.id) + '" data-toc-chap="chap-4" data-hl-scope="' + esc(sc) + '" data-hl-section="' + esc(ph.id) + '">' +
                             '<div class="phase-head">' +
@@ -594,7 +693,7 @@
 
             return '<article class="item-card card-collapsed" id="' + esc(t.id) + '" data-toc-target="' + esc(t.id) + '" data-toc-chap="chap-4" data-hl-scope="' + esc(sc) + '">' +
                 '<div class="item-head">' +
-                    '<div class="item-title-wrap"><span class="item-code-pill">' + esc(t.kode) + '</span><span class="item-title">' + escCode(t.judul) + '</span></div>' +
+                    '<div class="item-title-wrap"><span class="item-code-pill">' + esc(t.kode) + '</span><span class="item-title" data-hl-scope="' + esc(sc) + '" data-hl-section="judul">' + escCode(t.judul) + '</span></div>' +
                     '<div class="item-meta-right">' +
                         '<span class="badge badge-info">' + esc(t.wave) + (phases.length ? ' &bull; ' + phases.length + ' Fase' : '') + '</span>' +
                         '<button type="button" class="btn btn-outline btn-sm" data-card-toggle aria-expanded="false">+ Tampilkan</button>' +
@@ -604,7 +703,7 @@
                     renderLampBarHtml(t.lamp_refs) +
                     renderBibBarHtml(t.bib_refs) +
                     '<div class="spec-cell" data-hl-scope="' + esc(sc) + '" data-hl-section="files" style="margin-bottom:8px;"><div class="spec-lbl">&#128194; File Controller, View, Library, &amp; Tabel Target</div><div class="spec-val">' + t.files_html + '</div></div>' +
-                    '<div class="aud-box tk" data-hl-scope="' + esc(sc) + '" data-hl-section="teknis" style="margin-bottom:8px;">' + phasesHtml + '</div>' +
+                    '<div class="aud-box tk"' + (phases.length ? '' : (' data-hl-scope="' + esc(sc) + '" data-hl-section="teknis"')) + ' style="margin-bottom:8px;">' + phasesHtml + '</div>' +
                     '<div class="spec-cell" data-hl-scope="' + esc(sc) + '" data-hl-section="verif" style="background:#f0fdf4; border-color:#86efac;"><div class="spec-lbl" style="color:#166534;">&#10004; Kriteria Verifikasi Deterministik (Zero-Trust QA)</div><div class="spec-val">' + t.verif_html + '</div></div>' +
                     commentFooterHtml(sc) +
                 '</div>' +
@@ -696,12 +795,14 @@
             '</div>' +
         '</div>' +
         '<div id="novPdfWrap"' + (STATE.novPdfHidden ? ' class="hidden"' : '') + '><iframe id="pdfViewerNov" class="pdf-embed-frame pdf-nov-frame" src="' + esc(novUrl) + '#page=1&view=FitH&navpanes=0" title="PDF Resmi Data SATUSEHAT per Nov 2026"></iframe></div>' +
-        '<div class="table-wrap"><table class="data-table"><thead><tr>' +
+        '<div class="table-wrap" data-hl-scope="NOV-2026" data-hl-section="tabel_22rs"><table class="data-table"><thead><tr>' +
             '<th>No</th><th>Kode</th><th>Nama Fasyankes</th><th>Bulan Terakhir</th><th>Capaian</th>' +
             '<th>Kunjungan</th><th>Diagnosis</th><th>Observasi</th><th>Tindakan</th><th>Diet</th>' +
             '<th>Resep</th><th>Penebusan</th><th>ServiceReq</th><th>Specimen</th><th>DiagReport</th>' +
             '<th>Alergi</th><th>Impresi</th><th>Radiologi</th><th>Imunisasi</th><th>Episode</th><th>Gizi</th>' +
-        '</tr></thead><tbody>' + rowsHtml + '</tbody></table></div>';
+        '</tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' +
+        '<div data-hl-notes-slot="NOV-2026"></div>' +
+        commentFooterHtml('BAB5-NOV');
 
         const bibCardsHtml = bibList.map((b) => {
             const isMissing = b.kategori === 'missing';
@@ -752,9 +853,9 @@
             '<button type="button" class="tab-btn' + (STATE.docTab === 'nov' ? ' active' : '') + '" data-doc-tab="nov">5B. Data SATUSEHAT per Nov 2026 (22 RS)</button>' +
             '<button type="button" class="tab-btn' + (STATE.docTab === 'bib' ? ' active' : '') + '" data-doc-tab="bib">5C. Daftar Pustaka &amp; Sumber Aturan (' + bibList.length + ')</button>' +
         '</div>' +
-        '<div id="docPanelSe"' + (STATE.docTab !== 'se' ? ' class="hidden"' : '') + '>' + seHtml + '</div>' +
+        '<div id="docPanelSe"' + (STATE.docTab !== 'se' ? ' class="hidden"' : '') + '>' + seHtml + '<div data-hl-notes-slot="SE-8399"></div>' + commentFooterHtml('BAB5-SE') + '</div>' +
         '<div id="docPanelNov"' + (STATE.docTab !== 'nov' ? ' class="hidden"' : '') + ' style="margin-top:8px;">' + novHtml + '</div>' +
-        '<div id="docPanelBib"' + (STATE.docTab !== 'bib' ? ' class="hidden"' : '') + ' style="margin-top:8px;">' + bibHtml + '</div>';
+        '<div id="docPanelBib"' + (STATE.docTab !== 'bib' ? ' class="hidden"' : '') + ' style="margin-top:8px;">' + bibHtml + '<div data-hl-notes-slot="BIB"></div>' + commentFooterHtml('BAB5-BIB') + '</div>';
     }
 
     function buildChapter6AppendicesHtml(d) {
@@ -772,7 +873,7 @@
             '<div class="item-head"><div class="item-title-wrap"><span class="item-code-pill">L1</span><span class="item-title">Unduhan PDF Resmi Kemenkes &amp; Galeri Bukti Visual Tambahan (Di Luar Bab 1&ndash;4)</span></div>' +
             '<div class="item-meta-right"><button type="button" class="btn btn-outline btn-sm" data-card-toggle>&minus; Sembunyikan</button></div></div>' +
             '<div class="item-body">' +
-                '<p class="subchap-intro">Lampiran ini hanya menampilkan gambar pendukung yang <b>belum ditampilkan</b> pada Bab 1&ndash;4 (yaitu infografik kepatuhan runtime PHP &gt;= 8.4 dan kebersihan kode), beserta tautan pratinjau/unduhan resmi kedua dokumen Kemenkes (pembacaan penuh PDF tersedia di Bab 5).</p>' +
+                '<p class="subchap-intro" data-hl-scope="L1" data-hl-section="intro">Lampiran ini hanya menampilkan gambar pendukung yang <b>belum ditampilkan</b> pada Bab 1&ndash;4 (yaitu infografik kepatuhan runtime PHP &gt;= 8.4 dan kebersihan kode), beserta tautan pratinjau/unduhan resmi kedua dokumen Kemenkes (pembacaan penuh PDF tersedia di Bab 5).</p>' +
                 '<div class="pdf-preview-grid">' +
                     '<div class="pdf-preview-card">' +
                         '<div class="pdf-preview-head">' +
@@ -874,17 +975,19 @@
         const krsCards = (app.konfirmasi_rs || []).map((k) => {
             const hl = (k.kode_konfirmasi === 'KRS-13' || k.kode_konfirmasi === 'KRS-14' || k.kode_konfirmasi === 'KRS-15') ? 'badge-fail' : 'badge-info';
             const kb = krsBibMap[k.kode_konfirmasi] || [];
-            return '<div id="lamp-l5-krs-' + esc(k.kode_konfirmasi) + '" style="border:1px solid #cbd5e1; border-radius:7px; padding:9px 12px; margin-bottom:8px; background:#fff;">' +
+            const kScope = String(k.kode_konfirmasi || '');
+            return '<div id="lamp-l5-krs-' + esc(kScope) + '" class="tem-row-card" style="border:1px solid #cbd5e1; border-radius:7px; padding:9px 12px; margin-bottom:8px; background:#fff;" data-hl-scope="' + esc(kScope) + '">' +
                 '<div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:4px;">' +
-                    '<div><span class="badge ' + hl + '">' + esc(k.kode_konfirmasi) + '</span> <b>' + esc(k.judul_pertanyaan) + '</b></div>' +
+                    '<div><span class="badge ' + hl + '">' + esc(kScope) + '</span> <b data-hl-scope="' + esc(kScope) + '" data-hl-section="judul">' + esc(k.judul_pertanyaan) + '</b></div>' +
                     '<span class="badge badge-warn">' + esc(k.status_konfirmasi) + '</span>' +
                 '</div>' +
                 renderBibBarHtml(kb) +
-                (k.intisari_html ? '<div class="intisari-box" style="margin:6px 0;"><div class="intisari-title">&#128161; Intisari</div>' + k.intisari_html + '</div>' : '') +
+                (k.intisari_html ? '<div class="intisari-box" style="margin:6px 0;" data-hl-scope="' + esc(kScope) + '" data-hl-section="intisari"><div class="intisari-title">&#128161; Intisari</div>' + k.intisari_html + '</div>' : '') +
                 '<div class="aud-grid">' +
-                    '<div class="aud-box nt"><div class="aud-box-title"><span>&#128188; Penjelasan Non-Teknis (Manajemen)</span></div>' + (k.non_teknis_html || '-') + '</div>' +
-                    '<div class="aud-box tk"><div class="aud-box-title"><span>&#9881; Penjelasan Teknis (Tim IT)</span></div>' + (k.teknis_html || '-') + '</div>' +
+                    '<div class="aud-box nt" data-hl-scope="' + esc(kScope) + '" data-hl-section="nonteknis"><div class="aud-box-title"><span>&#128188; Penjelasan Non-Teknis (Manajemen)</span></div>' + (k.non_teknis_html || '-') + '</div>' +
+                    '<div class="aud-box tk" data-hl-scope="' + esc(kScope) + '" data-hl-section="teknis"><div class="aud-box-title"><span>&#9881; Penjelasan Teknis (Tim IT)</span></div>' + (k.teknis_html || '-') + '</div>' +
                 '</div>' +
+                commentFooterHtml(kScope) +
             '</div>';
         }).join('');
         const adrRows = (app.keputusan_adr || []).map((a) => '<tr id="lamp-l5-adr-' + esc(a.kode_keputusan) + '"><td><code>' + esc(a.kode_keputusan) + '</code></td><td>' + esc(a.tanggal_keputusan) + '</td><td><b>' + esc(a.judul_keputusan) + '</b></td><td>' + esc(a.status_keputusan) + '</td></tr>').join('');
@@ -912,10 +1015,10 @@
         const l5Html = '<article class="item-card" id="lamp-l5" data-toc-target="lamp-l5" data-toc-chap="chap-6" data-hl-scope="L5">' +
             '<div class="item-head"><div class="item-title-wrap"><span class="item-code-pill">L5</span><span class="item-title">Keputusan ADR (ADR-001..008), Konfirmasi RS (KRS-01..15), &amp; Rincian Progres PRG SATUSEHAT</span></div>' +
             '<div class="item-meta-right"><button type="button" class="btn btn-outline btn-sm" data-card-toggle>&minus; Sembunyikan</button></div></div>' +
-            '<div class="item-body" data-hl-scope="L5" data-hl-section="krs_adr">' +
-            '<p class="subchap-intro">Lampiran ini mengarsipkan keputusan arsitektur tim IT (ADR), 15 daftar pertanyaan kebijakan untuk persetujuan manajemen (KRS), serta rincian lengkap 5 jalur pekerjaan SATUSEHAT (<code>PRG-01, 02, 03, 04, 07</code>) yang diringkas pada Bab 1.3.</p>' +
+            '<div class="item-body">' +
+            '<p class="subchap-intro" data-hl-scope="L5" data-hl-section="intro">Lampiran ini mengarsipkan keputusan arsitektur tim IT (ADR), 15 daftar pertanyaan kebijakan untuk persetujuan manajemen (KRS), serta rincian lengkap 5 jalur pekerjaan SATUSEHAT (<code>PRG-01, 02, 03, 04, 07</code>) yang diringkas pada Bab 1.3.</p>' +
             '<h4 style="margin:6px 0 6px;">5A. Daftar Keputusan Arsitektur (ADR-001 s/d ADR-008)</h4>' +
-            '<div class="table-wrap"><table class="data-table"><thead><tr><th>ADR</th><th>Tanggal</th><th>Keputusan Arsitektur</th><th>Status</th></tr></thead><tbody>' + adrRows + '</tbody></table></div>' +
+            '<div class="table-wrap" data-hl-scope="L5" data-hl-section="adr"><table class="data-table"><thead><tr><th>ADR</th><th>Tanggal</th><th>Keputusan Arsitektur</th><th>Status</th></tr></thead><tbody>' + adrRows + '</tbody></table></div>' +
             '<h4 style="margin:12px 0 6px;">5B. 15 Butir Konfirmasi Pihak RS (KRS-01 s/d KRS-15)</h4>' + krsCards +
             '<div id="lamp-l5-prg" style="margin-top:14px;"><h4 style="margin:0 0 6px;">5C. Arsip Rincian Progres Jalur Pekerjaan SATUSEHAT (Dipindah dari Bab 1 untuk Anti-Duplikasi)</h4>' + prgDetailCards + '</div>' +
             commentFooterHtml('L5') +
@@ -931,25 +1034,27 @@
                 lainnya: 'Modul SIMRS Lainnya'
             }[t.impact_group] || 'Lainnya';
             const stCls = (t.status_perbaikan.toLowerCase().includes('selesai')) ? 'ok' : 'warn';
-            return '<div id="lamp-l6-tem-' + esc(t.id_temuan) + '" class="tem-row-card" data-tem-group="' + esc(t.impact_group) + '" style="border:1px solid #e2e8f0; border-radius:7px; padding:8px 11px; margin-bottom:8px; background:#fff;">' +
+            const tScope = 'TEM-' + String(t.id_temuan || '');
+            return '<div id="lamp-l6-tem-' + esc(t.id_temuan) + '" class="tem-row-card" data-tem-group="' + esc(t.impact_group) + '" data-hl-scope="' + esc(tScope) + '" style="border:1px solid #e2e8f0; border-radius:7px; padding:8px 11px; margin-bottom:8px; background:#fff;">' +
                 '<div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:4px;">' +
-                    '<div><span class="item-code-pill">#' + esc(t.id_temuan) + '</span> <b>' + esc(t.nama_temuan) + '</b></div>' +
+                    '<div><span class="item-code-pill">#' + esc(t.id_temuan) + '</span> <b data-hl-scope="' + esc(tScope) + '" data-hl-section="judul">' + esc(t.nama_temuan) + '</b></div>' +
                     '<div style="display:flex; gap:5px;"><span class="badge badge-info">' + esc(grpLbl) + '</span><span class="badge badge-' + stCls + '">' + esc(t.status_perbaikan) + '</span></div>' +
                 '</div>' +
-                '<div style="font-size:11.5px; color:#475569; margin-bottom:4px;"><b>Modul:</b> ' + esc(t.modul_terkait) + '</div>' +
-                (t.intisari_html ? '<div class="intisari-box" style="margin:4px 0 6px; padding:6px 9px;"><div class="intisari-title">&#128161; Intisari</div>' + t.intisari_html + '</div>' : '') +
+                '<div style="font-size:11.5px; color:#475569; margin-bottom:4px;" data-hl-scope="' + esc(tScope) + '" data-hl-section="modul"><b>Modul:</b> ' + esc(t.modul_terkait) + '</div>' +
+                (t.intisari_html ? '<div class="intisari-box" style="margin:4px 0 6px; padding:6px 9px;" data-hl-scope="' + esc(tScope) + '" data-hl-section="intisari"><div class="intisari-title">&#128161; Intisari</div>' + t.intisari_html + '</div>' : '') +
                 '<div class="aud-grid" style="margin-bottom:0;">' +
-                    '<div class="aud-box nt"><div class="aud-box-title"><span>&#128188; Penjelasan Non-Teknis (Manajemen)</span></div>' + (t.non_teknis_html || '-') + '</div>' +
-                    '<div class="aud-box tk"><div class="aud-box-title"><span>&#9881; Penjelasan Teknis (Tim IT)</span></div>' + (t.teknis_html || '-') + '</div>' +
+                    '<div class="aud-box nt" data-hl-scope="' + esc(tScope) + '" data-hl-section="nonteknis"><div class="aud-box-title"><span>&#128188; Penjelasan Non-Teknis (Manajemen)</span></div>' + (t.non_teknis_html || '-') + '</div>' +
+                    '<div class="aud-box tk" data-hl-scope="' + esc(tScope) + '" data-hl-section="teknis"><div class="aud-box-title"><span>&#9881; Penjelasan Teknis (Tim IT)</span></div>' + (t.teknis_html || '-') + '</div>' +
                 '</div>' +
+                commentFooterHtml(tScope) +
             '</div>';
         }).join('');
 
         const l6Html = '<article class="item-card" id="lamp-l6" data-toc-target="lamp-l6" data-toc-chap="chap-6" data-hl-scope="L6">' +
             '<div class="item-head"><div class="item-title-wrap"><span class="item-code-pill">L6</span><span class="item-title">Lampiran Seluruh Temuan SIMRS (#1 s/d #50): Kaitan SATUSEHAT, E-Resep, PHP 8.4, Billing, &amp; Modul Klinis (0 PII)</span></div>' +
             '<div class="item-meta-right"><button type="button" class="btn btn-outline btn-sm" data-card-toggle>&minus; Sembunyikan</button></div></div>' +
-            '<div class="item-body" data-hl-scope="L6" data-hl-section="temuan">' +
-            '<p class="subchap-intro">Seluruh daftar temuan hasil audit kode dan database SIMRS (#1 s/d #50) beserta ringkasan Intisari, dampak bagi layanan Non-Teknis, serta akar masalah Teknis. Gunakan tombol filter kategori untuk menyaring temuan.</p>' +
+            '<div class="item-body">' +
+            '<p class="subchap-intro" data-hl-scope="L6" data-hl-section="intro">Seluruh daftar temuan hasil audit kode dan database SIMRS (#1 s/d #50) beserta ringkasan Intisari, dampak bagi layanan Non-Teknis, serta akar masalah Teknis. Gunakan tombol filter kategori untuk menyaring temuan.</p>' +
             '<div class="tab-bar no-print">' +
                 '<button type="button" class="tab-btn active" data-tem-filter="all">Semua Temuan (' + temAll.length + ')</button>' +
                 '<button type="button" class="tab-btn" data-tem-filter="terkait_langsung">Berdampak Langsung: E-Resep/Billing/CPPT</button>' +
@@ -1935,31 +2040,7 @@
         $('imgLightbox').classList.remove('hidden');
     }
 
-    // ---- Modal Identitas & Ekspor/Impor JSON Catatan ----
-    function openReviewerModal() {
-        $('annModalTitle').textContent = 'Identitas Peninjau (Untuk Stabilo & Komentar Lokal)';
-        $('annModalBody').innerHTML =
-            '<p style="margin:0 0 10px; color:#475569;">Identitas ini hanya disimpan di browser lokal Anda (<code>localStorage</code>) agar catatan &amp; stabilo yang Anda tambahkan atau ekspor mencantumkan asal unit/nama Anda.</p>' +
-            '<div style="margin-bottom:10px;"><label style="display:block; font-weight:700; margin-bottom:4px;">Nama / Jabatan:</label>' +
-            '<input type="text" id="inpRevName" class="search-input" style="width:100%; max-width:none; background:#fff; color:#0f172a; border-color:#cbd5e1;" value="' + esc(STATE.reviewer.name) + '"></div>' +
-            '<div><label style="display:block; font-weight:700; margin-bottom:4px;">Bagian / Unit Kerja:</label>' +
-            '<input type="text" id="inpRevUnit" class="search-input" style="width:100%; max-width:none; background:#fff; color:#0f172a; border-color:#cbd5e1;" value="' + esc(STATE.reviewer.unit) + '"></div>';
-        $('annModalFoot').innerHTML =
-            '<button type="button" id="btnCancelRev" class="btn btn-outline">Batal</button>' +
-            '<button type="button" id="btnSaveRev" class="btn btn-teal">Simpan Identitas</button>';
-        $('annModal').classList.remove('hidden');
-        $('btnCancelRev').addEventListener('click', () => $('annModal').classList.add('hidden'));
-        $('btnSaveRev').addEventListener('click', () => {
-            const nm = $('inpRevName').value.trim() || 'Peninjau Lokal';
-            const un = $('inpRevUnit').value.trim() || 'RSJD Lampung';
-            STATE.reviewer = { name: nm, unit: un };
-            saveJsonLs(LS_REV_KEY, STATE.reviewer);
-            $('annModal').classList.add('hidden');
-            initInteractiveHighlighter();
-            renderAllCommentSlots();
-        });
-    }
-
+    // ---- Ekspor/Impor JSON Catatan ----
     function openAnnIoModal() {
         const hls = loadJsonLs(LS_HL_KEY, []);
         const cmts = loadJsonLs(LS_CMT_KEY, []);
@@ -2387,6 +2468,21 @@
                 global.requestAnimationFrame(updateScrollSpyNow);
             });
         }
+        const onReviewerInputChange = () => {
+            STATE.reviewer = {
+                name: $('inpReviewerName') ? $('inpReviewerName').value.trim() : '',
+                unit: $('inpReviewerUnit') ? $('inpReviewerUnit').value.trim() : ''
+            };
+            saveJsonLs(LS_REV_KEY, STATE.reviewer);
+            renderReviewerBadge();
+            if (STATE.highlighter && typeof STATE.highlighter.setAuthor === 'function') {
+                const eff = getActiveReviewer();
+                STATE.highlighter.setAuthor(eff.name, eff.unit);
+            }
+        };
+        if ($('inpReviewerName')) $('inpReviewerName').addEventListener('input', onReviewerInputChange);
+        if ($('inpReviewerUnit')) $('inpReviewerUnit').addEventListener('input', onReviewerInputChange);
+
         if ($('btnAnnIo')) $('btnAnnIo').addEventListener('click', openAnnIoModal);
         if ($('btnCloseAnnModal')) $('btnCloseAnnModal').addEventListener('click', () => $('annModal').classList.add('hidden'));
         if ($('annModal')) $('annModal').addEventListener('click', (e) => { if (e.target === $('annModal')) $('annModal').classList.add('hidden'); });

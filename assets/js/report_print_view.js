@@ -224,16 +224,20 @@
 
         renderCommentsFooterHtml(scopeCode) {
             const all = this.opts.loadComments() || [];
-            const list = all.filter((c) => String(c.scope_code) === String(scopeCode));
+            const scopes = Array.isArray(scopeCode) ? scopeCode.map(String) : [String(scopeCode)];
+            const list = all.filter((c) => scopes.includes(String(c.scope_code)));
             let cmtHtml = '';
             if (list.length) {
                 cmtHtml = '<div class="rpt-comments-box"><div class="rpt-comments-title">Catatan / Komentar Rapat (' + list.length + ')</div>' +
-                    list.map((c) =>
-                        '<div class="rpt-cmt-item"><b>' + this.esc(c.author_label || 'Peninjau') + '</b> (' + this.esc(c.created_at || '') + '): ' + this.esc(c.note_text || '') + '</div>'
-                    ).join('') +
+                    list.map((c) => {
+                        const nm = String(c.participant_name || '').trim();
+                        const un = String(c.participant_unit || '').trim();
+                        const lbl = (nm && un) ? (nm + ' (' + un + ')') : (c.author_label || nm || 'Peninjau Lokal (RSJD Lampung)');
+                        return '<div class="rpt-cmt-item"><b>' + this.esc(lbl) + '</b> (' + this.esc(c.created_at || '') + '): ' + this.esc(c.note_text || '') + '</div>';
+                    }).join('') +
                 '</div>';
             }
-            return '<div data-hl-notes-slot="' + this.esc(scopeCode) + '"></div>' + cmtHtml;
+            return '<div data-hl-notes-slot="' + this.esc(scopes[0]) + '"></div>' + cmtHtml;
         }
 
         renderSsGalleryHtml(imgKeys, d) {
@@ -258,8 +262,9 @@
         }
 
         buildToolbarHtml(ws) {
-            const reviewerTxt = (ws.reviewer && ws.reviewer.name ? ws.reviewer.name : 'Peninjau Lokal') +
-                (ws.reviewer && ws.reviewer.unit ? ' (' + ws.reviewer.unit + ')' : '');
+            const revNm = (ws.reviewer && String(ws.reviewer.name || '').trim()) || 'Peninjau Lokal';
+            const revUn = (ws.reviewer && String(ws.reviewer.unit || '').trim()) || 'RSJD Lampung';
+            const reviewerTxt = revNm + ' (' + revUn + ')';
             const audMode = ws.audMode || 'all';
             const isFormal = (this.preset === 'formal');
 
@@ -360,7 +365,7 @@
                     '<tr><td class="num-col">3. Kelompok 10 FHIR (Angka 2.a.2):</td><td class="text-col">Kirim minimal 10 Resource FHIR hingga <b>100%</b>: <code>Encounter</code> (R1), <code>Condition</code> (R2), <code>Observation</code> (R3), <code>Procedure</code> (R4), <code>Medication</code> &amp; <code>MedicationRequest</code> (R5), <code>MedicationDispense</code> (R6), <code>ServiceRequest</code> (R7), <code>Specimen</code> (R8), <code>ImagingStudy</code> (R9), <code>DiagnosticReport</code> (R10), serta <code>AllergyIntolerance</code> (R11).</td></tr>' +
                     '<tr><td class="num-col">4. E-Klaim &amp; Mutu (Angka 3.c, 5, 6):</td><td class="text-col">Sinkronisasi <b>100%</b> RME klinis, payload SATUSEHAT, dan klaim BPJS/E-Klaim JKN serta ekosistem SIRS/rujukan sebagai instrumen Akreditasi Paripurna mulai 1 Januari 2027 (R12, PMK 3/2023).</td></tr>' +
                 '</table>' +
-                this.renderCommentsFooterHtml('BAB1-SE-INTISARI') +
+                this.renderCommentsFooterHtml(['BAB1-SE-INTISARI', 'BAB1-1', 'BAB1-2']) +
             '</div>';
 
             // 1.3 Tabel 22 Indikator DB & Rapor Nov 2026 (Fixed A4 portrait layout)
@@ -421,6 +426,7 @@
                     '<tbody>' + prgRowsHtml + '</tbody>' +
                 '</table>' +
                 this.renderSsGalleryHtml(['ss_satusehat_manajemen_gap_nov2026'], d) +
+                this.renderCommentsFooterHtml('BAB1-3') +
             '</div>';
 
             return introAndSe + condHtml;
@@ -576,6 +582,7 @@
                     '<thead><tr><th style="text-align:center;">No.</th><th>Kode &amp; Status</th><th>Judul Dokumen, Penerbit, &amp; Pokok Aturan</th><th>Dirujuk Pada</th></tr></thead>' +
                     '<tbody>' + bibRows + '</tbody>' +
                 '</table>' +
+                this.renderCommentsFooterHtml(['BAB5-SE', 'BAB5-NOV', 'BAB5-BIB']) +
             '</div>';
         }
 
@@ -721,6 +728,8 @@
             if (typeof global.SimrsPrintHighlighter !== 'function' || !this.opts.hlAdapter) return;
             const ws = this.opts.getState() || {};
             const rev = ws.reviewer || {};
+            const effName = String(rev.name || '').trim() || 'Peninjau Lokal';
+            const effUnit = String(rev.unit || '').trim() || 'RSJD Lampung';
             this.highlighter = new global.SimrsPrintHighlighter({
                 moduleKey: 'simrs_satusehat',
                 containerSelector: '.rpt-sheet',
@@ -729,8 +738,8 @@
                 cardSelector: '.temuan-item',
                 notesSlotAttr: 'data-hl-notes-slot',
                 syncUrlParams: false,
-                authorName: rev.name || 'Peninjau Lokal',
-                authorUnit: rev.unit || 'RSJD Lampung',
+                authorName: effName,
+                authorUnit: effUnit,
                 initialHighlights: this.opts.loadHighlights(),
                 initiallyVisible: this.showHl,
                 initiallyNotesVisible: this.showNotes,
