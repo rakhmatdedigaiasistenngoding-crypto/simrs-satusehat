@@ -2369,6 +2369,70 @@
         }
         applyToggleBodyClasses();
 
+        const topbarEl = $('topToolbar');
+        const mobTbBtn = $('btnMobTopbarToggle');
+        const mobTocBtn = $('btnMobTocToggle');
+        const syncMobileTocTabOffset = () => {
+            const tabBtn = $('btnTocShow');
+            if (!tabBtn) return;
+            if (global.innerWidth <= 960) {
+                tabBtn.style.top = '';
+                tabBtn.innerHTML = '&#9776; Daftar Isi';
+            } else {
+                tabBtn.style.top = '';
+                tabBtn.innerHTML = '&raquo;';
+            }
+        };
+        if (topbarEl && mobTbBtn) {
+            let mobExpanded = true;
+            try {
+                if (sessionStorage.getItem('ss_mob_topbar_expanded') === '0') {
+                    mobExpanded = false;
+                }
+            } catch (e) {}
+            const syncMobTopbar = () => {
+                const isMob = global.innerWidth <= 860;
+                const collapsed = isMob && !mobExpanded;
+                topbarEl.classList.toggle('is-mob-collapsed', collapsed);
+                document.body.classList.toggle('mob-tb-collapsed', collapsed);
+                mobTbBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+                mobTbBtn.innerHTML = collapsed ? '&#9662; Menu' : '&#9652; Ringkas';
+                global.requestAnimationFrame(syncMobileTocTabOffset);
+            };
+            mobTbBtn.addEventListener('click', () => {
+                mobExpanded = !mobExpanded;
+                try { sessionStorage.setItem('ss_mob_topbar_expanded', mobExpanded ? '1' : '0'); } catch (e) {}
+                syncMobTopbar();
+            });
+            global.addEventListener('resize', syncMobTopbar, { passive: true });
+            if (typeof ResizeObserver === 'function') {
+                new ResizeObserver(syncMobileTocTabOffset).observe(topbarEl);
+            }
+            syncMobTopbar();
+        } else {
+            global.addEventListener('resize', syncMobileTocTabOffset, { passive: true });
+            syncMobileTocTabOffset();
+        }
+        if (mobTocBtn) {
+            mobTocBtn.addEventListener('click', () => {
+                const side = $('tocSidebar');
+                if (!side) return;
+                const opening = !side.classList.contains('mobile-open');
+                side.classList.toggle('mobile-open', opening);
+                document.body.classList.toggle('mobile-toc-open', opening);
+                if (opening) side.classList.remove('collapsed');
+            });
+        }
+        document.addEventListener('click', (e) => {
+            if (!document.body.classList.contains('mobile-toc-open')) return;
+            const side = $('tocSidebar');
+            if (side && side.contains(e.target)) return;
+            if ($('btnTocShow') && $('btnTocShow').contains(e.target)) return;
+            if (mobTocBtn && mobTocBtn.contains(e.target)) return;
+            if (side) side.classList.remove('mobile-open');
+            document.body.classList.remove('mobile-toc-open');
+        });
+
         if (STATE.tocPanelHidden && global.innerWidth > 960) {
             $('tocSidebar').classList.add('collapsed');
             document.body.classList.add('toc-is-collapsed');
