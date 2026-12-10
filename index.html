@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
     <title>Portal Kesiapan, Roadmap, &amp; Progres SATUSEHAT — SIMRS Jasmine RSJD Lampung</title>
-    <link rel="stylesheet" href="assets/css/app.css?v=20261210c">
+    <link rel="stylesheet" href="assets/css/app.css?v=20261210d">
+    <style id="rptPageStyle"></style>
 </head>
 <body class="aud-all">
     <header class="topbar no-print" id="topToolbar">
@@ -35,7 +36,7 @@
                     </select>
                 </label>
                 <button type="button" id="btnToggleAllChaps" class="btn btn-dark btn-sm" data-all-collapsed="0">Tutup Semua Bab</button>
-                <button type="button" id="btnPrintDoc" class="btn btn-emerald btn-sm">&#128424; Cetak / PDF</button>
+                <button type="button" id="btnPrintDoc" class="btn btn-emerald btn-sm" title="Buka Pratinjau Cetak Format Laporan A4 (Diskusi Internal / Formal Kedinasan)">&#128424; Cetak / PDF</button>
             </div>
         </div>
 
@@ -107,6 +108,8 @@
         </main>
     </div>
 
+    <div id="reportPrintRoot" class="rpt-root hidden" aria-label="Pratinjau Cetak Format Laporan SATUSEHAT"></div>
+
     <div id="imgLightbox" class="lightbox-backdrop hidden no-print" role="dialog" aria-modal="true">
         <div class="lightbox-box">
             <div class="lightbox-head">
@@ -168,7 +171,8 @@
 
     <button type="button" id="btnBackToTop" class="btn-back-to-top no-print" title="Kembali ke Atas" aria-label="Kembali ke Atas">&#8593;</button>
 
-    <script src="assets/js/sb_print_highlighter.js?v=20261210c"></script>
-    <script src="assets/js/app.js?v=20261210c"></script>
+    <script src="assets/js/sb_print_highlighter.js?v=20261210d"></script>
+    <script src="assets/js/report_print_view.js?v=20261210d"></script>
+    <script src="assets/js/app.js?v=20261210d"></script>
 </body>
 </html>

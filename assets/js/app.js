@@ -1056,6 +1056,51 @@
         bindDynamicEvents();
         assignFigureNumbers();
         updateScrollSpyNow();
+
+        if (urlParams.get('view') === 'cetak' && STATE.reportView) {
+            enterReportPreview(false);
+        }
+    }
+
+    function initReportViewController() {
+        if (STATE.reportView || typeof global.SimrsSatusehatReportView !== 'function') return;
+        STATE.reportView = new global.SimrsSatusehatReportView({
+            containerId: 'reportPrintRoot',
+            pageStyleId: 'rptPageStyle',
+            getData: () => STATE.data,
+            getState: () => STATE,
+            setAudMode: (m) => {
+                STATE.audMode = m || 'all';
+                document.body.classList.toggle('aud-nonteknis', STATE.audMode === 'nonteknis');
+                document.body.classList.toggle('aud-teknis', STATE.audMode === 'teknis');
+                document.body.classList.toggle('sb-aud-nonteknis', STATE.audMode === 'nonteknis');
+                document.body.classList.toggle('sb-aud-teknis', STATE.audMode === 'teknis');
+                if ($('selAudMode')) $('selAudMode').value = STATE.audMode;
+            },
+            loadComments: () => loadJsonLs(LS_CMT_KEY, []),
+            loadHighlights: () => loadJsonLs(LS_HL_KEY, []),
+            hlAdapter: createLocalHighlighterAdapter(),
+            openImgLightbox: (src, title, cap) => openLightbox(src, title, cap),
+            onAfterExit: () => {
+                applyToggleBodyClasses();
+                renderAllCommentSlots();
+                initInteractiveHighlighter();
+                global.requestAnimationFrame(updateScrollSpyNow);
+            }
+        });
+    }
+
+    function enterReportPreview(fromCtrlP) {
+        initReportViewController();
+        if (!STATE.reportView) {
+            if (!fromCtrlP) global.print();
+            return;
+        }
+        if (STATE.highlighter && typeof STATE.highlighter.destroy === 'function') {
+            STATE.highlighter.destroy();
+            STATE.highlighter = null;
+        }
+        STATE.reportView.enter(Boolean(fromCtrlP));
     }
 
     // ---- Left TOC Active Sync & Scroll-Spy ----
@@ -2306,7 +2351,18 @@
             });
         }
 
-        $('btnPrintDoc').addEventListener('click', () => global.print());
+        initReportViewController();
+        $('btnPrintDoc').addEventListener('click', () => enterReportPreview(false));
+        global.addEventListener('beforeprint', () => {
+            if (STATE.reportView && !STATE.reportView.isActive && STATE.data) {
+                enterReportPreview(true);
+            }
+        });
+        global.addEventListener('afterprint', () => {
+            if (STATE.reportView && STATE.reportView.autoTriggeredByCtrlP) {
+                STATE.reportView.exit();
+            }
+        });
 
         // Kontrol Tampilkan Stabilo & Tampilkan Lampiran (Mode Stabilo & Catatan langsung aktif)
         if ($('chkShowHl')) {

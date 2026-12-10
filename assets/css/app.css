@@ -1481,14 +1481,469 @@ mark.search-hl.active {
     .ref-return-wrap { right: 14px; bottom: 68px; }
 }
 body.is-embedded .topbar { padding: 6px 10px; }
+
+/* ---- VERSI 2: PRATINJAU & CETAK FORMAT LAPORAN BAKU SIMRS (STANDAR v1.2) ---- */
+body.is-report-mode #topToolbar,
+body.is-report-mode .layout-shell,
+body.is-report-mode #btnBackToTop,
+body.is-report-mode #refReturnWrap {
+    display: none !important;
+}
+.rpt-root { display: block; }
+.rpt-root.hidden { display: none !important; }
+
+.rpt-toolbar {
+    background: #1e293b;
+    color: #fff;
+    padding: 10px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: sticky;
+    top: 0;
+    z-index: 1200;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .25);
+}
+.rpt-tb-row, .rpt-tb-sub {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.rpt-tb-sub {
+    justify-content: flex-start;
+    padding-top: 7px;
+    border-top: 1px solid #334155;
+    font-size: 11.5px;
+}
+.rpt-tb-title { font-size: 13.5px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.rpt-ver-pill {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 99px;
+    background: #065f46;
+    color: #a7f3d0;
+    border: 1px solid #10b981;
+    font-size: 10.5px;
+    font-weight: 700;
+}
+.rpt-tb-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.rpt-btn-mode, .rpt-btn-print, .rpt-btn-back {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 11px;
+    border-radius: 5px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid transparent;
+    line-height: 1.3;
+}
+.rpt-btn-mode { background: #334155; color: #e2e8f0; border-color: #64748b; }
+.rpt-btn-mode:hover { background: #475569; }
+.rpt-btn-mode.active { background: #2563eb; color: #fff; border-color: #60a5fa; }
+.rpt-btn-print { background: #10b981; color: #fff; border-color: #059669; }
+.rpt-btn-print:hover { background: #059669; }
+.rpt-btn-back { background: #f59e0b; color: #111827; border-color: #d97706; }
+.rpt-btn-back:hover { background: #d97706; color: #fff; }
+.rpt-lbl-sel { font-size: 11.5px; color: #cbd5e1; display: inline-flex; align-items: center; gap: 5px; }
+.rpt-select {
+    background: #0f172a;
+    color: #fff;
+    border: 1px solid #64748b;
+    border-radius: 5px;
+    padding: 4px 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+}
+.rpt-sep { display: inline-block; width: 1px; height: 20px; background: #475569; margin: 0 2px; }
+.rpt-hl-pill {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 99px;
+    background: #0f172a;
+    border: 1px solid #475569;
+    font-size: 11px;
+    font-weight: 600;
+    color: #86efac;
+}
+.rpt-reviewer-note { margin-left: auto; color: #cbd5e1; font-size: 11px; }
+
+.rpt-paper-backdrop {
+    background: #eef2f6;
+    padding: 16px 12px 32px;
+    min-height: calc(100vh - 90px);
+}
+.rpt-sheet {
+    width: 210mm;
+    max-width: 100%;
+    min-height: 297mm;
+    margin: 0 auto;
+    background: #fff;
+    padding: 11mm 12mm;
+    box-shadow: 0 2px 14px rgba(0, 0, 0, .14);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 9.25pt;
+    line-height: 1.4;
+    color: #1f2937;
+    box-sizing: border-box;
+}
+.rpt-sheet code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8pt;
+    background: #f1f5f9;
+    color: #0f172a;
+    padding: 0 3px;
+    border-radius: 2px;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+.rpt-ref-inline { font-size: 8.5pt; font-weight: 700; color: #0369a1; }
+.rpt-code-file { font-family: Consolas, monospace; font-size: 8.5pt; font-weight: 700; color: #0f766e; }
+
+/* Kop Surat & Metadata Formal vs Diskusi */
+.rpt-sheet .kop-surat {
+    border-bottom: 3px double #111827;
+    padding-bottom: 7px;
+    margin-bottom: 11px;
+    text-align: center;
+}
+.rpt-sheet .kop-surat h2 { margin: 0; font-size: 13pt; font-weight: 800; text-transform: uppercase; letter-spacing: .3px; color: #004d40; }
+.rpt-sheet .kop-surat p { margin: 2px 0 0; font-size: 9.25pt; color: #374151; }
+
+.rpt-meta-formal, .rpt-meta-diskusi {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 8.75pt;
+    line-height: 1.38;
+    margin-bottom: 12px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+}
+.rpt-meta-formal td, .rpt-meta-diskusi td {
+    padding: 4px 7px;
+    border: 1px solid #e2e8f0;
+    vertical-align: top;
+    overflow-wrap: break-word;
+}
+.rpt-badge-urgent {
+    display: inline-block;
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 8pt;
+    font-weight: 800;
+}
+.rpt-sheet .doc-header {
+    border-bottom: 2px solid #0f766e;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+}
+.rpt-sheet .doc-header h1 {
+    margin: 0 0 8px;
+    font-size: 13.5pt;
+    line-height: 1.3;
+    color: #004d40;
+}
+.rpt-sync-meta {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #0284c7;
+    padding: 5px 9px;
+    font-size: 8.75pt;
+    margin-bottom: 9px;
+}
+.rpt-sub-note { margin: 0 0 8px; font-size: 9pt; color: #475569; }
+
+/* Ringkasan & Detail Tables (Zero Right-Edge Clipping) */
+.rpt-sheet .summary-section { margin-top: 4px; margin-bottom: 14px; }
+.rpt-sheet .summary-heading {
+    font-size: 10.5pt;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 7px;
+    border-left: 4px solid #0f766e;
+    padding-left: 8px;
+    break-after: avoid;
+    page-break-after: avoid;
+}
+.rpt-sheet .summary-table,
+.rpt-sheet .detail-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 8.25pt;
+    line-height: 1.34;
+    margin-bottom: 12px;
+}
+.rpt-sheet .summary-table thead,
+.rpt-sheet .detail-table thead { display: table-header-group; }
+.rpt-sheet .summary-table th, .rpt-sheet .summary-table td,
+.rpt-sheet .detail-table th, .rpt-sheet .detail-table td {
+    border: 1px solid #cbd5e1;
+    padding: 4px 5px;
+    vertical-align: top;
+    text-align: left;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
+.rpt-sheet .summary-table th,
+.rpt-sheet .detail-table th {
+    background: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+}
+.rpt-sheet .summary-table tr,
+.rpt-sheet .detail-table tr { break-inside: avoid !important; page-break-inside: avoid !important; }
+.rpt-sheet tr.rpt-tbl-grp td { background: #e2e8f0; color: #0f172a; font-size: 8.25pt; padding: 4px 6px; }
+.rpt-sheet .summary-kode { font-weight: 800; color: #0f766e; }
+.rpt-sheet .summary-status {
+    display: inline-block;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 7.5pt;
+    font-weight: 700;
+    white-space: normal;
+}
+.rpt-sheet .summary-prio-tinggi { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+.rpt-sheet .summary-prio-sedang { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+.rpt-sheet .summary-prio-rendah { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+
+/* Kartu Poin Laporan & Hanging Indent (.item-row) */
+.rpt-sheet .temuan-item {
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 9px 11px;
+    margin-bottom: 14px;
+    background: #fff;
+    break-inside: auto;
+    page-break-inside: auto;
+}
+.rpt-sheet .item-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 5px;
+    margin-bottom: 7px;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    break-after: avoid;
+    page-break-after: avoid;
+}
+.rpt-sheet .item-title { font-size: 11pt; font-weight: 800; color: #0f172a; line-height: 1.32; }
+.rpt-sheet .kode-pill {
+    display: inline-block;
+    background: #0f766e;
+    color: #fff;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 9.5pt;
+    margin-right: 4px;
+}
+.rpt-sheet .badge-status-rpt, .rpt-sheet .badge-rpt {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 3px;
+    font-size: 7.75pt;
+    font-weight: 700;
+    background: #e0f2fe;
+    color: #075985;
+    border: 1px solid #7dd3fc;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.rpt-sheet .badge-ok-rpt { background: #dcfce7; color: #166534; border-color: #86efac; }
+.rpt-sheet .badge-warn-rpt { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+.rpt-sheet .badge-fail-rpt { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+
+.rpt-sheet .item-row { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 6px 0; font-size: 9.25pt; }
+.rpt-sheet .item-row tr { break-inside: avoid !important; page-break-inside: avoid !important; }
+.rpt-sheet .item-row td { vertical-align: top; padding: 2.5px 0; overflow-wrap: break-word; }
+.rpt-sheet .num-col { width: 150px; font-weight: 700; color: #334155; padding-right: 8px !important; }
+.rpt-sheet .text-col { color: #1f2937; }
+.rpt-sheet .text-col p { margin: 0 0 3px; }
+
+.rpt-sheet .intisari-box {
+    background: #f0fdfa;
+    border: 1px solid #99f6e4;
+    border-left: 4px solid #0f766e;
+    border-radius: 3px;
+    padding: 6px 9px;
+    margin: 6px 0;
+    font-size: 9.25pt;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+}
+.rpt-sheet .intisari-title { font-weight: 800; color: #0f766e; margin-bottom: 2px; font-size: 9.5pt; }
+
+.rpt-sheet .dual-box {
+    border-radius: 3px;
+    padding: 7px 9px;
+    margin: 6px 0;
+    font-size: 9.25pt;
+}
+.rpt-sheet .dual-box-nonteknis { background: #f8fbff; border: 1px solid #bfdbfe; border-left: 4px solid #2563eb; }
+.rpt-sheet .dual-box-teknis { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0f172a; }
+.rpt-sheet .dual-box-title {
+    font-weight: 800;
+    margin-bottom: 4px;
+    font-size: 9.5pt;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    break-after: avoid;
+    page-break-after: avoid;
+}
+.rpt-sheet .dual-box-nonteknis .dual-box-title { color: #1d4ed8; }
+.rpt-sheet .dual-box-teknis .dual-box-title { color: #0f172a; }
+.rpt-sheet .aud-tag { display: inline-block; font-size: 7.75pt; font-weight: 700; padding: 1px 6px; border-radius: 99px; }
+.rpt-sheet .aud-tag-mgmt { background: #dbeafe; color: #1e40af; }
+.rpt-sheet .aud-tag-tech { background: #e2e8f0; color: #0f172a; }
+.rpt-sheet .dual-box ul, .rpt-sheet .dual-box ol { margin: 2px 0 3px 16px; padding: 0; }
+.rpt-sheet .dual-box li { margin-bottom: 2px; break-inside: avoid; }
+
+.rpt-sheet .bukti-box {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 4px solid #d97706;
+    padding: 6px 9px;
+    margin: 6px 0;
+    font-size: 9pt;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+}
+.rpt-sheet .bukti-box-title { font-weight: 800; color: #92400e; margin-bottom: 2px; }
+.rpt-sheet .jawaban-box {
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    border-left: 4px solid #16a34a;
+    padding: 6px 9px;
+    margin: 6px 0;
+    font-size: 9pt;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+}
+
+.rpt-sheet .ss-gallery {
+    margin: 8px 0 4px;
+    padding: 7px 9px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 3px;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+}
+.rpt-sheet .ss-gallery-title { font-size: 9.25pt; font-weight: 800; color: #0f172a; margin-bottom: 5px; break-after: avoid; }
+.rpt-sheet .ss-figure { margin: 0 0 6px; text-align: center; break-inside: avoid !important; page-break-inside: avoid !important; }
+.rpt-sheet .ss-img { max-width: 100%; max-height: 82mm; width: auto; height: auto; border: 1px solid #94a3b8; border-radius: 3px; display: block; margin: 0 auto; }
+.rpt-sheet .ss-caption { margin-top: 4px; font-size: 8.25pt; color: #334155; text-align: left; }
+
+.rpt-comments-box {
+    margin-top: 6px;
+    padding: 6px 9px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 3px solid #6366f1;
+    font-size: 8.5pt;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+}
+.rpt-comments-title { font-weight: 800; color: #4338ca; margin-bottom: 3px; }
+.rpt-cmt-item { margin-bottom: 2px; color: #1e293b; }
+
+.rpt-closure-formal { margin-top: 14px; font-size: 9.5pt; break-inside: avoid !important; page-break-inside: avoid !important; }
+.rpt-sheet .ttd-wrap { width: 100%; margin-top: 14px; border-collapse: collapse; break-inside: avoid !important; page-break-inside: avoid !important; }
+.rpt-sheet .ttd-wrap td { width: 50%; text-align: center; vertical-align: top; padding-top: 6px; font-size: 9.25pt; }
+.rpt-closure-diskusi {
+    margin-top: 14px;
+    padding: 8px 12px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #004d40;
+    font-size: 9.5pt;
+    font-weight: 800;
+    color: #004d40;
+    text-align: center;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+}
+.rpt-sheet .footer-note {
+    margin-top: 10px;
+    text-align: center;
+    font-size: 7.75pt;
+    color: #64748b;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 5px;
+    break-inside: avoid !important;
+}
+
+body.rpt-hl-hidden .rpt-sheet mark.sb-hl {
+    background: transparent !important;
+    border-bottom: none !important;
+    padding: 0 !important;
+    color: inherit !important;
+}
+body.rpt-notes-hidden .rpt-sheet sup.sb-hl-note-badge,
+body.rpt-notes-hidden .rpt-sheet .sb-hl-notes-panel,
+body.rpt-notes-hidden .rpt-comments-box { display: none !important; }
+body.rpt-ss-hidden .rpt-sheet .ss-gallery { display: none !important; }
+body.sb-aud-nonteknis .rpt-sheet .dual-box-teknis { display: none !important; }
+body.sb-aud-teknis .rpt-sheet .dual-box-nonteknis { display: none !important; }
+
 @media print {
-    body { background: #fff; font-size: 10.5px; }
-    .no-print, .toc-sidebar, .topbar { display: none !important; }
-    .layout-shell { display: block; padding: 0; }
-    .chapter-sec.is-collapsed .chapter-body,
-    .item-card.card-collapsed .item-body { display: block !important; }
-    .chapter-sec { box-shadow: none; border-color: #94a3b8; }
-    .spinoff-footer { background: #fff; color: #0f172a; border: 1px solid #cbd5e1; margin-top: 14px; }
-    .spinoff-footer-main strong { color: #0f172a; }
-    .spinoff-footer-meta { color: #475569; }
+    body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+    .no-print, .toc-sidebar, .topbar, .layout-shell, .spinoff-footer,
+    .rpt-toolbar, .sb-hl-popover, .sb-hl-edit-popover, .lightbox-backdrop,
+    #btnBackToTop, #refReturnWrap {
+        display: none !important;
+    }
+    .rpt-root, .rpt-root.hidden { display: block !important; }
+    .rpt-paper-backdrop { background: #fff !important; padding: 0 !important; min-height: auto !important; }
+    .rpt-sheet {
+        width: auto !important;
+        max-width: none !important;
+        min-height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+    }
+    .rpt-sheet .summary-section.page-after,
+    .rpt-sheet .temuan-item.page-after {
+        break-after: page;
+        page-break-after: always;
+    }
+    .rpt-sheet .detail-table th, .rpt-sheet .detail-table td { padding: 3px 5px; }
+    .rpt-sheet .temuan-item { margin-bottom: 8px; padding: 8px 10px; }
+    .rpt-sheet .temuan-item.page-after { margin-bottom: 0 !important; padding-bottom: 5px !important; }
+    .rpt-sheet .temuan-item > *:last-child { margin-bottom: 0 !important; }
+    .rpt-sheet .jawaban-box { margin: 5px 0 0; }
+    .rpt-sheet .kode-pill {
+        background: transparent !important;
+        color: #0f766e !important;
+        padding: 0 !important;
+        font-size: 10.5pt !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    .rpt-sheet .summary-table th,
+    .rpt-sheet .detail-table th,
+    .rpt-sheet .summary-status,
+    .rpt-sheet .badge-rpt,
+    .rpt-sheet .intisari-box,
+    .rpt-sheet .dual-box,
+    .rpt-sheet .bukti-box,
+    .rpt-sheet .jawaban-box,
+    .rpt-sheet .ss-gallery,
+    .rpt-sheet mark.sb-hl,
+    .rpt-sheet .sb-hl-notes-panel,
+    .rpt-sheet sup.sb-hl-note-badge {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
 }
