@@ -45,8 +45,19 @@
         tocPanelHidden: savedPrefs.tocPanelHidden === true,
         reviewer: {
             name: String(paramRevName || (savedRev && savedRev.name) || '').trim(),
-            unit: String(paramRevUnit || (savedRev && savedRev.unit) || '').trim()
+            unit: String(paramRevUnit || (savedRev && savedRev.unit) || '').trim(),
+            locked: false,
+            source: 'manual'
         },
+        policy: {
+            access_mode: 'open',
+            require_pin: false,
+            has_plain_json: true,
+            has_enc_vault: false,
+            apps_script_url: ''
+        },
+        parentAuth: null,
+        unlockedPin: '',
         highlighter: null,
         activeChapId: 'chap-1',
         activeSubId: '',
@@ -100,18 +111,37 @@
     }
 
     function renderReviewerBadge() {
+        const isLocked = Boolean(STATE.reviewer && STATE.reviewer.locked);
+        document.body.classList.toggle('rev-is-locked', isLocked);
+        const eff = getActiveReviewer();
+
         const inpNm = $('inpReviewerName');
         const inpUn = $('inpReviewerUnit');
-        if (inpNm && document.activeElement !== inpNm && inpNm.value !== STATE.reviewer.name) {
-            inpNm.value = STATE.reviewer.name;
+        if (!isLocked) {
+            if (inpNm && document.activeElement !== inpNm && inpNm.value !== STATE.reviewer.name) {
+                inpNm.value = STATE.reviewer.name;
+            }
+            if (inpUn && document.activeElement !== inpUn && inpUn.value !== STATE.reviewer.unit) {
+                inpUn.value = STATE.reviewer.unit;
+            }
         }
-        if (inpUn && document.activeElement !== inpUn && inpUn.value !== STATE.reviewer.unit) {
-            inpUn.value = STATE.reviewer.unit;
-        }
-        const eff = getActiveReviewer();
         const badge = $('reviewerIdentityBadge');
         if (badge) {
             badge.textContent = (eff.isCustom ? 'Aktif: ' : 'Default: ') + eff.label;
+        }
+        const lockWrap = $('reviewerLockedWrap');
+        const lockBadge = $('reviewerLockedBadge');
+        const btnLock = $('btnLockSsGate');
+        if (lockWrap) lockWrap.classList.toggle('hidden', !isLocked);
+        if (lockBadge) {
+            const srcTxt = STATE.reviewer.source === 'parent_portal'
+                ? 'Pencatat (Login Portal): '
+                : (STATE.policy && STATE.policy.require_pin ? 'Pencatat (Login PIN): ' : 'Pencatat: ');
+            lockBadge.innerHTML = '&#128274; ' + esc(srcTxt + eff.label);
+        }
+        if (btnLock) {
+            const showRelock = Boolean(STATE.policy && STATE.policy.require_pin && STATE.reviewer.source !== 'parent_portal');
+            btnLock.classList.toggle('hidden', !showRelock);
         }
         document.querySelectorAll('.comment-form-author-lbl').forEach((el) => {
             el.textContent = eff.name + ' \u2022 Unit: ' + eff.unit;
@@ -2469,11 +2499,12 @@
             });
         }
         const onReviewerInputChange = () => {
-            STATE.reviewer = {
+            if (STATE.reviewer.locked) return;
+            STATE.reviewer = Object.assign({}, STATE.reviewer, {
                 name: $('inpReviewerName') ? $('inpReviewerName').value.trim() : '',
                 unit: $('inpReviewerUnit') ? $('inpReviewerUnit').value.trim() : ''
-            };
-            saveJsonLs(LS_REV_KEY, STATE.reviewer);
+            });
+            saveJsonLs(LS_REV_KEY, { name: STATE.reviewer.name, unit: STATE.reviewer.unit });
             renderReviewerBadge();
             if (STATE.highlighter && typeof STATE.highlighter.setAuthor === 'function') {
                 const eff = getActiveReviewer();
@@ -2482,6 +2513,9 @@
         };
         if ($('inpReviewerName')) $('inpReviewerName').addEventListener('input', onReviewerInputChange);
         if ($('inpReviewerUnit')) $('inpReviewerUnit').addEventListener('input', onReviewerInputChange);
+        if ($('btnLockSsGate')) {
+            $('btnLockSsGate').addEventListener('click', () => lockBackToPinGate());
+        }
 
         if ($('btnAnnIo')) $('btnAnnIo').addEventListener('click', openAnnIoModal);
         if ($('btnCloseAnnModal')) $('btnCloseAnnModal').addEventListener('click', () => $('annModal').classList.add('hidden'));
@@ -2619,20 +2653,262 @@
         global.addEventListener('scroll', onWindowScrollSpy, { passive: true });
     }
 
-    function init() {
-        bindStaticToolbar();
-        fetch('data/satusehat_portal_data.json?_t=' + Date.now(), { cache: 'no-store' })
+    function isTrustedParentOrigin(org) {
+        if (!org || org === 'null') return false;
+        if (org === global.location.origin) return true;
+        if (org === 'https://rakhmatdedigaiasistenngoding-crypto.github.io') return true;
+        return /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(org);
+    }
+
+    function isLocalEnv() {
+        const h = (global.location && global.location.hostname || '').toLowerCase();
+        return h === 'localhost' || h === '127.0.0.1';
+    }
+
+    function fetchJsonTimeout(url, timeoutMs) {
+        const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+        const t = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs || 2000) : null;
+        return fetch(url, { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
+            .then((r) => (r.ok ? r.json() : null))
+            .catch(() => null)
+            .finally(() => { if (t) clearTimeout(t); });
+    }
+
+    function resolveAccessPolicy() {
+        return fetchJsonTimeout('data/portal_policy.json?_t=' + Date.now(), 2500).then((diskPol) => {
+            const base = Object.assign({
+                access_mode: 'open',
+                require_pin: false,
+                has_plain_json: true,
+                has_enc_vault: false,
+                apps_script_url: ''
+            }, diskPol || {});
+            const appsUrl = String(urlParams.get('apps') || base.apps_script_url || '').trim();
+            base.apps_script_url = appsUrl;
+
+            let liveProbe = Promise.resolve(null);
+            if (isLocalEnv()) {
+                liveProbe = fetchJsonTimeout('/test_simrs_rdg/local_api.php?action=satusehat_policy&_t=' + Date.now(), 1500);
+            } else if (appsUrl) {
+                const sep = appsUrl.indexOf('?') === -1 ? '?' : '&';
+                liveProbe = fetchJsonTimeout(appsUrl + sep + 'action=satusehat_policy&_t=' + Date.now(), 2500);
+            }
+
+            return liveProbe.then((live) => {
+                if (live && live.ok) {
+                    const liveMode = (live.access_mode === 'pin' || live.require_pin) ? 'pin' : 'open';
+                    // Jika JSON polos di server sudah dihapus (hanya .enc), tetap wajibkan PIN agar tidak error
+                    base.access_mode = (base.has_plain_json === false) ? 'pin' : liveMode;
+                    base.require_pin = (base.access_mode === 'pin');
+                } else {
+                    base.require_pin = (base.access_mode === 'pin') || (base.has_plain_json === false);
+                    base.access_mode = base.require_pin ? 'pin' : 'open';
+                }
+                STATE.policy = base;
+                return base;
+            });
+        });
+    }
+
+    function decryptSatusehatVault(enteredPin) {
+        const cleanPin = String(enteredPin || '').trim().toUpperCase();
+        if (!cleanPin) return Promise.reject(new Error('PIN Akses wajib diisi.'));
+        if (!global.TestPortalCrypto) {
+            return Promise.reject(new Error('Pustaka enkripsi belum siap.'));
+        }
+        return fetch('data/satusehat_portal_data.enc?_t=' + Date.now(), { cache: 'no-store' })
+            .then((r) => {
+                if (!r.ok) throw new Error('Berkas terenkripsi (.enc) belum tersedia (HTTP ' + r.status + ').');
+                return r.json();
+            })
+            .then((env) => global.TestPortalCrypto.decryptEnvelopeObj(env, cleanPin)
+                .catch((firstErr) => {
+                    const wrap = env && env.meta_hint && env.meta_hint.owner_key_wrap;
+                    if (!wrap) throw firstErr;
+                    return global.TestPortalCrypto.decryptEnvelopeObj(wrap, cleanPin)
+                        .then((keyObj) => {
+                            const innerCode = keyObj && keyObj.unlock_code;
+                            if (!innerCode) throw firstErr;
+                            return global.TestPortalCrypto.decryptEnvelopeObj(env, innerCode);
+                        });
+                }));
+    }
+
+    function lockBackToPinGate() {
+        if (STATE.highlighter && typeof STATE.highlighter.destroy === 'function') {
+            STATE.highlighter.destroy();
+            STATE.highlighter = null;
+        }
+        STATE.data = null;
+        STATE.unlockedPin = '';
+        STATE.reviewer = Object.assign({}, STATE.reviewer, { locked: false, source: 'manual' });
+        if ($('chaptersRoot')) $('chaptersRoot').innerHTML = '';
+        if ($('tocNav')) $('tocNav').innerHTML = '';
+        if ($('ssGatePin')) $('ssGatePin').value = '';
+        showPinGate('Masukkan Nama, Unit Kerja, & PIN Akses untuk membuka kembali.');
+    }
+
+    function showPinGate(subtitleMsg) {
+        document.body.classList.remove('ss-gate-checking');
+        document.body.classList.add('ss-gate-locked');
+        const gate = $('ssGateView');
+        if (gate) gate.classList.remove('hidden');
+        const alertEl = $('ssGateAlert');
+        if (alertEl) alertEl.classList.add('hidden');
+        if (subtitleMsg && gate && gate.querySelector('.ss-gate-sub')) {
+            gate.querySelector('.ss-gate-sub').textContent = subtitleMsg;
+        }
+        if ($('ssGateName') && !$('ssGateName').value) {
+            $('ssGateName').value = STATE.reviewer.name || '';
+        }
+        if ($('ssGateUnit') && !$('ssGateUnit').value) {
+            $('ssGateUnit').value = STATE.reviewer.unit || '';
+        }
+    }
+
+    function unlockAndRenderPortal(jsonData, lockAuthInfo) {
+        STATE.data = jsonData;
+        if (lockAuthInfo && lockAuthInfo.locked) {
+            STATE.reviewer = {
+                name: String(lockAuthInfo.name || '').trim() || 'Peninjau Terverifikasi',
+                unit: String(lockAuthInfo.unit || '').trim() || 'RSJD Lampung',
+                locked: true,
+                source: lockAuthInfo.source || 'pin_gate'
+            };
+            saveJsonLs(LS_REV_KEY, { name: STATE.reviewer.name, unit: STATE.reviewer.unit });
+        }
+        document.body.classList.remove('ss-gate-checking', 'ss-gate-locked');
+        if ($('ssGateView')) $('ssGateView').classList.add('hidden');
+        renderAll();
+    }
+
+    function loadPlainPortalJson() {
+        return fetch('data/satusehat_portal_data.json?_t=' + Date.now(), { cache: 'no-store' })
             .then((r) => {
                 if (!r.ok) throw new Error('HTTP ' + r.status);
                 return r.json();
-            })
-            .then((json) => {
-                STATE.data = json;
-                renderAll();
-            })
-            .catch((err) => {
-                $('heroBanner').innerHTML = '<div style="color:#991b1b; font-weight:700;">Gagal memuat dataset: ' + esc(err.message) + '</div>';
             });
+    }
+
+    function bindPinGateEvents() {
+        const form = $('ssGateForm');
+        if (!form) return;
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nm = ($('ssGateName') ? $('ssGateName').value : '').trim();
+            const un = ($('ssGateUnit') ? $('ssGateUnit').value : '').trim();
+            const pin = ($('ssGatePin') ? $('ssGatePin').value : '').trim();
+            const alertEl = $('ssGateAlert');
+            const btn = $('ssGateSubmitBtn');
+            if (!nm || !un || !pin) {
+                if (alertEl) {
+                    alertEl.textContent = 'Nama, Bagian/Unit Kerja, dan PIN Akses wajib diisi.';
+                    alertEl.classList.remove('hidden');
+                }
+                return;
+            }
+            if (alertEl) alertEl.classList.add('hidden');
+            if (btn) { btn.disabled = true; btn.textContent = 'Membuka enkripsi AES-256-GCM...'; }
+            decryptSatusehatVault(pin)
+                .then((json) => {
+                    STATE.unlockedPin = pin;
+                    unlockAndRenderPortal(json, { name: nm, unit: un, locked: true, source: 'pin_gate' });
+                })
+                .catch((err) => {
+                    if (alertEl) {
+                        alertEl.textContent = (err && err.message && err.message.indexOf('HTTP') !== -1)
+                            ? err.message
+                            : 'PIN tidak cocok atau gagal mendekripsi berkas portal.';
+                        alertEl.classList.remove('hidden');
+                    }
+                })
+                .finally(() => {
+                    if (btn) { btn.disabled = false; btn.textContent = '\uD83D\uDD13 Buka Portal Terenkripsi'; }
+                });
+        });
+    }
+
+    function init() {
+        bindStaticToolbar();
+        bindPinGateEvents();
+
+        // Dengarkan autentikasi dari Portal Terpadu induk (test_simrs_rdg) lewat postMessage terverifikasi origin
+        global.addEventListener('message', (ev) => {
+            if (!isTrustedParentOrigin(ev.origin)) return;
+            const msg = ev.data;
+            if (!msg || typeof msg !== 'object' || msg.type !== 'SIMRS_PORTAL_AUTH') return;
+            STATE.parentAuth = {
+                name: String(msg.name || '').trim() || 'Peninjau Portal',
+                unit: String(msg.unit || '').trim() || 'RSJD Lampung',
+                pin: String(msg.pin || '').trim(),
+                locked: msg.locked !== false
+            };
+            const lockInfo = {
+                name: STATE.parentAuth.name,
+                unit: STATE.parentAuth.unit,
+                locked: true,
+                source: 'parent_portal'
+            };
+            if (STATE.data) {
+                STATE.reviewer = Object.assign({}, STATE.reviewer, lockInfo);
+                renderReviewerBadge();
+                if (STATE.highlighter && typeof STATE.highlighter.setAuthor === 'function') {
+                    const eff = getActiveReviewer();
+                    STATE.highlighter.setAuthor(eff.name, eff.unit);
+                }
+                return;
+            }
+            if (STATE.policy && STATE.policy.require_pin && STATE.parentAuth.pin) {
+                decryptSatusehatVault(STATE.parentAuth.pin)
+                    .then((json) => {
+                        STATE.unlockedPin = STATE.parentAuth.pin;
+                        unlockAndRenderPortal(json, lockInfo);
+                    })
+                    .catch(() => showPinGate());
+            }
+        });
+
+        if (global.parent && global.parent !== global) {
+            try { global.parent.postMessage({ type: 'SIMRS_SATUSEHAT_READY' }, '*'); } catch (e) {}
+        }
+
+        resolveAccessPolicy().then((pol) => {
+            if (!pol.require_pin) {
+                return loadPlainPortalJson().then((json) => {
+                    const lockFromParent = (STATE.parentAuth && STATE.parentAuth.locked)
+                        ? { name: STATE.parentAuth.name, unit: STATE.parentAuth.unit, locked: true, source: 'parent_portal' }
+                        : null;
+                    unlockAndRenderPortal(json, lockFromParent);
+                });
+            }
+            // Mode Wajib PIN aktif: cek apakah induk test_simrs_rdg sudah mengirim kunci sesi valid
+            const startPinCheck = () => {
+                if (STATE.data) return;
+                if (STATE.parentAuth && STATE.parentAuth.pin) {
+                    decryptSatusehatVault(STATE.parentAuth.pin)
+                        .then((json) => {
+                            STATE.unlockedPin = STATE.parentAuth.pin;
+                            unlockAndRenderPortal(json, {
+                                name: STATE.parentAuth.name,
+                                unit: STATE.parentAuth.unit,
+                                locked: true,
+                                source: 'parent_portal'
+                            });
+                        })
+                        .catch(() => showPinGate());
+                } else {
+                    showPinGate();
+                }
+            };
+            if (global.parent && global.parent !== global) {
+                setTimeout(startPinCheck, 240);
+            } else {
+                startPinCheck();
+            }
+        }).catch((err) => {
+            document.body.classList.remove('ss-gate-checking', 'ss-gate-locked');
+            $('heroBanner').innerHTML = '<div style="color:#991b1b; font-weight:700;">Gagal memuat dataset: ' + esc(err.message) + '</div>';
+        });
     }
 
     document.addEventListener('DOMContentLoaded', init);

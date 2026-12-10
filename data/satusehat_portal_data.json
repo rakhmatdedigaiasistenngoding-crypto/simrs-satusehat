@@ -3,7 +3,7 @@
         "app_name": "simrs-satusehat",
         "title": "Portal Kesiapan, Roadmap, & Progres Implementasi SATUSEHAT — SIMRS Jasmine",
         "subtitle": "Kepatuhan SE Dirjen Keslan No. RS.01.04/D/8399/2026 • RSJD Provinsi Lampung (Kode 1000266393)",
-        "generated_at": "10 Dec 2026 07:39 WIB",
+        "generated_at": "10 Dec 2026 09:59 WIB",
         "fasyankes_code": "1000266393",
         "transition_end": "2026-12-31",
         "effective_date": "2027-01-01",
@@ -15,34 +15,34 @@
     "live_summary": {
         "master": {
             "pasien_2026_ihs": {
-                "total": "8393",
-                "ber_ihs": "6456"
+                "total": 8393,
+                "ber_ihs": 6456
             },
             "dokter_ihs": {
-                "total": "32",
+                "total": 32,
                 "ber_ihs": "17"
             },
             "ruangan_ihs": {
-                "total": "27",
+                "total": 27,
                 "ber_ihs": "14"
             },
             "obat_kfa": {
-                "total": "2933",
+                "total": 2933,
                 "ber_kfa": "2820"
             }
         },
         "encounter": {
             "rajal": {
-                "total": "43366",
+                "total": 43366,
                 "sent": "11418",
                 "no_tgl_keluar": "25758"
             },
             "igd": {
-                "total": "1428",
+                "total": 1428,
                 "sent": "111"
             },
             "ranap": {
-                "total": "807",
+                "total": 807,
                 "sent": "0"
             }
         },
@@ -73,557 +73,557 @@
         },
         "ruangan_null": [
             {
-                "id_ruangan": "3",
+                "id_ruangan": 3,
                 "nama_ruangan": "Poliklinik Psikologi"
             },
             {
-                "id_ruangan": "4",
+                "id_ruangan": 4,
                 "nama_ruangan": "Poliklinik Napza"
             },
             {
-                "id_ruangan": "5",
+                "id_ruangan": 5,
                 "nama_ruangan": "Poliklinik Penyakit Dalam"
             },
             {
-                "id_ruangan": "6",
+                "id_ruangan": 6,
                 "nama_ruangan": "Poliklinik Syaraf"
             },
             {
-                "id_ruangan": "7",
+                "id_ruangan": 7,
                 "nama_ruangan": "Poliklinik Gigi"
             },
             {
-                "id_ruangan": "8",
+                "id_ruangan": 8,
                 "nama_ruangan": "Poliklinik Spesialis Anak"
             },
             {
-                "id_ruangan": "9",
+                "id_ruangan": 9,
                 "nama_ruangan": "Ruang Okupasi Terapi (OT)"
             },
             {
-                "id_ruangan": "10",
+                "id_ruangan": 10,
                 "nama_ruangan": "MCU (Medical Check Up)"
             },
             {
-                "id_ruangan": "18",
+                "id_ruangan": 18,
                 "nama_ruangan": "Ruang Napza"
             },
             {
-                "id_ruangan": "23",
+                "id_ruangan": 23,
                 "nama_ruangan": "Fisioterapi"
             },
             {
-                "id_ruangan": "24",
+                "id_ruangan": 24,
                 "nama_ruangan": "Depo Apotek"
             },
             {
-                "id_ruangan": "25",
+                "id_ruangan": 25,
                 "nama_ruangan": "Apotek"
             },
             {
-                "id_ruangan": "27",
+                "id_ruangan": 27,
                 "nama_ruangan": "Poliklinik Gigi Jiwa"
             }
         ],
         "tarif_type": [
             {
                 "kategori_tarif": "Instalasi Gawat Darurat",
-                "total": "94",
+                "total": 94,
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Pendidikan dan Pelatihan (Diklat)",
-                "total": "57",
+                "total": 57,
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Laboratorium Klinis",
-                "total": "53",
+                "total": 53,
                 "punya_ss_code": "38"
             },
             {
                 "kategori_tarif": "Radiologi dan Diagnostik",
-                "total": "48",
+                "total": 48,
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Rawat Inap",
-                "total": "47",
+                "total": 47,
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Pelayanan Sterilisasi Sentral (CSSD)",
-                "total": "44",
+                "total": 44,
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Pelayanan Psikologi",
-                "total": "43",
+                "total": 43,
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Pelayanan Kesehatan Gigi dan Mulut",
-                "total": "38",
+                "total": 38,
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Pelayanan Rehabilitasi Poliklinik Psikososial",
-                "total": "33",
+                "total": 33,
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Rawat Inap Napza",
-                "total": "32",
+                "total": 32,
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Fisioterapi",
-                "total": "24",
+                "total": 24,
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Pelayanan Instalasi Rehabilitasi Mental",
-                "total": "17",
+                "total": 17,
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Ambulance",
-                "total": "16",
+                "total": 16,
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Rawat Jalan Napza",
-                "total": "15",
+                "total": 15,
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Pelayanan Psikiatri Anak dan Remaja",
-                "total": "14",
+                "total": 14,
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Pelayanan Medico Legal",
-                "total": "11",
+                "total": 11,
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Rawat Jalan - Nurse Station",
-                "total": "9",
+                "total": 9,
                 "punya_ss_code": "4"
             },
             {
                 "kategori_tarif": "Instalasi Gizi",
-                "total": "8",
+                "total": 8,
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Elektromedik",
-                "total": "7",
+                "total": 7,
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Penunjang Lainnya",
-                "total": "6",
+                "total": 6,
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Perawatan Jenazah",
-                "total": "5",
+                "total": 5,
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Rawat Jalan",
-                "total": "4",
+                "total": 4,
                 "punya_ss_code": "2"
             },
             {
                 "kategori_tarif": "Pendaftaran",
-                "total": "3",
+                "total": 3,
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Pelayanan Farmasi",
-                "total": "1",
+                "total": 1,
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Layanan Administrasi",
-                "total": "1",
+                "total": 1,
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Layanan Laundry",
-                "total": "1",
+                "total": 1,
                 "punya_ss_code": "0"
             }
         ],
         "lab_specimen": [
             {
-                "id_pm": "5082",
+                "id_pm": 5082,
                 "nama_pelayanan": "ahaydee",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "-"
             },
             {
-                "id_pm": "412",
+                "id_pm": 412,
                 "nama_pelayanan": "Albumin",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "6942-7"
             },
             {
-                "id_pm": "398",
+                "id_pm": 398,
                 "nama_pelayanan": "Bilirubin Direct",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "34543-9"
             },
             {
-                "id_pm": "399",
+                "id_pm": 399,
                 "nama_pelayanan": "Bilirubin Indirect",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "1971-1"
             },
             {
-                "id_pm": "397",
+                "id_pm": 397,
                 "nama_pelayanan": "Bilirubin Total",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "1975-2"
             },
             {
-                "id_pm": "433",
+                "id_pm": 433,
                 "nama_pelayanan": "Covid-19 AB (antibodi)",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "94547-7"
             },
             {
-                "id_pm": "434",
+                "id_pm": 434,
                 "nama_pelayanan": "Covid-19 AG (antigen)",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "95542-7"
             },
             {
-                "id_pm": "403",
+                "id_pm": 403,
                 "nama_pelayanan": "Creatinin",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "56997-0"
             },
             {
-                "id_pm": "636",
+                "id_pm": 636,
                 "nama_pelayanan": "Elektrolit (Na, K, Cl)",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "-"
             },
             {
-                "id_pm": "634",
+                "id_pm": 634,
                 "nama_pelayanan": "Elektrolit (Na, K, Cl, Ca)",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "-"
             },
             {
-                "id_pm": "639",
+                "id_pm": 639,
                 "nama_pelayanan": "FT 3",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "-"
             },
             {
-                "id_pm": "638",
+                "id_pm": 638,
                 "nama_pelayanan": "FT 4",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "-"
             },
             {
-                "id_pm": "413",
+                "id_pm": 413,
                 "nama_pelayanan": "Globulin",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "13990-7"
             },
             {
-                "id_pm": "404",
+                "id_pm": 404,
                 "nama_pelayanan": "Gula darah puasa",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "1558-6"
             },
             {
-                "id_pm": "405",
+                "id_pm": 405,
                 "nama_pelayanan": "Gula darah puasa 2 jam PP",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "1521-4"
             },
             {
-                "id_pm": "406",
+                "id_pm": 406,
                 "nama_pelayanan": "Gula darah sewaktu",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "2345-7"
             },
             {
-                "id_pm": "409",
+                "id_pm": 409,
                 "nama_pelayanan": "HDL Cholesterol",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "2085-9"
             },
             {
-                "id_pm": "431",
+                "id_pm": 431,
                 "nama_pelayanan": "Immunoli Serologi - Golongan darah",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "57743-7"
             },
             {
-                "id_pm": "430",
+                "id_pm": 430,
                 "nama_pelayanan": "Immunoli Serologi - HbsAg (Elisa)",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "63557-3"
             },
             {
-                "id_pm": "429",
+                "id_pm": 429,
                 "nama_pelayanan": "Immunoli Serologi - HbsAg (Rapid)",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "5191-2"
             },
             {
-                "id_pm": "432",
+                "id_pm": 432,
                 "nama_pelayanan": "Immunoli Serologi - HIV",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "7918-6"
             },
             {
-                "id_pm": "428",
+                "id_pm": 428,
                 "nama_pelayanan": "Immunoli Serologi - LDRL/VDRL",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "-"
             },
             {
-                "id_pm": "427",
+                "id_pm": 427,
                 "nama_pelayanan": "Immunoli Serologi - Tubex TF",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "17566-1"
             },
             {
-                "id_pm": "396",
+                "id_pm": 396,
                 "nama_pelayanan": "Laju Endap Darah (LED)",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "30341-2"
             },
             {
-                "id_pm": "5079",
+                "id_pm": 5079,
                 "nama_pelayanan": "Layanan",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "-"
             },
             {
-                "id_pm": "5080",
+                "id_pm": 5080,
                 "nama_pelayanan": "Laynan Baru",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "-"
             },
             {
-                "id_pm": "5081",
+                "id_pm": 5081,
                 "nama_pelayanan": "Laynan Baru",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "-"
             },
             {
-                "id_pm": "410",
+                "id_pm": 410,
                 "nama_pelayanan": "LDL Cholesterol",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "2089-1"
             },
             {
-                "id_pm": "425",
+                "id_pm": 425,
                 "nama_pelayanan": "Parasitologi - Bakteriologi - Feces",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "11478-5"
             },
             {
-                "id_pm": "424",
+                "id_pm": 424,
                 "nama_pelayanan": "Parasitologi - Bakteriologi - Sputum",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "11477-7"
             },
             {
-                "id_pm": "423",
+                "id_pm": 423,
                 "nama_pelayanan": "Parasitologi - Malaria",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "637-9"
             },
             {
-                "id_pm": "435",
+                "id_pm": 435,
                 "nama_pelayanan": "PCR",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "94500-6"
             },
             {
-                "id_pm": "418",
+                "id_pm": 418,
                 "nama_pelayanan": "Pemeriksaan Narkoba - Amphetamin/Methempetamin",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "19343-3"
             },
             {
-                "id_pm": "420",
+                "id_pm": 420,
                 "nama_pelayanan": "Pemeriksaan Narkoba - Benzodiazepin",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "14316-4"
             },
             {
-                "id_pm": "419",
+                "id_pm": 419,
                 "nama_pelayanan": "Pemeriksaan Narkoba - Canabis",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "18282-4"
             },
             {
-                "id_pm": "416",
+                "id_pm": 416,
                 "nama_pelayanan": "Pemeriksaan Narkoba - Cocain",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "19359-9"
             },
             {
-                "id_pm": "421",
+                "id_pm": 421,
                 "nama_pelayanan": "Pemeriksaan Narkoba - Multi Drug ( 3 Parameter )",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "-"
             },
             {
-                "id_pm": "422",
+                "id_pm": 422,
                 "nama_pelayanan": "Pemeriksaan Narkoba - Multi Drug (6 Parameter )",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "-"
             },
             {
-                "id_pm": "417",
+                "id_pm": 417,
                 "nama_pelayanan": "Pemeriksaan Narkoba - Opiate",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "19295-5"
             },
             {
-                "id_pm": "635",
+                "id_pm": 635,
                 "nama_pelayanan": "Pemeriksaan TCM ( Tes Cepat Molekular)",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "-"
             },
             {
-                "id_pm": "414",
+                "id_pm": 414,
                 "nama_pelayanan": "Pemeriksaan Urine - PP Test",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "-"
             },
             {
-                "id_pm": "415",
+                "id_pm": 415,
                 "nama_pelayanan": "Pemeriksaan Urine - Urine Rutin",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "17862-4"
             },
             {
-                "id_pm": "5083",
+                "id_pm": 5083,
                 "nama_pelayanan": "thfhgh",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "-"
             },
             {
-                "id_pm": "401",
+                "id_pm": 401,
                 "nama_pelayanan": "Trigliserida",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "2571-8"
             },
             {
-                "id_pm": "637",
+                "id_pm": 637,
                 "nama_pelayanan": "TSH",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "-"
             },
             {
-                "id_pm": "402",
+                "id_pm": 402,
                 "nama_pelayanan": "Ureum",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "20977-5"
             },
             {
-                "id_pm": "411",
+                "id_pm": 411,
                 "nama_pelayanan": "Asam Urat",
                 "status_spec": "TERPETA",
                 "contoh_spesimen": "Urine specimen",
                 "ss_code": "3084-1"
             },
             {
-                "id_pm": "400",
+                "id_pm": 400,
                 "nama_pelayanan": "Cholesterol Total",
                 "status_spec": "TERPETA",
                 "contoh_spesimen": "Urine specimen",
                 "ss_code": "2093-3"
             },
             {
-                "id_pm": "395",
+                "id_pm": 395,
                 "nama_pelayanan": "Hemathologi Darah Rutin",
                 "status_spec": "TERPETA",
                 "contoh_spesimen": "Whole blood specimen with EDTA (ethylenediaminetetraacetic acid)",
                 "ss_code": "58410-2"
             },
             {
-                "id_pm": "426",
+                "id_pm": 426,
                 "nama_pelayanan": "Immunoli Serologi - Widal",
                 "status_spec": "TERPETA",
                 "contoh_spesimen": "Serum sample",
                 "ss_code": "3182-3"
             },
             {
-                "id_pm": "408",
+                "id_pm": 408,
                 "nama_pelayanan": "SGOT",
                 "status_spec": "TERPETA",
                 "contoh_spesimen": "Serum specimen",
                 "ss_code": "1920-8"
             },
             {
-                "id_pm": "407",
+                "id_pm": 407,
                 "nama_pelayanan": "SGPT",
                 "status_spec": "TERPETA",
                 "contoh_spesimen": "Serum specimen",
                 "ss_code": "1742-6"
             },
             {
-                "id_pm": "5078",
+                "id_pm": 5078,
                 "nama_pelayanan": "Test",
                 "status_spec": "TERPETA",
                 "contoh_spesimen": "Blood specimen",
@@ -3410,7 +3410,7 @@
         },
         "progres_kerja": [
             {
-                "id_progres": "1",
+                "id_progres": 1,
                 "kode_progres": "PRG-01",
                 "judul_progres": "Jalur Kritis Kepatuhan SATUSEHAT SE Dirjen Keslan RS.01.04/D/8399/2026 (Menuju 100% Pra-31 Des 2026)",
                 "kategori_progres": "Integrasi Kemenkes & Akreditasi",
@@ -3425,7 +3425,7 @@
                 "bukti_progres": "Audit Read-Only `jasminersj_lokal` (2026-12-08) & `REGULASI_SATUSEHAT_SE_DJKESLAN_2026.md` + Bundel Pusat Laporan Uji.",
                 "id_temuan_terkait": "50",
                 "kode_konfirmasi_terkait": "KRS-13",
-                "urutan": "1",
+                "urutan": 1,
                 "updated_by": "AI / Lead Dev",
                 "created_at": "2026-12-09 10:54:06",
                 "updated_at": "2026-12-09 10:54:06",
@@ -3434,7 +3434,7 @@
                 "teknis_html": "<ol>\n<li><strong>Deliverable Selesai:</strong> Audit read-only <code>jasminersj_lokal</code> &amp; <code>Service_integrasi.php</code> (<code>#50</code>), registrasi regulasi ke KB (<code>id_pedoman=10</code>, <code>manual_sop id=5</code>, <code>kb id_kb=25</code>), <code>KRS-13</code>, dan <strong>Implementation Plan 4 Gelombang (<code>S1–S4</code>)</strong> (<code>docs/IMPLEMENTATION_PLAN_SATUSEHAT_SE_2026.md</code>).</li>\n<li><strong>Target Berikutnya (<code>75%</code> sisa pengerjaan):</strong> Hotfix <code>Service_integrasi.php</code> (<code>L44</code>, <code>L519</code>, <code>L591</code> <code>$resourceTindakan[&#039;resource&#039;][&#039;bodySite&#039;]</code>, <code>L1626</code>), bridge <code>Encounter</code> Ranap &amp; IGD, pembangun FHIR <code>Specimen</code>/<code>Observation</code>/<code>DiagnosticReport</code>/<code>ImagingStudy</code>, dan sinkronisasi <code>E-Klaim JKN</code> (<strong>Dual-Compat PHP <code>7.4–8.4</code></strong>).</li>\n</ol>"
             },
             {
-                "id_progres": "2",
+                "id_progres": 2,
                 "kode_progres": "PRG-02",
                 "judul_progres": "Kesiapan & Kepatuhan Runtime PHP >= 8.4 (Pemindaian AST Selesai — Planning Pengerjaan Dipisah)",
                 "kategori_progres": "Infrastruktur & Keamanan (Track Terpisah)",
@@ -3449,7 +3449,7 @@
                 "bukti_progres": "`scan_php84_summary_20261208.json` (4.261 file), `LAPORAN_ANALISA_UPGRADE_PHP_8_4_20261208.pdf`.",
                 "id_temuan_terkait": "47",
                 "kode_konfirmasi_terkait": "KRS-14",
-                "urutan": "2",
+                "urutan": 2,
                 "updated_by": "AI / Lead Dev",
                 "created_at": "2026-12-09 10:54:06",
                 "updated_at": "2026-12-09 10:54:06",
@@ -3458,7 +3458,7 @@
                 "teknis_html": "<ol>\n<li><strong>Deliverable Selesai (<code>#47</code>):</strong> Dataset <code>scan_php84_summary_20261208.json</code> &amp; <code>scan_php84_details_20261208.json</code>, dokumen <code>docs/LAPORAN_ANALISA_UPGRADE_PHP_8_4.md</code>, bundel <code>HTML + PDF</code> di <code>Sb_test_report_hub</code>, dan <code>KRS-14</code>.</li>\n<li><strong>Sisa Eksekusi (<code>Fase 0–5</code>):</strong> Patch CI <code>Session.php</code> / <code>Encryption.php</code> / <code>mysqli::ping()</code>, atribut <code>#[\\AllowDynamicProperties]</code> pada <code>246</code> kelas, unifikasi <code>mpdf/mpdf ^8.2.5</code>, helper null-safe <code>2.914</code> input, &amp; staging PHP 8.4.</li>\n</ol>"
             },
             {
-                "id_progres": "3",
+                "id_progres": 3,
                 "kode_progres": "PRG-03",
                 "judul_progres": "Kebersihan Kode & Pengurangan Utang Arsitektur (#48 Cangkang/.bak & #49 131 View DB / 61 Raw MySQLi)",
                 "kategori_progres": "Kualitas Kode & Kebersihan Repo",
@@ -3473,7 +3473,7 @@
                 "bukti_progres": "DevHub `#48` & `#49`, Technical Debt `#2`, audit timestamp non-kode.",
                 "id_temuan_terkait": "48,49",
                 "kode_konfirmasi_terkait": "KRS-14",
-                "urutan": "3",
+                "urutan": 3,
                 "updated_by": "AI / Lead Dev",
                 "created_at": "2026-12-09 10:54:06",
                 "updated_at": "2026-12-09 10:54:06",
@@ -3482,7 +3482,7 @@
                 "teknis_html": "<ol>\n<li><strong>Inventarisasi Pasti:</strong> <code>#48</code> = <code>Cangkang.php:9</code> (<code>-&gt;load-&gt;helper</code> tanpa <code>$this</code>), <code>layout_helper.php.bak</code>, <code>module_mpp.md.bak</code>. <code>#49</code> = <code>admin_pages</code> (<code>114</code> view / <code>354</code> query), <code>igd</code> (<code>8/67</code>), <code>dokter</code> (<code>2/12</code>), <code>61</code> file <code>mysqli_*</code> (<code>121x</code>), plus guardrail <code>LCK-MPP-01/02</code>.</li>\n<li><strong>Eksekusi Berikutnya:</strong> Jalankan patch cepat <code>#48</code> saat sesi eksekusi kode dibuka, lalu jadwalkan ekstraksi View DB bersama Track PHP 8.4.</li>\n</ol>"
             },
             {
-                "id_progres": "4",
+                "id_progres": 4,
                 "kode_progres": "PRG-04",
                 "judul_progres": "Audit Hulu–Hilir E-Resep & Persiapan Perbaikan 6 Fase (#31–#37)",
                 "kategori_progres": "Pelayanan Klinis & Farmasi",
@@ -3497,7 +3497,7 @@
                 "bukti_progres": "DevHub `#18` (SELESAI LOKAL), `#31–#37` (Belum Dikerjakan), validasi DB `2026-12-08` (`14/30 REQUEST`).",
                 "id_temuan_terkait": "31,32,33,34,35,36,37",
                 "kode_konfirmasi_terkait": "KRS-15",
-                "urutan": "4",
+                "urutan": 4,
                 "updated_by": "AI / Lead Dev",
                 "created_at": "2026-12-09 10:54:06",
                 "updated_at": "2026-12-09 10:54:06",
@@ -3506,7 +3506,7 @@
                 "teknis_html": "<ol>\n<li><strong>Sudah Selesai:</strong> <code>BLUEPRINT_RESEP_TERPADU.md</code>, pendaftaran DevHub <code>#31–#37</code>, Implementation Plan 6 Fase, dan <code>#18</code> (<code>dashboard_apotek()</code> Anti-BNL + <code>session_write_close()</code> sudah selesai di lokal).</li>\n<li><strong>Belum Dikerjakan:</strong> Patch Dead Zone <code>selesai=&#039;Y&#039;</code> &amp; filter <code>CURDATE()</code> (<code>Depo_apotek_proses_data.php</code>), transaksi ACID farmasi, fix redirect async <code>pemeriksaan/js.php</code>, penyeragaman Kasir IGD/Ranap, &amp; indeks <code>no_reg</code>/<code>kode_reg</code>/<code>tgl_resep</code>.</li>\n</ol>"
             },
             {
-                "id_progres": "7",
+                "id_progres": 7,
                 "kode_progres": "PRG-07",
                 "judul_progres": "Konsolidasi Konfirmasi RS (KRS-01..15) & Persiapan Pemutihan 8 Kategori Data Anomali (PMT-01..08)",
                 "kategori_progres": "Rekonsiliasi Data & Tata Kelola RS",
@@ -3521,7 +3521,7 @@
                 "bukti_progres": "`KRS-01..15` (`15` item) + Lampiran `KRS-09` (`PMT-01..08`).",
                 "id_temuan_terkait": "38,39,41,42,43",
                 "kode_konfirmasi_terkait": "KRS-01..12",
-                "urutan": "7",
+                "urutan": 7,
                 "updated_by": "AI / Lead Dev",
                 "created_at": "2026-12-09 10:54:06",
                 "updated_at": "2026-12-09 10:54:06",

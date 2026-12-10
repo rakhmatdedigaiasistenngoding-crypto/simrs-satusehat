@@ -1,0 +1,11 @@
+{
+    "app_name": "simrs-satusehat",
+    "access_mode": "open",
+    "require_pin": false,
+    "require_identity_on_pin": true,
+    "has_enc_vault": true,
+    "has_plain_json": true,
+    "apps_script_url": "",
+    "updated_at": "10 Dec 2026 09:59 WIB",
+    "updated_iso": "2026-12-10 09:59:13"
+}

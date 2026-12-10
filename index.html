@@ -6,15 +6,52 @@
     <meta name="robots" content="noindex, nofollow">
     <title>Portal Kesiapan, Roadmap, &amp; Progres SATUSEHAT &mdash; SIMRS Jasmine RSJD Lampung</title>
     <meta name="theme-color" content="#0f766e">
-    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=20261210e">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png?v=20261210e">
-    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16x16.png?v=20261210e">
-    <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png?v=20261210e">
-    <link rel="shortcut icon" href="favicon.ico?v=20261210e">
-    <link rel="stylesheet" href="assets/css/app.css?v=20261210e">
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=20261210f">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png?v=20261210f">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16x16.png?v=20261210f">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png?v=20261210f">
+    <link rel="shortcut icon" href="favicon.ico?v=20261210f">
+    <link rel="stylesheet" href="assets/css/app.css?v=20261210f">
     <style id="rptPageStyle"></style>
 </head>
-<body class="aud-all">
+<body class="aud-all ss-gate-checking">
+    <!-- GERBANG PIN TERENKRIPSI 1-URL (AKTIF OTOMATIS SAAT MODE = WAJIB PIN) -->
+    <section id="ssGateView" class="ss-gate-wrap hidden no-print" aria-label="Gerbang Keamanan PIN SATUSEHAT">
+        <div class="ss-gate-card">
+            <div class="ss-gate-brand">
+                <img src="assets/img/favicon.svg?v=20261210f" alt="Logo RSJD Provinsi Lampung" class="ss-gate-logo">
+                <div>
+                    <span class="ss-gate-badge">&#128274; Terenkripsi AES-256-GCM &bull; 0 PII</span>
+                    <h1 class="ss-gate-title">Portal SATUSEHAT &mdash; SIMRS Jasmine</h1>
+                </div>
+            </div>
+            <p class="ss-gate-sub">
+                Akses portal ini sedang diaktifkan dalam mode <b>Wajib PIN</b> oleh Tim IT RSJD Provinsi Lampung. Masukkan <b>Nama</b>, <b>Unit Kerja</b>, dan <b>PIN Akses</b> Anda untuk membuka dokumen.
+            </p>
+            <div id="ssGateAlert" class="ss-gate-alert hidden" role="alert"></div>
+            <form id="ssGateForm" autocomplete="off">
+                <div class="ss-gate-field">
+                    <label for="ssGateName">Nama Lengkap / Jabatan Anda:</label>
+                    <input type="text" id="ssGateName" class="ss-gate-input" maxlength="80" autocomplete="off" spellcheck="false" placeholder="Mis. dr. Andi / Ns. Rina / Staf IT" required>
+                </div>
+                <div class="ss-gate-field">
+                    <label for="ssGateUnit">Bagian / Unit Kerja:</label>
+                    <input type="text" id="ssGateUnit" class="ss-gate-input" maxlength="80" autocomplete="off" spellcheck="false" placeholder="Mis. Komite Medik / Farmasi / Instalasi Lab" required>
+                </div>
+                <div class="ss-gate-field">
+                    <label for="ssGatePin">PIN Akses Portal:</label>
+                    <input type="password" id="ssGatePin" class="ss-gate-input ss-gate-pin" maxlength="24" autocomplete="one-time-code" spellcheck="false" placeholder="Masukkan PIN Akses" required>
+                </div>
+                <button type="submit" id="ssGateSubmitBtn" class="btn btn-teal ss-gate-submit">&#128275; Buka Portal Terenkripsi</button>
+            </form>
+            <div class="ss-gate-foot">
+                <span>RSJD Provinsi Lampung (Kode 1000266393)</span>
+                <span>&bull;</span>
+                <span>Identitas Anda otomatis dikunci sebagai Pencatat resmi pada stabilo &amp; komentar</span>
+            </div>
+        </div>
+    </section>
+
     <header class="topbar no-print" id="topToolbar">
         <div class="tb-main-row">
             <div class="tb-brand">
@@ -52,6 +89,10 @@
                 <input type="text" id="inpReviewerName" class="rev-inp" maxlength="80" autocomplete="off" spellcheck="false" placeholder="Nama (mis. dr. Andi)" aria-label="Nama Pencatat">
                 <input type="text" id="inpReviewerUnit" class="rev-inp rev-inp-unit" maxlength="80" autocomplete="off" spellcheck="false" placeholder="Unit / Bagian (mis. Farmasi / IT)" aria-label="Unit Pencatat">
                 <span id="reviewerIdentityBadge" class="rev-active-hint" title="Identitas aktif yang otomatis disandingkan dengan stabilo &amp; komentar"></span>
+                <span id="reviewerLockedWrap" class="rev-locked-wrap hidden">
+                    <span id="reviewerLockedBadge" class="hit-badge reviewer-identity-pill" title="Identitas pencatat dikunci otomatis dari sesi login PIN"></span>
+                    <button type="button" id="btnLockSsGate" class="btn btn-dark btn-sm hidden" title="Kunci kembali portal atau ganti pengguna PIN">&#128274; Kunci / Ganti</button>
+                </span>
             </div>
 
             <div class="tb-ctrl-right">
@@ -180,8 +221,9 @@
 
     <button type="button" id="btnBackToTop" class="btn-back-to-top no-print" title="Kembali ke Atas" aria-label="Kembali ke Atas">&#8593;</button>
 
-    <script src="assets/js/sb_print_highlighter.js?v=20261210e"></script>
-    <script src="assets/js/report_print_view.js?v=20261210e"></script>
-    <script src="assets/js/app.js?v=20261210e"></script>
+    <script src="assets/js/crypto-helper.js?v=20261210f"></script>
+    <script src="assets/js/sb_print_highlighter.js?v=20261210f"></script>
+    <script src="assets/js/report_print_view.js?v=20261210f"></script>
+    <script src="assets/js/app.js?v=20261210f"></script>
 </body>
 </html>
