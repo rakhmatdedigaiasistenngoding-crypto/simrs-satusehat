@@ -2720,6 +2720,7 @@
     function isTrustedParentOrigin(org) {
         if (!org || org === 'null') return false;
         if (org === global.location.origin) return true;
+        if (org === 'https://portal-simrs-rdg.vercel.app') return true;
         if (org === 'https://rakhmatdedigaiasistenngoding-crypto.github.io') return true;
         return /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(org);
     }
