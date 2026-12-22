@@ -150,8 +150,40 @@
         });
     }
 
+    function setAccExpanded(secEl, expand) {
+        if (!secEl) return;
+        const exp = Boolean(expand);
+        secEl.classList.toggle('is-collapsed', !exp);
+        const head = secEl.querySelector('.dash16-acc-head');
+        const btn = secEl.querySelector('.dash16-acc-btn');
+        if (head) head.setAttribute('aria-expanded', exp ? 'true' : 'false');
+        if (btn) {
+            btn.setAttribute('aria-expanded', exp ? 'true' : 'false');
+            btn.innerHTML = exp ? '&minus;' : '+';
+            btn.setAttribute('title', exp ? 'Ciutkan bagian ini' : 'Bentangkan bagian ini');
+        }
+    }
+
+    function wrapCollapsibleSec(secId, titleHtml, subHtml, bodyHtml, extraCls) {
+        return '<section class="dash16-acc is-collapsed ' + (extraCls || '') + '" id="' + esc(secId) + '">' +
+            '<div class="dash16-acc-head" data-acc-toggle="' + esc(secId) + '" role="button" tabindex="0" aria-expanded="false">' +
+                '<div class="dash16-acc-titles">' +
+                    '<div class="dash16-acc-title">' + titleHtml + '</div>' +
+                    (subHtml ? '<div class="dash16-acc-sub">' + subHtml + '</div>' : '') +
+                '</div>' +
+                '<button type="button" class="dash16-acc-btn no-print" data-acc-btn="' + esc(secId) + '" aria-label="Buka atau tutup bagian" aria-expanded="false" title="Bentangkan bagian ini">+</button>' +
+            '</div>' +
+            '<div class="dash16-acc-body">' + bodyHtml + '</div>' +
+        '</section>';
+    }
+
     function scrollToHitTarget(targetEl) {
         if (!targetEl) return;
+        let pAcc = targetEl.closest('.dash16-acc.is-collapsed');
+        while (pAcc) {
+            setAccExpanded(pAcc, true);
+            pAcc = pAcc.parentElement ? pAcc.parentElement.closest('.dash16-acc.is-collapsed') : null;
+        }
         const topbar = $('topToolbar');
         const topH = (topbar ? Math.round(topbar.getBoundingClientRect().bottom) : 100) + 14;
         const wrap = targetEl.closest('.table-wrap');
@@ -296,57 +328,66 @@
         ) : '';
 
         const raporCols = Array.isArray(d16.rapor_16_columns) ? d16.rapor_16_columns : [];
-        const raporStripHtml = raporCols.length ? (
-            '<section class="rapor16-strip-section" id="rapor16Matrix">' +
-                '<div class="rapor16-strip-head">' +
-                    '<div class="rapor16-strip-title">&#128203; Peta 16 Kolom Resmi Rapor Kemenkes (Urutan Sesuai Gambar SS / Excel Nov 2026)</div>' +
-                    '<div class="rapor16-strip-legend">' +
-                        '<span class="rapor16-leg-chip in-ok">&#9632; Masuk 16 SE &amp; Aktif</span>' +
-                        '<span class="rapor16-leg-chip in-fail">&#9632; Masuk 16 SE &amp; Masih 0</span>' +
-                        '<span class="rapor16-leg-chip out-orange">&#9632; Frame Oranye: Di Luar 16 Poin SE (6 Kolom)</span>' +
-                    '</div>' +
-                '</div>' +
-                '<div class="rapor16-strip-grid">' +
-                    raporCols.map((c) => {
-                        const out = !c.in_se16;
-                        const isZero = !c.nov_val || c.nov_val === '0';
-                        const cls = 'rapor-col-chip ' + (isZero ? 'status-fail' : 'status-ok') + (out ? ' is-out-of-16' : '');
-                        return '<div class="' + cls + '" title="' + esc(c.action || '') + '">' +
-                            '<div>' +
-                                '<div class="rapor-col-top"><span class="rapor-col-no">#' + esc(String(c.col_no)) + '</span><span class="rapor-col-tag">' + (out ? 'LUAR 16' : esc(c.ref)) + '</span></div>' +
-                                '<div class="rapor-col-name">' + esc(c.label) + '</div>' +
-                                '<div class="rapor-col-fhir">' + esc(c.fhir) + '</div>' +
-                            '</div>' +
-                            '<div>' +
-                                '<div class="rapor-col-val' + (isZero ? ' is-zero' : '') + '">' + (isZero ? '0 / Kosong' : esc(c.nov_val)) + '</div>' +
-                                '<div class="rapor-col-wave">' + esc(c.wave) + ' &bull; ' + esc(c.ref) + '</div>' +
-                            '</div>' +
-                        '</div>';
-                    }).join('') +
-                '</div>' +
-            '</section>'
+        const raporStripBody = raporCols.length ? (
+            '<div class="rapor16-strip-legend" style="margin-bottom:8px;">' +
+                '<span class="rapor16-leg-chip in-ok">&#9632; Masuk 16 SE &amp; Aktif</span>' +
+                '<span class="rapor16-leg-chip in-fail">&#9632; Masuk 16 SE &amp; Masih 0</span>' +
+                '<span class="rapor16-leg-chip out-orange">&#9632; Frame Oranye: Di Luar 16 Poin SE (6 Kolom)</span>' +
+            '</div>' +
+            '<div class="rapor16-strip-grid" id="rapor16Matrix">' +
+                raporCols.map((c) => {
+                    const out = !c.in_se16;
+                    const isZero = !c.nov_val || c.nov_val === '0';
+                    const cls = 'rapor-col-chip ' + (isZero ? 'status-fail' : 'status-ok') + (out ? ' is-out-of-16' : '');
+                    return '<div class="' + cls + '" title="' + esc(c.action || '') + '">' +
+                        '<div>' +
+                            '<div class="rapor-col-top"><span class="rapor-col-no">#' + esc(String(c.col_no)) + '</span><span class="rapor-col-tag">' + (out ? 'LUAR 16' : esc(c.ref)) + '</span></div>' +
+                            '<div class="rapor-col-name">' + esc(c.label) + '</div>' +
+                            '<div class="rapor-col-fhir">' + esc(c.fhir) + '</div>' +
+                        '</div>' +
+                        '<div>' +
+                            '<div class="rapor-col-val' + (isZero ? ' is-zero' : '') + '">' + (isZero ? '0 / Kosong' : esc(c.nov_val)) + '</div>' +
+                            '<div class="rapor-col-wave">' + esc(c.wave) + ' &bull; ' + esc(c.ref) + '</div>' +
+                        '</div>' +
+                    '</div>';
+                }).join('') +
+            '</div>'
         ) : '';
+        const raporStripHtml = raporCols.length
+            ? wrapCollapsibleSec(
+                'sec-rapor16',
+                '&#128203; Peta 16 Kolom Resmi Rapor Kemenkes (Urutan Sesuai Gambar SS / Excel Nov 2026)',
+                '10 kolom masuk 16 Poin SE + 6 kolom di luar 16 SE (frame oranye) &bull; Klik + untuk membuka',
+                raporStripBody,
+                'dash16-acc-rapor'
+            )
+            : '';
 
         const stratWaves = Array.isArray(d16.strategy_100) ? d16.strategy_100 : [];
-        const stratHtml = stratWaves.length ? (
-            '<section class="strategy100-section" id="strategi100">' +
-                '<div class="strategy100-title">&#128640; Strategi Eksekusi Tercepat Mengejar 100% (16/16 Kolom Rapor + 16 Poin Wajib SE)</div>' +
-                '<div class="strategy100-sub">Urutan prioritas berdasarkan usaha terkecil &amp; dampak kenaikan kolom terbesar. Setiap item berbingkai <b>oranye</b> berada di luar 16 Poin Wajib SE namun <b>tetap dihitung di Rapor Kemenkes (16 kolom)</b>.</div>' +
-                '<div class="strategy100-grid">' +
-                    stratWaves.map((w) =>
-                        '<article class="strategy100-card ' + esc(w.tone || 'slate') + '">' +
-                            '<div class="strategy100-wave">' + esc(w.wave) + '</div>' +
-                            '<div class="strategy100-meta">' +
-                                '<span class="strategy100-badge">' + esc(w.target) + '</span>' +
-                                '<span class="strategy100-badge">' + esc(w.est_pct) + '</span>' +
-                            '</div>' +
-                            '<ul class="strategy100-list">' + (w.items || []).map((li) => '<li>' + esc(li) + '</li>').join('') + '</ul>' +
-                            '<div class="strategy100-pic">&#128101; PIC: ' + esc(w.pic || '-') + '</div>' +
-                        '</article>'
-                    ).join('') +
-                '</div>' +
-            '</section>'
+        const stratBody = stratWaves.length ? (
+            '<div class="strategy100-grid" id="strategi100">' +
+                stratWaves.map((w) =>
+                    '<article class="strategy100-card ' + esc(w.tone || 'slate') + '">' +
+                        '<div class="strategy100-wave">' + esc(w.wave) + '</div>' +
+                        '<div class="strategy100-meta">' +
+                            '<span class="strategy100-badge">' + esc(w.target) + '</span>' +
+                            '<span class="strategy100-badge">' + esc(w.est_pct) + '</span>' +
+                        '</div>' +
+                        '<ul class="strategy100-list">' + (w.items || []).map((li) => '<li>' + esc(li) + '</li>').join('') + '</ul>' +
+                        '<div class="strategy100-pic">&#128101; PIC: ' + esc(w.pic || '-') + '</div>' +
+                    '</article>'
+                ).join('') +
+            '</div>'
         ) : '';
+        const stratHtml = stratWaves.length
+            ? wrapCollapsibleSec(
+                'sec-strat100',
+                '&#128640; Strategi Eksekusi Tercepat Mengejar 100% (16/16 Kolom Rapor + 16 Poin Wajib SE)',
+                'Urutan Gelombang A &rarr; D berdasarkan usaha terkecil &amp; dampak kenaikan kolom terbesar &bull; Klik + untuk membuka',
+                stratBody,
+                'dash16-acc-strat'
+            )
+            : '';
 
         const totalItems = d16.items.length;
         const cntMod = d16.items.filter((x) => x.group === 'modul').length;
@@ -393,10 +434,13 @@
         }).join('');
 
         const guardNotes = Array.isArray(d16.guardrail_notes) && d16.guardrail_notes.length
-            ? '<div class="dash16-guard-box">' +
-                '<strong>&#128737; Status Penjaga Keamanan (Online &rarr; Lokal) &amp; Catatan Sinkronisasi Terkini:</strong>' +
-                '<ul>' + d16.guardrail_notes.map((n) => '<li>' + esc(n) + '</li>').join('') + '</ul>' +
-              '</div>'
+            ? wrapCollapsibleSec(
+                'sec-guardrail',
+                '&#128737; Status Penjaga Keamanan (Online &rarr; Lokal) &amp; Catatan Sinkronisasi Terkini',
+                d16.guardrail_notes.length + ' catatan keamanan &amp; sinkronisasi aktif &bull; Klik + untuk membuka',
+                '<ul>' + d16.guardrail_notes.map((n) => '<li>' + esc(n) + '</li>').join('') + '</ul>',
+                'dash16-acc-guard'
+            )
             : '';
 
         const rows = d16.items.map((it, idx) => {
@@ -434,6 +478,32 @@
             '</tr>';
         }).join('');
 
+        const cardsSecHtml = wrapCollapsibleSec(
+            'sec-cards22',
+            '&#128203; Ringkasan Kartu ' + totalItems + ' Item (16 Poin Wajib SE + ' + cntExt + ' Kolom Rapor Tambahan Berbingkai Oranye)',
+            'Perbandingan 3 nilai (Awal / Real / Proyeksi) &bull; Klik + untuk membuka kartu',
+            '<div class="dash16-cards-legend" style="margin-bottom:8px;">' +
+                '<span><i class="dash16-leg-dot bef"></i>Awal (Nov 2026)</span>' +
+                '<span><i class="dash16-leg-dot real"></i>Real DB Online (22 Des)</span>' +
+                '<span><i class="dash16-leg-dot proj"></i>Proyeksi (Hasil Kerja Saat Ini)</span>' +
+                '<span style="color:#c2410c;">&#9633; Frame Oranye = Di Luar 16 Poin SE</span>' +
+            '</div>' +
+            '<div class="dash16-cards-grid">' + itemCards + '</div>',
+            'dash16-acc-cards'
+        );
+
+        const tableSecHtml = wrapCollapsibleSec(
+            'sec-table16',
+            '&#128202; Menampilkan 16 Poin Wajib SE + ' + cntExt + ' Kolom Rapor Kemenkes (Tabel Rincian ' + totalItems + ' Item)',
+            'Catatan kebijakan + rincian lengkap alasan bahasa awam, penyebab sebelumnya, &amp; progres &bull; Klik + untuk membuka',
+            '<div class="dash16-note" style="margin-top:0;">&#8505; ' + esc(d16.note_policy || '') + '</div>' +
+            '<div class="table-wrap"><table class="data-table" id="dash16Table">' +
+                '<thead><tr><th style="width:3.5%; text-align:center;">No</th><th style="width:21%;">Kode, Nama, &amp; Rincian Item</th><th style="width:5%; text-align:right;">% Awal</th><th style="width:15%;">Progres (Awal / Real / Proy)</th><th style="width:21.5%;">Alasan Belum Bisa Sinkron ke SS (Bahasa Awam)</th><th style="width:16%;">Penyebab &amp; Total Sebelumnya</th><th style="width:18%;">Volume Progres Sekarang &amp; Sisa</th></tr></thead>' +
+                '<tbody>' + rows + '</tbody>' +
+            '</table></div>',
+            'dash16-acc-table'
+        );
+
         $('dashRoot').innerHTML =
             '<section class="dash16-card" id="dashboard-16">' +
                 '<div class="dash16-head">' +
@@ -451,26 +521,28 @@
                 '</div>' +
                 overallHtml +
                 raporStripHtml +
-                '<div class="dash16-cards-section">' +
-                    '<div class="dash16-cards-head">' +
-                        '<div class="dash16-cards-title">&#128203; Ringkasan Kartu ' + totalItems + ' Item (16 Poin Wajib SE + ' + cntExt + ' Kolom Rapor Tambahan Berbingkai Oranye)</div>' +
-                        '<div class="dash16-cards-legend">' +
-                            '<span><i class="dash16-leg-dot bef"></i>Awal (Nov 2026)</span>' +
-                            '<span><i class="dash16-leg-dot real"></i>Real DB Online (22 Des)</span>' +
-                            '<span><i class="dash16-leg-dot proj"></i>Proyeksi (Hasil Kerja Saat Ini)</span>' +
-                            '<span style="color:#c2410c;">&#9633; Frame Oranye = Di Luar 16 Poin SE</span>' +
-                        '</div>' +
-                    '</div>' +
-                    '<div class="dash16-cards-grid">' + itemCards + '</div>' +
-                '</div>' +
+                cardsSecHtml +
                 stratHtml +
                 guardNotes +
-                '<div class="dash16-note">&#8505; ' + esc(d16.note_policy || '') + '</div>' +
-                '<div class="table-wrap"><table class="data-table" id="dash16Table">' +
-                    '<thead><tr><th style="width:3.5%; text-align:center;">No</th><th style="width:21%;">Kode, Nama, &amp; Rincian Item</th><th style="width:5%; text-align:right;">% Awal</th><th style="width:15%;">Progres (Awal / Real / Proy)</th><th style="width:21.5%;">Alasan Belum Bisa Sinkron ke SS (Bahasa Awam)</th><th style="width:16%;">Penyebab &amp; Total Sebelumnya</th><th style="width:18%;">Volume Progres Sekarang &amp; Sisa</th></tr></thead>' +
-                    '<tbody>' + rows + '</tbody>' +
-                '</table></div>' +
+                tableSecHtml +
             '</section>';
+
+        document.querySelectorAll('.dash16-acc-head[data-acc-toggle]').forEach((head) => {
+            const secId = head.getAttribute('data-acc-toggle');
+            const secEl = secId ? $(secId) : null;
+            if (!secEl) return;
+            const toggleFn = () => setAccExpanded(secEl, secEl.classList.contains('is-collapsed'));
+            head.addEventListener('click', (ev) => {
+                if (ev.target && ev.target.closest && ev.target.closest('a')) return;
+                toggleFn();
+            });
+            head.addEventListener('keydown', (ev) => {
+                if (ev.key === 'Enter' || ev.key === ' ') {
+                    ev.preventDefault();
+                    toggleFn();
+                }
+            });
+        });
 
         document.querySelectorAll('[data-d16-filter]').forEach((btn) => {
             btn.addEventListener('click', () => {
