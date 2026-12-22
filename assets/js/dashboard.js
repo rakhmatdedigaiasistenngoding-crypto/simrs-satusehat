@@ -253,6 +253,15 @@
             return;
         }
 
+        const pdfLk = d16.pdf_lembar_kerja || (d.reference_docs && d.reference_docs.pdf_lembar_kerja_meta) || null;
+        const pdfLkUrl = (pdfLk && pdfLk.url) || (d.reference_docs && d.reference_docs.pdf_lembar_kerja_url) || 'assets/docs/LEMBAR_KERJA_TERPADU_UNIT_RS_SATUSEHAT_TERBARU.pdf';
+        const pdfLkUpd = (pdfLk && pdfLk.updated_at) ? pdfLk.updated_at : '';
+        const pdfLkKb = (pdfLk && pdfLk.size_kb) ? (' • ' + String(pdfLk.size_kb).replace('.', ',') + ' KB') : '';
+        if ($('btnPdfTerpadu')) {
+            $('btnPdfTerpadu').setAttribute('href', pdfLkUrl);
+            $('btnPdfTerpadu').setAttribute('title', 'Buka & cetak PDF Lembar Kerja Terpadu Unit RS + Draft Usulan 108 LOINC Pre-Filled terbaru' + (pdfLkUpd ? ' (Diperbarui: ' + pdfLkUpd + pdfLkKb + ')' : '') + ' — 0 PII');
+        }
+
         const ov = d16.overall_progress || null;
         const overallHtml = ov && Array.isArray(ov.stages) ? (
             '<div class="dash16-overall-box">' +
@@ -430,7 +439,7 @@
                 '<div class="dash16-head">' +
                     '<div>' +
                         '<h1 class="dash16-title" style="font-size:18px;">Dashboard Progres SATUSEHAT: 16 Poin Wajib SE + 6 Kolom Rapor Kemenkes (Total ' + totalItems + ' Item)</h1>' +
-                        '<div class="dash16-sub">RSJD Provinsi Lampung (Kode <code>' + esc(m.fasyankes_code || '1000266393') + '</code>) &bull; Diperbarui: <b>' + esc(d16.updated_at || m.generated_at || '-') + '</b> &bull; Item berbingkai <b style="color:#c2410c;">ORANYE</b> = di luar 16 Poin SE namun ada di Rapor Kemenkes &bull; <a href="index.html" style="color:#0f766e; font-weight:700;">Portal Laporan Utama</a></div>' +
+                        '<div class="dash16-sub">RSJD Provinsi Lampung (Kode <code>' + esc(m.fasyankes_code || '1000266393') + '</code>) &bull; Diperbarui: <b>' + esc(d16.updated_at || m.generated_at || '-') + '</b> &bull; Item berbingkai <b style="color:#c2410c;">ORANYE</b> = di luar 16 Poin SE namun ada di Rapor Kemenkes &bull; <a href="index.html" style="color:#0f766e; font-weight:700;">Portal Laporan Utama</a> &bull; <a href="' + esc(pdfLkUrl) + '" target="_blank" rel="noopener" style="color:#0f766e; font-weight:700;" id="dashInlinePdfLink">&#128196; PDF Terpadu Terbaru' + (pdfLkUpd ? ' (' + esc(pdfLkUpd) + ')' : '') + '</a></div>' +
                     '</div>' +
                     '<div class="dash16-filter-bar no-print">' +
                         '<span id="dashCountBadge" class="hit-badge" style="color:#fff;">' + totalItems + ' / ' + totalItems + ' item</span>' +

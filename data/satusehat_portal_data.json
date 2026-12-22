@@ -3,7 +3,7 @@
         "app_name": "simrs-satusehat",
         "title": "Portal Kesiapan, Roadmap, & Progres Implementasi SATUSEHAT — SIMRS Jasmine",
         "subtitle": "Kepatuhan SE Dirjen Keslan No. RS.01.04/D/8399/2026 • RSJD Provinsi Lampung (Kode 1000266393)",
-        "generated_at": "22 Dec 2026 15:57 WIB",
+        "generated_at": "22 Dec 2026 16:41 WIB",
         "fasyankes_code": "1000266393",
         "transition_end": "2026-12-31",
         "effective_date": "2027-01-01",
@@ -1354,7 +1354,14 @@
             ]
         },
         "dashboard_16": {
-            "updated_at": "22 Dec 2026 15:57 WIB",
+            "updated_at": "22 Dec 2026 16:41 WIB",
+            "pdf_lembar_kerja": {
+                "url": "assets/docs/LEMBAR_KERJA_TERPADU_UNIT_RS_SATUSEHAT_TERBARU.pdf",
+                "source_name": "LEMBAR_KERJA_TERPADU_UNIT_RS_DAN_LOINC_PREFILLED_SATUSEHAT_SIAP_CETAK_20261222_1601.pdf",
+                "updated_at": "22 Des 2026 16:01 WIB",
+                "size_kb": 1098.1,
+                "exists": true
+            },
             "note_policy": "Menampilkan 16 Poin Wajib SE 8399/2026 (6 Modul + 10 Resource) DITAMBAH 6 Kolom Rapor Kemenkes di luar 16 Poin SE yang ditandai FRAME ORANYE (Diet/Composition, Intoleransi Alergi, Impresi Klinis, Imunisasi, Episode Perawatan, Instruksi Gizi) sehingga mencakup 100% seluruh 16 kolom tabel Rapor Kemenkes (SS/Excel). Catatan: 5 item wajib (M2, M3, R4, R8, R10) menampilkan angka Real lebih rendah tipis dari Awal karena Awal memakai estimasi pembulatan awal sedangkan Real memakai angka literal produksi DB Online 22 Des 2026.",
             "rapor_16_columns": [
                 {
@@ -5142,7 +5149,15 @@
         ],
         "pdf_se_url": "assets/docs/SuratEdaranDJKeslan-20261204.pdf",
         "pdf_nov_url": "assets/docs/data_satusehat_nov_2026.pdf",
-        "pdf_pemutihan_rj_url": "assets/docs/DAFTAR_PEMUTIHAN_TGL_KELUAR_RJ_JAN_AGU_2026_SIAP_CETAK.pdf"
+        "pdf_pemutihan_rj_url": "assets/docs/DAFTAR_PEMUTIHAN_TGL_KELUAR_RJ_JAN_AGU_2026_SIAP_CETAK.pdf",
+        "pdf_lembar_kerja_url": "assets/docs/LEMBAR_KERJA_TERPADU_UNIT_RS_SATUSEHAT_TERBARU.pdf",
+        "pdf_lembar_kerja_meta": {
+            "url": "assets/docs/LEMBAR_KERJA_TERPADU_UNIT_RS_SATUSEHAT_TERBARU.pdf",
+            "source_name": "LEMBAR_KERJA_TERPADU_UNIT_RS_DAN_LOINC_PREFILLED_SATUSEHAT_SIAP_CETAK_20261222_1601.pdf",
+            "updated_at": "22 Des 2026 16:01 WIB",
+            "size_kb": 1098.1,
+            "exists": true
+        }
     },
     "appendices": {
         "media_gallery": {
