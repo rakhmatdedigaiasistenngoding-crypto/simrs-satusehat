@@ -235,10 +235,12 @@ body.rev-is-locked .rev-locked-wrap {
 /* ---- GERBANG KEAMANAN PIN 1-URL (AKTIF SAAT MODE WAJIB PIN) ---- */
 body.ss-gate-checking #topToolbar,
 body.ss-gate-checking .layout-shell,
+body.ss-gate-checking .dash-standalone-main,
 body.ss-gate-checking #btnBackToTop,
 body.ss-gate-checking #refReturnWrap,
 body.ss-gate-locked #topToolbar,
 body.ss-gate-locked .layout-shell,
+body.ss-gate-locked .dash-standalone-main,
 body.ss-gate-locked #btnBackToTop,
 body.ss-gate-locked #refReturnWrap {
     display: none !important;

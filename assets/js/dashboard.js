@@ -254,7 +254,7 @@
         }
         const btt = $('btnBackToTop');
         if (btt) {
-            const syncBtt = () => btt.classList.toggle('visible', (global.scrollY || 0) > 160);
+            const syncBtt = () => btt.classList.toggle('is-visible', ((global.scrollY || document.documentElement.scrollTop || 0) > 160));
             global.addEventListener('scroll', syncBtt, { passive: true });
             btt.addEventListener('click', () => global.scrollTo({ top: 0, behavior: 'smooth' }));
             syncBtt();
