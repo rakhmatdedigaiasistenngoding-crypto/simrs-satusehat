@@ -120,6 +120,10 @@
     function applyGroupFilter() {
         let shown = 0;
         let total = 0;
+        document.querySelectorAll('.dash16-item-card[data-d16-group]').forEach((card) => {
+            const vis = STATE.groupFilter === 'all' || card.getAttribute('data-d16-group') === STATE.groupFilter;
+            card.classList.toggle('hidden', !vis);
+        });
         document.querySelectorAll('#dash16Table tbody tr[data-d16-group]').forEach((tr) => {
             total++;
             const vis = STATE.groupFilter === 'all' || tr.getAttribute('data-d16-group') === STATE.groupFilter;
@@ -131,7 +135,7 @@
             }
         });
         if ($('dashCountBadge')) {
-            $('dashCountBadge').textContent = shown + ' / ' + total + ' baris';
+            $('dashCountBadge').textContent = shown + ' / ' + total + ' item';
         }
     }
 
@@ -201,7 +205,7 @@
                 if (!p) return NodeFilter.FILTER_REJECT;
                 const tag = p.tagName;
                 if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'BUTTON' || p.closest('button')) return NodeFilter.FILTER_REJECT;
-                if (p.closest('tr.hidden')) return NodeFilter.FILTER_REJECT;
+                if (p.closest('.hidden')) return NodeFilter.FILTER_REJECT;
                 if (!node.nodeValue || node.nodeValue.toLowerCase().indexOf(qLower) === -1) return NodeFilter.FILTER_SKIP;
                 return NodeFilter.FILTER_ACCEPT;
             }
@@ -249,14 +253,72 @@
             return;
         }
 
-        const kpis = (d16.kpi_cards || []).map((k) =>
-            '<div class="dash16-kpi ' + esc(k.tone || 'info') + '">' +
-                '<div class="dash16-kpi-lbl">' + esc(k.label) + '</div>' +
-                '<div class="dash16-kpi-val">' + esc(k.value) + '</div>' +
-                '<div class="dash16-kpi-sub">' + esc(k.sub) + '</div>' +
-                '<div class="dash16-bar-track"><div class="dash16-bar-fill ' + esc(k.tone || 'info') + '" style="width:' + Math.max(0, Math.min(100, Number(k.pct || 0))) + '%;"></div></div>' +
+        const ov = d16.overall_progress || null;
+        const overallHtml = ov && Array.isArray(ov.stages) ? (
+            '<div class="dash16-overall-box">' +
+                '<div class="dash16-overall-head">' +
+                    '<div class="dash16-overall-title">&#127919; ' + esc(ov.title || 'Progres Keseluruhan Integrasi SATUSEHAT') + '</div>' +
+                    '<div class="dash16-overall-sub">' + esc(ov.subtitle || '') + '</div>' +
+                '</div>' +
+                '<div class="dash16-overall-grid">' +
+                    ov.stages.map((st) => {
+                        const rPct = Math.max(0, Math.min(100, Number(st.rapor_pct || 0)));
+                        const aPct = Math.max(0, Math.min(100, Number(st.avg_pct || 0)));
+                        const barCls = st.key === 'proyeksi' ? 'dash16-dual-proj' : (st.key === 'real' ? 'dash16-dual-real' : 'dash16-dual-before');
+                        return '<div class="dash16-overall-stage ' + esc(st.tone || 'slate') + '">' +
+                            '<div class="dash16-stage-lbl">' + esc(st.label) + '</div>' +
+                            '<div class="dash16-stage-metrics">' +
+                                '<div class="dash16-stage-rapor">' + esc(st.rapor_text || (rPct + '%')) + '<small>Rapor Kemenkes</small></div>' +
+                                '<div class="dash16-stage-avg">' + esc(st.avg_text || (aPct + '%')) + '<small>Rata-rata 16 Poin</small></div>' +
+                            '</div>' +
+                            '<div class="dash16-stage-bars">' +
+                                '<div class="dash16-stage-bar-row"><span>Rapor</span><div class="dash16-dual-track"><div class="' + barCls + '" style="width:' + rPct + '%;"></div></div><span>' + esc(st.rapor_text || (rPct + '%')) + '</span></div>' +
+                                '<div class="dash16-stage-bar-row"><span>16 Poin</span><div class="dash16-dual-track"><div class="' + barCls + '" style="width:' + aPct + '%;"></div></div><span>' + esc(st.avg_text || (aPct + '%')) + '</span></div>' +
+                            '</div>' +
+                            '<div class="dash16-stage-desc">' + esc(st.desc || '') + '</div>' +
+                        '</div>';
+                    }).join('') +
+                '</div>' +
+                (ov.formula_note ? '<div class="dash16-overall-foot">&#128204; ' + esc(ov.formula_note) + '</div>' : '') +
             '</div>'
-        ).join('');
+        ) : '';
+
+        const itemCards = d16.items.map((it, idx) => {
+            const noUrut = Number(it.no || (idx + 1));
+            const pBef = Math.max(0, Math.min(100, Number(it.pct_sebelum || 0)));
+            const pReal = Math.max(0, Math.min(100, Number(it.pct_real !== undefined ? it.pct_real : (it.pct_sekarang || 0))));
+            const pProj = Math.max(0, Math.min(100, Number(it.pct_proyeksi !== undefined ? it.pct_proyeksi : (it.pct_sekarang || 0))));
+            const grpLbl = it.group === 'modul' ? '6 Modul' : '10 Resource';
+            const rowId = 'dash16-row-' + it.id;
+            const detailHref = 'index.html#' + encodeURIComponent(it.anchor || ('item-' + it.id));
+            return '<article class="dash16-item-card" id="dash16-card-' + esc(it.id) + '" data-d16-group="' + esc(it.group) + '" data-d16-target-row="' + esc(rowId) + '" title="Klik kartu untuk menyorot baris ' + esc(it.id) + ' pada tabel rincian di bawah">' +
+                '<div>' +
+                    '<div class="dash16-icard-top">' +
+                        '<div class="dash16-icard-left">' +
+                            '<span class="dash16-icard-no">#' + noUrut + '</span>' +
+                            '<span class="item-code-pill">' + esc(it.id) + '</span>' +
+                            '<span class="dash16-grp-tag ' + esc(it.group) + '">' + grpLbl + '</span>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="dash16-icard-title" style="margin-top:5px;">' + esc(it.judul) + '</div>' +
+                '</div>' +
+                '<div class="dash16-tri-pills">' +
+                    '<div class="dash16-tri-pill"><span>Awal</span>' + pBef + '%</div>' +
+                    '<div class="dash16-tri-pill real"><span>Real</span>' + pReal + '%</div>' +
+                    '<div class="dash16-tri-pill proj"><span>Proyeksi</span>' + pProj + '%</div>' +
+                '</div>' +
+                '<div class="dash16-dual-wrap">' +
+                    '<div class="dash16-dual-row"><span style="width:44px;">Awal</span><div class="dash16-dual-track"><div class="dash16-dual-before" style="width:' + pBef + '%;"></div></div></div>' +
+                    '<div class="dash16-dual-row"><span style="width:44px; color:#1d4ed8;">Real</span><div class="dash16-dual-track"><div class="dash16-dual-real" style="width:' + pReal + '%;"></div></div></div>' +
+                    '<div class="dash16-dual-row"><span style="width:44px; color:#047857;">Proy</span><div class="dash16-dual-track"><div class="dash16-dual-proj" style="width:' + pProj + '%;"></div></div></div>' +
+                '</div>' +
+                '<div class="dash16-icard-status">' + esc(it.card_status || it.pct_label || '') + '</div>' +
+                '<div class="dash16-icard-foot no-print">' +
+                    '<span style="color:#64748b;">Klik ke tabel</span>' +
+                    '<a class="dash16-icard-jump" href="' + esc(detailHref) + '">&#8599; Bab ' + (it.group === 'modul' ? '2' : '3') + '</a>' +
+                '</div>' +
+            '</article>';
+        }).join('');
 
         const guardNotes = Array.isArray(d16.guardrail_notes) && d16.guardrail_notes.length
             ? '<div class="dash16-guard-box">' +
@@ -268,10 +330,11 @@
         const rows = d16.items.map((it, idx) => {
             const noUrut = Number(it.no || (idx + 1));
             const pBef = Math.max(0, Math.min(100, Number(it.pct_sebelum || 0)));
-            const pNow = Math.max(0, Math.min(100, Number(it.pct_sekarang || 0)));
+            const pReal = Math.max(0, Math.min(100, Number(it.pct_real !== undefined ? it.pct_real : (it.pct_sekarang || 0))));
+            const pProj = Math.max(0, Math.min(100, Number(it.pct_proyeksi !== undefined ? it.pct_proyeksi : (it.pct_sekarang || 0))));
             const grpLbl = it.group === 'modul' ? '6 Modul Wajib' : '10 Resource FHIR';
             const detailHref = 'index.html#' + encodeURIComponent(it.anchor || ('item-' + it.id));
-            return '<tr class="dash16-row" data-d16-group="' + esc(it.group) + '" data-d16-href="' + esc(detailHref) + '" title="Klik baris atau tombol untuk membaca penjelasan lengkap ' + esc(it.id) + ' di Portal Laporan Utama">' +
+            return '<tr class="dash16-row" id="dash16-row-' + esc(it.id) + '" data-d16-group="' + esc(it.group) + '" data-d16-href="' + esc(detailHref) + '" title="Klik baris atau tombol untuk membaca penjelasan lengkap ' + esc(it.id) + ' di Portal Laporan Utama">' +
                 '<td class="dash16-no-cell" style="text-align:center; font-weight:800; color:#0f172a;">' + noUrut + '</td>' +
                 '<td>' +
                     '<div><span class="item-code-pill">' + esc(it.id) + '</span> <b>' + esc(it.judul) + '</b></div>' +
@@ -286,9 +349,10 @@
                 '</td>' +
                 '<td style="text-align:right; white-space:nowrap;"><b>' + pBef + '%</b></td>' +
                 '<td><div class="dash16-dual-wrap">' +
-                    '<div class="dash16-dual-row"><span style="width:36px;">Awal</span><div class="dash16-dual-track"><div class="dash16-dual-before" style="width:' + pBef + '%;"></div></div></div>' +
-                    '<div class="dash16-dual-row"><span style="width:36px;">Kini</span><div class="dash16-dual-track"><div class="dash16-dual-now" style="width:' + pNow + '%;"></div></div></div>' +
-                    '<div style="font-size:11px; font-weight:700; color:#0f766e;">' + esc(it.pct_label || (pNow + '%')) + '</div>' +
+                    '<div class="dash16-dual-row"><span style="width:36px;">Awal</span><div class="dash16-dual-track"><div class="dash16-dual-before" style="width:' + pBef + '%;"></div></div><span style="width:28px; text-align:right; font-weight:700;">' + pBef + '%</span></div>' +
+                    '<div class="dash16-dual-row"><span style="width:36px; color:#1d4ed8;">Real</span><div class="dash16-dual-track"><div class="dash16-dual-real" style="width:' + pReal + '%;"></div></div><span style="width:28px; text-align:right; font-weight:700; color:#1d4ed8;">' + pReal + '%</span></div>' +
+                    '<div class="dash16-dual-row"><span style="width:36px; color:#047857;">Proy</span><div class="dash16-dual-track"><div class="dash16-dual-proj" style="width:' + pProj + '%;"></div></div><span style="width:28px; text-align:right; font-weight:700; color:#047857;">' + pProj + '%</span></div>' +
+                    '<div style="font-size:10.5px; font-weight:700; color:#0f766e;">' + esc(it.pct_label || '') + '</div>' +
                 '</div></td>' +
                 '<td class="dash16-awam-cell">' + esc(it.alasan_awam || '-') + '</td>' +
                 '<td>' + esc(it.penyebab_sebelum) + '</td>' +
@@ -304,17 +368,28 @@
                         '<div class="dash16-sub">RSJD Provinsi Lampung (Kode <code>' + esc(m.fasyankes_code || '1000266393') + '</code>) &bull; Diperbarui: <b>' + esc(d16.updated_at || m.generated_at || '-') + '</b> &bull; Klik item mana saja untuk beralih ke penjelasan rinci di <a href="index.html" style="color:#0f766e; font-weight:700;">Portal Laporan Utama</a></div>' +
                     '</div>' +
                     '<div class="dash16-filter-bar no-print">' +
-                        '<span id="dashCountBadge" class="hit-badge" style="color:#fff;">16 / 16 baris</span>' +
+                        '<span id="dashCountBadge" class="hit-badge" style="color:#fff;">16 / 16 item</span>' +
                         '<button type="button" class="tab-btn active" data-d16-filter="all">Semua (16)</button>' +
                         '<button type="button" class="tab-btn" data-d16-filter="modul">6 Modul (M1&ndash;M6)</button>' +
                         '<button type="button" class="tab-btn" data-d16-filter="resource">10 Resource (R1&ndash;R10)</button>' +
                     '</div>' +
                 '</div>' +
-                '<div class="dash16-kpi-grid">' + kpis + '</div>' +
+                overallHtml +
+                '<div class="dash16-cards-section">' +
+                    '<div class="dash16-cards-head">' +
+                        '<div class="dash16-cards-title">&#128203; Ringkasan Kartu 16 Poin Wajib (Awal vs Real Sekarang vs Proyeksi Sekarang)</div>' +
+                        '<div class="dash16-cards-legend">' +
+                            '<span><i class="dash16-leg-dot bef"></i>Awal (Nov 2026)</span>' +
+                            '<span><i class="dash16-leg-dot real"></i>Real DB Online (22 Des)</span>' +
+                            '<span><i class="dash16-leg-dot proj"></i>Proyeksi (Hasil Kerja Saat Ini)</span>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="dash16-cards-grid">' + itemCards + '</div>' +
+                '</div>' +
                 guardNotes +
                 '<div class="dash16-note">&#8505; ' + esc(d16.note_policy || '') + '</div>' +
                 '<div class="table-wrap"><table class="data-table" id="dash16Table">' +
-                    '<thead><tr><th style="width:3.5%; text-align:center;">No</th><th style="width:21.5%;">Kode, Nama, &amp; Rincian Item Wajib</th><th style="width:5.5%; text-align:right;">% Awal</th><th style="width:13.5%;">Progres (Awal vs Kini)</th><th style="width:22%;">Alasan Belum Bisa Sinkron ke SS (Bahasa Awam)</th><th style="width:16%;">Penyebab &amp; Total Sebelumnya</th><th style="width:18%;">Volume Progres Sekarang &amp; Sisa</th></tr></thead>' +
+                    '<thead><tr><th style="width:3.5%; text-align:center;">No</th><th style="width:21%;">Kode, Nama, &amp; Rincian Item Wajib</th><th style="width:5%; text-align:right;">% Awal</th><th style="width:15%;">Progres (Awal / Real / Proy)</th><th style="width:21.5%;">Alasan Belum Bisa Sinkron ke SS (Bahasa Awam)</th><th style="width:16%;">Penyebab &amp; Total Sebelumnya</th><th style="width:18%;">Volume Progres Sekarang &amp; Sisa</th></tr></thead>' +
                     '<tbody>' + rows + '</tbody>' +
                 '</table></div>' +
             '</section>';
@@ -325,6 +400,20 @@
                 document.querySelectorAll('[data-d16-filter]').forEach((b) => b.classList.toggle('active', b === btn));
                 applyGroupFilter();
                 if (STATE.query.length >= 2) applyLiveSearch(STATE.query);
+            });
+        });
+
+        document.querySelectorAll('.dash16-item-card[data-d16-target-row]').forEach((card) => {
+            card.addEventListener('click', (ev) => {
+                if (ev.target && ev.target.closest && ev.target.closest('a')) return;
+                const rowId = card.getAttribute('data-d16-target-row');
+                const rowEl = rowId ? $(rowId) : null;
+                if (rowEl) {
+                    scrollToHitTarget(rowEl);
+                    rowEl.classList.remove('dash16-row-pulse');
+                    void rowEl.offsetWidth;
+                    rowEl.classList.add('dash16-row-pulse');
+                }
             });
         });
 

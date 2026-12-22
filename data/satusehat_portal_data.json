@@ -3,7 +3,7 @@
         "app_name": "simrs-satusehat",
         "title": "Portal Kesiapan, Roadmap, & Progres Implementasi SATUSEHAT — SIMRS Jasmine",
         "subtitle": "Kepatuhan SE Dirjen Keslan No. RS.01.04/D/8399/2026 • RSJD Provinsi Lampung (Kode 1000266393)",
-        "generated_at": "22 Dec 2026 13:44 WIB",
+        "generated_at": "22 Dec 2026 14:56 WIB",
         "fasyankes_code": "1000266393",
         "transition_end": "2026-12-31",
         "effective_date": "2027-01-01",
@@ -1354,8 +1354,45 @@
             ]
         },
         "dashboard_16": {
-            "updated_at": "22 Dec 2026 13:44 WIB",
-            "note_policy": "Menampilkan kondisi keseluruhan 16 poin wajib (6 Modul + 10 Resource) secara transparan — membedakan % Kesiapan Data/Prasyarat di RSJ (DB Lokal pasca sinkron Online→Lokal & uji pemutihan) dari % Terkirim resmi ke Kemenkes (Rapor Nov 2026). Tidak ada filter khusus <10% agar seluruh syarat terpantau utuh.",
+            "updated_at": "22 Dec 2026 14:56 WIB",
+            "note_policy": "Menampilkan keseluruhan 16 poin wajib (6 Modul + 10 Resource) secara transparan — setiap poin menampilkan 3 nilai berdampingan: (1) Nilai Awal (Nov 2026), (2) Nilai Real Saat Ini di DB Online (22 Des 2026, sebelum perbaikan lokal dirilis ke produksi), dan (3) Nilai Proyeksi Sekarang apabila perbaikan yang SUDAH dikerjakan di lokal (pemutihan tgl_keluar RJ Jan–Agu, P1 API/UI, Procedure CI3, 11 satuan obat, 100% dokter 2026, +453 IHS pasien) diterapkan ke Online.",
+            "overall_progress": {
+                "title": "Progres Keseluruhan Integrasi SATUSEHAT RSJD Provinsi Lampung",
+                "subtitle": "Perbandingan 3 Nilai Progres: Awal (Rapor Nov 2026) → Real Saat Ini (DB Online 22 Des 2026) → Proyeksi Sekarang (Jika Perbaikan yang Sudah Selesai Diterapkan)",
+                "formula_note": "Dua ukuran ditampilkan transparan: Skor Rapor Kemenkes (kelengkapan kolom jenis data terkirim >0 ke Kemenkes, baseline 75%) dan Rata-rata Kesiapan 16 Poin Wajib (30,6% → 31,9% → 51,3%).",
+                "stages": [
+                    {
+                        "key": "awal",
+                        "label": "1. Nilai Awal (Baseline)",
+                        "rapor_text": "75%",
+                        "rapor_pct": 75,
+                        "avg_text": "30,6%",
+                        "avg_pct": 30.6,
+                        "desc": "Rapor resmi Kemenkes Nov 2026 (7 kolom terisi: 13.522 RJ, 0 Tindakan/Spec/DiagReport). Rata-rata 16 item: 30,6%.",
+                        "tone": "slate"
+                    },
+                    {
+                        "key": "real",
+                        "label": "2. Nilai Real Sekarang (DB Online)",
+                        "rapor_text": "75%",
+                        "rapor_pct": 75,
+                        "avg_text": "31,9%",
+                        "avg_pct": 31.9,
+                        "desc": "Kondisi nyata produksi DB Online (22 Des 2026): volume RJ naik (13.522 → 15.404), IGD (111 → 143), M1 naik 83%, namun skor kolom Rapor masih 75% karena perbaikan lokal belum dirilis ke Online.",
+                        "tone": "info"
+                    },
+                    {
+                        "key": "proyeksi",
+                        "label": "3. Nilai Proyeksi (Hasil Kerja Saat Ini)",
+                        "rapor_text": "~81%",
+                        "rapor_pct": 81,
+                        "avg_text": "51,3%",
+                        "avg_pct": 51.3,
+                        "desc": "Estimasi jika hasil kerja yg SUDAH selesai di lokal (+22.330 tgl_keluar RJ Jan–Agu, P1 API/UI, Procedure CI3, 11 satuan obat, 100% dok '26, +453 pas) diterapkan ke Online: membuka Tindakan (>0) & mendorong rata-rata 16 item ke 51,3%.",
+                        "tone": "ok"
+                    }
+                ]
+            },
             "guardrail_notes": [
                 "Penjaga Anti-Kecolongan AKTIF (Kunci 1 & Kunci 2): Sinkron Produksi dikunci wajib melalui DB Online (jasminersj_simrs) terlebih dahulu baru disalin ke DB Lokal; Mode Uji Lokal/Staging dikunci ke DB Lokal (jasminersj_lokal) & dilarang menyentuh DB Online.",
                 "Sinkron Pegawai & Dokter Online→Lokal (22 Des 2026): +15 IHS pegawai baru masuk ke Lokal (termasuk Fiskaria ID 319 -> 10017342893) & tabel dokter tersinkron (30/31 = 96,8% ber-IHS; 100% dokter aktif pelayanan 2026 sudah ber-IHS!).",
@@ -1364,23 +1401,23 @@
             "kpi_cards": [
                 {
                     "label": "Rapor Kemenkes (Nov 2026)",
-                    "value": "75% → 100%",
-                    "sub": "Target akhir SE 31 Des 2026",
-                    "pct": 75,
+                    "value": "75% → 75% → ~81%",
+                    "sub": "Awal 75% • Real 75% • Proyeksi ~81% (Target 100%)",
+                    "pct": 81,
                     "tone": "info"
                 },
                 {
-                    "label": "IHS Pegawai Aktif (Lokal)",
-                    "value": "295 / 343",
-                    "sub": "Awal: 138 • Kini: 86% (sisa 48 aktif)",
-                    "pct": 86,
+                    "label": "Rata-rata 16 Poin Wajib",
+                    "value": "30,6% → 31,9% → 51,3%",
+                    "sub": "Awal → Real DB Online → Proyeksi Pasca Rilis",
+                    "pct": 51.3,
                     "tone": "ok"
                 },
                 {
-                    "label": "IHS Dokter Master (Lokal)",
-                    "value": "30 / 31",
-                    "sub": "Awal: 17/32 • Kini: 96,8% (100% dok aktif '26 ber-IHS)",
-                    "pct": 96.8,
+                    "label": "IHS Pegawai & Dokter (2026)",
+                    "value": "295/343 & 30/31",
+                    "sub": "100% dokter aktif 2026 ber-IHS • Pegawai 86%",
+                    "pct": 86,
                     "tone": "ok"
                 },
                 {
@@ -1402,8 +1439,11 @@
                     "alasan_awam": "Kemenkes wajib mencocokkan Nomor ID Resmi SATUSEHAT (IHS) milik Pasien, Dokter/Petugas, dan Ruangan sebelum menerima data berobat. ID gagal ditarik otomatis apabila NIK KTP di SIMRS tidak sinkron dengan data Dukcapil/Kemenkes — baik karena NIK masih kosong, format NIK anomali (kurang/lebih dari 16 angka, ada huruf/spasi, atau angka sementara), maupun NIK belum cocok di Dukcapil/SISDMK — ditambah 13 ruangan layanan belum didaftarkan ID lokasinya.",
                     "anchor": "item-M1",
                     "pct_sebelum": 60,
-                    "pct_sekarang": 79,
-                    "pct_label": "Kesiapan Data 79%",
+                    "pct_real": 83,
+                    "pct_proyeksi": 83,
+                    "pct_sekarang": 83,
+                    "pct_label": "Real DB Online 83% • Proyeksi 83%",
+                    "card_status": "100% dok kunj '26 ber-IHS; +453 pas, +15 peg Online→Lokal",
                     "penyebab_sebelum": "Dokter 17/32 (53,1%), Pegawai aktif 138/358, Pasien 2026 6.514/8.500, Ruang 14/27 (13 kosong ss_id).",
                     "progres_sekarang": "Dokter 30/31 (96,8%; 100% dokter kunjungan 2026 sudah ber-IHS, sisa 1 akun nonaktif), Pegawai aktif 295/343 (86%; Fiskaria ID 319 selesai, 1 konflik ID 263 vs 203 ditahan cek SDM), Pasien 6.982/8.500, Ruang 14/27."
                 },
@@ -1417,10 +1457,13 @@
                     "alasan_awam": "Kemenkes hanya mau menerima laporan kunjungan poli yang sudah dinyatakan selesai berobat. Puluhan ribu kunjungan poli sebelumnya menggantung di SIMRS tanpa catatan jam keluar/pulang pasien, serta pengiriman ikut tertolak bila di dalam resep pasien terdapat obat yang belum punya kode standar Kemenkes.",
                     "anchor": "item-M2",
                     "pct_sebelum": 35,
-                    "pct_sekarang": 92,
-                    "pct_label": "Tgl Keluar 91,5% (Terkirim 26,6%)",
+                    "pct_real": 34,
+                    "pct_proyeksi": 82,
+                    "pct_sekarang": 82,
+                    "pct_label": "Real Online 34% • Proyeksi 82% (Pemutihan + P1)",
+                    "card_status": "+22.330 tgl_keluar RJ Jan-Agu & fix 10030/UI siap dorong ke 82%",
                     "penyebab_sebelum": "22.362 RJ Jan-Agu (Lokal) kosong tgl_keluar + bug API 10030 + 3 bug UI.",
-                    "progres_sekarang": "Uji pemutihan DB Lokal: 40.914/44.697 RJ 2026 sudah ber-tgl_keluar (+22.330; 3 Transfer Ranap & Sep-Des ditahan sesuai arahan) + uji kirim Staging Kemenkes lulus hulu-hilir."
+                    "progres_sekarang": "Uji pemutihan DB Lokal: 40.914/44.697 RJ 2026 sudah ber-tgl_keluar (+22.330; 3 Transfer Ranap & Sep-Des ditahan sesuai arahan; Online saat ini terkirim 15.404/44.804 = 34,4%, proyeksi siap kirim 36.867/44.804 = 82,3%)."
                 },
                 {
                     "no": 3,
@@ -1432,8 +1475,11 @@
                     "alasan_awam": "Seluruh pasien opname belum bisa terkirim karena 131 tempat tidur/kamar di 7 bangsal belum didaftarkan kode kamarnya ke Kemenkes, sekitar sepertiga pasien pulang belum terisi diagnosis dokter tepat waktu, serta tombol kirim khusus Rawat Inap di aplikasi sebelumnya salah sambung dan masih memerlukan perbaikan modul pengiriman opname.",
                     "anchor": "item-M3",
                     "pct_sebelum": 2,
-                    "pct_sekarang": 2,
-                    "pct_label": "Terkirim 0% (Prasyarat P1 Beres)",
+                    "pct_real": 0,
+                    "pct_proyeksi": 0,
+                    "pct_sekarang": 0,
+                    "pct_label": "Real Online 0% • Proyeksi 0% (Tunggu P2 & 131 Bed)",
+                    "card_status": "Fix P1 UI/PATCH lokal selesai; pengiriman tunggu P2 & 131 bed",
                     "penyebab_sebelum": "0/826 terkirim; tgl_keluar terbalik, PATCH hilang, 2 model salah tabel, 131 kamar/bed belum kode_ss.",
                     "progres_sekarang": "Bug P1 guard dokter, tgl_keluar, pasien ||, PATCH, & tombol UI Ranap sudah diperbaiki lokal; lanjut P2 (model/method Ranap & guard kamar BUG-API-13) + konfirmasi 131 kamar/bed."
                 },
@@ -1447,10 +1493,13 @@
                     "alasan_awam": "Sebelumnya 5 dokter jaga IGD tahun 2026 belum punya Nomor ID SATUSEHAT (akibat NIK kosong atau kurang 16 angka) sehingga hampir seluruh kunjungan IGD ditolak Kemenkes. Kini 100% dokter IGD sudah punya ID resmi, tinggal melengkapi kode standar tindakan IGD dan memastikan dokter jaga mengisi diagnosis sebelum pasien keluar IGD.",
                     "anchor": "item-M4",
                     "pct_sebelum": 8,
-                    "pct_sekarang": 8,
-                    "pct_label": "Terkirim 7,7% (Dokter IGD 100%)",
+                    "pct_real": 10,
+                    "pct_proyeksi": 72,
+                    "pct_sekarang": 72,
+                    "pct_label": "Real Online 10% • Proyeksi 72% (1.093 Siap)",
+                    "card_status": "100% dokter IGD ber-IHS & typo UI beres; 1.093/1.509 siap kirim",
                     "penyebab_sebelum": "5 dokter IGD dulu kosong IHS (697/698 kunj Jul-Des tertahan) + guard dokter terbalik.",
-                    "progres_sekarang": "100% dokter jaga IGD ber-IHS (+13 kunj dr. Annisa masuk integrasi_satu_sehat_igd) + guard dokter P1 & typo < ?php IGD Jiwa beres."
+                    "progres_sekarang": "100% dokter jaga IGD ber-IHS (Online saat ini terkirim 143/1.509 = 9,5%, proyeksi siap kirim 1.093/1.509 = 72,4%) + guard dokter P1 & typo < ?php IGD Jiwa beres."
                 },
                 {
                     "no": 5,
@@ -1462,8 +1511,11 @@
                     "alasan_awam": "Kemenkes mewajibkan setiap obat yang diresepkan memiliki dua kode kamus nasional sekaligus: Kode Nama Obat (KFA) dan Kode Bentuk Sediaan/Kemasan (Tablet, Ampul, Krim, Sirup). Bila ada 1 obat saja di dalam resep yang kode KFA atau kode bentuk kemasannya masih kosong di SIMRS, Kemenkes langsung menolak pengiriman resep tersebut.",
                     "anchor": "item-M5",
                     "pct_sebelum": 70,
-                    "pct_sekarang": 97,
-                    "pct_label": "Kesiapan Master 97%",
+                    "pct_real": 72,
+                    "pct_proyeksi": 85,
+                    "pct_sekarang": 85,
+                    "pct_label": "Real Online 72% • Proyeksi 85% (Fix 10024/10030)",
+                    "card_status": "11 satuan pasti & guard KFA Non-Racikan/Racikan lulus Staging",
                     "penyebab_sebelum": "11 satuan signa/kemasan kosong (error 10025/10030), tabrakan ID 1..4 di Laravel, & 113 obat tanpa KFA (error 10024).",
                     "progres_sekarang": "Satuan signa 8/8, satuan barang 75/79, KFA 2.820/2.933 (96,1%), + guard KFA Non-Racikan & Racikan aktif. Sisa: 39 TUBE/BOTOL & 29 KFA aktif 2026."
                 },
@@ -1477,8 +1529,11 @@
                     "alasan_awam": "Untuk Laboratorium, sebagian besar nama pemeriksaan darah/urine di SIMRS belum dipasangi kode kamus pemeriksaan standar Kemenkes (LOINC) dan kode jenis sampelnya sehingga sistem Kemenkes tidak mengenali nama tesnya. Untuk Radiologi, mesin foto rontgen belum terhubung ke penyimpan gambar medis digital (PACS/DICOM).",
                     "anchor": "item-M6",
                     "pct_sebelum": 15,
-                    "pct_sekarang": 15,
-                    "pct_label": "Lembar Kerja Siap (15%)",
+                    "pct_real": 15,
+                    "pct_proyeksi": 20,
+                    "pct_sekarang": 20,
+                    "pct_label": "Real Online 15% • Proyeksi 20% (PDF Lab Siap)",
+                    "card_status": "JSON Lab P1 dirapikan; PDF Konfirmasi 108 LOINC + 5 spesimen siap",
                     "penyebab_sebelum": "108 parameter LOINC & 5 spesimen kosong; Radiologi 0 hasil/DICOM.",
                     "progres_sekarang": "Error JSON Lab P1 dirapikan di Laravel lokal; PDF Terpadu Konfirmasi Lab (108 LOINC + 5 spesimen) siap diisi bersama unit Lab."
                 },
@@ -1492,8 +1547,11 @@
                     "alasan_awam": "Data kunjungan pasien ditolak Kemenkes bila salah satu dari 4 syarat pokok belum terpenuhi: (1) Pasien belum punya ID SATUSEHAT karena NIK kosong/anomali/tidak cocok Dukcapil, (2) Dokter pemeriksa belum punya ID SATUSEHAT, (3) Ruangan/kamar belum terdaftar di Kemenkes, atau (4) Jam selesai/pulang pasien masih kosong di SIMRS.",
                     "anchor": "item-R1",
                     "pct_sebelum": 25,
-                    "pct_sekarang": 25,
-                    "pct_label": "Terkirim 25% (Prasyarat Naik)",
+                    "pct_real": 33,
+                    "pct_proyeksi": 80,
+                    "pct_sekarang": 80,
+                    "pct_label": "Real Online 33% • Proyeksi 80% (Prasyarat Siap)",
+                    "card_status": "RJ 15.404 + IGD 143 terkirim Online; proyeksi 80% pasca rilis",
                     "penyebab_sebelum": "RJ 26,6%, IGD 7,7%, Ranap 0% (26.113 RJ dulu tanpa tgl_keluar).",
                     "progres_sekarang": "+22.330 tgl_keluar RJ lokal terisi, +453 IHS pasien, 100% dokter kunjungan 2026 ber-IHS (30/31 master), 295/343 pegawai aktif ber-IHS, + Guardrail Online/Lokal aktif."
                 },
@@ -1507,10 +1565,13 @@
                     "alasan_awam": "Diagnosis penyakit tidak bisa terkirim apabila kunjungan pasiennya sendiri tertahan (misalnya jam pulang atau NIK pasien bermasalah), atau karena dokter belum menginput kode diagnosis penyakit (ICD-10) ke SIMRS saat pasien selesai dilayani — bahkan tanpa diagnosis, Kemenkes menolak penutupan kunjungan (error 10457).",
                     "anchor": "item-R2",
                     "pct_sebelum": 55,
-                    "pct_sekarang": 55,
-                    "pct_label": "Terkirim 55%",
+                    "pct_real": 55,
+                    "pct_proyeksi": 75,
+                    "pct_sekarang": 75,
+                    "pct_label": "Real Online 55% • Proyeksi 75% (Fix BUG-API-08)",
+                    "card_status": "9.913 Condition RJ Online; fix format waktu lulus uji Staging",
                     "penyebab_sebelum": "Rajal terkirim (9.877); Ranap >48j masih 30,5% kosong & IGD >24j 44,2% kosong.",
-                    "progres_sekarang": "Bug format waktu (BUG-API-08) P1 beres & terbukti terkirim di uji Staging; menunggu P2 Ranap & kepatuhan pengisian ICD-10."
+                    "progres_sekarang": "Bug format waktu (BUG-API-08) P1 beres & terbukti terkirim di uji Staging; proyeksi terdorong ke 75% saat RJ Jan-Agu & IGD terkirim."
                 },
                 {
                     "no": 9,
@@ -1522,8 +1583,11 @@
                     "alasan_awam": "Data tanda vital (tensi, nadi, suhu) gagal terkirim bila data kunjungan pasien belum lolos atau angkanya tidak diisi petugas. Sedangkan angka rincian hasil pemeriksaan Laboratorium belum bisa terkirim karena 108 jenis tes Lab di SIMRS belum diisi kode kamus standar Kemenkes.",
                     "anchor": "item-R3",
                     "pct_sebelum": 45,
-                    "pct_sekarang": 45,
-                    "pct_label": "Terkirim 45% (Bug TTV Beres)",
+                    "pct_real": 45,
+                    "pct_proyeksi": 68,
+                    "pct_sekarang": 68,
+                    "pct_label": "Real Online 45% • Proyeksi 68% (TTV Beres)",
+                    "card_status": "7.907 Obs RJ Online; fix duplikat Diastolik & backlog RJ siap",
                     "penyebab_sebelum": "TTV Rajal terkirim (7.897); duplikat Diastolik nyasar & Lab Observation 0.",
                     "progres_sekarang": "Duplikat Diastolik dihapus & TTV terbukti lulus uji Staging Kemenkes; Lab Observation menunggu 108 LOINC dari Tim Lab."
                 },
@@ -1537,10 +1601,13 @@
                     "alasan_awam": "Catatan tindakan medis belum terkirim penuh karena banyak nama tarif layanan/tindakan di SIMRS (terutama di IGD, Rawat Inap, dan Radiologi) belum dipasangi kode tindakan standar Kemenkes (ICD-9-CM/SNOMED), ditambah modul pengirim Rawat Inap belum memiliki fitur pengirim tindakan.",
                     "anchor": "item-R4",
                     "pct_sebelum": 5,
-                    "pct_sekarang": 5,
-                    "pct_label": "Terkirim 5% (Bug CI3 Beres)",
+                    "pct_real": 0,
+                    "pct_proyeksi": 45,
+                    "pct_sekarang": 45,
+                    "pct_label": "Real Online 0% • Proyeksi 45% (6 Bug CI3 Beres)",
+                    "card_status": "0 baris Online; 6 bug Procedure CI3 beres & buka skor Rapor ~81%",
                     "penyebab_sebelum": "6 bug Procedure CI3 + tarif IGD/Ranap/Rad 0% + Ranap Laravel belum punya method.",
-                    "progres_sekarang": "6 bug CI3 beres (6/6 dry-run issues=[]); 39.636/39.670 tindakan RJ punya ss_code. Menunggu P2 Ranap & pemetaan tarif."
+                    "progres_sekarang": "6 bug CI3 beres (6/6 dry-run issues=[]); 39.636/39.670 tindakan RJ punya ss_code. Saat rilis membuka kolom Tindakan >0 (pendorong utama Rapor ~81%)."
                 },
                 {
                     "no": 11,
@@ -1552,8 +1619,11 @@
                     "alasan_awam": "Resep obat ditolak Kemenkes bila obat yang diresepkan belum punya kode kamus obat nasional (KFA — memicu error 10024 pada obat tunggal atau 10030 pada obat racikan) atau belum punya kode bentuk kemasan/sediaan seperti Tablet/Salep/Krim/Sirup (memicu error 10025).",
                     "anchor": "item-R5",
                     "pct_sebelum": 70,
-                    "pct_sekarang": 70,
-                    "pct_label": "Terkirim 70% (Fix 10024/10025/10030 Aktif)",
+                    "pct_real": 70,
+                    "pct_proyeksi": 85,
+                    "pct_sekarang": 85,
+                    "pct_label": "Real Online 70% • Proyeksi 85% (Fix 10024/10030)",
+                    "card_status": "Fix 11 satuan + resolveSatuanObat() + guard KFA lulus uji Staging",
                     "penyebab_sebelum": "RuleNumber 10024/10025/10030 (3.088 satuan_signa NULL, 77 PCS, tabrakan ID 1..4, KFA kosong).",
                     "progres_sekarang": "11 satuan pasti aktif + resolveSatuanObat() & guard KFA Non-Racikan/Racikan aktif di lokal (lulus uji Staging); sisa 39 TUBE/BOTOL & 29 KFA aktif 2026."
                 },
@@ -1567,8 +1637,11 @@
                     "alasan_awam": "Laporan penyerahan obat baru diterima Kemenkes apabila resep dokternya (R5) sudah berhasil masuk lebih dulu, kode nama obat (KFA) serta kode bentuk kemasannya lengkap, dan petugas Apotek sudah memproses status resep sampai selesai diserahkan di SIMRS.",
                     "anchor": "item-R6",
                     "pct_sebelum": 65,
-                    "pct_sekarang": 65,
-                    "pct_label": "Terkirim 65%",
+                    "pct_real": 65,
+                    "pct_proyeksi": 80,
+                    "pct_sekarang": 80,
+                    "pct_label": "Real Online 65% • Proyeksi 80% (Guard Seragam)",
+                    "card_status": "Guard seragam di _dispenseResep & _administrasiResep aktif",
                     "penyebab_sebelum": "Aktif di Rajal; celah Dead Zone E-Resep & kasir IGD/Ranap + error satuan/KFA 10024/10025/10030.",
                     "progres_sekarang": "resolveSatuanObat() & guard KFA kini seragam aktif di _dispenseResep & _administrasiResep lokal; menunggu 39 TUBE/BOTOL & E-Resep."
                 },
@@ -1582,8 +1655,11 @@
                     "alasan_awam": "Surat permintaan cek Lab atau Rontgen tidak bisa terkirim ke Kemenkes jika kunjungan pasiennya belum masuk, jenis tes yang diminta belum memiliki kode pemeriksaan standar Kemenkes, atau pada pemeriksaan Lab belum dicatat jenis sampelnya.",
                     "anchor": "item-R7",
                     "pct_sebelum": 28,
-                    "pct_sekarang": 28,
-                    "pct_label": "Terkirim 28%",
+                    "pct_real": 28,
+                    "pct_proyeksi": 35,
+                    "pct_sekarang": 35,
+                    "pct_label": "Real Online 28% • Proyeksi 35% (Lab P1 Rapi)",
+                    "card_status": "2.274 Lab ServiceRequest terkirim Online; PDF konfirmasi siap",
                     "penyebab_sebelum": "Parsial Lab (2.268); Radiologi 0; IGD/Ranap 0.",
                     "progres_sekarang": "Error JSON Lab P1 dirapikan; menunggu mapping spesimen/LOINC Lab & Radiologi."
                 },
@@ -1597,9 +1673,12 @@
                     "alasan_awam": "Data sampel Lab sebagian besar gagal terkirim karena di dalam SIMRS baru 7 jenis pemeriksaan Lab yang sudah dipasangi kode jenis sampel standar Kemenkes (darah vena, urine, serum), sedangkan pemeriksaan lainnya masih kosong kode sampelnya.",
                     "anchor": "item-R8",
                     "pct_sebelum": 4,
-                    "pct_sekarang": 4,
-                    "pct_label": "Terkirim 4% (5 Baris Siap Cek)",
-                    "penyebab_sebelum": "Baru 7 jenis tes (23 baris) terpetakan di lab_layanan_pasien_spesimen.",
+                    "pct_real": 0,
+                    "pct_proyeksi": 5,
+                    "pct_sekarang": 5,
+                    "pct_label": "Real Online 0% (6 bar) • Proyeksi 5%",
+                    "card_status": "Baru 6 specimen Online; 5 jenis sampel siap cek PDF Unit Lab",
+                    "penyebab_sebelum": "Baru 7 jenis tes (23 baris) terpetakan di lab_layanan_pasien_spesimen; DB Online hanya 6 specimen.",
                     "progres_sekarang": "5 baris spesimen kosong + 108 LOINC sudah tercetak pada PDF Terpadu Konfirmasi Unit Lab."
                 },
                 {
@@ -1612,8 +1691,11 @@
                     "alasan_awam": "Capaian masih 0% karena Kemenkes mewajibkan kiriman rekaman gambar rontgen digital langsung dari sistem penyimpanan alat Radiologi (server PACS/DICOM), sedangkan alat Radiologi RSJ saat ini belum terintegrasi dengan server PACS ke SIMRS.",
                     "anchor": "item-R9",
                     "pct_sebelum": 0,
+                    "pct_real": 0,
+                    "pct_proyeksi": 0,
                     "pct_sekarang": 0,
-                    "pct_label": "0% (Belum Integrasi PACS)",
+                    "pct_label": "Real 0% • Proyeksi 0% (Belum PACS/DICOM)",
+                    "card_status": "0 DICOM Online; menunggu ketersediaan PACS/integrasi radiologi",
                     "penyebab_sebelum": "29 order 2026 tanpa nomor accession/file DICOM.",
                     "progres_sekarang": "Menunggu ketersediaan alat/PACS & keputusan integrasi radiologi manajemen."
                 },
@@ -1627,8 +1709,11 @@
                     "alasan_awam": "Laporan hasil akhir Lab/Radiologi merupakan tahap paling ujung: sistem Kemenkes otomatis menolaknya apabila dua kiriman prasyarat sebelumnya — yaitu data sampel Lab (R8) dan angka rincian hasil tes Lab (R3) — belum berhasil terkirim lebih dulu.",
                     "anchor": "item-R10",
                     "pct_sebelum": 2,
-                    "pct_sekarang": 2,
-                    "pct_label": "Terkirim 2% (JSON Fix Aktif)",
+                    "pct_real": 0,
+                    "pct_proyeksi": 5,
+                    "pct_sekarang": 5,
+                    "pct_label": "Real Online 0% (3 bar) • Proyeksi 5%",
+                    "card_status": "3 baris Online; fix JSON error aktif & tunggu PDF Lab",
                     "penyebab_sebelum": "Observation Lab 0, spesimen kurang, return error array mentah di Laravel.",
                     "progres_sekarang": "Return error JSON P1 aktif di RawatJalanController; menunggu hasil PDF Lab (108 LOINC + 5 spesimen)."
                 }

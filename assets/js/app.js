@@ -1414,17 +1414,62 @@
     function buildDashboard16Html(d) {
         const d16 = (d.live_summary && d.live_summary.dashboard_16) || null;
         if (!d16 || !Array.isArray(d16.items) || !d16.items.length) return '';
-        const kpis = (d16.kpi_cards || []).map((k) =>
-            '<div class="dash16-kpi ' + esc(k.tone || 'info') + '">' +
-                '<div class="dash16-kpi-lbl">' + esc(k.label) + '</div>' +
-                '<div class="dash16-kpi-val">' + esc(k.value) + '</div>' +
-                '<div class="dash16-kpi-sub">' + esc(k.sub) + '</div>' +
-                '<div class="dash16-bar-track"><div class="dash16-bar-fill ' + esc(k.tone || 'info') + '" style="width:' + Math.max(0, Math.min(100, Number(k.pct || 0))) + '%;"></div></div>' +
+        const ov = d16.overall_progress || null;
+        const overallHtml = ov && Array.isArray(ov.stages) ? (
+            '<div class="dash16-overall-box">' +
+                '<div class="dash16-overall-head">' +
+                    '<div class="dash16-overall-title">&#127919; ' + esc(ov.title || 'Progres Keseluruhan Integrasi SATUSEHAT') + '</div>' +
+                    '<div class="dash16-overall-sub">' + esc(ov.subtitle || '') + '</div>' +
+                '</div>' +
+                '<div class="dash16-overall-grid">' +
+                    ov.stages.map((st) => {
+                        const rPct = Math.max(0, Math.min(100, Number(st.rapor_pct || 0)));
+                        const aPct = Math.max(0, Math.min(100, Number(st.avg_pct || 0)));
+                        const barCls = st.key === 'proyeksi' ? 'dash16-dual-proj' : (st.key === 'real' ? 'dash16-dual-real' : 'dash16-dual-before');
+                        return '<div class="dash16-overall-stage ' + esc(st.tone || 'slate') + '">' +
+                            '<div class="dash16-stage-lbl">' + esc(st.label) + '</div>' +
+                            '<div class="dash16-stage-metrics">' +
+                                '<div class="dash16-stage-rapor">' + esc(st.rapor_text || (rPct + '%')) + '<small>Rapor Kemenkes</small></div>' +
+                                '<div class="dash16-stage-avg">' + esc(st.avg_text || (aPct + '%')) + '<small>Rata-rata 16 Poin</small></div>' +
+                            '</div>' +
+                            '<div class="dash16-stage-bars">' +
+                                '<div class="dash16-stage-bar-row"><span>Rapor</span><div class="dash16-dual-track"><div class="' + barCls + '" style="width:' + rPct + '%;"></div></div><span>' + esc(st.rapor_text || (rPct + '%')) + '</span></div>' +
+                                '<div class="dash16-stage-bar-row"><span>16 Poin</span><div class="dash16-dual-track"><div class="' + barCls + '" style="width:' + aPct + '%;"></div></div><span>' + esc(st.avg_text || (aPct + '%')) + '</span></div>' +
+                            '</div>' +
+                            '<div class="dash16-stage-desc">' + esc(st.desc || '') + '</div>' +
+                        '</div>';
+                    }).join('') +
+                '</div>' +
+                (ov.formula_note ? '<div class="dash16-overall-foot">&#128204; ' + esc(ov.formula_note) + '</div>' : '') +
             '</div>'
-        ).join('');
+        ) : '';
+        const itemCards = d16.items.map((it, idx) => {
+            const pBef = Math.max(0, Math.min(100, Number(it.pct_sebelum || 0)));
+            const pReal = Math.max(0, Math.min(100, Number(it.pct_real !== undefined ? it.pct_real : (it.pct_sekarang || 0))));
+            const pProj = Math.max(0, Math.min(100, Number(it.pct_proyeksi !== undefined ? it.pct_proyeksi : (it.pct_sekarang || 0))));
+            const grpLbl = it.group === 'modul' ? '6 Modul' : '10 Resource';
+            return '<article class="dash16-item-card" data-d16-group="' + esc(it.group) + '" data-d16-anchor="' + esc(it.anchor) + '" title="Klik kartu untuk melompat ke detail ' + esc(it.id) + '">' +
+                '<div>' +
+                    '<div class="dash16-icard-top"><div class="dash16-icard-left"><span class="dash16-icard-no">#' + Number(it.no || (idx + 1)) + '</span><span class="item-code-pill">' + esc(it.id) + '</span><span class="dash16-grp-tag ' + esc(it.group) + '">' + grpLbl + '</span></div></div>' +
+                    '<div class="dash16-icard-title" style="margin-top:5px;">' + esc(it.judul) + '</div>' +
+                '</div>' +
+                '<div class="dash16-tri-pills">' +
+                    '<div class="dash16-tri-pill"><span>Awal</span>' + pBef + '%</div>' +
+                    '<div class="dash16-tri-pill real"><span>Real</span>' + pReal + '%</div>' +
+                    '<div class="dash16-tri-pill proj"><span>Proyeksi</span>' + pProj + '%</div>' +
+                '</div>' +
+                '<div class="dash16-dual-wrap">' +
+                    '<div class="dash16-dual-row"><span style="width:40px;">Awal</span><div class="dash16-dual-track"><div class="dash16-dual-before" style="width:' + pBef + '%;"></div></div></div>' +
+                    '<div class="dash16-dual-row"><span style="width:40px; color:#1d4ed8;">Real</span><div class="dash16-dual-track"><div class="dash16-dual-real" style="width:' + pReal + '%;"></div></div></div>' +
+                    '<div class="dash16-dual-row"><span style="width:40px; color:#047857;">Proy</span><div class="dash16-dual-track"><div class="dash16-dual-proj" style="width:' + pProj + '%;"></div></div></div>' +
+                '</div>' +
+                '<div class="dash16-icard-status">' + esc(it.card_status || it.pct_label || '') + '</div>' +
+            '</article>';
+        }).join('');
         const rows = d16.items.map((it, idx) => {
             const pBef = Math.max(0, Math.min(100, Number(it.pct_sebelum || 0)));
-            const pNow = Math.max(0, Math.min(100, Number(it.pct_sekarang || 0)));
+            const pReal = Math.max(0, Math.min(100, Number(it.pct_real !== undefined ? it.pct_real : (it.pct_sekarang || 0))));
+            const pProj = Math.max(0, Math.min(100, Number(it.pct_proyeksi !== undefined ? it.pct_proyeksi : (it.pct_sekarang || 0))));
             const grpLbl = it.group === 'modul' ? '6 Modul Wajib' : '10 Resource FHIR';
             return '<tr class="dash16-row" data-d16-group="' + esc(it.group) + '" data-d16-anchor="' + esc(it.anchor) + '" title="Klik untuk melompat ke detail ' + esc(it.id) + '">' +
                 '<td style="text-align:center; font-weight:800;">' + Number(it.no || (idx + 1)) + '</td>' +
@@ -1434,9 +1479,10 @@
                 '</td>' +
                 '<td style="text-align:right; white-space:nowrap;"><b>' + pBef + '%</b></td>' +
                 '<td><div class="dash16-dual-wrap">' +
-                    '<div class="dash16-dual-row"><span style="width:36px;">Awal</span><div class="dash16-dual-track"><div class="dash16-dual-before" style="width:' + pBef + '%;"></div></div></div>' +
-                    '<div class="dash16-dual-row"><span style="width:36px;">Kini</span><div class="dash16-dual-track"><div class="dash16-dual-now" style="width:' + pNow + '%;"></div></div></div>' +
-                    '<div style="font-size:11px; font-weight:700; color:#0f766e;">' + esc(it.pct_label || (pNow + '%')) + '</div>' +
+                    '<div class="dash16-dual-row"><span style="width:36px;">Awal</span><div class="dash16-dual-track"><div class="dash16-dual-before" style="width:' + pBef + '%;"></div></div><span style="width:28px; text-align:right; font-weight:700;">' + pBef + '%</span></div>' +
+                    '<div class="dash16-dual-row"><span style="width:36px; color:#1d4ed8;">Real</span><div class="dash16-dual-track"><div class="dash16-dual-real" style="width:' + pReal + '%;"></div></div><span style="width:28px; text-align:right; font-weight:700; color:#1d4ed8;">' + pReal + '%</span></div>' +
+                    '<div class="dash16-dual-row"><span style="width:36px; color:#047857;">Proy</span><div class="dash16-dual-track"><div class="dash16-dual-proj" style="width:' + pProj + '%;"></div></div><span style="width:28px; text-align:right; font-weight:700; color:#047857;">' + pProj + '%</span></div>' +
+                    '<div style="font-size:10.5px; font-weight:700; color:#0f766e;">' + esc(it.pct_label || '') + '</div>' +
                 '</div></td>' +
                 '<td class="dash16-awam-cell">' + esc(it.alasan_awam || '-') + '</td>' +
                 '<td>' + esc(it.penyebab_sebelum) + '</td>' +
@@ -1447,7 +1493,7 @@
             '<div class="dash16-head">' +
                 '<div>' +
                     '<h2 class="dash16-title">Dashboard Progres Keseluruhan 16 Poin Wajib (6 Modul + 10 Resource FHIR)</h2>' +
-                    '<div class="dash16-sub">Perbandingan kondisi awal vs progres terkini &bull; Diperbarui: <b>' + esc(d16.updated_at || '-') + '</b> &bull; Klik baris untuk membuka detail lengkap</div>' +
+                    '<div class="dash16-sub">Perbandingan 3 nilai (Awal vs Real DB Online vs Proyeksi Sekarang) &bull; Diperbarui: <b>' + esc(d16.updated_at || '-') + '</b> &bull; Klik item untuk membuka detail lengkap</div>' +
                 '</div>' +
                 '<div class="dash16-filter-bar no-print">' +
                     '<button type="button" class="tab-btn active" data-d16-filter="all">Semua (16)</button>' +
@@ -1455,10 +1501,11 @@
                     '<button type="button" class="tab-btn" data-d16-filter="resource">10 Resource (R1&ndash;R10)</button>' +
                 '</div>' +
             '</div>' +
-            '<div class="dash16-kpi-grid">' + kpis + '</div>' +
+            overallHtml +
+            '<div class="dash16-cards-grid" style="margin:10px 0 12px;">' + itemCards + '</div>' +
             '<div class="dash16-note">&#8505; ' + esc(d16.note_policy || '') + '</div>' +
             '<div class="table-wrap"><table class="data-table" id="dash16Table">' +
-                '<thead><tr><th style="width:4%; text-align:center;">No</th><th style="width:21%;">Kode &amp; Rincian Item Wajib</th><th style="width:6%; text-align:right;">% Awal</th><th style="width:14%;">Progres (Awal vs Kini)</th><th style="width:22%;">Alasan Belum Bisa Sinkron (Bahasa Awam)</th><th style="width:16%;">Penyebab Sebelumnya</th><th style="width:17%;">Volume Progres Sekarang &amp; Sisa</th></tr></thead>' +
+                '<thead><tr><th style="width:4%; text-align:center;">No</th><th style="width:20%;">Kode &amp; Rincian Item Wajib</th><th style="width:5%; text-align:right;">% Awal</th><th style="width:15%;">Progres (Awal / Real / Proy)</th><th style="width:22%;">Alasan Belum Bisa Sinkron (Bahasa Awam)</th><th style="width:16%;">Penyebab Sebelumnya</th><th style="width:18%;">Volume Progres Sekarang &amp; Sisa</th></tr></thead>' +
                 '<tbody>' + rows + '</tbody>' +
             '</table></div>' +
         '</section>';
@@ -2574,19 +2621,19 @@
             btn.addEventListener('click', () => {
                 const flt = btn.getAttribute('data-d16-filter') || 'all';
                 document.querySelectorAll('[data-d16-filter]').forEach((b) => b.classList.toggle('active', b === btn));
-                document.querySelectorAll('#dash16Table tbody tr[data-d16-group]').forEach((tr) => {
-                    const show = (flt === 'all') || (tr.getAttribute('data-d16-group') === flt);
-                    tr.classList.toggle('hidden', !show);
+                document.querySelectorAll('.dash16-item-card[data-d16-group], #dash16Table tbody tr[data-d16-group]').forEach((el) => {
+                    const show = (flt === 'all') || (el.getAttribute('data-d16-group') === flt);
+                    el.classList.toggle('hidden', !show);
                 });
             });
         });
 
-        document.querySelectorAll('#dash16Table tbody tr[data-d16-anchor]').forEach((tr) => {
-            tr.addEventListener('click', () => {
-                const anc = tr.getAttribute('data-d16-anchor');
+        document.querySelectorAll('.dash16-item-card[data-d16-anchor], #dash16Table tbody tr[data-d16-anchor]').forEach((elTarget) => {
+            elTarget.addEventListener('click', () => {
+                const anc = elTarget.getAttribute('data-d16-anchor');
                 const el = anc ? $(anc) : null;
                 if (el) {
-                    const grp = tr.getAttribute('data-d16-group') === 'modul' ? 'chap-2' : 'chap-3';
+                    const grp = elTarget.getAttribute('data-d16-group') === 'modul' ? 'chap-2' : 'chap-3';
                     flashAndScrollTo(el, anc, grp);
                 }
             });
