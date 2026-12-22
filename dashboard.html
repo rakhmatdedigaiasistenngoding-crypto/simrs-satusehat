@@ -56,11 +56,17 @@
                     <a href="dashboard.html" class="tb-page-link active" aria-current="page" title="Halaman Fokus Dashboard Progres 16 Poin (6 Modul + 10 Resource)">&#128202; Dashboard Progres 16 Poin</a>
                     <a href="index.html" class="tb-page-link" title="Buka Portal Laporan Utama Lengkap (Bab 1–7)">&#128214; Portal Laporan Utama</a>
                 </nav>
+                <div class="tb-mob-actions">
+                    <button type="button" id="btnMobTopbarToggle" class="btn btn-dark btn-sm tb-mob-toggle" aria-expanded="true" aria-controls="topToolbar" title="Ringkaskan atau bentangkan bilah atas di layar HP">&#9652; Ringkas</button>
+                </div>
             </div>
 
             <div class="tb-search-group">
-                <input type="search" id="dashSearchInp" class="search-input" placeholder="Saring cepat kode (M1..R10) / modul / penyebab...">
-                <span id="dashCountBadge" class="hit-badge">16 / 16</span>
+                <input type="search" id="dashSearchInp" class="search-input" placeholder="Cari kata / kode / modul / alasan (highlight otomatis)...">
+                <span id="searchHitCounter" class="hit-badge">0 / 0</span>
+                <button type="button" id="btnSearchPrev" class="btn btn-dark btn-sm" title="Hasil Sebelumnya">&#9650;</button>
+                <button type="button" id="btnSearchNext" class="btn btn-dark btn-sm" title="Hasil Berikutnya">&#9660;</button>
+                <button type="button" id="btnSearchClear" class="btn btn-dark btn-sm hidden" title="Bersihkan Pencarian">&times;</button>
             </div>
 
             <div class="tb-controls">
@@ -92,6 +98,6 @@
     <button type="button" id="btnBackToTop" class="btn-back-to-top no-print" title="Kembali ke Atas" aria-label="Kembali ke Atas">&#8593;</button>
 
     <script src="assets/js/crypto-helper.js?v=20261216a"></script>
-    <script src="assets/js/dashboard.js?v=20261222e"></script>
+    <script src="assets/js/dashboard.js?v=20261222f"></script>
 </body>
 </html>

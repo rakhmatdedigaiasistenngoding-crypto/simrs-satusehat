@@ -7,6 +7,8 @@
         data: null,
         groupFilter: 'all',
         query: '',
+        hits: [],
+        activeHitIdx: -1,
         parentAuth: null,
         policy: {
             access_mode: 'open',
@@ -115,15 +117,12 @@
                 }));
     }
 
-    function applyFilterAndSearch() {
-        const q = STATE.query.toLowerCase();
+    function applyGroupFilter() {
         let shown = 0;
         let total = 0;
         document.querySelectorAll('#dash16Table tbody tr[data-d16-group]').forEach((tr) => {
             total++;
-            const grpOk = STATE.groupFilter === 'all' || tr.getAttribute('data-d16-group') === STATE.groupFilter;
-            const txtOk = !q || (tr.textContent || '').toLowerCase().indexOf(q) !== -1;
-            const vis = grpOk && txtOk;
+            const vis = STATE.groupFilter === 'all' || tr.getAttribute('data-d16-group') === STATE.groupFilter;
             tr.classList.toggle('hidden', !vis);
             if (vis) {
                 shown++;
@@ -132,7 +131,109 @@
             }
         });
         if ($('dashCountBadge')) {
-            $('dashCountBadge').textContent = shown + ' / ' + total;
+            $('dashCountBadge').textContent = shown + ' / ' + total + ' baris';
+        }
+    }
+
+    // ---- Safe Live Search + Highlight (Serupa Portal Utama index.html) ----
+    function clearSearchMarks(root) {
+        if (!root) return;
+        root.querySelectorAll('mark.search-hl').forEach((mk) => {
+            const parent = mk.parentNode;
+            if (!parent) return;
+            parent.replaceChild(document.createTextNode(mk.textContent || ''), mk);
+            parent.normalize();
+        });
+    }
+
+    function scrollToHitTarget(targetEl) {
+        if (!targetEl) return;
+        const topbar = $('topToolbar');
+        const topH = (topbar ? Math.round(topbar.getBoundingClientRect().bottom) : 100) + 14;
+        const wrap = targetEl.closest('.table-wrap');
+        if (wrap && wrap.scrollWidth > wrap.clientWidth) {
+            const tRect = targetEl.getBoundingClientRect();
+            const wRect = wrap.getBoundingClientRect();
+            const desiredLeft = wrap.scrollLeft + (tRect.left - wRect.left) - Math.max(24, (wrap.clientWidth - tRect.width) / 2);
+            wrap.scrollLeft = Math.max(0, desiredLeft);
+        }
+        const rect = targetEl.getBoundingClientRect();
+        const availH = Math.max(220, global.innerHeight - topH - 24);
+        const padTop = Math.min(110, Math.max(16, (availH - rect.height) * 0.25));
+        const desiredY = (global.scrollY || document.documentElement.scrollTop || 0) + rect.top - topH - padTop;
+        global.scrollTo({ top: Math.max(0, Math.round(desiredY)), behavior: 'smooth' });
+    }
+
+    function focusSearchHit(idx) {
+        if (!STATE.hits.length) return;
+        const n = STATE.hits.length;
+        const nextIdx = ((idx % n) + n) % n;
+        if (STATE.activeHitIdx >= 0 && STATE.hits[STATE.activeHitIdx]) {
+            STATE.hits[STATE.activeHitIdx].classList.remove('active');
+        }
+        STATE.activeHitIdx = nextIdx;
+        const activeMark = STATE.hits[nextIdx];
+        activeMark.classList.add('active');
+        scrollToHitTarget(activeMark);
+        if ($('searchHitCounter')) {
+            $('searchHitCounter').textContent = (nextIdx + 1) + ' / ' + n;
+        }
+    }
+
+    function applyLiveSearch(queryStr) {
+        const root = $('dashRoot');
+        clearSearchMarks(root);
+        STATE.hits = [];
+        STATE.activeHitIdx = -1;
+        const q = String(queryStr || '').trim();
+        STATE.query = q;
+        if ($('btnSearchClear')) {
+            $('btnSearchClear').classList.toggle('hidden', q.length === 0);
+        }
+        if (q.length < 2 || !root) {
+            if ($('searchHitCounter')) $('searchHitCounter').textContent = '0 / 0';
+            return;
+        }
+        const qLower = q.toLowerCase();
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+            acceptNode: function (node) {
+                const p = node.parentElement;
+                if (!p) return NodeFilter.FILTER_REJECT;
+                const tag = p.tagName;
+                if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'BUTTON' || p.closest('button')) return NodeFilter.FILTER_REJECT;
+                if (p.closest('tr.hidden')) return NodeFilter.FILTER_REJECT;
+                if (!node.nodeValue || node.nodeValue.toLowerCase().indexOf(qLower) === -1) return NodeFilter.FILTER_SKIP;
+                return NodeFilter.FILTER_ACCEPT;
+            }
+        });
+
+        const matchingNodes = [];
+        while (walker.nextNode()) matchingNodes.push(walker.currentNode);
+
+        matchingNodes.forEach((textNode) => {
+            const text = textNode.nodeValue;
+            const low = text.toLowerCase();
+            const frag = document.createDocumentFragment();
+            let pos = 0;
+            let idx = low.indexOf(qLower, pos);
+            while (idx !== -1) {
+                if (idx > pos) frag.appendChild(document.createTextNode(text.slice(pos, idx)));
+                const mark = document.createElement('mark');
+                mark.className = 'search-hl';
+                mark.textContent = text.slice(idx, idx + q.length);
+                frag.appendChild(mark);
+                STATE.hits.push(mark);
+                pos = idx + q.length;
+                idx = low.indexOf(qLower, pos);
+            }
+            if (pos < text.length) frag.appendChild(document.createTextNode(text.slice(pos)));
+            if (textNode.parentNode) textNode.parentNode.replaceChild(frag, textNode);
+        });
+
+        if (STATE.hits.length > 0) {
+            focusSearchHit(0);
+        } else if ($('searchHitCounter')) {
+            $('searchHitCounter').textContent = '0 / 0';
         }
     }
 
@@ -203,6 +304,7 @@
                         '<div class="dash16-sub">RSJD Provinsi Lampung (Kode <code>' + esc(m.fasyankes_code || '1000266393') + '</code>) &bull; Diperbarui: <b>' + esc(d16.updated_at || m.generated_at || '-') + '</b> &bull; Klik item mana saja untuk beralih ke penjelasan rinci di <a href="index.html" style="color:#0f766e; font-weight:700;">Portal Laporan Utama</a></div>' +
                     '</div>' +
                     '<div class="dash16-filter-bar no-print">' +
+                        '<span id="dashCountBadge" class="hit-badge" style="color:#fff;">16 / 16 baris</span>' +
                         '<button type="button" class="tab-btn active" data-d16-filter="all">Semua (16)</button>' +
                         '<button type="button" class="tab-btn" data-d16-filter="modul">6 Modul (M1&ndash;M6)</button>' +
                         '<button type="button" class="tab-btn" data-d16-filter="resource">10 Resource (R1&ndash;R10)</button>' +
@@ -221,7 +323,8 @@
             btn.addEventListener('click', () => {
                 STATE.groupFilter = btn.getAttribute('data-d16-filter') || 'all';
                 document.querySelectorAll('[data-d16-filter]').forEach((b) => b.classList.toggle('active', b === btn));
-                applyFilterAndSearch();
+                applyGroupFilter();
+                if (STATE.query.length >= 2) applyLiveSearch(STATE.query);
             });
         });
 
@@ -233,19 +336,46 @@
             });
         });
 
-        applyFilterAndSearch();
+        applyGroupFilter();
+        if (STATE.query.length >= 2) applyLiveSearch(STATE.query);
     }
 
     function bindToolbarAndScroll() {
-        let debTimer = null;
+        let searchTimer = null;
         const inp = $('dashSearchInp');
         if (inp) {
-            inp.addEventListener('input', () => {
-                clearTimeout(debTimer);
-                debTimer = setTimeout(() => {
-                    STATE.query = String(inp.value || '').trim();
-                    applyFilterAndSearch();
-                }, 320);
+            inp.addEventListener('input', (e) => {
+                clearTimeout(searchTimer);
+                const val = e.target.value;
+                searchTimer = setTimeout(() => applyLiveSearch(val), 180);
+            });
+            inp.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    if (STATE.hits.length) focusSearchHit(STATE.activeHitIdx + (e.shiftKey ? -1 : 1));
+                    else applyLiveSearch(inp.value);
+                }
+            });
+        }
+        if ($('btnSearchNext')) {
+            $('btnSearchNext').addEventListener('click', () => focusSearchHit(STATE.activeHitIdx + 1));
+        }
+        if ($('btnSearchPrev')) {
+            $('btnSearchPrev').addEventListener('click', () => focusSearchHit(STATE.activeHitIdx - 1));
+        }
+        if ($('btnSearchClear')) {
+            $('btnSearchClear').addEventListener('click', () => {
+                if (inp) inp.value = '';
+                applyLiveSearch('');
+            });
+        }
+        const mobBtn = $('btnMobTopbarToggle');
+        const topbar = $('topToolbar');
+        if (mobBtn && topbar) {
+            mobBtn.addEventListener('click', () => {
+                const collapsed = topbar.classList.toggle('is-mob-collapsed');
+                mobBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+                mobBtn.innerHTML = collapsed ? '&#9662; Menu' : '&#9652; Ringkas';
             });
         }
         const btnPrint = $('btnPrintDash');
