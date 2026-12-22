@@ -2875,3 +2875,280 @@ body.sb-aud-teknis .rpt-sheet .dual-box-nonteknis { display: none !important; }
     .dash16-cards-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 6px !important; }
     .dash16-item-card, .dash16-overall-stage { break-inside: avoid; page-break-inside: avoid; }
 }
+
+
+/* === 16-COLUMN RAPOR KEMENKES, ORANGE OUT-OF-16 FRAME, & STRATEGY 100% (2026-12-22) === */
+.dash16-stage-cols {
+    font-size: 11px;
+    font-weight: 800;
+    color: #9a3412;
+    background: #ffedd5;
+    border: 1px solid #fdba74;
+    border-radius: 6px;
+    padding: 2px 7px;
+    display: inline-block;
+    margin-bottom: 6px;
+}
+.dash16-dual-cols {
+    height: 100%;
+    background: #ea580c;
+    border-radius: 99px;
+}
+
+.rapor16-strip-section {
+    margin: 14px 0 16px;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    background: #f8fafc;
+}
+.rapor16-strip-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+.rapor16-strip-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #0f172a;
+}
+.rapor16-strip-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 10.8px;
+    font-weight: 700;
+    color: #334155;
+}
+.rapor16-leg-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+}
+.rapor16-leg-chip.in-ok { border-color: #10b981; background: #ecfdf5; color: #065f46; }
+.rapor16-leg-chip.in-fail { border-color: #ef4444; background: #fef2f2; color: #991b1b; }
+.rapor16-leg-chip.out-orange { border: 2px solid #ea580c; background: #fff7ed; color: #9a3412; }
+
+.rapor16-strip-grid {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 7px;
+}
+.rapor-col-chip {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 7px 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 3px;
+    min-height: 92px;
+}
+.rapor-col-chip.status-ok { border-color: #10b981; background: #f0fdf4; }
+.rapor-col-chip.status-fail { border-color: #dc2626; background: #fef2f2; }
+.rapor-col-chip.is-out-of-16 {
+    border: 2.5px solid #ea580c !important;
+    background: #fff7ed !important;
+    box-shadow: 0 0 0 1px rgba(234, 88, 12, 0.14);
+}
+.rapor-col-chip.is-out-of-16.status-ok {
+    background: linear-gradient(180deg, #fff7ed 0%, #f0fdf4 100%) !important;
+}
+.rapor-col-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+    font-size: 9.5px;
+    font-weight: 800;
+}
+.rapor-col-no { color: #64748b; }
+.rapor-col-tag {
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-size: 8.8px;
+    font-weight: 800;
+    background: #e2e8f0;
+    color: #334155;
+}
+.rapor-col-chip.is-out-of-16 .rapor-col-tag {
+    background: #ffedd5;
+    color: #c2410c;
+    border: 1px solid #fdba74;
+}
+.rapor-col-name {
+    font-size: 10.6px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.22;
+}
+.rapor-col-fhir {
+    font-size: 9px;
+    color: #475569;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    word-break: break-word;
+}
+.rapor-col-val {
+    font-size: 11px;
+    font-weight: 900;
+    color: #0f172a;
+}
+.rapor-col-val.is-zero { color: #b91c1c; }
+.rapor-col-wave {
+    font-size: 8.8px;
+    font-weight: 800;
+    color: #0f766e;
+}
+.rapor-col-chip.is-out-of-16 .rapor-col-wave { color: #c2410c; }
+
+/* Orange frame for items OUTSIDE 16 Poin Wajib SE */
+.dash16-item-card.is-out-of-16 {
+    border: 2.5px solid #ea580c !important;
+    background: linear-gradient(180deg, #fff7ed 0%, #ffffff 42%);
+    box-shadow: 0 2px 6px rgba(234, 88, 12, 0.12);
+}
+.dash16-item-card.is-out-of-16:hover {
+    border-color: #c2410c !important;
+    box-shadow: 0 6px 14px rgba(234, 88, 12, 0.22);
+}
+.dash16-grp-tag.rapor_extra {
+    background: #ffedd5;
+    color: #c2410c;
+    border: 1px solid #fb923c;
+}
+.tab-btn.tab-orange {
+    border-color: #fb923c;
+    color: #c2410c;
+    background: #fff7ed;
+}
+.tab-btn.tab-orange.active {
+    background: #ea580c;
+    border-color: #c2410c;
+    color: #ffffff;
+}
+.dash16-row.is-out-of-16 {
+    background: #fffaf5;
+    box-shadow: inset 4px 0 0 #ea580c;
+}
+.dash16-row.is-out-of-16 td:first-child {
+    color: #c2410c !important;
+    border-left: 3px solid #ea580c;
+}
+.dash16-row.is-out-of-16 td {
+    border-top-color: #fed7aa;
+    border-bottom-color: #fed7aa;
+}
+
+/* Orange columns in Bab 5B Tabel 22 RS */
+th.col-out-16 {
+    background: #ea580c !important;
+    color: #ffffff !important;
+    border-left: 2px solid #9a3412 !important;
+    border-right: 2px solid #9a3412 !important;
+    border-top: 2px solid #9a3412 !important;
+}
+td.col-out-16 {
+    background: #fff7ed;
+    border-left: 2px solid #fb923c !important;
+    border-right: 2px solid #fb923c !important;
+}
+tr.row-rsj-highlight td.col-out-16 {
+    background: #ffedd5 !important;
+    border-left: 2px solid #ea580c !important;
+    border-right: 2px solid #ea580c !important;
+}
+
+/* Strategy to 100% Section */
+.strategy100-section {
+    margin: 14px 0 16px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+}
+.strategy100-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 3px;
+}
+.strategy100-sub {
+    font-size: 11.8px;
+    color: #475569;
+    margin-bottom: 10px;
+}
+.strategy100-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+.strategy100-card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #0f766e;
+    border-radius: 10px;
+    padding: 10px 12px;
+}
+.strategy100-card.ok { border-left-color: #059669; }
+.strategy100-card.info { border-left-color: #2563eb; }
+.strategy100-card.orange { border-left-color: #ea580c; background: #fffaf5; border-color: #fdba74; border-left-width: 4px; }
+.strategy100-card.slate { border-left-color: #475569; }
+.strategy100-wave {
+    font-size: 12px;
+    font-weight: 900;
+    color: #0f172a;
+}
+.strategy100-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 5px 0 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+}
+.strategy100-badge {
+    background: #e2e8f0;
+    color: #0f172a;
+    border-radius: 5px;
+    padding: 2px 6px;
+}
+.strategy100-card.ok .strategy100-badge { background: #d1fae5; color: #065f46; }
+.strategy100-card.info .strategy100-badge { background: #dbeafe; color: #1e40af; }
+.strategy100-card.orange .strategy100-badge { background: #ffedd5; color: #9a3412; }
+.strategy100-list {
+    margin: 0;
+    padding-left: 16px;
+    font-size: 11px;
+    color: #334155;
+    line-height: 1.45;
+}
+.strategy100-list li { margin-bottom: 3px; }
+.strategy100-pic {
+    margin-top: 6px;
+    font-size: 10.5px;
+    color: #475569;
+    font-weight: 700;
+}
+
+@media (max-width: 1200px) {
+    .rapor16-strip-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 780px) {
+    .strategy100-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+    .rapor16-strip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media print {
+    .rapor16-strip-grid { grid-template-columns: repeat(8, minmax(0, 1fr)) !important; gap: 4px !important; }
+    .strategy100-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    .rapor-col-chip, .strategy100-card { break-inside: avoid; page-break-inside: avoid; }
+}

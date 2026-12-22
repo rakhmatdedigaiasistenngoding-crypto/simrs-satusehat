@@ -785,9 +785,10 @@
             '</div>' +
         '</div>';
 
-        const cellZero = (v, idAttr) => {
+        const cellZero = (v, idAttr, extraCls) => {
             const empty = !v || String(v).trim() === '' || String(v).trim() === '0';
-            return '<td' + (idAttr ? ' id="' + esc(idAttr) + '"' : '') + (empty ? ' class="cell-zero"' : '') + '>' + (empty ? '0 / Kosong' : esc(v)) + '</td>';
+            const cls = [empty ? 'cell-zero' : '', extraCls || ''].filter(Boolean).join(' ');
+            return '<td' + (idAttr ? ' id="' + esc(idAttr) + '"' : '') + (cls ? ' class="' + cls + '"' : '') + '>' + (empty ? '0 / Kosong' : esc(v)) + '</td>';
         };
         const rowsHtml = (ref.nov_2026_rows || []).map((r, i) => {
             const isRsj = Boolean(r.is_rsj || r.kode === '1000266393');
@@ -801,18 +802,18 @@
                 '<td' + (isRsj ? ' id="nov-rsj-diag"' : '') + '>' + esc(r.diag || '0') + '</td>' +
                 '<td' + (isRsj ? ' id="nov-rsj-obs"' : '') + '>' + esc(r.obs || '0') + '</td>' +
                 cellZero(r.tind, isRsj ? 'nov-rsj-tindakan' : '') +
-                cellZero(r.diet, isRsj ? 'nov-rsj-diet' : '') +
+                cellZero(r.diet, isRsj ? 'nov-rsj-diet' : '', 'col-out-16') +
                 '<td' + (isRsj ? ' id="nov-rsj-resep"' : '') + '>' + esc(r.resep || '0') + '</td>' +
                 '<td' + (isRsj ? ' id="nov-rsj-tebus"' : '') + '>' + esc(r.tebus || '0') + '</td>' +
                 '<td' + (isRsj ? ' id="nov-rsj-srv"' : '') + '>' + esc(r.srv || '0') + '</td>' +
                 cellZero(r.spec, isRsj ? 'nov-rsj-specimen' : '') +
                 cellZero(r.drpt, isRsj ? 'nov-rsj-drpt' : '') +
-                cellZero(r.alergi, isRsj ? 'nov-rsj-alergi' : '') +
-                '<td' + (isRsj ? ' id="nov-rsj-impresi"' : '') + '>' + esc(r.impresi || '0') + '</td>' +
+                cellZero(r.alergi, isRsj ? 'nov-rsj-alergi' : '', 'col-out-16') +
+                '<td class="col-out-16"' + (isRsj ? ' id="nov-rsj-impresi"' : '') + '>' + esc(r.impresi || '0') + '</td>' +
                 cellZero(r.rad, isRsj ? 'nov-rsj-rad' : '') +
-                cellZero(r.imun, isRsj ? 'nov-rsj-imun' : '') +
-                cellZero(r.ep, isRsj ? 'nov-rsj-ep' : '') +
-                cellZero(r.gizi, isRsj ? 'nov-rsj-gizi' : '') +
+                cellZero(r.imun, isRsj ? 'nov-rsj-imun' : '', 'col-out-16') +
+                cellZero(r.ep, isRsj ? 'nov-rsj-ep' : '', 'col-out-16') +
+                cellZero(r.gizi, isRsj ? 'nov-rsj-gizi' : '', 'col-out-16') +
             '</tr>';
         }).join('');
 
@@ -824,12 +825,15 @@
                 '<a href="' + esc(novUrl) + '" target="_blank" rel="noopener" class="btn btn-teal btn-sm">&#128202; Buka Tab / Unduh PDF</a>' +
             '</div>' +
         '</div>' +
+        '<div style="margin-bottom:8px; padding:6px 10px; border-radius:8px; border:2px solid #ea580c; background:#fff7ed; color:#9a3412; font-size:12px;">' +
+            '&#128310; <b>Keterangan Kolom Berbingkai Oranye (6 Kolom):</b> <b>Diet</b>, <b>Alergi</b>, <b>Impresi</b>, <b>Imunisasi</b>, <b>Episode</b>, dan <b>Gizi</b> berada <b>di luar 16 Poin Wajib SE 8399/2026</b> (6 Modul + 10 Resource), namun tetap ditampilkan lengkap di Rapor Kemenkes (16 kolom). Lihat pemetaan &amp; strategi tercepat 100% di <a href="dashboard.html#strategi100" style="color:#c2410c; font-weight:800;">Dashboard Progres SATUSEHAT</a>.' +
+        '</div>' +
         '<div id="novPdfWrap"' + (STATE.novPdfHidden ? ' class="hidden"' : '') + '><iframe id="pdfViewerNov" class="pdf-embed-frame pdf-nov-frame" src="' + esc(novUrl) + '#page=1&view=FitH&navpanes=0" title="PDF Resmi Data SATUSEHAT per Nov 2026"></iframe></div>' +
         '<div class="table-wrap" data-hl-scope="NOV-2026" data-hl-section="tabel_22rs"><table class="data-table"><thead><tr>' +
             '<th>No</th><th>Kode</th><th>Nama Fasyankes</th><th>Bulan Terakhir</th><th>Capaian</th>' +
-            '<th>Kunjungan</th><th>Diagnosis</th><th>Observasi</th><th>Tindakan</th><th>Diet</th>' +
+            '<th>Kunjungan</th><th>Diagnosis</th><th>Observasi</th><th>Tindakan</th><th class="col-out-16" title="Di luar 16 Poin Wajib SE 8399/2026">Diet*</th>' +
             '<th>Resep</th><th>Penebusan</th><th>ServiceReq</th><th>Specimen</th><th>DiagReport</th>' +
-            '<th>Alergi</th><th>Impresi</th><th>Radiologi</th><th>Imunisasi</th><th>Episode</th><th>Gizi</th>' +
+            '<th class="col-out-16" title="Di luar 16 Poin Wajib SE 8399/2026">Alergi*</th><th class="col-out-16" title="Di luar 16 Poin Wajib SE 8399/2026">Impresi*</th><th>Radiologi</th><th class="col-out-16" title="Di luar 16 Poin Wajib SE 8399/2026">Imunisasi*</th><th class="col-out-16" title="Di luar 16 Poin Wajib SE 8399/2026">Episode*</th><th class="col-out-16" title="Di luar 16 Poin Wajib SE 8399/2026">Gizi*</th>' +
         '</tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' +
         '<div data-hl-notes-slot="NOV-2026"></div>' +
         commentFooterHtml('BAB5-NOV');

@@ -3,7 +3,7 @@
         "app_name": "simrs-satusehat",
         "title": "Portal Kesiapan, Roadmap, & Progres Implementasi SATUSEHAT — SIMRS Jasmine",
         "subtitle": "Kepatuhan SE Dirjen Keslan No. RS.01.04/D/8399/2026 • RSJD Provinsi Lampung (Kode 1000266393)",
-        "generated_at": "22 Dec 2026 14:56 WIB",
+        "generated_at": "22 Dec 2026 15:57 WIB",
         "fasyankes_code": "1000266393",
         "transition_end": "2026-12-31",
         "effective_date": "2027-01-01",
@@ -1354,21 +1354,267 @@
             ]
         },
         "dashboard_16": {
-            "updated_at": "22 Dec 2026 14:56 WIB",
-            "note_policy": "Menampilkan keseluruhan 16 poin wajib (6 Modul + 10 Resource) secara transparan — setiap poin menampilkan 3 nilai berdampingan: (1) Nilai Awal (Nov 2026), (2) Nilai Real Saat Ini di DB Online (22 Des 2026, sebelum perbaikan lokal dirilis ke produksi), dan (3) Nilai Proyeksi Sekarang apabila perbaikan yang SUDAH dikerjakan di lokal (pemutihan tgl_keluar RJ Jan–Agu, P1 API/UI, Procedure CI3, 11 satuan obat, 100% dokter 2026, +453 IHS pasien) diterapkan ke Online.",
+            "updated_at": "22 Dec 2026 15:57 WIB",
+            "note_policy": "Menampilkan 16 Poin Wajib SE 8399/2026 (6 Modul + 10 Resource) DITAMBAH 6 Kolom Rapor Kemenkes di luar 16 Poin SE yang ditandai FRAME ORANYE (Diet/Composition, Intoleransi Alergi, Impresi Klinis, Imunisasi, Episode Perawatan, Instruksi Gizi) sehingga mencakup 100% seluruh 16 kolom tabel Rapor Kemenkes (SS/Excel). Catatan: 5 item wajib (M2, M3, R4, R8, R10) menampilkan angka Real lebih rendah tipis dari Awal karena Awal memakai estimasi pembulatan awal sedangkan Real memakai angka literal produksi DB Online 22 Des 2026.",
+            "rapor_16_columns": [
+                {
+                    "col_no": 1,
+                    "key": "kunj",
+                    "label": "Kunjungan",
+                    "fhir": "Encounter",
+                    "in_se16": true,
+                    "ref": "R1",
+                    "nov_val": "13.522",
+                    "status_tone": "ok",
+                    "wave": "AKTIF",
+                    "action": "Pemutihan 22.330 RJ + rilis P1"
+                },
+                {
+                    "col_no": 2,
+                    "key": "diag",
+                    "label": "Diagnosis",
+                    "fhir": "Condition",
+                    "in_se16": true,
+                    "ref": "R2",
+                    "nov_val": "18.545",
+                    "status_tone": "ok",
+                    "wave": "AKTIF",
+                    "action": "BUG-API-08 beres + patuh ICD-10"
+                },
+                {
+                    "col_no": 3,
+                    "key": "obs",
+                    "label": "Observasi",
+                    "fhir": "Observation",
+                    "in_se16": true,
+                    "ref": "R3",
+                    "nov_val": "20.733",
+                    "status_tone": "ok",
+                    "wave": "AKTIF",
+                    "action": "Fix Lab Observation kode_loinc"
+                },
+                {
+                    "col_no": 4,
+                    "key": "tind",
+                    "label": "Tindakan",
+                    "fhir": "Procedure",
+                    "in_se16": true,
+                    "ref": "R4",
+                    "nov_val": "0",
+                    "status_tone": "fail",
+                    "wave": "GEL-A",
+                    "action": "Rilis 6 bug Procedure CI3 + sync RJ"
+                },
+                {
+                    "col_no": 5,
+                    "key": "diet",
+                    "label": "Diet (Composition)",
+                    "fhir": "Composition",
+                    "in_se16": false,
+                    "ref": "K-DIET",
+                    "nov_val": "0",
+                    "status_tone": "orange",
+                    "wave": "GEL-A",
+                    "action": "Jalankan POST /Composition RJ PULANG"
+                },
+                {
+                    "col_no": 6,
+                    "key": "resep",
+                    "label": "Peresepan Obat",
+                    "fhir": "MedicationRequest",
+                    "in_se16": true,
+                    "ref": "R5",
+                    "nov_val": "37.291",
+                    "status_tone": "ok",
+                    "wave": "AKTIF",
+                    "action": "Sisa 39 TUBE/BOTOL & 29 KFA"
+                },
+                {
+                    "col_no": 7,
+                    "key": "tebus",
+                    "label": "Penebusan Obat",
+                    "fhir": "MedicationDispense",
+                    "in_se16": true,
+                    "ref": "R6",
+                    "nov_val": "38.167",
+                    "status_tone": "ok",
+                    "wave": "AKTIF",
+                    "action": "Guard seragam aktif lokal"
+                },
+                {
+                    "col_no": 8,
+                    "key": "srv",
+                    "label": "Layan Lanjut",
+                    "fhir": "ServiceRequest",
+                    "in_se16": true,
+                    "ref": "R7",
+                    "nov_val": "1.450",
+                    "status_tone": "ok",
+                    "wave": "AKTIF",
+                    "action": "Fix JSON Lab P1 + mapping LOINC"
+                },
+                {
+                    "col_no": 9,
+                    "key": "spec",
+                    "label": "Lab (Specimen)",
+                    "fhir": "Specimen",
+                    "in_se16": true,
+                    "ref": "R8",
+                    "nov_val": "0",
+                    "status_tone": "fail",
+                    "wave": "GEL-A",
+                    "action": "Isi 5 spesimen kosong (PDF Lab)"
+                },
+                {
+                    "col_no": 10,
+                    "key": "drpt",
+                    "label": "Laporan Diagnostik",
+                    "fhir": "DiagnosticReport",
+                    "in_se16": true,
+                    "ref": "R10",
+                    "nov_val": "0",
+                    "status_tone": "fail",
+                    "wave": "GEL-A",
+                    "action": "Fix Observation LOINC + ACC Lab"
+                },
+                {
+                    "col_no": 11,
+                    "key": "alergi",
+                    "label": "Intoleransi Alergi",
+                    "fhir": "AllergyIntolerance",
+                    "in_se16": false,
+                    "ref": "K-ALERGI",
+                    "nov_val": "0",
+                    "status_tone": "orange",
+                    "wave": "GEL-A",
+                    "action": "Fix typo medication + 4 kode_ss"
+                },
+                {
+                    "col_no": 12,
+                    "key": "impresi",
+                    "label": "Impresi Klinis",
+                    "fhir": "ClinicalImpression",
+                    "in_se16": false,
+                    "ref": "K-IMPRESI",
+                    "nov_val": "13.050",
+                    "status_tone": "ok",
+                    "wave": "AKTIF",
+                    "action": "Sudah aktif (ikut backlog RJ/IGD)"
+                },
+                {
+                    "col_no": 13,
+                    "key": "rad",
+                    "label": "Radiologi",
+                    "fhir": "ImagingStudy",
+                    "in_se16": true,
+                    "ref": "R9",
+                    "nov_val": "0",
+                    "status_tone": "fail",
+                    "wave": "GEL-D",
+                    "action": "Integrasi server PACS / DICOM"
+                },
+                {
+                    "col_no": 14,
+                    "key": "imun",
+                    "label": "Imunisasi",
+                    "fhir": "Immunization",
+                    "in_se16": false,
+                    "ref": "K-IMUN",
+                    "nov_val": "0",
+                    "status_tone": "orange",
+                    "wave": "GEL-C",
+                    "action": "Keputusan RS (TT IGD / vaksin)"
+                },
+                {
+                    "col_no": 15,
+                    "key": "ep",
+                    "label": "Episode Perawatan",
+                    "fhir": "EpisodeOfCare",
+                    "in_se16": false,
+                    "ref": "K-EP",
+                    "nov_val": "0",
+                    "status_tone": "orange",
+                    "wave": "GEL-C",
+                    "action": "Bangun sender episode jiwa/NAPZA"
+                },
+                {
+                    "col_no": 16,
+                    "key": "gizi",
+                    "label": "Instruksi Gizi",
+                    "fhir": "NutritionOrder",
+                    "in_se16": false,
+                    "ref": "K-GIZI",
+                    "nov_val": "0",
+                    "status_tone": "orange",
+                    "wave": "GEL-B",
+                    "action": "Aktifkan sender asuhan_gizi"
+                }
+            ],
+            "strategy_100": [
+                {
+                    "wave": "GELOMBANG A — Tercepat (1–3 Hari Kerja)",
+                    "target": "7/16 → 12/16 Kolom (+5 Kolom Cepat)",
+                    "est_pct": "Estimasi Rapor: ~75% → ~88% (Lompatan Terbesar!)",
+                    "tone": "ok",
+                    "pic": "Tim IT + Lab + Rekam Medis",
+                    "items": [
+                        "1. Tindakan / Procedure (R4 — Wajib SE): Rilis perbaikan 6 bug Procedure CI3 & dorong batch RJ ber-ss_code.",
+                        "2. Diet / Composition (K-DIET — Oranye): Jalankan trigger POST /Composition yang sudah aktif pada RJ PULANG.",
+                        "3. Intoleransi Alergi (K-ALERGI — Oranye): Ubah kategori \"medicine\" → \"medication\" di Laravel + isi 4 kode_ss kosong dari 10 catatan pasien_alergi.",
+                        "4. Lab Specimen (R8 — Wajib SE): Lengkapi 5 baris spesimen kosong (PDF Lab) agar pengiriman sampel darah/urin jalan.",
+                        "5. Laporan Diagnostik (R10 — Wajib SE): Perbaiki RawatJalanController::observationHasilLab() agar mengirim kode_loinc (http://loinc.org) + ACC draft pre-filled LOINC dari folder Excel Kemenkes."
+                    ]
+                },
+                {
+                    "wave": "GELOMBANG B — Aktivasi Modul Eksisting (3–5 Hari)",
+                    "target": "12/16 → 13/16 Kolom (+1 Kolom) + Ranap Aktif",
+                    "est_pct": "Estimasi Rapor: ~88% → ~94% (Setara RSUD Pesawaran / Belleza)",
+                    "tone": "info",
+                    "pic": "Tim IT + Instalasi Gizi + Rawat Inap",
+                    "items": [
+                        "1. Instruksi Gizi / NutritionOrder (K-GIZI — Oranye): Buka blok komentar NutritionOrder di RJ/Ranap/IGDController dan sambungkan ke tabel asuhan_gizi (2 data 2026) & skrining_gizi.",
+                        "2. Rawat Inap (M3 — Wajib SE): Tuntaskan Fase P2 (2 model salah tabel, guard kamar BUG-API-13, _medicationReq & _tindakan_procedure Ranap, auto-recovery 20002) + konfirmasi 131 bed bangsal.",
+                        "3. Farmasi & IGD (R5/R6/M4): Tuntaskan sisa 39 obat TUBE/BOTOL, 29 KFA aktif 2026, & rilis pemutihan tgl_keluar RJ Jan–Agu (ACC Manajemen)."
+                    ]
+                },
+                {
+                    "wave": "GELOMBANG C — Modul Baru Ringan & Kebijakan (1–2 Minggu)",
+                    "target": "13/16 → 15/16 Kolom (+2 Kolom di Luar 16 SE)",
+                    "est_pct": "Estimasi Rapor: ~94% → ~94%–97% (Buka Episode & Imunisasi)",
+                    "tone": "orange",
+                    "pic": "Manajemen RSJD + Tim IT + Komite Medik",
+                    "items": [
+                        "1. Episode Perawatan / EpisodeOfCare (K-EP — Oranye): Bangun 1 endpoint FHIR EpisodeOfCare sederhana untuk mengelompokkan rangkaian kunjungan pasien jiwa/NAPZA/rehabilitasi kronis (sangat relevan bagi RSJD).",
+                        "2. Imunisasi / Immunization (K-IMUN — Oranye): Ajukan keputusan manajemen — opsi (a) kirim catatan vaksinasi riil yang ada (mis. TT IGD atau vaksinasi tenaga kesehatan), atau (b) minta surat pengecualian RS Khusus Jiwa ke Dinkes/Kemenkes."
+                    ]
+                },
+                {
+                    "wave": "GELOMBANG D — Infrastruktur Radiologi (Menuju 16/16 = 100%)",
+                    "target": "15/16 → 16/16 Kolom (100% Penuh)",
+                    "est_pct": "Target Akhir Rapor: 100% (16/16 Kolom Terisi)",
+                    "tone": "slate",
+                    "pic": "Direktur / Keuangan + Instalasi Radiologi + Tim IT",
+                    "items": [
+                        "1. Radiologi / ImagingStudy (R9 — Wajib SE): Pasang/integrasikan server PACS/DICOM (atau docker-dicom Kemenkes sebagai jembatan uji) agar 27+ order radiologi 2026 memiliki Accession Number & studi DICOM.",
+                        "2. Verifikasi Final & Rekonsiliasi: Pastikan seluruh 6 Modul, 10 Resource Wajib SE, & 6 Kolom Tambahan Kemenkes lulus audit Rapor & E-Klaim JKN (Track 2 PHP 8.4 terpisah)."
+                    ]
+                }
+            ],
             "overall_progress": {
                 "title": "Progres Keseluruhan Integrasi SATUSEHAT RSJD Provinsi Lampung",
-                "subtitle": "Perbandingan 3 Nilai Progres: Awal (Rapor Nov 2026) → Real Saat Ini (DB Online 22 Des 2026) → Proyeksi Sekarang (Jika Perbaikan yang Sudah Selesai Diterapkan)",
-                "formula_note": "Dua ukuran ditampilkan transparan: Skor Rapor Kemenkes (kelengkapan kolom jenis data terkirim >0 ke Kemenkes, baseline 75%) dan Rata-rata Kesiapan 16 Poin Wajib (30,6% → 31,9% → 51,3%).",
+                "subtitle": "Perbandingan 3 Nilai Progres: Awal (Rapor Nov 2026) → Real Saat Ini (DB Online 22 Des 2026) → Proyeksi Sekarang (Jika Perbaikan Lokal Diterapkan)",
+                "formula_note": "Tiga ukuran ditampilkan berdampingan & jujur: (1) Skor Resmi Rapor Kemenkes (baseline 75%), (2) Keterisian 16 Kolom Tabel Rapor Kemenkes (7/16 → 7/16 → 8/16, target Fast-Track Gelombang A–D menuju 16/16 = 100%), dan (3) Rata-rata 16 Poin Wajib SE (30,6% → 31,9% → 51,3%).",
                 "stages": [
                     {
                         "key": "awal",
                         "label": "1. Nilai Awal (Baseline)",
                         "rapor_text": "75%",
                         "rapor_pct": 75,
+                        "cols_text": "7 / 16 kolom",
+                        "cols_pct": 43.8,
                         "avg_text": "30,6%",
                         "avg_pct": 30.6,
-                        "desc": "Rapor resmi Kemenkes Nov 2026 (7 kolom terisi: 13.522 RJ, 0 Tindakan/Spec/DiagReport). Rata-rata 16 item: 30,6%.",
+                        "desc": "Rapor resmi Kemenkes Nov 2026: 7/16 kolom terisi (Kunjungan, Diagnosis, Observasi, Resep, Penebusan, Layan Lanjut, & Impresi Klinis).",
                         "tone": "slate"
                     },
                     {
@@ -1376,9 +1622,11 @@
                         "label": "2. Nilai Real Sekarang (DB Online)",
                         "rapor_text": "75%",
                         "rapor_pct": 75,
+                        "cols_text": "7 / 16 kolom",
+                        "cols_pct": 43.8,
                         "avg_text": "31,9%",
                         "avg_pct": 31.9,
-                        "desc": "Kondisi nyata produksi DB Online (22 Des 2026): volume RJ naik (13.522 → 15.404), IGD (111 → 143), M1 naik 83%, namun skor kolom Rapor masih 75% karena perbaikan lokal belum dirilis ke Online.",
+                        "desc": "Kondisi nyata produksi DB Online (22 Des 2026): volume RJ naik (13.522 → 15.404), IGD (111 → 143), Impresi aktif, M1 83%, namun masih 7/16 kolom karena fix lokal belum dirilis.",
                         "tone": "info"
                     },
                     {
@@ -1386,9 +1634,11 @@
                         "label": "3. Nilai Proyeksi (Hasil Kerja Saat Ini)",
                         "rapor_text": "~81%",
                         "rapor_pct": 81,
+                        "cols_text": "8 / 16 kolom",
+                        "cols_pct": 50,
                         "avg_text": "51,3%",
                         "avg_pct": 51.3,
-                        "desc": "Estimasi jika hasil kerja yg SUDAH selesai di lokal (+22.330 tgl_keluar RJ Jan–Agu, P1 API/UI, Procedure CI3, 11 satuan obat, 100% dok '26, +453 pas) diterapkan ke Online: membuka Tindakan (>0) & mendorong rata-rata 16 item ke 51,3%.",
+                        "desc": "Jika hasil kerja yg SUDAH selesai diterapkan ke Online: membuka Tindakan (8/16 kolom) & rata-rata 16 Poin SE melonjak ke 51,3% (Gelombang A → 12/16!).",
                         "tone": "ok"
                     }
                 ]
@@ -1396,6 +1646,7 @@
             "guardrail_notes": [
                 "Penjaga Anti-Kecolongan AKTIF (Kunci 1 & Kunci 2): Sinkron Produksi dikunci wajib melalui DB Online (jasminersj_simrs) terlebih dahulu baru disalin ke DB Lokal; Mode Uji Lokal/Staging dikunci ke DB Lokal (jasminersj_lokal) & dilarang menyentuh DB Online.",
                 "Sinkron Pegawai & Dokter Online→Lokal (22 Des 2026): +15 IHS pegawai baru masuk ke Lokal (termasuk Fiskaria ID 319 -> 10017342893) & tabel dokter tersinkron (30/31 = 96,8% ber-IHS; 100% dokter aktif pelayanan 2026 sudah ber-IHS!).",
+                "Basis Pengetahuan Baru (22 Des 2026): Panduan KYC IT Fasyankes Kemenkes & 7 berkas terminologi LOINC (9.559 entri Excel Lab/Rad + PDF V12.0) sudah diindeks lokal. Temuan baru: RawatJalanController::observationHasilLab() masih memakai SNOMED spesimen, wajib diubah ke kode_loinc.",
                 "Temuan Proaktif Ditahan untuk Cek SDM: (1) Bentrok IHS kembar beda orang di DB Online antara ID 203 Dini Ineke Putri & ID 263 Agus Tomi Nur (10001922708 — di Lokal ID 263 tetap dijaga 10014949753); (2) ID 202 M. Efendi kosong di Online tetap dijaga 10010139997 di Lokal; (3) Tercatat 4 pasang akun pegawai ganda orang yang sama (Meilinda/Melinda, Ady/Adi, Anggardi Safar/Sapar, Deni Try/Denny Tri)."
             ],
             "kpi_cards": [
@@ -1407,6 +1658,13 @@
                     "tone": "info"
                 },
                 {
+                    "label": "Kolom Rapor Kemenkes",
+                    "value": "7/16 → 7/16 → 8/16",
+                    "sub": "6 kolom di luar 16 SE ditandai Frame Oranye",
+                    "pct": 50,
+                    "tone": "warn"
+                },
+                {
                     "label": "Rata-rata 16 Poin Wajib",
                     "value": "30,6% → 31,9% → 51,3%",
                     "sub": "Awal → Real DB Online → Proyeksi Pasca Rilis",
@@ -1414,16 +1672,9 @@
                     "tone": "ok"
                 },
                 {
-                    "label": "IHS Pegawai & Dokter (2026)",
-                    "value": "295/343 & 30/31",
-                    "sub": "100% dokter aktif 2026 ber-IHS • Pegawai 86%",
-                    "pct": 86,
-                    "tone": "ok"
-                },
-                {
-                    "label": "IHS Pasien 2026 (Lokal)",
-                    "value": "6.982 / 8.500",
-                    "sub": "+453 NIK-16 masuk • 82,1% (sisa 1.518)",
+                    "label": "IHS Pegawai, Dokter, & Pasien",
+                    "value": "295/343 • 30/31",
+                    "sub": "100% dok aktif '26 • Pasien 6.982/8.500",
                     "pct": 82.1,
                     "tone": "ok"
                 }
@@ -1716,6 +1967,126 @@
                     "card_status": "3 baris Online; fix JSON error aktif & tunggu PDF Lab",
                     "penyebab_sebelum": "Observation Lab 0, spesimen kurang, return error array mentah di Laravel.",
                     "progres_sekarang": "Return error JSON P1 aktif di RawatJalanController; menunggu hasil PDF Lab (108 LOINC + 5 spesimen)."
+                },
+                {
+                    "no": 17,
+                    "id": "K-DIET",
+                    "group": "rapor_extra",
+                    "out_of_16": true,
+                    "rapor_col": 5,
+                    "judul": "Diet / Composition (Resume Medis & Diet)",
+                    "item_dimaksud": "Kolom Rapor Kemenkes #5 — DI LUAR 16 Poin Wajib SE (Resource: Composition)",
+                    "cakupan_terkait": "Terhubung dengan M2 Rawat Jalan, M3 Rawat Inap, & M4 IGD (POST /Composition aktif di Laravel)",
+                    "alasan_awam": "Kolom Diet (Composition) di Rapor Kemenkes masih kosong karena SIMRS baru mengirim 1 data uji coba resume medis/composition. Padahal kode pengirimnya sudah aktif di aplikasi, namun belum dijalankan untuk kunjungan pulang massal tahun 2026.",
+                    "anchor": "nov-rsj-diet",
+                    "pct_sebelum": 0,
+                    "pct_real": 0,
+                    "pct_proyeksi": 45,
+                    "pct_sekarang": 45,
+                    "pct_label": "Real Online 0% (1 uji lokal) • Proyeksi 45%",
+                    "card_status": "POST /Composition aktif di API; siap dibuka di Gelombang A",
+                    "penyebab_sebelum": "Rapor Nov 2026 kosong; kolom resume_medis RJ baru 1 baris uji & diet_nutrition_order 0.",
+                    "progres_sekarang": "Infrastruktur Composition aktif di RawatJalanController/RawatInap/IGD; syarat: Encounter + keluhan_utama + status PULANG."
+                },
+                {
+                    "no": 18,
+                    "id": "K-ALERGI",
+                    "group": "rapor_extra",
+                    "out_of_16": true,
+                    "rapor_col": 11,
+                    "judul": "Intoleransi Alergi (AllergyIntolerance)",
+                    "item_dimaksud": "Kolom Rapor Kemenkes #11 — DI LUAR 16 Poin Wajib SE (Pendukung SSRME / R11 & F4)",
+                    "cakupan_terkait": "Terhubung dengan M2 Rawat Jalan, M3 Rawat Inap, & M4 IGD (wajib tampil di SATUSEHAT Mobile)",
+                    "alasan_awam": "Alergi belum masuk ke Kemenkes karena petugas baru sedikit menginput riwayat alergi pasien (10 catatan), sebagian kode alerginya masih kosong (4 dari 10), dan terdapat salah ketik istilah kategori obat (\"medicine\" seharusnya \"medication\") sehingga Kemenkes menolak kiriman.",
+                    "anchor": "item-R11",
+                    "pct_sebelum": 0,
+                    "pct_real": 0,
+                    "pct_proyeksi": 60,
+                    "pct_sekarang": 60,
+                    "pct_label": "Real Online 0% (0/10 ss_id) • Proyeksi 60%",
+                    "card_status": "6/10 punya kode_ss; fix typo medication -> buka Gelombang A",
+                    "penyebab_sebelum": "Rapor Nov 2026 kosong; pasien_alergi 10 baris (0 ss_id, 4 kode_ss NULL) + typo \"medicine\".",
+                    "progres_sekarang": "Bug array 2D & skip kode_ss NULL sudah diperbaiki di CI3 lokal; tinggal perbaiki \"medicine\"->\"medication\" di Laravel & isi 4 kode_ss."
+                },
+                {
+                    "no": 19,
+                    "id": "K-IMPRESI",
+                    "group": "rapor_extra",
+                    "out_of_16": true,
+                    "rapor_col": 12,
+                    "judul": "Impresi Klinis (ClinicalImpression)",
+                    "item_dimaksud": "Kolom Rapor Kemenkes #12 — DI LUAR 16 Poin Wajib SE (Status: SUDAH TERKIRIM)",
+                    "cakupan_terkait": "Terhubung dengan M2 Rawat Jalan, M3 Rawat Inap, & M4 IGD (aktif di Laravel)",
+                    "alasan_awam": "Impresi Klinis sebenarnya SUDAH aktif terkirim ke SATUSEHAT (13.050 catatan pada Rapor Nov 2026). Sisa yang belum masuk hanya mengikuti antrean kunjungan yang masih tertahan (belum ada jam pulang atau dokter/pasien belum ber-IHS).",
+                    "anchor": "nov-rsj-impresi",
+                    "pct_sebelum": 80,
+                    "pct_real": 85,
+                    "pct_proyeksi": 92,
+                    "pct_sekarang": 92,
+                    "pct_label": "SUDAH AKTIF • 13.050 (Nov) → 23.748 lokal",
+                    "card_status": "SUDAH TERISI (13.050 Nov 2026); naik otomatis saat RJ/IGD dirilis",
+                    "penyebab_sebelum": "Sebagian tertahan mengikuti kunjungan RJ tanpa tgl_keluar & dokter IGD lama.",
+                    "progres_sekarang": "Tercatat rasional_klinis RJ 23.686 + IGD 62 baris (3 active POST di RJ/Ranap & 2 di IGD)."
+                },
+                {
+                    "no": 20,
+                    "id": "K-IMUN",
+                    "group": "rapor_extra",
+                    "out_of_16": true,
+                    "rapor_col": 14,
+                    "judul": "Imunisasi (Immunization)",
+                    "item_dimaksud": "Kolom Rapor Kemenkes #14 — DI LUAR 16 Poin Wajib SE (Resource: Immunization)",
+                    "cakupan_terkait": "Belum terhubung modul mana pun (0 tabel imunisasi & 0 kode API di SIMRS)",
+                    "alasan_awam": "Imunisasi masih kosong karena RSJD adalah Rumah Sakit Jiwa yang tidak berfokus pada layanan vaksinasi rutin/KIA, sehingga belum ada formulir input imunisasi maupun kode pengirimnya. Namun pada Rapor Kemenkes kolom ini tetap dihitung bila ingin mencapai 16/16 (100%).",
+                    "anchor": "nov-rsj-imun",
+                    "pct_sebelum": 0,
+                    "pct_real": 0,
+                    "pct_proyeksi": 0,
+                    "pct_sekarang": 0,
+                    "pct_label": "Real 0% • Proyeksi 0% (Perlu Modul / Keputusan RS)",
+                    "card_status": "0 tabel & 0 kode API; opsi cepat: vaksin karyawan/TT IGD",
+                    "penyebab_sebelum": "Tidak ada tabel imunisasi & tidak ada endpoint Immunization di JasmineSatuSehat/CI3.",
+                    "progres_sekarang": "Menunggu keputusan manajemen (Gelombang C): apakah RSJD perlu mengirim vaksinasi (mis. TT IGD/vaksin pegawai) atau minta catatan kekhususan RS Jiwa."
+                },
+                {
+                    "no": 21,
+                    "id": "K-EP",
+                    "group": "rapor_extra",
+                    "out_of_16": true,
+                    "rapor_col": 15,
+                    "judul": "Episode Perawatan (EpisodeOfCare)",
+                    "item_dimaksud": "Kolom Rapor Kemenkes #15 — DI LUAR 16 Poin Wajib SE (Resource: EpisodeOfCare)",
+                    "cakupan_terkait": "Belum terhubung modul mana pun (0 kode API di JasmineSatuSehat/CI3)",
+                    "alasan_awam": "Episode Perawatan dipakai untuk mengelompokkan rangkaian kunjungan pasien program kronis (seperti perawatan jiwa berulang, NAPZA, atau rehabilitasi). Saat ini SIMRS belum punya kode pengirimnya, padahal RSJD sangat relevan memakainya untuk mengejar 16/16.",
+                    "anchor": "nov-rsj-ep",
+                    "pct_sebelum": 0,
+                    "pct_real": 0,
+                    "pct_proyeksi": 0,
+                    "pct_sekarang": 0,
+                    "pct_label": "Real 0% • Proyeksi 0% (Belum Ada Kode API)",
+                    "card_status": "0 kode API; sangat cocok utk pasien jiwa/NAPZA berulang",
+                    "penyebab_sebelum": "Tidak ada endpoint EpisodeOfCare di JasmineSatuSehat maupun CI3 (hanya 4 RS di Lampung yang sudah terisi).",
+                    "progres_sekarang": "Kandidat Gelombang C: bangun 1 sender EpisodeOfCare sederhana berbasis rangkaian kunjungan pasien poli jiwa/NAPZA/rehab."
+                },
+                {
+                    "no": 22,
+                    "id": "K-GIZI",
+                    "group": "rapor_extra",
+                    "out_of_16": true,
+                    "rapor_col": 16,
+                    "judul": "Instruksi Gizi (NutritionOrder)",
+                    "item_dimaksud": "Kolom Rapor Kemenkes #16 — DI LUAR 16 Poin Wajib SE (Resource: NutritionOrder)",
+                    "cakupan_terkait": "Terhubung modul Gizi (tabel asuhan_gizi=2 & skrining_gizi=2 di 2026)",
+                    "alasan_awam": "RSJD sebenarnya sudah punya modul Asuhan & Skrining Gizi (2 catatan baru tahun 2026), tetapi bagian pengiriman data Instruksi Gizi ke Kemenkes masih dimatikan (dikomentari) di dalam kode program API.",
+                    "anchor": "nov-rsj-gizi",
+                    "pct_sebelum": 0,
+                    "pct_real": 0,
+                    "pct_proyeksi": 25,
+                    "pct_sekarang": 25,
+                    "pct_label": "Real 0% (Kode Dikomentari) • Proyeksi 25%",
+                    "card_status": "Tabel asuhan_gizi ada (2 bar 2026); tinggal aktifkan di Gelombang B",
+                    "penyebab_sebelum": "NutritionOrder masih dikomentari di RJ/Ranap/IGDController (active_POST=0); seluruh 6 RS baris atas SS pun belum terisi kecuali 4 RS 100%.",
+                    "progres_sekarang": "Tabel asuhan_gizi (2) & skrining_gizi (2) sudah tersedia di 2026; siap diaktifkan pada Gelombang B."
                 }
             ]
         }

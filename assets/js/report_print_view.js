@@ -810,17 +810,24 @@
             const ovHtml = ov && Array.isArray(ov.stages)
                 ? '<div style="margin:6px 0 8px; padding:7px 9px; border:1px solid #cbd5e1; border-radius:6px; background:#f8fafc; font-size:8.5pt;">' +
                     '<b>' + this.esc(ov.title || 'Progres Keseluruhan') + ':</b> ' +
-                    ov.stages.map((st) => this.esc(st.label) + ' = <b>Rapor ' + this.esc(st.rapor_text || '') + '</b> (Rata-rata 16 item: <b>' + this.esc(st.avg_text || '') + '</b>)').join(' &rarr; ') +
+                    ov.stages.map((st) => this.esc(st.label) + ' = <b>Rapor ' + this.esc(st.rapor_text || '') + '</b>' + (st.cols_text ? ' [' + this.esc(st.cols_text) + ']' : '') + ' (Rata-rata 16 SE: <b>' + this.esc(st.avg_text || '') + '</b>)').join(' &rarr; ') +
                   '</div>'
+                : '';
+            const strat = Array.isArray(d16.strategy_100) ? d16.strategy_100 : [];
+            const stratHtml = strat.length
+                ? '<div style="margin:6px 0 8px; padding:6px 9px; border:1px solid #bfdbfe; border-radius:6px; background:#eff6ff; font-size:8pt;"><b>Strategi Cepat Menuju 100% (16/16 Kolom):</b> ' +
+                    strat.map((w) => '<b>' + this.esc(w.wave) + '</b> (' + this.esc(w.target) + ')').join(' &rarr; ') + '</div>'
                 : '';
             const rows = d16.items.map((it, idx) => {
                 const pReal = it.pct_real !== undefined ? it.pct_real : it.pct_sekarang;
                 const pProj = it.pct_proyeksi !== undefined ? it.pct_proyeksi : it.pct_sekarang;
-                return '<tr>' +
-                    '<td style="text-align:center; font-weight:700;">' + this.esc(String(it.no || (idx + 1))) + '</td>' +
+                const isOut = Boolean(it.out_of_16 || it.group === 'rapor_extra');
+                return '<tr' + (isOut ? ' style="background:#fff7ed; outline:1.5px solid #ea580c;"' : '') + '>' +
+                    '<td style="text-align:center; font-weight:700;' + (isOut ? ' color:#c2410c;' : '') + '">' + this.esc(String(it.no || (idx + 1))) + '</td>' +
                     '<td><b>' + this.esc(it.id) + '</b> &mdash; ' + this.esc(it.judul) +
-                        (it.item_dimaksud ? '<div style="font-size:8.5pt; color:#0f766e; margin-top:2px;"><b>' + this.esc(it.item_dimaksud) + '</b></div>' : '') +
-                        (it.cakupan_terkait ? '<div style="font-size:8pt; color:#475569;">' + this.esc(it.cakupan_terkait) + '</div>' : '') +
+                        (isOut ? '<div style="font-size:7.5pt; color:#c2410c; font-weight:700;">[DI LUAR 16 POIN SE &mdash; FRAME ORANYE]</div>' : '') +
+                        (it.item_dimaksud ? '<div style="font-size:8pt; color:#0f766e; margin-top:2px;"><b>' + this.esc(it.item_dimaksud) + '</b></div>' : '') +
+                        (it.cakupan_terkait ? '<div style="font-size:7.8pt; color:#475569;">' + this.esc(it.cakupan_terkait) + '</div>' : '') +
                     '</td>' +
                     '<td style="text-align:right;">' + this.esc(String(it.pct_sebelum)) + '%</td>' +
                     '<td style="text-align:center;"><b>Real: ' + this.esc(String(pReal)) + '%<br>Proy: ' + this.esc(String(pProj)) + '%</b><div style="font-size:7.5pt; color:#475569;">' + this.esc(it.pct_label || '') + '</div></td>' +
@@ -830,11 +837,11 @@
                 '</tr>';
             }).join('');
             return '<div class="temuan-item">' +
-                '<div class="item-head"><div class="item-title"><span class="kode-pill">DASH</span> Dashboard Progres Keseluruhan 16 Poin Wajib (6 Modul + 10 Resource)</div><span class="badge-rpt badge-ok-rpt">' + this.esc(d16.updated_at || '') + '</span></div>' +
-                ovHtml +
+                '<div class="item-head"><div class="item-title"><span class="kode-pill">DASH</span> Dashboard Progres SATUSEHAT: 16 Poin Wajib SE + 6 Kolom Rapor Tambahan (Oranye)</div><span class="badge-rpt badge-ok-rpt">' + this.esc(d16.updated_at || '') + '</span></div>' +
+                ovHtml + stratHtml +
                 '<p class="rpt-sub-note">' + this.esc(d16.note_policy || '') + '</p>' +
                 '<table class="detail-table"><colgroup><col style="width:4%;"><col style="width:20%;"><col style="width:5%;"><col style="width:13%;"><col style="width:23%;"><col style="width:16%;"><col style="width:19%;"></colgroup>' +
-                '<thead><tr><th style="text-align:center;">No</th><th>Kode &amp; Rincian Item Wajib</th><th style="text-align:right;">% Awal</th><th style="text-align:center;">Real vs Proyeksi</th><th>Alasan Belum Bisa Sinkron (Bahasa Awam)</th><th>Penyebab Sebelumnya</th><th>Volume Progres Sekarang &amp; Sisa</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+                '<thead><tr><th style="text-align:center;">No</th><th>Kode &amp; Rincian Item</th><th style="text-align:right;">% Awal</th><th style="text-align:center;">Real vs Proyeksi</th><th>Alasan Belum Bisa Sinkron (Bahasa Awam)</th><th>Penyebab Sebelumnya</th><th>Volume Progres Sekarang &amp; Sisa</th></tr></thead><tbody>' + rows + '</tbody></table>' +
             '</div>';
         }
 
