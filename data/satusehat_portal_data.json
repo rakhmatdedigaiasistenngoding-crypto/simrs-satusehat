@@ -3,7 +3,7 @@
         "app_name": "simrs-satusehat",
         "title": "Portal Kesiapan, Roadmap, & Progres Implementasi SATUSEHAT — SIMRS Jasmine",
         "subtitle": "Kepatuhan SE Dirjen Keslan No. RS.01.04/D/8399/2026 • RSJD Provinsi Lampung (Kode 1000266393)",
-        "generated_at": "11 Dec 2026 07:17 WIB",
+        "generated_at": "22 Dec 2026 13:44 WIB",
         "fasyankes_code": "1000266393",
         "transition_end": "2026-12-31",
         "effective_date": "2027-01-01",
@@ -15,57 +15,57 @@
     "live_summary": {
         "master": {
             "pasien_2026_ihs": {
-                "total": 8393,
-                "ber_ihs": 6456
+                "total": "8500",
+                "ber_ihs": "6982"
             },
             "dokter_ihs": {
-                "total": 32,
-                "ber_ihs": "17"
+                "total": "31",
+                "ber_ihs": "30"
             },
             "ruangan_ihs": {
-                "total": 27,
+                "total": "27",
                 "ber_ihs": "14"
             },
             "obat_kfa": {
-                "total": 2933,
+                "total": "2933",
                 "ber_kfa": "2820"
             }
         },
         "encounter": {
             "rajal": {
-                "total": 43366,
-                "sent": "11418",
-                "no_tgl_keluar": "25758"
+                "total": "44697",
+                "sent": "11906",
+                "no_tgl_keluar": "3783"
             },
             "igd": {
-                "total": 1428,
-                "sent": "111"
+                "total": "1465",
+                "sent": "113"
             },
             "ranap": {
-                "total": 807,
+                "total": "826",
                 "sent": "0"
             }
         },
         "resource_metrics": {
-            "latest_reg_at": "2026-12-09 14:52:29",
-            "rj_cond_2026": 9024,
-            "rj_ttv_2026": 7459,
-            "diag_reg_2026": 43484,
+            "latest_reg_at": "2026-12-21 17:51:01",
+            "rj_cond_2026": 9877,
+            "rj_ttv_2026": 7897,
+            "diag_reg_2026": 44837,
             "tind_rj_sent": 2,
             "tind_igd_sent": 1,
             "tind_ri_sent": 0,
-            "resep_rj_2026": 42336,
-            "obat_rj_sent": 65867,
-            "obat_igd_sent": 53,
+            "resep_rj_2026": 43656,
+            "obat_rj_sent": 69149,
+            "obat_igd_sent": 63,
             "obat_ri_sent": 0,
-            "lab_srv_sent": 2174,
+            "lab_srv_sent": 2268,
             "lab_spec_sent": 8,
             "lab_obs_sent": 0,
             "lab_diag_sent": 5,
-            "rad_2026_orders": 25,
+            "rad_2026_orders": 29,
             "rad_rj_sent": 0,
             "rad_ri_sent": 0,
-            "alergi_total": 8,
+            "alergi_total": 10,
             "alergi_sent": 0,
             "tarif_total": 631,
             "tarif_mapped": 44,
@@ -73,557 +73,557 @@
         },
         "ruangan_null": [
             {
-                "id_ruangan": 3,
+                "id_ruangan": "3",
                 "nama_ruangan": "Poliklinik Psikologi"
             },
             {
-                "id_ruangan": 4,
+                "id_ruangan": "4",
                 "nama_ruangan": "Poliklinik Napza"
             },
             {
-                "id_ruangan": 5,
+                "id_ruangan": "5",
                 "nama_ruangan": "Poliklinik Penyakit Dalam"
             },
             {
-                "id_ruangan": 6,
+                "id_ruangan": "6",
                 "nama_ruangan": "Poliklinik Syaraf"
             },
             {
-                "id_ruangan": 7,
+                "id_ruangan": "7",
                 "nama_ruangan": "Poliklinik Gigi"
             },
             {
-                "id_ruangan": 8,
+                "id_ruangan": "8",
                 "nama_ruangan": "Poliklinik Spesialis Anak"
             },
             {
-                "id_ruangan": 9,
+                "id_ruangan": "9",
                 "nama_ruangan": "Ruang Okupasi Terapi (OT)"
             },
             {
-                "id_ruangan": 10,
+                "id_ruangan": "10",
                 "nama_ruangan": "MCU (Medical Check Up)"
             },
             {
-                "id_ruangan": 18,
+                "id_ruangan": "18",
                 "nama_ruangan": "Ruang Napza"
             },
             {
-                "id_ruangan": 23,
+                "id_ruangan": "23",
                 "nama_ruangan": "Fisioterapi"
             },
             {
-                "id_ruangan": 24,
+                "id_ruangan": "24",
                 "nama_ruangan": "Depo Apotek"
             },
             {
-                "id_ruangan": 25,
+                "id_ruangan": "25",
                 "nama_ruangan": "Apotek"
             },
             {
-                "id_ruangan": 27,
+                "id_ruangan": "27",
                 "nama_ruangan": "Poliklinik Gigi Jiwa"
             }
         ],
         "tarif_type": [
             {
                 "kategori_tarif": "Instalasi Gawat Darurat",
-                "total": 94,
+                "total": "94",
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Pendidikan dan Pelatihan (Diklat)",
-                "total": 57,
+                "total": "57",
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Laboratorium Klinis",
-                "total": 53,
+                "total": "53",
                 "punya_ss_code": "38"
             },
             {
                 "kategori_tarif": "Radiologi dan Diagnostik",
-                "total": 48,
+                "total": "48",
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Rawat Inap",
-                "total": 47,
+                "total": "47",
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Pelayanan Sterilisasi Sentral (CSSD)",
-                "total": 44,
+                "total": "44",
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Pelayanan Psikologi",
-                "total": 43,
+                "total": "43",
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Pelayanan Kesehatan Gigi dan Mulut",
-                "total": 38,
+                "total": "38",
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Pelayanan Rehabilitasi Poliklinik Psikososial",
-                "total": 33,
+                "total": "33",
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Rawat Inap Napza",
-                "total": 32,
+                "total": "32",
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Fisioterapi",
-                "total": 24,
+                "total": "24",
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Pelayanan Instalasi Rehabilitasi Mental",
-                "total": 17,
+                "total": "17",
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Ambulance",
-                "total": 16,
+                "total": "16",
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Rawat Jalan Napza",
-                "total": 15,
+                "total": "15",
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Pelayanan Psikiatri Anak dan Remaja",
-                "total": 14,
+                "total": "14",
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Pelayanan Medico Legal",
-                "total": 11,
+                "total": "11",
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Rawat Jalan - Nurse Station",
-                "total": 9,
+                "total": "9",
                 "punya_ss_code": "4"
             },
             {
                 "kategori_tarif": "Instalasi Gizi",
-                "total": 8,
+                "total": "8",
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Elektromedik",
-                "total": 7,
+                "total": "7",
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Penunjang Lainnya",
-                "total": 6,
+                "total": "6",
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Perawatan Jenazah",
-                "total": 5,
+                "total": "5",
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Rawat Jalan",
-                "total": 4,
+                "total": "4",
                 "punya_ss_code": "2"
             },
             {
                 "kategori_tarif": "Pendaftaran",
-                "total": 3,
-                "punya_ss_code": "0"
-            },
-            {
-                "kategori_tarif": "Pelayanan Farmasi",
-                "total": 1,
-                "punya_ss_code": "0"
-            },
-            {
-                "kategori_tarif": "Layanan Administrasi",
-                "total": 1,
+                "total": "3",
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Layanan Laundry",
-                "total": 1,
+                "total": "1",
+                "punya_ss_code": "0"
+            },
+            {
+                "kategori_tarif": "Pelayanan Farmasi",
+                "total": "1",
+                "punya_ss_code": "0"
+            },
+            {
+                "kategori_tarif": "Layanan Administrasi",
+                "total": "1",
                 "punya_ss_code": "0"
             }
         ],
         "lab_specimen": [
             {
-                "id_pm": 5082,
+                "id_pm": "5082",
                 "nama_pelayanan": "ahaydee",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "-"
             },
             {
-                "id_pm": 412,
+                "id_pm": "412",
                 "nama_pelayanan": "Albumin",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "6942-7"
             },
             {
-                "id_pm": 398,
+                "id_pm": "398",
                 "nama_pelayanan": "Bilirubin Direct",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "34543-9"
             },
             {
-                "id_pm": 399,
+                "id_pm": "399",
                 "nama_pelayanan": "Bilirubin Indirect",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "1971-1"
             },
             {
-                "id_pm": 397,
+                "id_pm": "397",
                 "nama_pelayanan": "Bilirubin Total",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "1975-2"
             },
             {
-                "id_pm": 433,
+                "id_pm": "433",
                 "nama_pelayanan": "Covid-19 AB (antibodi)",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "94547-7"
             },
             {
-                "id_pm": 434,
+                "id_pm": "434",
                 "nama_pelayanan": "Covid-19 AG (antigen)",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "95542-7"
             },
             {
-                "id_pm": 403,
+                "id_pm": "403",
                 "nama_pelayanan": "Creatinin",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "56997-0"
             },
             {
-                "id_pm": 636,
+                "id_pm": "636",
                 "nama_pelayanan": "Elektrolit (Na, K, Cl)",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "-"
             },
             {
-                "id_pm": 634,
+                "id_pm": "634",
                 "nama_pelayanan": "Elektrolit (Na, K, Cl, Ca)",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "-"
             },
             {
-                "id_pm": 639,
+                "id_pm": "639",
                 "nama_pelayanan": "FT 3",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "-"
             },
             {
-                "id_pm": 638,
+                "id_pm": "638",
                 "nama_pelayanan": "FT 4",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "-"
             },
             {
-                "id_pm": 413,
+                "id_pm": "413",
                 "nama_pelayanan": "Globulin",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "13990-7"
             },
             {
-                "id_pm": 404,
+                "id_pm": "404",
                 "nama_pelayanan": "Gula darah puasa",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "1558-6"
             },
             {
-                "id_pm": 405,
+                "id_pm": "405",
                 "nama_pelayanan": "Gula darah puasa 2 jam PP",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "1521-4"
             },
             {
-                "id_pm": 406,
+                "id_pm": "406",
                 "nama_pelayanan": "Gula darah sewaktu",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "2345-7"
             },
             {
-                "id_pm": 409,
+                "id_pm": "409",
                 "nama_pelayanan": "HDL Cholesterol",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "2085-9"
             },
             {
-                "id_pm": 431,
+                "id_pm": "431",
                 "nama_pelayanan": "Immunoli Serologi - Golongan darah",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "57743-7"
             },
             {
-                "id_pm": 430,
+                "id_pm": "430",
                 "nama_pelayanan": "Immunoli Serologi - HbsAg (Elisa)",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "63557-3"
             },
             {
-                "id_pm": 429,
+                "id_pm": "429",
                 "nama_pelayanan": "Immunoli Serologi - HbsAg (Rapid)",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "5191-2"
             },
             {
-                "id_pm": 432,
+                "id_pm": "432",
                 "nama_pelayanan": "Immunoli Serologi - HIV",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "7918-6"
             },
             {
-                "id_pm": 428,
+                "id_pm": "428",
                 "nama_pelayanan": "Immunoli Serologi - LDRL/VDRL",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "-"
             },
             {
-                "id_pm": 427,
+                "id_pm": "427",
                 "nama_pelayanan": "Immunoli Serologi - Tubex TF",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "17566-1"
             },
             {
-                "id_pm": 396,
+                "id_pm": "396",
                 "nama_pelayanan": "Laju Endap Darah (LED)",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "30341-2"
             },
             {
-                "id_pm": 5079,
+                "id_pm": "5079",
                 "nama_pelayanan": "Layanan",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "-"
             },
             {
-                "id_pm": 5080,
+                "id_pm": "5080",
                 "nama_pelayanan": "Laynan Baru",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "-"
             },
             {
-                "id_pm": 5081,
+                "id_pm": "5081",
                 "nama_pelayanan": "Laynan Baru",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "-"
             },
             {
-                "id_pm": 410,
+                "id_pm": "410",
                 "nama_pelayanan": "LDL Cholesterol",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "2089-1"
             },
             {
-                "id_pm": 425,
+                "id_pm": "425",
                 "nama_pelayanan": "Parasitologi - Bakteriologi - Feces",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "11478-5"
             },
             {
-                "id_pm": 424,
+                "id_pm": "424",
                 "nama_pelayanan": "Parasitologi - Bakteriologi - Sputum",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "11477-7"
             },
             {
-                "id_pm": 423,
+                "id_pm": "423",
                 "nama_pelayanan": "Parasitologi - Malaria",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "637-9"
             },
             {
-                "id_pm": 435,
+                "id_pm": "435",
                 "nama_pelayanan": "PCR",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "94500-6"
             },
             {
-                "id_pm": 418,
+                "id_pm": "418",
                 "nama_pelayanan": "Pemeriksaan Narkoba - Amphetamin/Methempetamin",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "19343-3"
             },
             {
-                "id_pm": 420,
+                "id_pm": "420",
                 "nama_pelayanan": "Pemeriksaan Narkoba - Benzodiazepin",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "14316-4"
             },
             {
-                "id_pm": 419,
+                "id_pm": "419",
                 "nama_pelayanan": "Pemeriksaan Narkoba - Canabis",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "18282-4"
             },
             {
-                "id_pm": 416,
+                "id_pm": "416",
                 "nama_pelayanan": "Pemeriksaan Narkoba - Cocain",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "19359-9"
             },
             {
-                "id_pm": 421,
+                "id_pm": "421",
                 "nama_pelayanan": "Pemeriksaan Narkoba - Multi Drug ( 3 Parameter )",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "-"
             },
             {
-                "id_pm": 422,
+                "id_pm": "422",
                 "nama_pelayanan": "Pemeriksaan Narkoba - Multi Drug (6 Parameter )",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "-"
             },
             {
-                "id_pm": 417,
+                "id_pm": "417",
                 "nama_pelayanan": "Pemeriksaan Narkoba - Opiate",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "19295-5"
             },
             {
-                "id_pm": 635,
+                "id_pm": "635",
                 "nama_pelayanan": "Pemeriksaan TCM ( Tes Cepat Molekular)",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "-"
             },
             {
-                "id_pm": 414,
+                "id_pm": "414",
                 "nama_pelayanan": "Pemeriksaan Urine - PP Test",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "-"
             },
             {
-                "id_pm": 415,
+                "id_pm": "415",
                 "nama_pelayanan": "Pemeriksaan Urine - Urine Rutin",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "17862-4"
             },
             {
-                "id_pm": 5083,
+                "id_pm": "5083",
                 "nama_pelayanan": "thfhgh",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "-"
             },
             {
-                "id_pm": 401,
+                "id_pm": "401",
                 "nama_pelayanan": "Trigliserida",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "2571-8"
             },
             {
-                "id_pm": 637,
+                "id_pm": "637",
                 "nama_pelayanan": "TSH",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "-"
             },
             {
-                "id_pm": 402,
+                "id_pm": "402",
                 "nama_pelayanan": "Ureum",
                 "status_spec": "BELUM_MAPPING",
                 "contoh_spesimen": "-",
                 "ss_code": "20977-5"
             },
             {
-                "id_pm": 411,
+                "id_pm": "411",
                 "nama_pelayanan": "Asam Urat",
                 "status_spec": "TERPETA",
                 "contoh_spesimen": "Urine specimen",
                 "ss_code": "3084-1"
             },
             {
-                "id_pm": 400,
+                "id_pm": "400",
                 "nama_pelayanan": "Cholesterol Total",
                 "status_spec": "TERPETA",
                 "contoh_spesimen": "Urine specimen",
                 "ss_code": "2093-3"
             },
             {
-                "id_pm": 395,
+                "id_pm": "395",
                 "nama_pelayanan": "Hemathologi Darah Rutin",
                 "status_spec": "TERPETA",
                 "contoh_spesimen": "Whole blood specimen with EDTA (ethylenediaminetetraacetic acid)",
                 "ss_code": "58410-2"
             },
             {
-                "id_pm": 426,
+                "id_pm": "426",
                 "nama_pelayanan": "Immunoli Serologi - Widal",
                 "status_spec": "TERPETA",
                 "contoh_spesimen": "Serum sample",
                 "ss_code": "3182-3"
             },
             {
-                "id_pm": 408,
+                "id_pm": "408",
                 "nama_pelayanan": "SGOT",
                 "status_spec": "TERPETA",
                 "contoh_spesimen": "Serum specimen",
                 "ss_code": "1920-8"
             },
             {
-                "id_pm": 407,
+                "id_pm": "407",
                 "nama_pelayanan": "SGPT",
                 "status_spec": "TERPETA",
                 "contoh_spesimen": "Serum specimen",
                 "ss_code": "1742-6"
             },
             {
-                "id_pm": 5078,
+                "id_pm": "5078",
                 "nama_pelayanan": "Test",
                 "status_spec": "TERPETA",
                 "contoh_spesimen": "Blood specimen",
@@ -633,65 +633,1007 @@
         "ss_tables": [
             {
                 "table_name": "integrasi_satusehat_rawat_inap",
-                "row_count": 1
+                "row_count": 1,
+                "min_at": "2025-02-25 10:45:37",
+                "max_at": "2025-02-25 10:45:37",
+                "activity_status": "Sisa Uji Coba (2025-02)"
             },
             {
                 "table_name": "integrasi_satusehat_rawat_inap_lab",
-                "row_count": 0
+                "row_count": 0,
+                "min_at": "",
+                "max_at": "",
+                "activity_status": "Kosong (0)"
             },
             {
                 "table_name": "integrasi_satusehat_rawat_inap_rad",
-                "row_count": 0
+                "row_count": 0,
+                "min_at": "",
+                "max_at": "",
+                "activity_status": "Kosong (0)"
             },
             {
                 "table_name": "integrasi_satusehat_rawat_jalan",
-                "row_count": 23606
+                "row_count": 24919,
+                "min_at": "2025-01-23 04:25:44",
+                "max_at": "2026-12-21 14:21:41",
+                "activity_status": "Aktif (Des 2026)"
             },
             {
                 "table_name": "integrasi_satusehat_rawat_jalan_lab",
-                "row_count": 2174
+                "row_count": 2268,
+                "min_at": "2025-08-06 15:51:59",
+                "max_at": "2026-12-21 14:16:44",
+                "activity_status": "Aktif (Des 2026)"
             },
             {
                 "table_name": "integrasi_satusehat_rawat_jalan_lab_observation",
-                "row_count": 0
+                "row_count": 0,
+                "min_at": "",
+                "max_at": "",
+                "activity_status": "Kosong (0)"
             },
             {
                 "table_name": "integrasi_satusehat_rawat_jalan_rad",
-                "row_count": 0
+                "row_count": 0,
+                "min_at": "",
+                "max_at": "",
+                "activity_status": "Kosong (0)"
             },
             {
                 "table_name": "integrasi_satusehat_riwayat_obat",
-                "row_count": 0
+                "row_count": 0,
+                "min_at": "",
+                "max_at": "",
+                "activity_status": "Kosong (0)"
             },
             {
                 "table_name": "integrasi_satu_sehat_igd",
-                "row_count": 170
+                "row_count": 196,
+                "min_at": "2025-02-14 11:22:42",
+                "max_at": "2026-12-17 13:51:02",
+                "activity_status": "Aktif (Des 2026)"
             },
             {
                 "table_name": "integrasi_satu_sehat_igd_obat",
-                "row_count": 53
+                "row_count": 63,
+                "min_at": "2025-02-03 04:14:29",
+                "max_at": "2026-12-17 13:47:21",
+                "activity_status": "Aktif (Des 2026)"
             },
             {
                 "table_name": "integrasi_satu_sehat_igd_tindakan",
-                "row_count": 1
+                "row_count": 1,
+                "min_at": "2025-02-18 14:42:54",
+                "max_at": "2025-02-18 14:42:54",
+                "activity_status": "Sisa Uji Coba (2025-02)"
             },
             {
                 "table_name": "integrasi_satu_sehat_rawat_inap_obat",
-                "row_count": 0
+                "row_count": 0,
+                "min_at": "",
+                "max_at": "",
+                "activity_status": "Kosong (0)"
             },
             {
                 "table_name": "integrasi_satu_sehat_rawat_inap_tindakan",
-                "row_count": 0
+                "row_count": 0,
+                "min_at": "",
+                "max_at": "",
+                "activity_status": "Kosong (0)"
             },
             {
                 "table_name": "integrasi_satu_sehat_rawat_jalan_obat",
-                "row_count": 65867
+                "row_count": 69149,
+                "min_at": "2025-02-03 04:14:29",
+                "max_at": "2025-08-06 01:00:28",
+                "activity_status": "Terhenti 2025-08-06"
             },
             {
                 "table_name": "integrasi_satu_sehat_rawat_jalan_tindakan",
-                "row_count": 2
+                "row_count": 2,
+                "min_at": "2025-01-30 07:14:24",
+                "max_at": "2025-02-18 14:42:54",
+                "activity_status": "Sisa Uji Coba (2025-02)"
             }
-        ]
+        ],
+        "forensic_l7": {
+            "igd_doctors": [
+                {
+                    "id_dokter": "18",
+                    "id_pegawai": "279",
+                    "nama_dokter": "Annisa Aprilia",
+                    "status_ihs": "ADA_IHS",
+                    "kunj_h1": "106",
+                    "kunj_h2": "159",
+                    "kunj_tot": "265",
+                    "sent_tot": "0"
+                },
+                {
+                    "id_dokter": "16",
+                    "id_pegawai": "291",
+                    "nama_dokter": "Widya Emiliana",
+                    "status_ihs": "ADA_IHS",
+                    "kunj_h1": "159",
+                    "kunj_h2": "156",
+                    "kunj_tot": "315",
+                    "sent_tot": "34"
+                },
+                {
+                    "id_dokter": "21",
+                    "id_pegawai": "334",
+                    "nama_dokter": "Rika Septicia Hasan",
+                    "status_ihs": "ADA_IHS",
+                    "kunj_h1": "81",
+                    "kunj_h2": "137",
+                    "kunj_tot": "218",
+                    "sent_tot": "19"
+                },
+                {
+                    "id_dokter": "23",
+                    "id_pegawai": "245",
+                    "nama_dokter": "Erlin Fristantia",
+                    "status_ihs": "ADA_IHS",
+                    "kunj_h1": "34",
+                    "kunj_h2": "136",
+                    "kunj_tot": "170",
+                    "sent_tot": "14"
+                },
+                {
+                    "id_dokter": "22",
+                    "id_pegawai": "335",
+                    "nama_dokter": "Dina Mardiana",
+                    "status_ihs": "ADA_IHS",
+                    "kunj_h1": "107",
+                    "kunj_h2": "127",
+                    "kunj_tot": "234",
+                    "sent_tot": "0"
+                },
+                {
+                    "id_dokter": "14",
+                    "id_pegawai": "8",
+                    "nama_dokter": "Fifi Yuliani",
+                    "status_ihs": "ADA_IHS",
+                    "kunj_h1": "0",
+                    "kunj_h2": "1",
+                    "kunj_tot": "1",
+                    "sent_tot": "0"
+                },
+                {
+                    "id_dokter": "10",
+                    "id_pegawai": "280",
+                    "nama_dokter": "Ajeng Defriyanti Pusparini",
+                    "status_ihs": "ADA_IHS",
+                    "kunj_h1": "130",
+                    "kunj_h2": "0",
+                    "kunj_tot": "130",
+                    "sent_tot": "21"
+                },
+                {
+                    "id_dokter": "17",
+                    "id_pegawai": "249",
+                    "nama_dokter": "Galih Prasetyo Ekin BU",
+                    "status_ihs": "ADA_IHS",
+                    "kunj_h1": "128",
+                    "kunj_h2": "0",
+                    "kunj_tot": "128",
+                    "sent_tot": "23"
+                },
+                {
+                    "id_dokter": "11",
+                    "id_pegawai": "290",
+                    "nama_dokter": "Jarmiati",
+                    "status_ihs": "ADA_IHS",
+                    "kunj_h1": "3",
+                    "kunj_h2": "0",
+                    "kunj_tot": "3",
+                    "sent_tot": "2"
+                },
+                {
+                    "id_dokter": "12",
+                    "id_pegawai": "36",
+                    "nama_dokter": "Jumaida",
+                    "status_ihs": "ADA_IHS",
+                    "kunj_h1": "1",
+                    "kunj_h2": "0",
+                    "kunj_tot": "1",
+                    "sent_tot": "0"
+                }
+            ],
+            "igd_monthly": [
+                {
+                    "ym": "2026-01",
+                    "tot": "116",
+                    "sent": "14",
+                    "dok_ihs": "116",
+                    "pas_ihs": "94",
+                    "has_keluar": "111",
+                    "all_4_ok": "91",
+                    "bulan_nama": "Bulan Januari"
+                },
+                {
+                    "ym": "2026-02",
+                    "tot": "107",
+                    "sent": "38",
+                    "dok_ihs": "107",
+                    "pas_ihs": "87",
+                    "has_keluar": "103",
+                    "all_4_ok": "83",
+                    "bulan_nama": "Bulan Februari"
+                },
+                {
+                    "ym": "2026-03",
+                    "tot": "129",
+                    "sent": "8",
+                    "dok_ihs": "129",
+                    "pas_ihs": "106",
+                    "has_keluar": "117",
+                    "all_4_ok": "98",
+                    "bulan_nama": "Bulan Maret"
+                },
+                {
+                    "ym": "2026-04",
+                    "tot": "132",
+                    "sent": "22",
+                    "dok_ihs": "132",
+                    "pas_ihs": "106",
+                    "has_keluar": "106",
+                    "all_4_ok": "88",
+                    "bulan_nama": "Bulan April"
+                },
+                {
+                    "ym": "2026-05",
+                    "tot": "131",
+                    "sent": "9",
+                    "dok_ihs": "131",
+                    "pas_ihs": "101",
+                    "has_keluar": "110",
+                    "all_4_ok": "85",
+                    "bulan_nama": "Bulan Mei"
+                },
+                {
+                    "ym": "2026-06",
+                    "tot": "134",
+                    "sent": "13",
+                    "dok_ihs": "134",
+                    "pas_ihs": "106",
+                    "has_keluar": "118",
+                    "all_4_ok": "95",
+                    "bulan_nama": "Bulan Juni"
+                },
+                {
+                    "ym": "2026-07",
+                    "tot": "120",
+                    "sent": "0",
+                    "dok_ihs": "120",
+                    "pas_ihs": "98",
+                    "has_keluar": "100",
+                    "all_4_ok": "84",
+                    "bulan_nama": "Bulan Juli"
+                },
+                {
+                    "ym": "2026-08",
+                    "tot": "130",
+                    "sent": "0",
+                    "dok_ihs": "130",
+                    "pas_ihs": "107",
+                    "has_keluar": "118",
+                    "all_4_ok": "95",
+                    "bulan_nama": "Bulan Agustus"
+                },
+                {
+                    "ym": "2026-09",
+                    "tot": "134",
+                    "sent": "4",
+                    "dok_ihs": "134",
+                    "pas_ihs": "103",
+                    "has_keluar": "115",
+                    "all_4_ok": "90",
+                    "bulan_nama": "Bulan September"
+                },
+                {
+                    "ym": "2026-10",
+                    "tot": "125",
+                    "sent": "0",
+                    "dok_ihs": "125",
+                    "pas_ihs": "98",
+                    "has_keluar": "104",
+                    "all_4_ok": "81",
+                    "bulan_nama": "Bulan Oktober"
+                },
+                {
+                    "ym": "2026-11",
+                    "tot": "136",
+                    "sent": "3",
+                    "dok_ihs": "136",
+                    "pas_ihs": "108",
+                    "has_keluar": "110",
+                    "all_4_ok": "85",
+                    "bulan_nama": "Bulan November"
+                },
+                {
+                    "ym": "2026-12",
+                    "tot": "71",
+                    "sent": "2",
+                    "dok_ihs": "71",
+                    "pas_ihs": "47",
+                    "has_keluar": "46",
+                    "all_4_ok": "30",
+                    "bulan_nama": "Bulan Desember"
+                }
+            ],
+            "rj_gap": [
+                {
+                    "st": "NOT_SENT",
+                    "cnt": "32791",
+                    "has_keluar": "29008",
+                    "pas_ihs": "26440",
+                    "dok_ihs": "32790",
+                    "ruang_ss": "32759"
+                },
+                {
+                    "st": "SENT",
+                    "cnt": "11906",
+                    "has_keluar": "11906",
+                    "pas_ihs": "11831",
+                    "dok_ihs": "11906",
+                    "ruang_ss": "11906"
+                }
+            ],
+            "priority4_metrics": {
+                "tindakan_rj_2026_tot": 39670,
+                "tindakan_rj_2026_has_ss": 39636,
+                "tindakan_rj_sent": 2,
+                "tindakan_rj_last_at": "2025-02-18 14:42:54",
+                "tindakan_igd_sent": 1,
+                "tindakan_igd_last_at": "2025-02-18 14:42:54",
+                "lab_antrian_2026_tot": 4667,
+                "lab_antrian_2026_aktif": 4281,
+                "lab_periksa_2026_tot": 4204,
+                "lab_periksa_2026_selesai": 4167,
+                "lab_srv_sent": 2268,
+                "lab_spec_sent": 8,
+                "lab_spec_min": "2025-08-10 23:16:22",
+                "lab_spec_max": "2025-08-13 09:58:02",
+                "lab_obs_sent": 0,
+                "lab_diag_sent": 5,
+                "lab_diag_min": "2025-08-12 09:54:08",
+                "lab_diag_max": "2025-08-13 09:58:02",
+                "alergi_total": 10,
+                "alergi_sent": 0,
+                "alergi_obat_cnt": 0,
+                "alergi_min_dt": "2024-10-01 09:57:30",
+                "alergi_max_dt": "2026-10-12 10:36:20",
+                "alergi_breakdown": [
+                    {
+                        "category": "food",
+                        "cnt": "6",
+                        "has_kode_ss": "3",
+                        "has_ss_id": "0"
+                    },
+                    {
+                        "category": "environment",
+                        "cnt": "2",
+                        "has_kode_ss": "1",
+                        "has_ss_id": "0"
+                    },
+                    {
+                        "category": "medicine",
+                        "cnt": "2",
+                        "has_kode_ss": "2",
+                        "has_ss_id": "0"
+                    }
+                ]
+            }
+        },
+        "pemutihan_rj_l8": {
+            "updated_at": "21 Des 2026",
+            "status": "READ_ONLY_SIAP_ACC",
+            "total_pulang_jan_agu": 22441,
+            "total_bukti_asli": 21994,
+            "pct_bukti_asli": 98,
+            "total_fallback": 447,
+            "total_transfer_ranap": 3,
+            "total_sep_des_ditahan": 2977,
+            "total_pra_2026": 42995,
+            "cross_day_count": 0,
+            "validasi_empiris": "n=19.011 kunjungan RJ 2026 ber-tgl_keluar: 95,7% (18.192) cocok farmasi_antrian_serah_obat.tgl_antrian (rata-rata total 118,0 menit, median 97 menit, rata-rata poli selesai 46,9 menit, resep terbit 43,4 menit, telaah farmasi tahap 2 69,5 menit).",
+            "pdf_url": "assets/docs/DAFTAR_PEMUTIHAN_TGL_KELUAR_RJ_JAN_AGU_2026_SIAP_CETAK.pdf",
+            "csv_local_url": "http://localhost/sim-rsj-new/ai_simrs/sandbox/outputs/DAFTAR_RECORD_PEMUTIHAN_TGL_KELUAR_RJ_JAN_AGU_2026_0PII.csv",
+            "monthly": [
+                {
+                    "ym": "2026-01",
+                    "bulan": "Januari 2026",
+                    "jumlah": 1617,
+                    "status": "MASUK_PEMUTIHAN"
+                },
+                {
+                    "ym": "2026-02",
+                    "bulan": "Februari 2026",
+                    "jumlah": 2612,
+                    "status": "MASUK_PEMUTIHAN"
+                },
+                {
+                    "ym": "2026-03",
+                    "bulan": "Maret 2026",
+                    "jumlah": 2676,
+                    "status": "MASUK_PEMUTIHAN"
+                },
+                {
+                    "ym": "2026-04",
+                    "bulan": "April 2026",
+                    "jumlah": 3528,
+                    "status": "MASUK_PEMUTIHAN"
+                },
+                {
+                    "ym": "2026-05",
+                    "bulan": "Mei 2026",
+                    "jumlah": 3325,
+                    "status": "MASUK_PEMUTIHAN"
+                },
+                {
+                    "ym": "2026-06",
+                    "bulan": "Juni 2026",
+                    "jumlah": 2265,
+                    "status": "MASUK_PEMUTIHAN"
+                },
+                {
+                    "ym": "2026-07",
+                    "bulan": "Juli 2026",
+                    "jumlah": 3404,
+                    "status": "MASUK_PEMUTIHAN"
+                },
+                {
+                    "ym": "2026-08",
+                    "bulan": "Agustus 2026",
+                    "jumlah": 3014,
+                    "status": "MASUK_PEMUTIHAN"
+                },
+                {
+                    "ym": "2026-09",
+                    "bulan": "September 2026",
+                    "jumlah": 894,
+                    "status": "DITAHAN_LAPORAN"
+                },
+                {
+                    "ym": "2026-10",
+                    "bulan": "Oktober 2026",
+                    "jumlah": 767,
+                    "status": "DITAHAN_LAPORAN"
+                },
+                {
+                    "ym": "2026-11",
+                    "bulan": "November 2026",
+                    "jumlah": 811,
+                    "status": "DITAHAN_LAPORAN"
+                },
+                {
+                    "ym": "2026-12",
+                    "bulan": "Desember 2026",
+                    "jumlah": 505,
+                    "status": "DITAHAN_LAPORAN"
+                }
+            ],
+            "tiers": [
+                {
+                    "urutan": "Prioritas 1",
+                    "kode": "BUKTI_SERAH_OBAT",
+                    "jumlah": 7161,
+                    "dasar": "farmasi_antrian_serah_obat.tgl_antrian (cocok 95,7% dengan tgl_keluar asli SIMRS)"
+                },
+                {
+                    "urutan": "Prioritas 2",
+                    "kode": "BUKTI_FARMASI_TAHAP2",
+                    "jumlah": 2115,
+                    "dasar": "farmasi_pengkajian_resep.jam_tahap2 (telaah akhir / selesai disiapkan farmasi)"
+                },
+                {
+                    "urutan": "Prioritas 3",
+                    "kode": "BUKTI_KASIR_BAYAR",
+                    "jumlah": 18,
+                    "dasar": "biaya_pembayaran_tagihan_pasien.tgl_bayar / pasien_registrasi_antrian_kasir.jam_selesai"
+                },
+                {
+                    "urutan": "Prioritas 4",
+                    "kode": "BUKTI_POLI_SELESAI",
+                    "jumlah": 11098,
+                    "dasar": "pasien_registrasi_antrian_poli.jam_selesai (selesai layanan poliklinik)"
+                },
+                {
+                    "urutan": "Prioritas 5",
+                    "kode": "BUKTI_RESEP_TERBIT",
+                    "jumlah": 442,
+                    "dasar": "rjtl_resep_dokter.tgl_resep (terkunci hari yang sama)"
+                },
+                {
+                    "urutan": "Prioritas 6",
+                    "kode": "BUKTI_ASESMEN_SOAP",
+                    "jumlah": 1160,
+                    "dasar": "rjtl_kaji_awal_psikiatri_dewasa.created_at (pengkajian awal/SOAP hari sama)"
+                },
+                {
+                    "urutan": "Prioritas 7A",
+                    "kode": "FALLBACK_MEDIAN_97M",
+                    "jumlah": 4,
+                    "dasar": "Estimasi median empiris tgl_reg + 97 menit (ber-resep tanpa jejak jam hari sama)"
+                },
+                {
+                    "urutan": "Prioritas 7B",
+                    "kode": "FALLBACK_POLI_47M",
+                    "jumlah": 443,
+                    "dasar": "Estimasi rata-rata poli tgl_reg + 47 menit (tanpa resep & tanpa jejak jam lanjutan)"
+                }
+            ],
+            "transfer_ranap": [
+                {
+                    "no_reg": "202607002931",
+                    "tgl_reg": "2026-07-20 09:16:19",
+                    "ruangan": "Poliklinik Psikiatri Dewasa",
+                    "surat_pengantar": "Ada (202607200001, status_dilayani='N')",
+                    "status_badge": "ADA_LANJUTAN_RANAP",
+                    "hasil_lacak": "Masuk IGD Jiwa 202607003181 (22 Jul 09:16-12:52) -> dirawat di Ruang Murai/UPIP 202607003240 (22 Jul, pindah kamar 23 Jul, PULANG Membaik 2026-09-01 08:37:19, seluruh kamar tutup) -> kontrol RJ 202609002212 (14 Sep, sudah ss_id_encounter)."
+                },
+                {
+                    "no_reg": "202602001878",
+                    "tgl_reg": "2026-02-13 09:50:25",
+                    "ruangan": "Poliklinik Psikiatri Dewasa",
+                    "surat_pengantar": "Tidak ada",
+                    "status_badge": "NOL_RANAP_2026",
+                    "hasil_lacak": "0 registrasi Ranap & 0 kamar Ranap 2026. Pasien kembali kontrol rutin Poli Rawat Jalan Mei-Des 2026 (PULANG)."
+                },
+                {
+                    "no_reg": "202602003793",
+                    "tgl_reg": "2026-02-27 09:55:13",
+                    "ruangan": "Poliklinik Psikiatri Dewasa",
+                    "surat_pengantar": "Ada (202602270001, status_dilayani='N')",
+                    "status_badge": "NOL_RANAP_2026",
+                    "hasil_lacak": "0 registrasi Ranap, 0 kamar Ranap, & 0 kunjungan lanjutan lain sepanjang 2026 (kemungkinan batal masuk Ranap / pulang atas permintaan sendiri)."
+                }
+            ],
+            "sample_rows": [
+                {
+                    "no_reg": "202601000006",
+                    "tgl_reg": "2026-01-02 07:57:39",
+                    "status_rawat": "PULANG",
+                    "usulan_tgl_keluar": "2026-01-02 11:04:52",
+                    "sumber_bukti": "BUKTI_FARMASI_TAHAP2",
+                    "no_urut": 1
+                },
+                {
+                    "no_reg": "202601000007",
+                    "tgl_reg": "2026-01-02 07:59:10",
+                    "status_rawat": "PULANG",
+                    "usulan_tgl_keluar": "2026-01-02 11:08:58",
+                    "sumber_bukti": "BUKTI_FARMASI_TAHAP2",
+                    "no_urut": 2
+                },
+                {
+                    "no_reg": "202601000009",
+                    "tgl_reg": "2026-01-02 08:00:42",
+                    "status_rawat": "PULANG",
+                    "usulan_tgl_keluar": "2026-01-02 09:19:34",
+                    "sumber_bukti": "BUKTI_SERAH_OBAT",
+                    "no_urut": 3
+                },
+                {
+                    "no_reg": "202601000010",
+                    "tgl_reg": "2026-01-02 08:02:46",
+                    "status_rawat": "PULANG",
+                    "usulan_tgl_keluar": "2026-01-02 09:19:04",
+                    "sumber_bukti": "BUKTI_SERAH_OBAT",
+                    "no_urut": 4
+                },
+                {
+                    "no_reg": "202601000013",
+                    "tgl_reg": "2026-01-02 08:05:18",
+                    "status_rawat": "PULANG",
+                    "usulan_tgl_keluar": "2026-01-02 11:44:51",
+                    "sumber_bukti": "BUKTI_SERAH_OBAT",
+                    "no_urut": 5
+                },
+                {
+                    "no_reg": "202601000014",
+                    "tgl_reg": "2026-01-02 08:07:06",
+                    "status_rawat": "PULANG",
+                    "usulan_tgl_keluar": "2026-01-02 11:54:16",
+                    "sumber_bukti": "BUKTI_SERAH_OBAT",
+                    "no_urut": 6
+                },
+                {
+                    "no_reg": "202601000019",
+                    "tgl_reg": "2026-01-02 08:11:01",
+                    "status_rawat": "PULANG",
+                    "usulan_tgl_keluar": "2026-01-02 11:54:06",
+                    "sumber_bukti": "BUKTI_SERAH_OBAT",
+                    "no_urut": 7
+                },
+                {
+                    "no_reg": "202601000018",
+                    "tgl_reg": "2026-01-02 08:11:17",
+                    "status_rawat": "PULANG",
+                    "usulan_tgl_keluar": "2026-01-02 11:55:19",
+                    "sumber_bukti": "BUKTI_SERAH_OBAT",
+                    "no_urut": 8
+                },
+                {
+                    "no_reg": "202601000020",
+                    "tgl_reg": "2026-01-02 08:13:04",
+                    "status_rawat": "PULANG",
+                    "usulan_tgl_keluar": "2026-01-02 11:45:16",
+                    "sumber_bukti": "BUKTI_SERAH_OBAT",
+                    "no_urut": 9
+                },
+                {
+                    "no_reg": "202601000021",
+                    "tgl_reg": "2026-01-02 08:13:21",
+                    "status_rawat": "PULANG",
+                    "usulan_tgl_keluar": "2026-01-02 11:42:44",
+                    "sumber_bukti": "BUKTI_SERAH_OBAT",
+                    "no_urut": 10
+                },
+                {
+                    "no_reg": "202608004085",
+                    "tgl_reg": "2026-08-31 11:44:12",
+                    "status_rawat": "PULANG",
+                    "usulan_tgl_keluar": "2026-08-31 13:48:13",
+                    "sumber_bukti": "BUKTI_SERAH_OBAT",
+                    "no_urut": 22432
+                },
+                {
+                    "no_reg": "202608004086",
+                    "tgl_reg": "2026-08-31 11:46:27",
+                    "status_rawat": "PULANG",
+                    "usulan_tgl_keluar": "2026-08-31 12:02:52",
+                    "sumber_bukti": "BUKTI_FARMASI_TAHAP2",
+                    "no_urut": 22433
+                },
+                {
+                    "no_reg": "202608004087",
+                    "tgl_reg": "2026-08-31 11:51:17",
+                    "status_rawat": "PULANG",
+                    "usulan_tgl_keluar": "2026-08-31 14:06:40",
+                    "sumber_bukti": "BUKTI_POLI_SELESAI",
+                    "no_urut": 22434
+                },
+                {
+                    "no_reg": "202608004088",
+                    "tgl_reg": "2026-08-31 11:59:38",
+                    "status_rawat": "PULANG",
+                    "usulan_tgl_keluar": "2026-08-31 12:46:38",
+                    "sumber_bukti": "FALLBACK_POLI_47M",
+                    "no_urut": 22435
+                },
+                {
+                    "no_reg": "202608004089",
+                    "tgl_reg": "2026-08-31 11:59:49",
+                    "status_rawat": "PULANG",
+                    "usulan_tgl_keluar": "2026-08-31 13:01:53",
+                    "sumber_bukti": "BUKTI_SERAH_OBAT",
+                    "no_urut": 22436
+                },
+                {
+                    "no_reg": "202608004090",
+                    "tgl_reg": "2026-08-31 12:07:31",
+                    "status_rawat": "PULANG",
+                    "usulan_tgl_keluar": "2026-08-31 13:01:49",
+                    "sumber_bukti": "BUKTI_FARMASI_TAHAP2",
+                    "no_urut": 22437
+                },
+                {
+                    "no_reg": "202608004091",
+                    "tgl_reg": "2026-08-31 12:10:40",
+                    "status_rawat": "PULANG",
+                    "usulan_tgl_keluar": "2026-08-31 13:01:45",
+                    "sumber_bukti": "BUKTI_SERAH_OBAT",
+                    "no_urut": 22438
+                },
+                {
+                    "no_reg": "202608004092",
+                    "tgl_reg": "2026-08-31 12:17:46",
+                    "status_rawat": "PULANG",
+                    "usulan_tgl_keluar": "2026-08-31 13:01:41",
+                    "sumber_bukti": "BUKTI_SERAH_OBAT",
+                    "no_urut": 22439
+                },
+                {
+                    "no_reg": "202608004093",
+                    "tgl_reg": "2026-08-31 13:03:17",
+                    "status_rawat": "PULANG",
+                    "usulan_tgl_keluar": "2026-08-31 13:10:12",
+                    "sumber_bukti": "BUKTI_FARMASI_TAHAP2",
+                    "no_urut": 22440
+                },
+                {
+                    "no_reg": "202608004094",
+                    "tgl_reg": "2026-08-31 13:40:28",
+                    "status_rawat": "PULANG",
+                    "usulan_tgl_keluar": "2026-08-31 13:51:25",
+                    "sumber_bukti": "BUKTI_RESEP_TERBIT",
+                    "no_urut": 22441
+                }
+            ]
+        },
+        "dashboard_16": {
+            "updated_at": "22 Dec 2026 13:44 WIB",
+            "note_policy": "Menampilkan kondisi keseluruhan 16 poin wajib (6 Modul + 10 Resource) secara transparan — membedakan % Kesiapan Data/Prasyarat di RSJ (DB Lokal pasca sinkron Online→Lokal & uji pemutihan) dari % Terkirim resmi ke Kemenkes (Rapor Nov 2026). Tidak ada filter khusus <10% agar seluruh syarat terpantau utuh.",
+            "guardrail_notes": [
+                "Penjaga Anti-Kecolongan AKTIF (Kunci 1 & Kunci 2): Sinkron Produksi dikunci wajib melalui DB Online (jasminersj_simrs) terlebih dahulu baru disalin ke DB Lokal; Mode Uji Lokal/Staging dikunci ke DB Lokal (jasminersj_lokal) & dilarang menyentuh DB Online.",
+                "Sinkron Pegawai & Dokter Online→Lokal (22 Des 2026): +15 IHS pegawai baru masuk ke Lokal (termasuk Fiskaria ID 319 -> 10017342893) & tabel dokter tersinkron (30/31 = 96,8% ber-IHS; 100% dokter aktif pelayanan 2026 sudah ber-IHS!).",
+                "Temuan Proaktif Ditahan untuk Cek SDM: (1) Bentrok IHS kembar beda orang di DB Online antara ID 203 Dini Ineke Putri & ID 263 Agus Tomi Nur (10001922708 — di Lokal ID 263 tetap dijaga 10014949753); (2) ID 202 M. Efendi kosong di Online tetap dijaga 10010139997 di Lokal; (3) Tercatat 4 pasang akun pegawai ganda orang yang sama (Meilinda/Melinda, Ady/Adi, Anggardi Safar/Sapar, Deni Try/Denny Tri)."
+            ],
+            "kpi_cards": [
+                {
+                    "label": "Rapor Kemenkes (Nov 2026)",
+                    "value": "75% → 100%",
+                    "sub": "Target akhir SE 31 Des 2026",
+                    "pct": 75,
+                    "tone": "info"
+                },
+                {
+                    "label": "IHS Pegawai Aktif (Lokal)",
+                    "value": "295 / 343",
+                    "sub": "Awal: 138 • Kini: 86% (sisa 48 aktif)",
+                    "pct": 86,
+                    "tone": "ok"
+                },
+                {
+                    "label": "IHS Dokter Master (Lokal)",
+                    "value": "30 / 31",
+                    "sub": "Awal: 17/32 • Kini: 96,8% (100% dok aktif '26 ber-IHS)",
+                    "pct": 96.8,
+                    "tone": "ok"
+                },
+                {
+                    "label": "IHS Pasien 2026 (Lokal)",
+                    "value": "6.982 / 8.500",
+                    "sub": "+453 NIK-16 masuk • 82,1% (sisa 1.518)",
+                    "pct": 82.1,
+                    "tone": "ok"
+                }
+            ],
+            "items": [
+                {
+                    "no": 1,
+                    "id": "M1",
+                    "group": "modul",
+                    "judul": "Modul Pendaftaran (Pasien, Dokter, Pegawai, & Ruang)",
+                    "item_dimaksud": "Modul Wajib #1 dari 6 (SE 2.a.1.a): Pendaftaran & Master Identitas",
+                    "cakupan_terkait": "Menjadi syarat induk bagi R1 (Kunjungan) serta seluruh R2–R10",
+                    "alasan_awam": "Kemenkes wajib mencocokkan Nomor ID Resmi SATUSEHAT (IHS) milik Pasien, Dokter/Petugas, dan Ruangan sebelum menerima data berobat. ID gagal ditarik otomatis apabila NIK KTP di SIMRS tidak sinkron dengan data Dukcapil/Kemenkes — baik karena NIK masih kosong, format NIK anomali (kurang/lebih dari 16 angka, ada huruf/spasi, atau angka sementara), maupun NIK belum cocok di Dukcapil/SISDMK — ditambah 13 ruangan layanan belum didaftarkan ID lokasinya.",
+                    "anchor": "item-M1",
+                    "pct_sebelum": 60,
+                    "pct_sekarang": 79,
+                    "pct_label": "Kesiapan Data 79%",
+                    "penyebab_sebelum": "Dokter 17/32 (53,1%), Pegawai aktif 138/358, Pasien 2026 6.514/8.500, Ruang 14/27 (13 kosong ss_id).",
+                    "progres_sekarang": "Dokter 30/31 (96,8%; 100% dokter kunjungan 2026 sudah ber-IHS, sisa 1 akun nonaktif), Pegawai aktif 295/343 (86%; Fiskaria ID 319 selesai, 1 konflik ID 263 vs 203 ditahan cek SDM), Pasien 6.982/8.500, Ruang 14/27."
+                },
+                {
+                    "no": 2,
+                    "id": "M2",
+                    "group": "modul",
+                    "judul": "Modul Rawat Jalan (Encounter Poli & Layanan)",
+                    "item_dimaksud": "Modul Wajib #2 dari 6 (SE 2.a.1.b): Pelayanan Poliklinik Rawat Jalan",
+                    "cakupan_terkait": "Mengirim 8 dari 10 Resource: R1 Kunjungan, R2 Diagnosis, R3 TTV, R4 Tindakan, R5 Resep, R6 Tebus Obat, R7 & R10 Penunjang",
+                    "alasan_awam": "Kemenkes hanya mau menerima laporan kunjungan poli yang sudah dinyatakan selesai berobat. Puluhan ribu kunjungan poli sebelumnya menggantung di SIMRS tanpa catatan jam keluar/pulang pasien, serta pengiriman ikut tertolak bila di dalam resep pasien terdapat obat yang belum punya kode standar Kemenkes.",
+                    "anchor": "item-M2",
+                    "pct_sebelum": 35,
+                    "pct_sekarang": 92,
+                    "pct_label": "Tgl Keluar 91,5% (Terkirim 26,6%)",
+                    "penyebab_sebelum": "22.362 RJ Jan-Agu (Lokal) kosong tgl_keluar + bug API 10030 + 3 bug UI.",
+                    "progres_sekarang": "Uji pemutihan DB Lokal: 40.914/44.697 RJ 2026 sudah ber-tgl_keluar (+22.330; 3 Transfer Ranap & Sep-Des ditahan sesuai arahan) + uji kirim Staging Kemenkes lulus hulu-hilir."
+                },
+                {
+                    "no": 3,
+                    "id": "M3",
+                    "group": "modul",
+                    "judul": "Modul Rawat Inap (Admission, Bangsal, & Pulang)",
+                    "item_dimaksud": "Modul Wajib #3 dari 6 (SE 2.a.1.c): Pelayanan Rawat Inap / Opname",
+                    "cakupan_terkait": "Mengirim 8 dari 10 Resource: R1 Kunjungan, R2 Diagnosis, R3 TTV, R4 Tindakan, R5 Resep, R6 Tebus Obat, R7 & R10 Penunjang",
+                    "alasan_awam": "Seluruh pasien opname belum bisa terkirim karena 131 tempat tidur/kamar di 7 bangsal belum didaftarkan kode kamarnya ke Kemenkes, sekitar sepertiga pasien pulang belum terisi diagnosis dokter tepat waktu, serta tombol kirim khusus Rawat Inap di aplikasi sebelumnya salah sambung dan masih memerlukan perbaikan modul pengiriman opname.",
+                    "anchor": "item-M3",
+                    "pct_sebelum": 2,
+                    "pct_sekarang": 2,
+                    "pct_label": "Terkirim 0% (Prasyarat P1 Beres)",
+                    "penyebab_sebelum": "0/826 terkirim; tgl_keluar terbalik, PATCH hilang, 2 model salah tabel, 131 kamar/bed belum kode_ss.",
+                    "progres_sekarang": "Bug P1 guard dokter, tgl_keluar, pasien ||, PATCH, & tombol UI Ranap sudah diperbaiki lokal; lanjut P2 (model/method Ranap & guard kamar BUG-API-13) + konfirmasi 131 kamar/bed."
+                },
+                {
+                    "no": 4,
+                    "id": "M4",
+                    "group": "modul",
+                    "judul": "Modul IGD (Gawat Darurat, Triase, TTV, & Transfer)",
+                    "item_dimaksud": "Modul Wajib #4 dari 6 (SE 2.a.1.d): Pelayanan Gawat Darurat (IGD)",
+                    "cakupan_terkait": "Mengirim 7 dari 10 Resource: R1 Kunjungan, R2 Diagnosis, R3 TTV, R4 Tindakan, R5 Resep, R6 Tebus Obat, R7 Penunjang",
+                    "alasan_awam": "Sebelumnya 5 dokter jaga IGD tahun 2026 belum punya Nomor ID SATUSEHAT (akibat NIK kosong atau kurang 16 angka) sehingga hampir seluruh kunjungan IGD ditolak Kemenkes. Kini 100% dokter IGD sudah punya ID resmi, tinggal melengkapi kode standar tindakan IGD dan memastikan dokter jaga mengisi diagnosis sebelum pasien keluar IGD.",
+                    "anchor": "item-M4",
+                    "pct_sebelum": 8,
+                    "pct_sekarang": 8,
+                    "pct_label": "Terkirim 7,7% (Dokter IGD 100%)",
+                    "penyebab_sebelum": "5 dokter IGD dulu kosong IHS (697/698 kunj Jul-Des tertahan) + guard dokter terbalik.",
+                    "progres_sekarang": "100% dokter jaga IGD ber-IHS (+13 kunj dr. Annisa masuk integrasi_satu_sehat_igd) + guard dokter P1 & typo < ?php IGD Jiwa beres."
+                },
+                {
+                    "no": 5,
+                    "id": "M5",
+                    "group": "modul",
+                    "judul": "Modul Apotek / Obat (KFA, Satuan, & Resep)",
+                    "item_dimaksud": "Modul Wajib #5 dari 6 (SE 2.a.1.e): Pelayanan Kefarmasian / Apotek",
+                    "cakupan_terkait": "Mengirim 2 dari 10 Resource: R5 Peresepan Obat & R6 Pengambilan/Penyerahan Obat (lintas Poli, IGD, & Ranap)",
+                    "alasan_awam": "Kemenkes mewajibkan setiap obat yang diresepkan memiliki dua kode kamus nasional sekaligus: Kode Nama Obat (KFA) dan Kode Bentuk Sediaan/Kemasan (Tablet, Ampul, Krim, Sirup). Bila ada 1 obat saja di dalam resep yang kode KFA atau kode bentuk kemasannya masih kosong di SIMRS, Kemenkes langsung menolak pengiriman resep tersebut.",
+                    "anchor": "item-M5",
+                    "pct_sebelum": 70,
+                    "pct_sekarang": 97,
+                    "pct_label": "Kesiapan Master 97%",
+                    "penyebab_sebelum": "11 satuan signa/kemasan kosong (error 10025/10030), tabrakan ID 1..4 di Laravel, & 113 obat tanpa KFA (error 10024).",
+                    "progres_sekarang": "Satuan signa 8/8, satuan barang 75/79, KFA 2.820/2.933 (96,1%), + guard KFA Non-Racikan & Racikan aktif. Sisa: 39 TUBE/BOTOL & 29 KFA aktif 2026."
+                },
+                {
+                    "no": 6,
+                    "id": "M6",
+                    "group": "modul",
+                    "judul": "Modul Penunjang (Laboratorium & Radiologi)",
+                    "item_dimaksud": "Modul Wajib #6 dari 6 (SE 2.a.1.f): Penunjang Medis Laboratorium & Radiologi",
+                    "cakupan_terkait": "Mengirim 5 dari 10 Resource: R3 Angka Hasil Lab, R7 Permintaan Cek, R8 Sampel/Spesimen, R9 Foto DICOM Rad, R10 Laporan Akhir",
+                    "alasan_awam": "Untuk Laboratorium, sebagian besar nama pemeriksaan darah/urine di SIMRS belum dipasangi kode kamus pemeriksaan standar Kemenkes (LOINC) dan kode jenis sampelnya sehingga sistem Kemenkes tidak mengenali nama tesnya. Untuk Radiologi, mesin foto rontgen belum terhubung ke penyimpan gambar medis digital (PACS/DICOM).",
+                    "anchor": "item-M6",
+                    "pct_sebelum": 15,
+                    "pct_sekarang": 15,
+                    "pct_label": "Lembar Kerja Siap (15%)",
+                    "penyebab_sebelum": "108 parameter LOINC & 5 spesimen kosong; Radiologi 0 hasil/DICOM.",
+                    "progres_sekarang": "Error JSON Lab P1 dirapikan di Laravel lokal; PDF Terpadu Konfirmasi Lab (108 LOINC + 5 spesimen) siap diisi bersama unit Lab."
+                },
+                {
+                    "no": 7,
+                    "id": "R1",
+                    "group": "resource",
+                    "judul": "1. Kunjungan (Encounter) — Rajal, IGD, & Ranap",
+                    "item_dimaksud": "Resource Wajib #1 dari 10 (SE 2.a.2): Catatan Kedatangan & Kepulangan Kunjungan Pasien",
+                    "cakupan_terkait": "Berasal dari 4 Modul Wajib: M1 Pendaftaran, M2 Rawat Jalan, M3 Rawat Inap, & M4 IGD",
+                    "alasan_awam": "Data kunjungan pasien ditolak Kemenkes bila salah satu dari 4 syarat pokok belum terpenuhi: (1) Pasien belum punya ID SATUSEHAT karena NIK kosong/anomali/tidak cocok Dukcapil, (2) Dokter pemeriksa belum punya ID SATUSEHAT, (3) Ruangan/kamar belum terdaftar di Kemenkes, atau (4) Jam selesai/pulang pasien masih kosong di SIMRS.",
+                    "anchor": "item-R1",
+                    "pct_sebelum": 25,
+                    "pct_sekarang": 25,
+                    "pct_label": "Terkirim 25% (Prasyarat Naik)",
+                    "penyebab_sebelum": "RJ 26,6%, IGD 7,7%, Ranap 0% (26.113 RJ dulu tanpa tgl_keluar).",
+                    "progres_sekarang": "+22.330 tgl_keluar RJ lokal terisi, +453 IHS pasien, 100% dokter kunjungan 2026 ber-IHS (30/31 master), 295/343 pegawai aktif ber-IHS, + Guardrail Online/Lokal aktif."
+                },
+                {
+                    "no": 8,
+                    "id": "R2",
+                    "group": "resource",
+                    "judul": "2. Diagnosis (Condition — ICD-10)",
+                    "item_dimaksud": "Resource Wajib #2 dari 10 (SE 2.a.2): Diagnosis Penyakit Pasien (Kode ICD-10)",
+                    "cakupan_terkait": "Berasal dari 3 Modul Wajib: M2 Rawat Jalan, M3 Rawat Inap, & M4 IGD",
+                    "alasan_awam": "Diagnosis penyakit tidak bisa terkirim apabila kunjungan pasiennya sendiri tertahan (misalnya jam pulang atau NIK pasien bermasalah), atau karena dokter belum menginput kode diagnosis penyakit (ICD-10) ke SIMRS saat pasien selesai dilayani — bahkan tanpa diagnosis, Kemenkes menolak penutupan kunjungan (error 10457).",
+                    "anchor": "item-R2",
+                    "pct_sebelum": 55,
+                    "pct_sekarang": 55,
+                    "pct_label": "Terkirim 55%",
+                    "penyebab_sebelum": "Rajal terkirim (9.877); Ranap >48j masih 30,5% kosong & IGD >24j 44,2% kosong.",
+                    "progres_sekarang": "Bug format waktu (BUG-API-08) P1 beres & terbukti terkirim di uji Staging; menunggu P2 Ranap & kepatuhan pengisian ICD-10."
+                },
+                {
+                    "no": 9,
+                    "id": "R3",
+                    "group": "resource",
+                    "judul": "3. Observasi (Observation — TTV & Hasil Lab)",
+                    "item_dimaksud": "Resource Wajib #3 dari 10 (SE 2.a.2): Hasil Pemeriksaan Fisik (Tensi/Suhu/Nadi) & Angka Hasil Lab",
+                    "cakupan_terkait": "Berasal dari 4 Modul Wajib: M2 Rawat Jalan, M3 Rawat Inap, M4 IGD, & M6 Penunjang Lab",
+                    "alasan_awam": "Data tanda vital (tensi, nadi, suhu) gagal terkirim bila data kunjungan pasien belum lolos atau angkanya tidak diisi petugas. Sedangkan angka rincian hasil pemeriksaan Laboratorium belum bisa terkirim karena 108 jenis tes Lab di SIMRS belum diisi kode kamus standar Kemenkes.",
+                    "anchor": "item-R3",
+                    "pct_sebelum": 45,
+                    "pct_sekarang": 45,
+                    "pct_label": "Terkirim 45% (Bug TTV Beres)",
+                    "penyebab_sebelum": "TTV Rajal terkirim (7.897); duplikat Diastolik nyasar & Lab Observation 0.",
+                    "progres_sekarang": "Duplikat Diastolik dihapus & TTV terbukti lulus uji Staging Kemenkes; Lab Observation menunggu 108 LOINC dari Tim Lab."
+                },
+                {
+                    "no": 10,
+                    "id": "R4",
+                    "group": "resource",
+                    "judul": "4. Tindakan (Procedure — ICD-9-CM & SNOMED)",
+                    "item_dimaksud": "Resource Wajib #4 dari 10 (SE 2.a.2): Tindakan Medis, Psikiatri, & Keperawatan",
+                    "cakupan_terkait": "Berasal dari 4 Modul Wajib: M2 Rawat Jalan, M3 Rawat Inap, M4 IGD, & M6 Penunjang",
+                    "alasan_awam": "Catatan tindakan medis belum terkirim penuh karena banyak nama tarif layanan/tindakan di SIMRS (terutama di IGD, Rawat Inap, dan Radiologi) belum dipasangi kode tindakan standar Kemenkes (ICD-9-CM/SNOMED), ditambah modul pengirim Rawat Inap belum memiliki fitur pengirim tindakan.",
+                    "anchor": "item-R4",
+                    "pct_sebelum": 5,
+                    "pct_sekarang": 5,
+                    "pct_label": "Terkirim 5% (Bug CI3 Beres)",
+                    "penyebab_sebelum": "6 bug Procedure CI3 + tarif IGD/Ranap/Rad 0% + Ranap Laravel belum punya method.",
+                    "progres_sekarang": "6 bug CI3 beres (6/6 dry-run issues=[]); 39.636/39.670 tindakan RJ punya ss_code. Menunggu P2 Ranap & pemetaan tarif."
+                },
+                {
+                    "no": 11,
+                    "id": "R5",
+                    "group": "resource",
+                    "judul": "5. Peresepan (MedicationRequest)",
+                    "item_dimaksud": "Resource Wajib #5 dari 10 (SE 2.a.2): Resep Obat yang Ditulis Dokter",
+                    "cakupan_terkait": "Berasal dari 4 Modul Wajib: M5 Apotek/Farmasi bersama M2 Rawat Jalan, M3 Rawat Inap, & M4 IGD",
+                    "alasan_awam": "Resep obat ditolak Kemenkes bila obat yang diresepkan belum punya kode kamus obat nasional (KFA — memicu error 10024 pada obat tunggal atau 10030 pada obat racikan) atau belum punya kode bentuk kemasan/sediaan seperti Tablet/Salep/Krim/Sirup (memicu error 10025).",
+                    "anchor": "item-R5",
+                    "pct_sebelum": 70,
+                    "pct_sekarang": 70,
+                    "pct_label": "Terkirim 70% (Fix 10024/10025/10030 Aktif)",
+                    "penyebab_sebelum": "RuleNumber 10024/10025/10030 (3.088 satuan_signa NULL, 77 PCS, tabrakan ID 1..4, KFA kosong).",
+                    "progres_sekarang": "11 satuan pasti aktif + resolveSatuanObat() & guard KFA Non-Racikan/Racikan aktif di lokal (lulus uji Staging); sisa 39 TUBE/BOTOL & 29 KFA aktif 2026."
+                },
+                {
+                    "no": 12,
+                    "id": "R6",
+                    "group": "resource",
+                    "judul": "6. Obat Diambil (MedicationDispense)",
+                    "item_dimaksud": "Resource Wajib #6 dari 10 (SE 2.a.2): Catatan Penyerahan / Pengambilan Obat di Apotek",
+                    "cakupan_terkait": "Berasal dari 4 Modul Wajib: M5 Apotek/Farmasi bersama M2 Rawat Jalan, M3 Rawat Inap, & M4 IGD",
+                    "alasan_awam": "Laporan penyerahan obat baru diterima Kemenkes apabila resep dokternya (R5) sudah berhasil masuk lebih dulu, kode nama obat (KFA) serta kode bentuk kemasannya lengkap, dan petugas Apotek sudah memproses status resep sampai selesai diserahkan di SIMRS.",
+                    "anchor": "item-R6",
+                    "pct_sebelum": 65,
+                    "pct_sekarang": 65,
+                    "pct_label": "Terkirim 65%",
+                    "penyebab_sebelum": "Aktif di Rajal; celah Dead Zone E-Resep & kasir IGD/Ranap + error satuan/KFA 10024/10025/10030.",
+                    "progres_sekarang": "resolveSatuanObat() & guard KFA kini seragam aktif di _dispenseResep & _administrasiResep lokal; menunggu 39 TUBE/BOTOL & E-Resep."
+                },
+                {
+                    "no": 13,
+                    "id": "R7",
+                    "group": "resource",
+                    "judul": "7. Permintaan Layanan (ServiceRequest — Lab & Rad)",
+                    "item_dimaksud": "Resource Wajib #7 dari 10 (SE 2.a.2): Pengantar / Permintaan Pemeriksaan Lab & Radiologi",
+                    "cakupan_terkait": "Berasal dari 4 Modul Wajib: M6 Penunjang (Lab & Rad) bersama M2 Rawat Jalan, M3 Rawat Inap, & M4 IGD",
+                    "alasan_awam": "Surat permintaan cek Lab atau Rontgen tidak bisa terkirim ke Kemenkes jika kunjungan pasiennya belum masuk, jenis tes yang diminta belum memiliki kode pemeriksaan standar Kemenkes, atau pada pemeriksaan Lab belum dicatat jenis sampelnya.",
+                    "anchor": "item-R7",
+                    "pct_sebelum": 28,
+                    "pct_sekarang": 28,
+                    "pct_label": "Terkirim 28%",
+                    "penyebab_sebelum": "Parsial Lab (2.268); Radiologi 0; IGD/Ranap 0.",
+                    "progres_sekarang": "Error JSON Lab P1 dirapikan; menunggu mapping spesimen/LOINC Lab & Radiologi."
+                },
+                {
+                    "no": 14,
+                    "id": "R8",
+                    "group": "resource",
+                    "judul": "8. Spesimen Lab (Specimen)",
+                    "item_dimaksud": "Resource Wajib #8 dari 10 (SE 2.a.2): Data Sampel Pemeriksaan Lab (Darah, Urine, dll.)",
+                    "cakupan_terkait": "Berasal dari 1 Modul Wajib: M6 Pelayanan Penunjang (Khusus Instalasi Laboratorium)",
+                    "alasan_awam": "Data sampel Lab sebagian besar gagal terkirim karena di dalam SIMRS baru 7 jenis pemeriksaan Lab yang sudah dipasangi kode jenis sampel standar Kemenkes (darah vena, urine, serum), sedangkan pemeriksaan lainnya masih kosong kode sampelnya.",
+                    "anchor": "item-R8",
+                    "pct_sebelum": 4,
+                    "pct_sekarang": 4,
+                    "pct_label": "Terkirim 4% (5 Baris Siap Cek)",
+                    "penyebab_sebelum": "Baru 7 jenis tes (23 baris) terpetakan di lab_layanan_pasien_spesimen.",
+                    "progres_sekarang": "5 baris spesimen kosong + 108 LOINC sudah tercetak pada PDF Terpadu Konfirmasi Unit Lab."
+                },
+                {
+                    "no": 15,
+                    "id": "R9",
+                    "group": "resource",
+                    "judul": "9. Radiologi (ImagingStudy — DICOM)",
+                    "item_dimaksud": "Resource Wajib #9 dari 10 (SE 2.a.2): Data Citra / Gambar Digital Foto Radiologi (DICOM)",
+                    "cakupan_terkait": "Berasal dari 1 Modul Wajib: M6 Pelayanan Penunjang (Khusus Instalasi Radiologi)",
+                    "alasan_awam": "Capaian masih 0% karena Kemenkes mewajibkan kiriman rekaman gambar rontgen digital langsung dari sistem penyimpanan alat Radiologi (server PACS/DICOM), sedangkan alat Radiologi RSJ saat ini belum terintegrasi dengan server PACS ke SIMRS.",
+                    "anchor": "item-R9",
+                    "pct_sebelum": 0,
+                    "pct_sekarang": 0,
+                    "pct_label": "0% (Belum Integrasi PACS)",
+                    "penyebab_sebelum": "29 order 2026 tanpa nomor accession/file DICOM.",
+                    "progres_sekarang": "Menunggu ketersediaan alat/PACS & keputusan integrasi radiologi manajemen."
+                },
+                {
+                    "no": 16,
+                    "id": "R10",
+                    "group": "resource",
+                    "judul": "10. Laporan Diagnostik (DiagnosticReport)",
+                    "item_dimaksud": "Resource Wajib #10 dari 10 (SE 2.a.2): Laporan Kesimpulan Hasil Akhir Lab & Radiologi",
+                    "cakupan_terkait": "Berasal dari 1 Modul Wajib: M6 Pelayanan Penunjang (Laboratorium & Radiologi)",
+                    "alasan_awam": "Laporan hasil akhir Lab/Radiologi merupakan tahap paling ujung: sistem Kemenkes otomatis menolaknya apabila dua kiriman prasyarat sebelumnya — yaitu data sampel Lab (R8) dan angka rincian hasil tes Lab (R3) — belum berhasil terkirim lebih dulu.",
+                    "anchor": "item-R10",
+                    "pct_sebelum": 2,
+                    "pct_sekarang": 2,
+                    "pct_label": "Terkirim 2% (JSON Fix Aktif)",
+                    "penyebab_sebelum": "Observation Lab 0, spesimen kurang, return error array mentah di Laravel.",
+                    "progres_sekarang": "Return error JSON P1 aktif di RawatJalanController; menunggu hasil PDF Lab (108 LOINC + 5 spesimen)."
+                }
+            ]
+        }
     },
     "six_modules": [
         {
@@ -732,7 +1674,7 @@
             ],
             "intisari": "==Pendaftaran sudah punya modul Patient/Location/Encounter awal==, namun ==!15 dari 32 dokter belum ber-IHS, 13 dari 27 ruangan ber-ss_id NULL, dan 40 reg unit 12/14/16/17 yatim tanpa master_unit== sehingga mencegah sinkronisasi unit terkait.",
             "bukti_non_teknis": "1) Dari 8.381 pasien unik tahun 2026, baru **76,9%** (`6.447`) yang memiliki ID IHS SATUSEHAT.\n2) Baru **17 dari 32 dokter** (`53,1%`) serta **14 dari 27 ruangan** (`51,9%`) yang terdaftar ID resminya — ruangan seperti Poliklinik Psikologi, Napza, Gigi, Anak, Penyakit Dalam, Syaraf, MCU, Fisioterapi, dan Apotek belum terdaftar.\n3) Sebanyak `40` registrasi kunjungan memakai kode unit lama yang tidak terhubung ke tabel master unit.",
-            "bukti_teknis": "- `jasminersj_lokal`: pasien 2026 `6456/8393`; dokter `17/32`; ruangan `14/27` (`13` null di Lampiran L2).\n- Controller eksisting: `Mc_master_data.php:1658` (sync `Location`), `Pendaftaran.php:582`, & `Pendaftaran_detail_proses.php:3518` (trigger `Encounter AMB`).",
+            "bukti_teknis": "- `jasminersj_lokal`: pasien 2026 `6982/8500`; dokter `30/31`; ruangan `14/27` (`13` null di Lampiran L2).\n- Controller eksisting: `Mc_master_data.php:1658` (sync `Location`), `Pendaftaran.php:582`, & `Pendaftaran_detail_proses.php:3518` (trigger `Encounter AMB`).",
             "img_keys": [
                 "ss_satusehat_manajemen_gap_nov2026",
                 "ss_satusehat_teknis_db_code_evidence"
@@ -756,13 +1698,13 @@
             ],
             "intisari_html": "<p><mark class=\"sb-hl-yellow\">Pendaftaran sudah punya modul Patient/Location/Encounter awal</mark>, namun <mark class=\"sb-hl-pink\">15 dari 32 dokter belum ber-IHS, 13 dari 27 ruangan ber-ss_id NULL, dan 40 reg unit 12/14/16/17 yatim tanpa master_unit</mark> sehingga mencegah sinkronisasi unit terkait.</p>",
             "non_teknis_html": "<ol>\n<li>Dari 8.381 pasien unik tahun 2026, baru <strong>76,9%</strong> (<code>6.447</code>) yang memiliki ID IHS SATUSEHAT.</li>\n<li>Baru <strong>17 dari 32 dokter</strong> (<code>53,1%</code>) serta <strong>14 dari 27 ruangan</strong> (<code>51,9%</code>) yang terdaftar ID resminya — ruangan seperti Poliklinik Psikologi, Napza, Gigi, Anak, Penyakit Dalam, Syaraf, MCU, Fisioterapi, dan Apotek belum terdaftar.</li>\n<li>Sebanyak <code>40</code> registrasi kunjungan memakai kode unit lama yang tidak terhubung ke tabel master unit.</li>\n</ol>",
-            "teknis_html": "<ul>\n<li><code>jasminersj_lokal</code>: pasien 2026 <code>6456/8393</code>; dokter <code>17/32</code>; ruangan <code>14/27</code> (<code>13</code> null di Lampiran L2).</li>\n<li>Controller eksisting: <code>Mc_master_data.php:1658</code> (sync <code>Location</code>), <code>Pendaftaran.php:582</code>, &amp; <code>Pendaftaran_detail_proses.php:3518</code> (trigger <code>Encounter AMB</code>).</li>\n</ul>",
+            "teknis_html": "<ul>\n<li><code>jasminersj_lokal</code>: pasien 2026 <code>6982/8500</code>; dokter <code>30/31</code>; ruangan <code>14/27</code> (<code>13</code> null di Lampiran L2).</li>\n<li>Controller eksisting: <code>Mc_master_data.php:1658</code> (sync <code>Location</code>), <code>Pendaftaran.php:582</code>, &amp; <code>Pendaftaran_detail_proses.php:3518</code> (trigger <code>Encounter AMB</code>).</li>\n</ul>",
             "solusi_html": "<p>Tunjuk PIC Kepegawaian &amp; Rekam Medis pada Gelombang S1 (<code>KRS-13</code>) untuk melengkapi NIK/IHS <code>15</code> dokter &amp; sinkron <code>13</code> ruangan via fitur master yang sudah ada + tambah retry lookup IHS pasien saat daftar ulang.</p>"
         },
         {
             "id": "M2",
             "judul": "Modul Rawat Jalan (Encounter Poli, Kondisi, Tindakan RJTL)",
-            "status_label": "Aktif Parsial (26.3% Encounter • 0 Procedure)",
+            "status_label": "Aktif Parsial (26.6% Encounter • 0 Procedure)",
             "pct": 35,
             "badge_cls": "warn",
             "citations": [
@@ -795,9 +1737,9 @@
                     "label": "L6: Temuan #35"
                 }
             ],
-            "intisari": "==Poli Rawat Jalan menyumbang hampir seluruh capaian Nov 2026 (`11.418` kunjungan sent)==, tetapi ==!25.758 kunjungan 2026 menggantung tanpa jam keluar (`tgl_keluar`)== dan ==!38.244 tindakan RJTL macet akibat 1 bug array==.",
-            "bukti_non_teknis": "1) Sepanjang 2026 terdapat `43.366` kunjungan Poli Rawat Jalan, tetapi baru **26.3% (`11.418`)** yang tercatat selesai di SATUSEHAT.\n2) Penyebab utamanya adalah **25.758 kunjungan tidak memiliki catatan jam keluar** di sistem, ditambah kesalahan program yang membuat puluhan ribu tindakan poli tidak ikut terkirim.",
-            "bukti_teknis": "- `jasminersj_lokal`: RJ 2026 `11418/43366` (`no_tgl_keluar = 25758`); `integrasi_satusehat_rawat_jalan = 23606` baris; `integrasi_satu_sehat_rawat_jalan_tindakan = 2` baris sejak Feb 2025.\n- `Service_integrasi.php:44` memanggil `die()` saat `tgl_keluar` kosong, dan `L591` merusak indeks array `$resourceTindakan`.",
+            "intisari": "==Poli Rawat Jalan menyumbang hampir seluruh capaian Nov 2026 (`11.906` kunjungan sent)==, tetapi ==!3.783 kunjungan 2026 menggantung tanpa jam keluar (`tgl_keluar`)== dan ==!38.244 tindakan RJTL macet akibat 1 bug array==.",
+            "bukti_non_teknis": "1) Sepanjang 2026 terdapat `44.697` kunjungan Poli Rawat Jalan, tetapi baru **26.6% (`11.906`)** yang tercatat selesai di SATUSEHAT.\n2) Penyebab utamanya adalah **3.783 kunjungan tidak memiliki catatan jam keluar** di sistem, ditambah kesalahan program yang membuat puluhan ribu tindakan poli tidak ikut terkirim.",
+            "bukti_teknis": "- `jasminersj_lokal`: RJ 2026 `11906/44697` (`no_tgl_keluar = 3783`); `integrasi_satusehat_rawat_jalan = 24919` baris; `integrasi_satu_sehat_rawat_jalan_tindakan = 2` baris sejak Feb 2025.\n- `Service_integrasi.php:44` memanggil `die()` saat `tgl_keluar` kosong, dan `L591` merusak indeks array `$resourceTindakan`.",
             "img_keys": [
                 "ss_satusehat_manajemen_gap_nov2026",
                 "ss_satusehat_teknis_db_code_evidence"
@@ -819,15 +1761,15 @@
                     "label": "KMK 1423/2022 (Variabel RME RJ)"
                 }
             ],
-            "intisari_html": "<p><mark class=\"sb-hl-yellow\">Poli Rawat Jalan menyumbang hampir seluruh capaian Nov 2026 (<code>11.418</code> kunjungan sent)</mark>, tetapi <mark class=\"sb-hl-pink\">25.758 kunjungan 2026 menggantung tanpa jam keluar (<code>tgl_keluar</code>)</mark> dan <mark class=\"sb-hl-pink\">38.244 tindakan RJTL macet akibat 1 bug array</mark>.</p>",
-            "non_teknis_html": "<ol>\n<li>Sepanjang 2026 terdapat <code>43.366</code> kunjungan Poli Rawat Jalan, tetapi baru <strong>26.3% (<code>11.418</code>)</strong> yang tercatat selesai di SATUSEHAT.</li>\n<li>Penyebab utamanya adalah <strong>25.758 kunjungan tidak memiliki catatan jam keluar</strong> di sistem, ditambah kesalahan program yang membuat puluhan ribu tindakan poli tidak ikut terkirim.</li>\n</ol>",
-            "teknis_html": "<ul>\n<li><code>jasminersj_lokal</code>: RJ 2026 <code>11418/43366</code> (<code>no_tgl_keluar = 25758</code>); <code>integrasi_satusehat_rawat_jalan = 23606</code> baris; <code>integrasi_satu_sehat_rawat_jalan_tindakan = 2</code> baris sejak Feb 2025.</li>\n<li><code>Service_integrasi.php:44</code> memanggil <code>die()</code> saat <code>tgl_keluar</code> kosong, dan <code>L591</code> merusak indeks array <code>$resourceTindakan</code>.</li>\n</ul>",
+            "intisari_html": "<p><mark class=\"sb-hl-yellow\">Poli Rawat Jalan menyumbang hampir seluruh capaian Nov 2026 (<code>11.906</code> kunjungan sent)</mark>, tetapi <mark class=\"sb-hl-pink\">3.783 kunjungan 2026 menggantung tanpa jam keluar (<code>tgl_keluar</code>)</mark> dan <mark class=\"sb-hl-pink\">38.244 tindakan RJTL macet akibat 1 bug array</mark>.</p>",
+            "non_teknis_html": "<ol>\n<li>Sepanjang 2026 terdapat <code>44.697</code> kunjungan Poli Rawat Jalan, tetapi baru <strong>26.6% (<code>11.906</code>)</strong> yang tercatat selesai di SATUSEHAT.</li>\n<li>Penyebab utamanya adalah <strong>3.783 kunjungan tidak memiliki catatan jam keluar</strong> di sistem, ditambah kesalahan program yang membuat puluhan ribu tindakan poli tidak ikut terkirim.</li>\n</ol>",
+            "teknis_html": "<ul>\n<li><code>jasminersj_lokal</code>: RJ 2026 <code>11906/44697</code> (<code>no_tgl_keluar = 3783</code>); <code>integrasi_satusehat_rawat_jalan = 24919</code> baris; <code>integrasi_satu_sehat_rawat_jalan_tindakan = 2</code> baris sejak Feb 2025.</li>\n<li><code>Service_integrasi.php:44</code> memanggil <code>die()</code> saat <code>tgl_keluar</code> kosong, dan <code>L591</code> merusak indeks array <code>$resourceTindakan</code>.</li>\n</ul>",
             "solusi_html": "<p>Perbaiki 4 baris bug fatal di <code>Service_integrasi.php</code> + terapkan SOP &amp; mekanisme otomatis penutupan jam keluar poli (sinkron dengan perbaikan async klik Selesai poli <code>#35</code>).</p>"
         },
         {
             "id": "M3",
             "judul": "Modul Rawat Inap (Admission/Bangsal, CPPT/Diagnosis 2x24 Jam, & Pulang)",
-            "status_label": "Kritis (0% Encounter • 0/807 2026)",
+            "status_label": "Kritis (0% Encounter • 0/826 2026)",
             "pct": 2,
             "badge_cls": "fail",
             "citations": [
@@ -864,9 +1806,9 @@
                     "label": "L6: Temuan #17"
                 }
             ],
-            "intisari": "==!Titik Kritis #1 RSJD: Layanan Rawat Inap 2026 masih **0%** terkirim (`0` dari `807` pasien masuk)== dan `30,5%` (`191/627`) pasien pulang `> 48` jam tidak punya diagnosa tertulis.",
-            "bukti_non_teknis": "1) Dari seluruh `807` pasien opname/Rawat Inap tahun 2026 (mayoritas pasien BPJS JKN), ==!belum ada satu pun data masuk dan keluar bangsal yang terkirim ke SATUSEHAT (`0%`)!==.\n2) Selain itu hampir sepertiga (`30,5%`) pasien yang pulang melewati batas 2 hari belum memiliki catatan diagnosa resmi di sistem, dan tarif layanan Ranap (`47` item) belum dipetakan kode SATUSEHAT-nya.",
-            "bukti_teknis": "- `jasminersj_lokal`: `enc2026 Ranap = 0/807`; `integrasi_satusehat_rawat_inap = 1` baris; `integrasi_satu_sehat_rawat_inap_obat = 0`, `_tindakan = 0`, `_lab = 0`, `_rad = 0`.\n- `tarif_pelayanan_master.ss_code` `Rawat Inap = 0/47`; Ranap pulang >48j `191/627` (`30,5%`) tanpa baris `pasien_diagnosa`; bug `tgl_keluar\\t` pada kamar Ranap (`#17`).",
+            "intisari": "==!Titik Kritis #1 RSJD: Layanan Rawat Inap 2026 masih **0%** terkirim (`0` dari `826` pasien masuk)== dan `30,5%` (`191/627`) pasien pulang `> 48` jam tidak punya diagnosa tertulis.",
+            "bukti_non_teknis": "1) Dari seluruh `826` pasien opname/Rawat Inap tahun 2026 (mayoritas pasien BPJS JKN), ==!belum ada satu pun data masuk dan keluar bangsal yang terkirim ke SATUSEHAT (`0%`)!==.\n2) Selain itu hampir sepertiga (`30,5%`) pasien yang pulang melewati batas 2 hari belum memiliki catatan diagnosa resmi di sistem, dan tarif layanan Ranap (`47` item) belum dipetakan kode SATUSEHAT-nya.",
+            "bukti_teknis": "- `jasminersj_lokal`: `enc2026 Ranap = 0/826`; `integrasi_satusehat_rawat_inap = 1` baris; `integrasi_satu_sehat_rawat_inap_obat = 0`, `_tindakan = 0`, `_lab = 0`, `_rad = 0`.\n- `tarif_pelayanan_master.ss_code` `Rawat Inap = 0/47`; Ranap pulang >48j `191/627` (`30,5%`) tanpa baris `pasien_diagnosa`; bug `tgl_keluar\\t` pada kamar Ranap (`#17`).",
             "img_keys": [
                 "ss_satusehat_manajemen_gap_nov2026",
                 "ss_satusehat_teknis_db_code_evidence"
@@ -888,15 +1830,15 @@
                     "label": "KMK 1596/2024 (Verif DPJP 24j)"
                 }
             ],
-            "intisari_html": "<p><mark class=\"sb-hl-pink\">Titik Kritis #1 RSJD: Layanan Rawat Inap 2026 masih <strong>0%</strong> terkirim (<code>0</code> dari <code>807</code> pasien masuk)</mark> dan <code>30,5%</code> (<code>191/627</code>) pasien pulang <code>&gt; 48</code> jam tidak punya diagnosa tertulis.</p>",
-            "non_teknis_html": "<ol>\n<li>Dari seluruh <code>807</code> pasien opname/Rawat Inap tahun 2026 (mayoritas pasien BPJS JKN), <mark class=\"sb-hl-pink\">belum ada satu pun data masuk dan keluar bangsal yang terkirim ke SATUSEHAT (<code>0%</code>)</mark>.</li>\n<li>Selain itu hampir sepertiga (<code>30,5%</code>) pasien yang pulang melewati batas 2 hari belum memiliki catatan diagnosa resmi di sistem, dan tarif layanan Ranap (<code>47</code> item) belum dipetakan kode SATUSEHAT-nya.</li>\n</ol>",
-            "teknis_html": "<ul>\n<li><code>jasminersj_lokal</code>: <code>enc2026 Ranap = 0/807</code>; <code>integrasi_satusehat_rawat_inap = 1</code> baris; <code>integrasi_satu_sehat_rawat_inap_obat = 0</code>, <code>_tindakan = 0</code>, <code>_lab = 0</code>, <code>_rad = 0</code>.</li>\n<li><code>tarif_pelayanan_master.ss_code</code> <code>Rawat Inap = 0/47</code>; Ranap pulang &gt;48j <code>191/627</code> (<code>30,5%</code>) tanpa baris <code>pasien_diagnosa</code>; bug <code>tgl_keluar\\t</code> pada kamar Ranap (<code>#17</code>).</li>\n</ul>",
+            "intisari_html": "<p><mark class=\"sb-hl-pink\">Titik Kritis #1 RSJD: Layanan Rawat Inap 2026 masih <strong>0%</strong> terkirim (<code>0</code> dari <code>826</code> pasien masuk)</mark> dan <code>30,5%</code> (<code>191/627</code>) pasien pulang <code>&gt; 48</code> jam tidak punya diagnosa tertulis.</p>",
+            "non_teknis_html": "<ol>\n<li>Dari seluruh <code>826</code> pasien opname/Rawat Inap tahun 2026 (mayoritas pasien BPJS JKN), <mark class=\"sb-hl-pink\">belum ada satu pun data masuk dan keluar bangsal yang terkirim ke SATUSEHAT (<code>0%</code>)</mark>.</li>\n<li>Selain itu hampir sepertiga (<code>30,5%</code>) pasien yang pulang melewati batas 2 hari belum memiliki catatan diagnosa resmi di sistem, dan tarif layanan Ranap (<code>47</code> item) belum dipetakan kode SATUSEHAT-nya.</li>\n</ol>",
+            "teknis_html": "<ul>\n<li><code>jasminersj_lokal</code>: <code>enc2026 Ranap = 0/826</code>; <code>integrasi_satusehat_rawat_inap = 1</code> baris; <code>integrasi_satu_sehat_rawat_inap_obat = 0</code>, <code>_tindakan = 0</code>, <code>_lab = 0</code>, <code>_rad = 0</code>.</li>\n<li><code>tarif_pelayanan_master.ss_code</code> <code>Rawat Inap = 0/47</code>; Ranap pulang &gt;48j <code>191/627</code> (<code>30,5%</code>) tanpa baris <code>pasien_diagnosa</code>; bug <code>tgl_keluar\\t</code> pada kamar Ranap (<code>#17</code>).</li>\n</ul>",
             "solusi_html": "<p>Bangun jembatan layanan OOP khusus Rawat Inap (<code>Encounter IMP</code> masuk-bangsal-pulang + <code>Condition</code> + <code>Procedure</code>), petakan 47 tarif Ranap, dan pasang banner pengingat non-blocking DPJP sebelum pasien dipulangkan.</p>"
         },
         {
             "id": "M4",
             "judul": "Modul IGD (Gawat Darurat, Triage/TTV, Diagnosa <= 24 Jam, & Transfer)",
-            "status_label": "Kritis (7.8% • 111/1428 2026)",
+            "status_label": "Kritis (7.7% • 113/1465 2026)",
             "pct": 8,
             "badge_cls": "fail",
             "citations": [
@@ -933,9 +1875,9 @@
                     "label": "L4: Klaim JKN IGD 7,7%"
                 }
             ],
-            "intisari": "==!Capaian IGD 2026 baru **7.8%** (`111/1428`)==; seluruh `94` tarif tindakan IGD ber-`ss_code = 0`, baru `17,9%` kunjungan IGD memakai dokter ber-IHS, & `44,2%` kasus `> 24` jam tanpa diagnosis.",
+            "intisari": "==!Capaian IGD 2026 baru **7.7%** (`113/1465`)==; seluruh `94` tarif tindakan IGD ber-`ss_code = 0`, baru `17,9%` kunjungan IGD memakai dokter ber-IHS, & `44,2%` kasus `> 24` jam tanpa diagnosis.",
             "bukti_non_teknis": "1) Dari `1.428` kunjungan IGD di 2026 (bahkan di November 2026 sempat turun ke `2,2%`), hanya `111` yang terkirim ke SATUSEHAT.\n2) Sebanyak `94` jenis tarif tindakan IGD belum memiliki kode pemetaan standar Kemenkes, dan `44,2%` kunjungan IGD yang lewat 24 jam belum dilengkapi kode diagnosa oleh dokter jaga.",
-            "bukti_teknis": "- `jasminersj_lokal`: `IGD 2026 = 111/1428` (`7.8%`); `integrasi_satu_sehat_igd = 170` baris; `_obat = 53`; `_tindakan = 1`.\n- `tarif_pelayanan_master.ss_code` `Instalasi Gawat Darurat = 0/94`; cakupan dokter IHS di IGD hanya `17,9%`.",
+            "bukti_teknis": "- `jasminersj_lokal`: `IGD 2026 = 113/1465` (`7.7%`); `integrasi_satu_sehat_igd = 196` baris; `_obat = 63`; `_tindakan = 1`.\n- `tarif_pelayanan_master.ss_code` `Instalasi Gawat Darurat = 0/94`; cakupan dokter IHS di IGD hanya `17,9%`.",
             "img_keys": [
                 "ss_satusehat_manajemen_gap_nov2026"
             ],
@@ -956,9 +1898,9 @@
                     "label": "KMK 1423/2022 (Metadata RME IGD)"
                 }
             ],
-            "intisari_html": "<p><mark class=\"sb-hl-pink\">Capaian IGD 2026 baru <strong>7.8%</strong> (<code>111/1428</code>)</mark>; seluruh <code>94</code> tarif tindakan IGD ber-<code>ss_code = 0</code>, baru <code>17,9%</code> kunjungan IGD memakai dokter ber-IHS, &amp; <code>44,2%</code> kasus <code>&gt; 24</code> jam tanpa diagnosis.</p>",
+            "intisari_html": "<p><mark class=\"sb-hl-pink\">Capaian IGD 2026 baru <strong>7.7%</strong> (<code>113/1465</code>)</mark>; seluruh <code>94</code> tarif tindakan IGD ber-<code>ss_code = 0</code>, baru <code>17,9%</code> kunjungan IGD memakai dokter ber-IHS, &amp; <code>44,2%</code> kasus <code>&gt; 24</code> jam tanpa diagnosis.</p>",
             "non_teknis_html": "<ol>\n<li>Dari <code>1.428</code> kunjungan IGD di 2026 (bahkan di November 2026 sempat turun ke <code>2,2%</code>), hanya <code>111</code> yang terkirim ke SATUSEHAT.</li>\n<li>Sebanyak <code>94</code> jenis tarif tindakan IGD belum memiliki kode pemetaan standar Kemenkes, dan <code>44,2%</code> kunjungan IGD yang lewat 24 jam belum dilengkapi kode diagnosa oleh dokter jaga.</li>\n</ol>",
-            "teknis_html": "<ul>\n<li><code>jasminersj_lokal</code>: <code>IGD 2026 = 111/1428</code> (<code>7.8%</code>); <code>integrasi_satu_sehat_igd = 170</code> baris; <code>_obat = 53</code>; <code>_tindakan = 1</code>.</li>\n<li><code>tarif_pelayanan_master.ss_code</code> <code>Instalasi Gawat Darurat = 0/94</code>; cakupan dokter IHS di IGD hanya <code>17,9%</code>.</li>\n</ul>",
+            "teknis_html": "<ul>\n<li><code>jasminersj_lokal</code>: <code>IGD 2026 = 113/1465</code> (<code>7.7%</code>); <code>integrasi_satu_sehat_igd = 196</code> baris; <code>_obat = 63</code>; <code>_tindakan = 1</code>.</li>\n<li><code>tarif_pelayanan_master.ss_code</code> <code>Instalasi Gawat Darurat = 0/94</code>; cakupan dokter IHS di IGD hanya <code>17,9%</code>.</li>\n</ul>",
             "solusi_html": "<p>Lengkapi IHS dokter jaga IGD + petakan 94 tarif IGD di S1, lalu aktifkan pengiriman otomatis <code>Encounter EMER</code>, <code>Condition</code>, &amp; <code>Procedure</code> IGD pada Gelombang S3.</p>"
         },
         {
@@ -1003,7 +1945,7 @@
             ],
             "intisari": "==Modul Obat merupakan aset terkuat RSJD (`96,1%` KFA & `65.867` baris RJ terkirim)==, tetapi **masih `0` di Rawat Inap** (`53` di IGD), `2` ruang Apotek belum ber-`ss_id`, dan dirusak oleh *Dead Zone* E-Resep (`46,7%` sampel).",
             "bukti_non_teknis": "1) Obat Poli Rawat Jalan sangat aktif terkirim (`37.291` peresepan & `38.167` penebusan per Nov 2026), namun untuk **Rawat Inap masih 0**, ruangan Depo Apotek & Apotek belum punya ID ruangan SATUSEHAT (`KRS-13`), serta bug antrean membuat `46,7%` resep baru Rawat Jalan terjebak hilang di layar Apotek (`KRS-15`).",
-            "bukti_teknis": "- `jasminersj_lokal`: `farmasi_master_barang.kode_kfa = 2820/2933` (`96,1%`); `integrasi_satu_sehat_rawat_jalan_obat = 65867`; `igd_obat = 53`; `rawat_inap_obat = 0`.\n- Bug `Service_integrasi.php:1626` (`$o->jenis_kemasan`) + temuan E-Resep `#31–#37` (`Depo_apotek_proses_data.php`, `Pembayaran.php`).",
+            "bukti_teknis": "- `jasminersj_lokal`: `farmasi_master_barang.kode_kfa = 2820/2933` (`96,1%`); `integrasi_satu_sehat_rawat_jalan_obat = 69149`; `igd_obat = 63`; `rawat_inap_obat = 0`.\n- Bug `Service_integrasi.php:1626` (`$o->jenis_kemasan`) + temuan E-Resep `#31–#37` (`Depo_apotek_proses_data.php`, `Pembayaran.php`).",
             "img_keys": [
                 "ss_eresep_manajemen_alur_hilang",
                 "ss_eresep_teknis_forensik_db"
@@ -1027,7 +1969,7 @@
             ],
             "intisari_html": "<p><mark class=\"sb-hl-yellow\">Modul Obat merupakan aset terkuat RSJD (<code>96,1%</code> KFA &amp; <code>65.867</code> baris RJ terkirim)</mark>, tetapi <strong>masih <code>0</code> di Rawat Inap</strong> (<code>53</code> di IGD), <code>2</code> ruang Apotek belum ber-<code>ss_id</code>, dan dirusak oleh <em>Dead Zone</em> E-Resep (<code>46,7%</code> sampel).</p>",
             "non_teknis_html": "<ol>\n<li>Obat Poli Rawat Jalan sangat aktif terkirim (<code>37.291</code> peresepan &amp; <code>38.167</code> penebusan per Nov 2026), namun untuk <strong>Rawat Inap masih 0</strong>, ruangan Depo Apotek &amp; Apotek belum punya ID ruangan SATUSEHAT (<code>KRS-13</code>), serta bug antrean membuat <code>46,7%</code> resep baru Rawat Jalan terjebak hilang di layar Apotek (<code>KRS-15</code>).</li>\n</ol>",
-            "teknis_html": "<ul>\n<li><code>jasminersj_lokal</code>: <code>farmasi_master_barang.kode_kfa = 2820/2933</code> (<code>96,1%</code>); <code>integrasi_satu_sehat_rawat_jalan_obat = 65867</code>; <code>igd_obat = 53</code>; <code>rawat_inap_obat = 0</code>.</li>\n<li>Bug <code>Service_integrasi.php:1626</code> (<code>$o-&gt;jenis_kemasan</code>) + temuan E-Resep <code>#31–#37</code> (<code>Depo_apotek_proses_data.php</code>, <code>Pembayaran.php</code>).</li>\n</ul>",
+            "teknis_html": "<ul>\n<li><code>jasminersj_lokal</code>: <code>farmasi_master_barang.kode_kfa = 2820/2933</code> (<code>96,1%</code>); <code>integrasi_satu_sehat_rawat_jalan_obat = 69149</code>; <code>igd_obat = 63</code>; <code>rawat_inap_obat = 0</code>.</li>\n<li>Bug <code>Service_integrasi.php:1626</code> (<code>$o-&gt;jenis_kemasan</code>) + temuan E-Resep <code>#31–#37</code> (<code>Depo_apotek_proses_data.php</code>, <code>Pembayaran.php</code>).</li>\n</ul>",
             "solusi_html": "<p>Daftarkan <code>ss_id</code> ruang Apotek/Depo + sisa 113 KFA, perbaiki bug <code>$o</code> di <code>Service_integrasi.php:1626</code>, sambungkan obat IGD/Ranap pasca-Encounter S3, dan jalankan perbaikan 6 Fase E-Resep (<code>KRS-15</code>).</p>"
         },
         {
@@ -1068,7 +2010,7 @@
             ],
             "intisari": "==!Seluruh hilir Penunjang di rapor Nov 2026 masih bernilai **0** (`Specimen`, `DiagnosticReport`, `Radiologi`)!== — Lab baru punya order (`1.450`), sementara Radiologi (`25` order 2026) 100% kosong teks, file, maupun DICOM.",
             "bukti_non_teknis": "1) **Laboratorium:** Permintaan Lab sudah mulai tercatat (`1.450` di rapor Kemenkes), tetapi pengiriman sampel darah/urin (`Specimen`), hasil angka Lab (`Observation`), dan laporan final (`DiagnosticReport`) masih hampir kosong.\n2) **Radiologi:** Seluruh `48` tarif Radiologi belum dipetakan kode SATUSEHAT, dan sepanjang 2026 belum ada hasil baca dokter maupun file/foto DICOM di database (`KRS-13`).",
-            "bukti_teknis": "- `jasminersj_lokal`: `integrasi_satusehat_rawat_jalan_lab = 2174` (`8` specimen, `0` observation, `5` diagnostic_report di staging); `lab_observation = 0`; `rawat_jalan_rad = 0`, `rawat_inap_lab = 0`, `rawat_inap_rad = 0`.\n- `tarif_pelayanan_master.ss_code`: `Lab 38/53`, `Radiologi 0/48`; `lab_layanan_pasien_spesimen` baru memetakan `7` jenis tes; `radiologi_pasien` 2026 (`25` order) `0` teks/file/DICOM.",
+            "bukti_teknis": "- `jasminersj_lokal`: `integrasi_satusehat_rawat_jalan_lab = 2268` (`8` specimen, `0` observation, `5` diagnostic_report di staging); `lab_observation = 0`; `rawat_jalan_rad = 0`, `rawat_inap_lab = 0`, `rawat_inap_rad = 0`.\n- `tarif_pelayanan_master.ss_code`: `Lab 38/53`, `Radiologi 0/48`; `lab_layanan_pasien_spesimen` baru memetakan `7` jenis tes; `radiologi_pasien` 2026 (`25` order) `0` teks/file/DICOM.",
             "img_keys": [
                 "ss_satusehat_manajemen_gap_nov2026",
                 "ss_satusehat_teknis_db_code_evidence"
@@ -1107,7 +2049,7 @@
             ],
             "intisari_html": "<p><mark class=\"sb-hl-pink\">Seluruh hilir Penunjang di rapor Nov 2026 masih bernilai <strong>0</strong> (<code>Specimen</code>, <code>DiagnosticReport</code>, <code>Radiologi</code>)</mark> — Lab baru punya order (<code>1.450</code>), sementara Radiologi (<code>25</code> order 2026) 100% kosong teks, file, maupun DICOM.</p>",
             "non_teknis_html": "<ol>\n<li><strong>Laboratorium:</strong> Permintaan Lab sudah mulai tercatat (<code>1.450</code> di rapor Kemenkes), tetapi pengiriman sampel darah/urin (<code>Specimen</code>), hasil angka Lab (<code>Observation</code>), dan laporan final (<code>DiagnosticReport</code>) masih hampir kosong.</li>\n<li><strong>Radiologi:</strong> Seluruh <code>48</code> tarif Radiologi belum dipetakan kode SATUSEHAT, dan sepanjang 2026 belum ada hasil baca dokter maupun file/foto DICOM di database (<code>KRS-13</code>).</li>\n</ol>",
-            "teknis_html": "<ul>\n<li><code>jasminersj_lokal</code>: <code>integrasi_satusehat_rawat_jalan_lab = 2174</code> (<code>8</code> specimen, <code>0</code> observation, <code>5</code> diagnostic_report di staging); <code>lab_observation = 0</code>; <code>rawat_jalan_rad = 0</code>, <code>rawat_inap_lab = 0</code>, <code>rawat_inap_rad = 0</code>.</li>\n<li><code>tarif_pelayanan_master.ss_code</code>: <code>Lab 38/53</code>, <code>Radiologi 0/48</code>; <code>lab_layanan_pasien_spesimen</code> baru memetakan <code>7</code> jenis tes; <code>radiologi_pasien</code> 2026 (<code>25</code> order) <code>0</code> teks/file/DICOM.</li>\n</ul>",
+            "teknis_html": "<ul>\n<li><code>jasminersj_lokal</code>: <code>integrasi_satusehat_rawat_jalan_lab = 2268</code> (<code>8</code> specimen, <code>0</code> observation, <code>5</code> diagnostic_report di staging); <code>lab_observation = 0</code>; <code>rawat_jalan_rad = 0</code>, <code>rawat_inap_lab = 0</code>, <code>rawat_inap_rad = 0</code>.</li>\n<li><code>tarif_pelayanan_master.ss_code</code>: <code>Lab 38/53</code>, <code>Radiologi 0/48</code>; <code>lab_layanan_pasien_spesimen</code> baru memetakan <code>7</code> jenis tes; <code>radiologi_pasien</code> 2026 (<code>25</code> order) <code>0</code> teks/file/DICOM.</li>\n</ul>",
             "solusi_html": "<p>Tetapkan kebijakan DICOM vs hasil baca bertahap (<code>KRS-13</code>), lengkapi <code>15</code> LOINC Lab + <code>48</code> LOINC Rad + <code>38</code> spesimen Lab di S1, lalu bangun sender FHIR Lab &amp; Radiologi pada Gelombang S4.</p>"
         }
     ],
@@ -1115,7 +2057,7 @@
         {
             "id": "R1",
             "judul": "1. Kunjungan (Encounter) — Rajal, IGD, & Rawat Inap",
-            "status_label": "RJ 26.3% • IGD 7.8% • Ranap 0%",
+            "status_label": "RJ 26.6% • IGD 7.7% • Ranap 0%",
             "pct": 25,
             "badge_cls": "fail",
             "citations": [
@@ -1144,7 +2086,7 @@
                     "label": "L4: Klaim JKN Encounter"
                 }
             ],
-            "intisari": "Resource induk paling vital. ==!Rawat Inap 0% (`0/807`) & IGD 7.8% (`111/1.428`)== serta ==`25.758` RJ tanpa `tgl_keluar`== menahan seluruh resource klinis lain di bawahnya.",
+            "intisari": "Resource induk paling vital. ==!Rawat Inap 0% (`0/826`) & IGD 7.7% (`113/1.465`)== serta ==`3.783` RJ tanpa `tgl_keluar`== menahan seluruh resource klinis lain di bawahnya.",
             "bukti_non_teknis": "Jika kunjungan pasien tidak dibuka & ditutup lengkap dengan jam masuk dan jam keluar (`Encounter`), maka diagnosis, tindakan, obat, dan hasil lab tidak bisa ditempelkan di SATUSEHAT.",
             "bukti_teknis": "`Pendaftaran_detail_proses.php:3518` hanya kirim `arrived AMB` Rajal; `Service_integrasi.php:44` `die()` jika `tgl_keluar` NULL; `0` bridge `IMP` Rawat Inap & `EMER` IGD aktif lengkap hingga `finished`.",
             "img_keys": [
@@ -1168,7 +2110,7 @@
                     "label": "Playbook FHIR R4 (Encounter AMB/EMER/IMP)"
                 }
             ],
-            "intisari_html": "<p>Resource induk paling vital. <mark class=\"sb-hl-pink\">Rawat Inap 0% (<code>0/807</code>) &amp; IGD 7.8% (<code>111/1.428</code>)</mark> serta <mark class=\"sb-hl-yellow\"><code>25.758</code> RJ tanpa <code>tgl_keluar</code></mark> menahan seluruh resource klinis lain di bawahnya.</p>",
+            "intisari_html": "<p>Resource induk paling vital. <mark class=\"sb-hl-pink\">Rawat Inap 0% (<code>0/826</code>) &amp; IGD 7.7% (<code>113/1.465</code>)</mark> serta <mark class=\"sb-hl-yellow\"><code>3.783</code> RJ tanpa <code>tgl_keluar</code></mark> menahan seluruh resource klinis lain di bawahnya.</p>",
             "non_teknis_html": "<p>Jika kunjungan pasien tidak dibuka &amp; ditutup lengkap dengan jam masuk dan jam keluar (<code>Encounter</code>), maka diagnosis, tindakan, obat, dan hasil lab tidak bisa ditempelkan di SATUSEHAT.</p>",
             "teknis_html": "<p><code>Pendaftaran_detail_proses.php:3518</code> hanya kirim <code>arrived AMB</code> Rajal; <code>Service_integrasi.php:44</code> <code>die()</code> jika <code>tgl_keluar</code> NULL; <code>0</code> bridge <code>IMP</code> Rawat Inap &amp; <code>EMER</code> IGD aktif lengkap hingga <code>finished</code>.</p>",
             "solusi_html": "<p>Tutup jam keluar Poli teratur (<code>S2</code>), aktifkan OOP bridge siklus hidup <code>Encounter</code> Ranap &amp; IGD (<code>S3</code>), dan sinkronkan dengan pengisian IHS dokter/ruangan (<code>S1</code>).</p>"
@@ -1475,7 +2417,7 @@
             ],
             "intisari": "Sudah terkirim `1.450` untuk sebagian `Lab Klinis` (`38/53`), tetapi ==**`0`** untuk seluruh order Radiologi (`0/48` kode LOINC) maupun penunjang Rawat Inap (`0`)==.",
             "bukti_non_teknis": "Saat dokter meminta foto Rontgen atau pemeriksaan penunjang pasien rawat inap, order layanan belum terkirim otomatis karena kode LOINC Radiologi belum diisi dan modul Ranap belum tersambung.",
-            "bukti_teknis": "`tarif_pelayanan_master.ss_code`: `Lab 38/53` vs `Radiologi 0/48`; `integrasi_satusehat_rawat_jalan_lab = 2174` vs `rad = 0` & `inap_lab/rad = 0`.",
+            "bukti_teknis": "`tarif_pelayanan_master.ss_code`: `Lab 38/53` vs `Radiologi 0/48`; `integrasi_satusehat_rawat_jalan_lab = 2268` vs `rad = 0` & `inap_lab/rad = 0`.",
             "img_keys": [
                 "ss_satusehat_teknis_db_code_evidence"
             ],
@@ -1513,7 +2455,7 @@
             ],
             "intisari_html": "<p>Sudah terkirim <code>1.450</code> untuk sebagian <code>Lab Klinis</code> (<code>38/53</code>), tetapi <mark class=\"sb-hl-yellow\"><strong><code>0</code></strong> untuk seluruh order Radiologi (<code>0/48</code> kode LOINC) maupun penunjang Rawat Inap (<code>0</code>)</mark>.</p>",
             "non_teknis_html": "<p>Saat dokter meminta foto Rontgen atau pemeriksaan penunjang pasien rawat inap, order layanan belum terkirim otomatis karena kode LOINC Radiologi belum diisi dan modul Ranap belum tersambung.</p>",
-            "teknis_html": "<p><code>tarif_pelayanan_master.ss_code</code>: <code>Lab 38/53</code> vs <code>Radiologi 0/48</code>; <code>integrasi_satusehat_rawat_jalan_lab = 2174</code> vs <code>rad = 0</code> &amp; <code>inap_lab/rad = 0</code>.</p>",
+            "teknis_html": "<p><code>tarif_pelayanan_master.ss_code</code>: <code>Lab 38/53</code> vs <code>Radiologi 0/48</code>; <code>integrasi_satusehat_rawat_jalan_lab = 2268</code> vs <code>rad = 0</code> &amp; <code>inap_lab/rad = 0</code>.</p>",
             "solusi_html": "<p>Isi <code>15</code> sisa <code>ss_code</code> Lab + <code>48</code> <code>ss_code</code> Radiologi pada Gelombang S1, lalu aktifkan pengiriman <code>ServiceRequest</code> lintas Poli/IGD/Ranap.</p>"
         },
         {
@@ -1689,7 +2631,7 @@
         {
             "id": "R11",
             "judul": "Pendukung SE #1: Kelengkapan Alergi & Ketepatan RME 1x24 / 2x24 Jam",
-            "status_label": "Alergi 0 ss_id • RJ 25.758 No tgl_keluar • Ranap >48j 30,5%",
+            "status_label": "Alergi 0 ss_id • RJ 3.783 No tgl_keluar • Ranap >48j 30,5%",
             "pct": 15,
             "badge_cls": "fail",
             "citations": [
@@ -1723,9 +2665,9 @@
                     "label": "L5: KRS-03 Verif DPJP CPPT"
                 }
             ],
-            "intisari": "==Tiga kewajiban RME SE 2026 belum aman==: pasien pulang Ranap `>48j` `30,5%` tanpa diagnosa, `25.758` RJ tanpa `tgl_keluar`, dan seluruh `8` data `pasien_alergi` punya `0 ss_id` (`AllergyIntolerance = 0`).",
+            "intisari": "==Tiga kewajiban RME SE 2026 belum aman==: pasien pulang Ranap `>48j` `30,5%` tanpa diagnosa, `3.783` RJ tanpa `tgl_keluar`, dan seluruh `8` data `pasien_alergi` punya `0 ss_id` (`AllergyIntolerance = 0`).",
             "bukti_non_teknis": "Audit menemukan banyak berkas RME melewati batas waktu pengisian dokter serta pencatatan alergi obat/makanan belum terkirim ke pusat (kolom Alergi pada rapor Kemenkes kosong).",
-            "bukti_teknis": "`jasminersj_lokal`: `pasien_alergi` hanya `8` baris total (`0` punya `ss_id`); `191/627` Ranap >48j tanpa `pasien_diagnosa`; `25758` RJ tanpa `tgl_keluar`; plus backlog `66.295` CPPT tanpa verifikasi DPJP (`KRS-03`).",
+            "bukti_teknis": "`jasminersj_lokal`: `pasien_alergi` hanya `8` baris total (`0` punya `ss_id`); `191/627` Ranap >48j tanpa `pasien_diagnosa`; `3783` RJ tanpa `tgl_keluar`; plus backlog `66.295` CPPT tanpa verifikasi DPJP (`KRS-03`).",
             "img_keys": [
                 "ss_satusehat_manajemen_gap_nov2026",
                 "ss_satusehat_teknis_db_code_evidence"
@@ -1747,9 +2689,9 @@
                     "label": "KMK 1596/2024 (Verifikasi DPJP pada CPPT)"
                 }
             ],
-            "intisari_html": "<p><mark class=\"sb-hl-yellow\">Tiga kewajiban RME SE 2026 belum aman</mark>: pasien pulang Ranap <code>&gt;48j</code> <code>30,5%</code> tanpa diagnosa, <code>25.758</code> RJ tanpa <code>tgl_keluar</code>, dan seluruh <code>8</code> data <code>pasien_alergi</code> punya <code>0 ss_id</code> (<code>AllergyIntolerance = 0</code>).</p>",
+            "intisari_html": "<p><mark class=\"sb-hl-yellow\">Tiga kewajiban RME SE 2026 belum aman</mark>: pasien pulang Ranap <code>&gt;48j</code> <code>30,5%</code> tanpa diagnosa, <code>3.783</code> RJ tanpa <code>tgl_keluar</code>, dan seluruh <code>8</code> data <code>pasien_alergi</code> punya <code>0 ss_id</code> (<code>AllergyIntolerance = 0</code>).</p>",
             "non_teknis_html": "<p>Audit menemukan banyak berkas RME melewati batas waktu pengisian dokter serta pencatatan alergi obat/makanan belum terkirim ke pusat (kolom Alergi pada rapor Kemenkes kosong).</p>",
-            "teknis_html": "<p><code>jasminersj_lokal</code>: <code>pasien_alergi</code> hanya <code>8</code> baris total (<code>0</code> punya <code>ss_id</code>); <code>191/627</code> Ranap &gt;48j tanpa <code>pasien_diagnosa</code>; <code>25758</code> RJ tanpa <code>tgl_keluar</code>; plus backlog <code>66.295</code> CPPT tanpa verifikasi DPJP (<code>KRS-03</code>).</p>",
+            "teknis_html": "<p><code>jasminersj_lokal</code>: <code>pasien_alergi</code> hanya <code>8</code> baris total (<code>0</code> punya <code>ss_id</code>); <code>191/627</code> Ranap &gt;48j tanpa <code>pasien_diagnosa</code>; <code>3783</code> RJ tanpa <code>tgl_keluar</code>; plus backlog <code>66.295</code> CPPT tanpa verifikasi DPJP (<code>KRS-03</code>).</p>",
             "solusi_html": "<p>Terapkan pengingat non-blocking RME <code>1x24 / 2x24</code> jam + aktifkan sender <code>AllergyIntolerance</code> &amp; verifikasi DPJP (<code>KRS-03</code>) sesuai tanggal cutoff RS.</p>"
         },
         {
@@ -2415,6 +3357,394 @@
             "verif_html": "<p>Seluruh modul Track 1 sudah patuh <code>Rule #22</code> sejak hari pertama; Track 2 diuji di container staging PHP <code>8.4</code> terpisah hingga <code>0</code> error <code>E_DEPRECATED</code>/<code>Fatal</code> di JSON maupun PDF.</p>"
         }
     ],
+    "forensic_chapter6": {
+        "overview": {
+            "intisari_html": "<p><mark class=\"sb-hl-yellow\">Angka <strong>75%</strong> pada rapor Kemenkes (<code>data satu sehat per nov 2026.pdf</code>) adalah proporsi jenis data/resource yang pernah menerima kiriman (<code>&gt; 0</code>), <strong>bukan</strong> berarti <code>75%</code> seluruh pasien RSJD sudah terkirim</mark>. Item yang tampil di kisaran <code>&gt; 0%</code> hingga <code>&lt; 10%</code> di database terbagi menjadi <strong>3 pola akar masalah</strong>: (1) <mark class=\"sb-hl-yellow\">jalur masih hidup tetapi tercekik syarat berantai 4 data sekaligus (<code>AND</code>) &amp; kekosongan Nomor IHS Dokter IGD sejak Juli 2026</mark>, (2) <mark class=\"sb-hl-yellow\">hanya sisa uji coba singkat tahun 2025 yang terhenti total 16–22 bulan lalu</mark>, serta (3) <mark class=\"sb-hl-yellow\">adanya service bridging pengirim eksternal di server produksi di luar kode aplikasi PHP <code>sim-rsj-new</code></mark>.</p>",
+            "non_teknis_html": "<ol>\n<li><strong>Makna Sebenarnya Angka 75%:</strong> Pada rapor Kemenkes November 2026, nilai <code>75%</code> hanya menghitung berapa banyak jenis catatan medis yang kolomnya tidak nol (sebagian besar ditopang Rawat Jalan). Pada kenyataannya, kunjungan Rawat Jalan yang berhasil terkirim baru <strong><code>11906</code> dari <code>44697</code> (<code>26,64%</code>)</strong>, dan IGD baru <strong><code>113</code> dari <code>1465</code> (<code>7,71%</code>)</strong>.</li>\n<li><strong>Mengapa Ada Item Sudah Jalan (<code>&gt; 0%</code>) Namun Capaiannya Tetap di Bawah <code>10%</code>?</strong><ul>\n<li><strong>Jalur masih aktif, tapi syaratnya terlalu ketat (pola IGD):</strong> Unit IGD tetap mengirim data sampai hari ini, tetapi kalau <strong>1 saja</strong> dari 4 syarat kosong — misalnya <strong>Nomor IHS Dokter Jaga</strong>, <strong>Nomor IHS Pasien</strong>, <strong>Tanggal Pulang / Pindah Pasien</strong>, atau <strong>Kode Lokasi Ruangan</strong> — seluruh kunjungan langsung gagal terkirim.</li>\n<li><strong>Sebenarnya bukan jalan rendah, melainkan sisa uji coba lama:</strong> Beberapa item (<code>Tindakan Medis</code>, <code>Sampel Lab</code>, <code>Laporan Diagnostik Lab</code>, dan <code>Rawat Inap</code>) sebenarnya pernah diuji coba hanya 1–3 hari di tahun <strong>2025</strong>, lalu mati total hingga sekarang.</li>\n</ul>\n</li>\n</ol>",
+            "teknis_html": "<ol>\n<li><strong>Pemindaian Repo (<code>0</code> File PHP Menulis ke <code>integrasi_satusehat_*</code>):</strong> Tidak ada satu pun berkas di <code>application/</code> (<code>sim-rsj-new</code>) yang menjalankan <code>INSERT</code> ke <code>15</code> tabel <code>integrasi_satu*</code> (<code>L3</code>), padahal tabel <code>integrasi_satusehat_rawat_jalan</code> (<code>24.919</code>), <code>integrasi_satu_sehat_igd</code> (<code>196</code>), dan <code>integrasi_satusehat_rawat_jalan_lab</code> (<code>2.268</code>) tetap bertambah hingga <strong><code>2026-12-21 14:21</code></strong>.</li>\n<li><strong>Implikasi Arsitektur Service Bridging Eksternal:</strong> Di server produksi berjalan <strong>worker/daemon pengirim terpisah</strong> di luar kode CI3 <code>sim-rsj-new</code>:<ul>\n<li><strong>IGD &amp; Rawat Jalan (<code>Aktif Des 2026</code>):</strong> Worker eksternal masih hidup; begitu <strong>Nomor IHS Dokter</strong> &amp; <strong>Tanggal Pulang / Pindah Pasien (<code>tgl_keluar</code>)</strong> dilengkapi, kiriman dapat langsung mengalir.</li>\n<li><strong>Tindakan, Lab Spesimen, Laporan Diagnostik, &amp; Ranap (<code>Sisa Uji Coba 2025</code>):</strong> Selain memperbaiki bug <code>Service_integrasi.php</code> dan melengkapi master di DB, Tim IT wajib mengecek apakah job worker eksternal di server produksi untuk 4 modul tersebut memang dimatikan atau belum diaktifkan.</li>\n</ul>\n</li>\n</ol>",
+            "patterns": [
+                {
+                    "kode": "POLA-1",
+                    "judul": "Jalur Aktif, Tercekik Syarat Berantai (AND) & Master Kosong",
+                    "contoh": "Encounter IGD (7,71% = 113/1465), Obat IGD (53 baris, berhenti Jun 2026), & Rawat Jalan (26,64%)",
+                    "status": "Aktif s.d. Des 2026",
+                    "badge_cls": "warn",
+                    "akar": "Pengiriman menuntut 4 syarat sekaligus terpenuhi (Tanggal Pulang/Pindah, Nomor IHS Pasien, Kode Ruangan SATUSEHAT, dan Nomor IHS Dokter). Kosongnya 1 elemen langsung menggagalkan seluruh kunjungan."
+                },
+                {
+                    "kode": "POLA-2",
+                    "judul": "Sisa Uji Coba Singkat 2025 yang Sudah Mati 16–22 Bulan",
+                    "contoh": "Tindakan RJ/IGD (terakhir 18 Feb 2025), Lab Specimen (10–13 Agu 2025), Laporan Diagnostik Lab (12–13 Agu 2025), & Ranap (25 Feb 2025)",
+                    "status": "Mati sejak 2025",
+                    "badge_cls": "fail",
+                    "akar": "Angka kecil (> 0%) bukan berasal dari kiriman rutin harian yang rendah, melainkan sisa uji coba 1–3 hari di tahun 2025 yang terhenti oleh bug kode, master kosong, atau worker belum dijalankan kembali."
+                },
+                {
+                    "kode": "POLA-3",
+                    "judul": "Service Bridging Berjalan Terpisah di Luar Kode PHP sim-rsj-new",
+                    "contoh": "0 file di application/ menulis ke tabel integrasi_satu*, namun baris baru terus masuk hingga Des 2026",
+                    "status": "Worker Eksternal Produksi",
+                    "badge_cls": "info",
+                    "akar": "Perbaikan wajib dijalankan di 2 sisi: (a) melengkapi master SIMRS + memperbaiki bug Service_integrasi.php, dan (b) mengaudit/menyalakan job scheduler pada service bridging di server produksi."
+                }
+            ]
+        },
+        "igd_case": {
+            "intisari_html": "<p><mark class=\"sb-hl-yellow\">Penyebab utama capaian IGD hanya <strong>7,71% (<code>113</code> dari <code>1465</code>)</strong> adalah anjloknya kiriman sejak <strong>Bulan Juli 2026</strong>: <code>Bulan Juli (0 kunjungan), Bulan Agustus (0 kunjungan), Bulan September (4 kunjungan), Bulan Oktober (0 kunjungan), Bulan November (3 kunjungan), Bulan Desember (1 kunjungan)</code></mark>. <mark class=\"sb-hl-pink\">Faktor pemicu utamanya: <code>697</code> dari <code>698</code> kunjungan IGD Semester 2 (<code>99,86%</code>) ditangani oleh <strong>5 Dokter Jaga IGD</strong> yang <strong>Nomor IHS Dokter (<code>practitioner_ihs_number</code>)</strong>-nya masih <strong>KOSONG</strong> di master pegawai</mark></p>",
+            "flow_steps": [
+                {
+                    "step": "1. Loket Pendaftaran IGD",
+                    "detail": "Petugas mendaftarkan pasien ke unit IGD (`unit = 3`) & ruangan (`IGD Jiwa` / `IGD Non Jiwa` yang sudah memiliki Kode Lokasi Ruangan SATUSEHAT `master_ruangan.ss_id`). Sistem memeriksa **Nomor IHS Pasien** (`pasien.patient_ihs_number`).",
+                    "detail_html": "<p>Petugas mendaftarkan pasien ke unit IGD (<code>unit = 3</code>) &amp; ruangan (<code>IGD Jiwa</code> / <code>IGD Non Jiwa</code> yang sudah memiliki Kode Lokasi Ruangan SATUSEHAT <code>master_ruangan.ss_id</code>). Sistem memeriksa <strong>Nomor IHS Pasien</strong> (<code>pasien.patient_ihs_number</code>).</p>"
+                },
+                {
+                    "step": "2. Pelayanan Dokter Jaga IGD",
+                    "detail": "Pasien diperiksa oleh Dokter Jaga IGD (`pasien_registrasi.dokter` terhubung ke `dokter.id_pegawai`). Pengirim wajib memadankan kunjungan dengan **Nomor IHS Dokter / Tenaga Medis** (`pegawai.practitioner_ihs_number`).",
+                    "detail_html": "<p>Pasien diperiksa oleh Dokter Jaga IGD (<code>pasien_registrasi.dokter</code> terhubung ke <code>dokter.id_pegawai</code>). Pengirim wajib memadankan kunjungan dengan <strong>Nomor IHS Dokter / Tenaga Medis</strong> (<code>pegawai.practitioner_ihs_number</code>).</p>"
+                },
+                {
+                    "step": "3. Penyelesaian Kunjungan / Pindah Ruang",
+                    "detail": "Perawat atau Administrasi IGD mengisi **Tanggal Pulang / Keluar Pasien atau Tanggal Pindah / Transfer** (`pasien_registrasi.tgl_keluar`) saat pasien selesai ditangani atau dipindah ke Rawat Inap.",
+                    "detail_html": "<p>Perawat atau Administrasi IGD mengisi <strong>Tanggal Pulang / Keluar Pasien atau Tanggal Pindah / Transfer</strong> (<code>pasien_registrasi.tgl_keluar</code>) saat pasien selesai ditangani atau dipindah ke Rawat Inap.</p>"
+                },
+                {
+                    "step": "4. Pengiriman Bundle oleh Service Bridging",
+                    "detail": "Service bridging membaca kunjungan lengkap (4 syarat wajib terisi semua), mengirim `Encounter` + data klinis ke SATUSEHAT, lalu menyimpan ID balikan ke `ss_id_encounter` dan tabel log `integrasi_satu_sehat_igd`.",
+                    "detail_html": "<p>Service bridging membaca kunjungan lengkap (4 syarat wajib terisi semua), mengirim <code>Encounter</code> + data klinis ke SATUSEHAT, lalu menyimpan ID balikan ke <code>ss_id_encounter</code> dan tabel log <code>integrasi_satu_sehat_igd</code>.</p>"
+                },
+                {
+                    "step": "5. Efek Domino ke Resep & Obat IGD",
+                    "detail": "Resep/obat IGD (`MedicationRequest` & `MedicationDispense`) hanya bisa ditempelkan ke `Encounter` yang sudah berhasil terkirim. Ketika `Encounter` IGD macet di Bulan Juli, tabel `integrasi_satu_sehat_igd_obat` ikut berhenti total sejak **9 Juni 2026** (`53` baris).",
+                    "detail_html": "<p>Resep/obat IGD (<code>MedicationRequest</code> &amp; <code>MedicationDispense</code>) hanya bisa ditempelkan ke <code>Encounter</code> yang sudah berhasil terkirim. Ketika <code>Encounter</code> IGD macet di Bulan Juli, tabel <code>integrasi_satu_sehat_igd_obat</code> ikut berhenti total sejak <strong>9 Juni 2026</strong> (<code>53</code> baris).</p>"
+                }
+            ],
+            "non_teknis_html": "<ol>\n<li><strong>Mengapa Tiba-Tiba Turun Drastis Mulai Bulan Juli 2026?</strong><ul>\n<li>Pada <strong>Bulan Januari s.d. Juni 2026</strong>, masih ada dokter jaga yang Nomor IHS-nya terisi (seperti <strong>dr. Ellis Sulyanah</strong> dan <strong>dr. Erlin Fristantia</strong>), sehingga total <strong><code>104</code> kunjungan IGD</strong> masih berhasil terkirim (<code>Januari: 14</code>, <code>Februari: 38</code>, <code>Maret: 8</code>, <code>April: 22</code>, <code>Mei: 9</code>, <code>Juni: 13</code>).</li>\n<li>Mulai <strong>Bulan Juli 2026</strong>, pola jadwal dokter jaga bergeser dan <strong><code>697</code> dari <code>698</code> kunjungan IGD (<code>99,86%</code>)</strong> di Bulan Juli s.d. Desember ditangani oleh <strong>5 dokter jaga</strong> yang <strong>Nomor IHS Dokter</strong>-nya belum terisi di master pegawai: <strong>dr. Rio Gasa Handriyo</strong>, <strong>dr. Muammar</strong>, <strong>dr. Jenny Maria Carolina Siagian</strong>, <strong>dr. Derry Heppy Fritiwi</strong>, dan <strong>dr. Nurulita Tunjung Sari</strong>.</li>\n<li>Akibatnya kiriman IGD langsung anjlok menjadi hanya <strong><code>8</code> kunjungan</strong> dalam 6 bulan terakhir: <strong>Bulan Juli (<code>0</code> kunjungan), Bulan Agustus (<code>0</code> kunjungan), Bulan September (<code>4</code> kunjungan), Bulan Oktober (<code>0</code> kunjungan), Bulan November (<code>3</code> kunjungan), dan Bulan Desember (<code>1</code> kunjungan)</strong>.</li>\n</ul>\n</li>\n<li><strong>Aturan Wajib 4 Syarat Sekaligus (Tidak Boleh Ada yang Kosong):</strong><ul>\n<li>Walaupun <strong>Tanggal Pulang / Pindah Pasien</strong> (<code>1.246/1.447</code> = <code>86%</code>) dan <strong>Kode Ruangan IGD</strong> (<code>IGD Jiwa</code> &amp; <code>IGD Non Jiwa</code> sudah ada) mayoritas lengkap, kekosongan <strong>Nomor IHS Dokter</strong> dan sekitar <strong><code>29%</code> Nomor IHS Pasien</strong> tetap memblokir pengiriman.</li>\n</ul>\n</li>\n<li><strong>Pembanding Rawat Jalan (<code>26,64%</code> = <code>11906</code> / <code>44697</code>):</strong><ul>\n<li>Di Poliklinik Rawat Jalan kondisinya berkebalikan: <strong>100% (<code>11906</code>)</strong> kunjungan yang berhasil terkirim memiliki <strong>Tanggal Pulang / Keluar Pasien</strong> (<code>tgl_keluar</code>), sedangkan dari <strong><code>32.791</code> kunjungan</strong> yang gagal/belum terkirim, <strong><code>80%</code></strong> di antaranya karena <strong>Tanggal Pulang / Keluar Pasien</strong> masih kosong (poli belum klik selesai).</li>\n</ul>\n</li>\n</ol>",
+            "teknis_html": "<ol>\n<li><strong>Query Forensik 4 Syarat Wajib IGD (<code>pasien_registrasi</code> <code>unit = 3</code>):</strong><ul>\n<li>Join penentu kelulusan: <code>pasien_registrasi.no_rm -&gt; pasien.patient_ihs_number</code>, <code>pasien_registrasi.dokter -&gt; dokter.id_dokter -&gt; pegawai.practitioner_ihs_number</code>, <code>pasien_registrasi.ruangan -&gt; master_ruangan.ss_id</code>, serta <code>pasien_registrasi.tgl_keluar IS NOT NULL</code>.</li>\n<li>Terdapat anomali kecil (<code>1</code> kunjungan tanpa <code>patient_ihs_number</code> &amp; beberapa dokter <code>KOSONG</code> yang tercatat pernah terkirim di Semester 1), yang menunjukkan kemungkinan perubahan master pegawai pasca-pengiriman atau fallback dokter pada service bridging eksternal; namun secara agregat Semester 2 (<code>Jul–Des 2026</code>), <code>all_4_ok = 0</code> di seluruh <code>6</code> bulan berturut-turut.</li>\n</ul>\n</li>\n<li><strong>Langkah Pemulihan Tercepat (<code>Quick Win</code> IGD):</strong><ul>\n<li>Lengkapi <strong>Nomor IHS Dokter / Tenaga Medis (<code>practitioner_ihs_number</code>)</strong> untuk 5 dokter jaga aktif IGD (<code>id_dokter 18, 16, 21, 23, 22</code> / <code>id_pegawai 248, 244, 282, 284, 283</code>) lewat sinkronisasi NIK ke endpoint Practitioner SATUSEHAT (<code>Mc_master_data.php</code> / <code>satusehatapi_helper.php</code>).</li>\n<li>Aktifkan penarikan otomatis <strong>Nomor IHS Pasien (<code>patient_ihs_number</code>)</strong> di Loket Pendaftaran IGD dan wajibkan pengisian <strong>Tanggal Pulang / Pindah Pasien (<code>tgl_keluar</code>)</strong> sebelum pasien dipulangkan atau ditransfer ke Rawat Inap (<code>#17</code> / <code>KRS-06</code>).</li>\n</ul>\n</li>\n</ol>",
+            "syarat_berantai": [
+                {
+                    "no": 1,
+                    "umum": "Nomor IHS Dokter / Tenaga Medis",
+                    "kolom": "pegawai.practitioner_ihs_number",
+                    "kondisi": "5 dokter jaga utama IGD Semester 2 berstatus KOSONG (menangani 697/698 kunjungan Jul–Des 2026)"
+                },
+                {
+                    "no": 2,
+                    "umum": "Tanggal Pulang / Keluar Pasien atau Tanggal Pindah / Transfer",
+                    "kolom": "pasien_registrasi.tgl_keluar",
+                    "kondisi": "Di IGD terisi 1.246 / 1.447 (86,1%), tetapi di Rawat Jalan 25.969 / 32.607 belum terkirim karena Tanggal Pulang/Keluar kosong"
+                },
+                {
+                    "no": 3,
+                    "umum": "Nomor IHS Pasien",
+                    "kolom": "pasien.patient_ihs_number",
+                    "kondisi": "Di IGD baru 1.034 / 1.447 (71,5%) kunjungan yang memiliki Nomor IHS Pasien (~28,5% masih kosong)"
+                },
+                {
+                    "no": 4,
+                    "umum": "Kode Lokasi Ruangan Perawatan / Unit di SATUSEHAT",
+                    "kolom": "master_ruangan.ss_id",
+                    "kondisi": "IGD Jiwa (1.303) & IGD Non Jiwa (124) sudah punya Kode Ruangan, namun 14 kunjungan IGD lewat ruang lain (Anak/MCU tanpa ss_id) & 13 ruangan RS masih NULL"
+                }
+            ]
+        },
+        "priority_four": [
+            {
+                "id": "F1",
+                "judul": "1. Tindakan Medis (Procedure / ICD-9-CM & SNOMED CT)",
+                "status_label": "Kritis: 0 Terkirim di Nov 2026 (Mati sejak 18 Feb 2025)",
+                "pct": 2,
+                "badge_cls": "fail",
+                "citations": [
+                    {
+                        "doc": "se",
+                        "anchor": "se-hal2-2a2d",
+                        "label": "SE Hal.2 Angka 2.a.2.d (Procedure)"
+                    },
+                    {
+                        "doc": "nov",
+                        "anchor": "nov-row-1000266393",
+                        "label": "Rapor Nov 2026: Tindakan Kosong"
+                    }
+                ],
+                "lamp_refs": [
+                    {
+                        "anchor": "lamp-l7-prio",
+                        "label": "L7C: Matriks 4 Prioritas"
+                    },
+                    {
+                        "anchor": "lamp-l2-tarif",
+                        "label": "L2B: Cakupan Tarif ss_code"
+                    },
+                    {
+                        "anchor": "lamp-l3-tbl-integrasi_satu_sehat_rawat_jalan_tindakan",
+                        "label": "L3: Tabel Tindakan RJ"
+                    }
+                ],
+                "bib_refs": [
+                    {
+                        "doc": "bib",
+                        "anchor": "bib-se-8399",
+                        "label": "PUSTAKA-01: SE RS.01.04/D/8399/2026"
+                    },
+                    {
+                        "doc": "bib",
+                        "anchor": "bib-satusehat-playbook",
+                        "label": "PUSTAKA-09: Playbook FHIR SATUSEHAT"
+                    }
+                ],
+                "tech_ref": "tech-t2",
+                "intisari_html": "<p><mark class=\"sb-hl-yellow\">Ini adalah <strong>Quick Win terbesar</strong> dari 4 item prioritas: di Rawat Jalan tahun 2026 sudah tercatat <strong><code>39.670</code> tindakan</strong>, dan <strong><code>39.636</code> (<code>99,91%</code>) di antaranya sudah punya kode ICD-9-CM (<code>ss_code</code>)</strong></mark> — data di database sebenarnya siap, tetapi <mark class=\"sb-hl-pink\">macet total sejak <code>18 Februari 2025</code> (<code>2</code> baris RJ &amp; <code>1</code> baris IGD) akibat bug kode di <code>Service_integrasi.php</code> (<code>L518–L604</code>) serta kekosongan <code>ss_code</code> pada tarif IGD (<code>0/94</code>), Rawat Inap (<code>0/47</code>), dan Radiologi (<code>0/48</code>)</mark>.</p>",
+                "flow_steps": [
+                    {
+                        "step": "1. Pencatatan Tindakan oleh Dokter / Perawat",
+                        "detail": "Unit Poli, IGD, atau Bangsal menginput tindakan klinis (`rjtl_tr_tindakan` -> `rjtl_dt_tr_tindakan`, atau `igd_dt_tr_tindakan` / `ritl_dt_tr_tindakan`) yang terhubung ke `tarif_pelayanan_master`.",
+                        "detail_html": "<p>Unit Poli, IGD, atau Bangsal menginput tindakan klinis (<code>rjtl_tr_tindakan</code> -&gt; <code>rjtl_dt_tr_tindakan</code>, atau <code>igd_dt_tr_tindakan</code> / <code>ritl_dt_tr_tindakan</code>) yang terhubung ke <code>tarif_pelayanan_master</code>.</p>"
+                    },
+                    {
+                        "step": "2. Validasi Kode ICD-9-CM & Pelaksana Tindakan",
+                        "detail": "Sistem mengambil `tarif_pelayanan_master.ss_code` (ICD-9-CM), kode lokasi tubuh SNOMED (`kode_snomed`), serta **Nomor IHS Dokter/Petugas Pelaksana** (`practitioner_ihs_number`).",
+                        "detail_html": "<p>Sistem mengambil <code>tarif_pelayanan_master.ss_code</code> (ICD-9-CM), kode lokasi tubuh SNOMED (<code>kode_snomed</code>), serta <strong>Nomor IHS Dokter/Petugas Pelaksana</strong> (<code>practitioner_ihs_number</code>).</p>"
+                    },
+                    {
+                        "step": "3. Perakitan Payload FHIR `Procedure` (`Service_integrasi.php`)",
+                        "detail": "Controller merakit resource `Procedure` yang diikatkan ke `Encounter` (berdasarkan **Tanggal Pulang / Pindah Pasien** `tgl_keluar` & **Nomor IHS Pasien**).",
+                        "detail_html": "<p>Controller merakit resource <code>Procedure</code> yang diikatkan ke <code>Encounter</code> (berdasarkan <strong>Tanggal Pulang / Pindah Pasien</strong> <code>tgl_keluar</code> &amp; <strong>Nomor IHS Pasien</strong>).</p>"
+                    },
+                    {
+                        "step": "4. Pengiriman ke SATUSEHAT & Pencatatan Log",
+                        "detail": "Bundle dikirim ke API SATUSEHAT dan hasil ID dicatat ke `integrasi_satu_sehat_rawat_jalan_tindakan` / `igd_tindakan` / `rawat_inap_tindakan`.",
+                        "detail_html": "<p>Bundle dikirim ke API SATUSEHAT dan hasil ID dicatat ke <code>integrasi_satu_sehat_rawat_jalan_tindakan</code> / <code>igd_tindakan</code> / <code>rawat_inap_tindakan</code>.</p>"
+                    }
+                ],
+                "non_teknis_html": "<ul>\n<li><strong>Mengapa Masih Nol di Rapor Kemenkes?</strong> Hampir seluruh tindakan di Poliklinik (<code>99,91%</code>) sebenarnya sudah memiliki kode standar medis. Pengirimannya tersumbat oleh <strong>kesalahan penulisan program</strong> saat menyusun paket kiriman tindakan — begitu ada 1 saja item tindakan yang belum punya kode standar, seluruh proses pengiriman pasien langsung dihentikan mendadak.</li>\n<li><strong>Kekurangan di Unit Lain:</strong> Untuk <strong>IGD (<code>94</code> tarif)</strong>, <strong>Rawat Inap (<code>47</code> tarif)</strong>, dan <strong>Radiologi (<code>48</code> tarif)</strong>, kode standar tindakan (<code>ss_code</code>) memang masih <code>0%</code> terisi sehingga perlu dipetakan oleh Tim Rekam Medis/Koding bersama IT.</li>\n</ul>",
+                "teknis_html": "<ol>\n<li><strong>4 Bug Fatal pada <code>Service_integrasi.php</code> (<code>L518–L604</code> &amp; <code>L2053/L2114</code>):</strong><ul>\n<li><strong><code>L519–L526</code> (<code>die()</code> Brutal):</strong> Jika 1 saja baris tindakan tidak punya <code>tarif_pelayanan_master.ss_code</code> atau pelaksananya tidak punya <code>practitioner_ihs_number</code> (<code>L530–L534</code>), seluruh bundle transaksi langsung berhenti dengan <code>die()</code>.</li>\n<li><strong><code>L537</code> &amp; <code>L603</code> (Struktur Array 2D Salah):</strong> <code>$resourceTindakan[] = [...]</code> membuat array bersarang 2 dimensi, lalu langsung dimasukkan ke <code>$reqBody[&#039;entry&#039;][] = $resourceTindakan;</code> (seharusnya per item single entry, bukan array of entries).</li>\n<li><strong><code>L591</code> (Salah Indeks <code>bodySite</code>):</strong> Menulis <code>$resourceTindakan[&#039;resource&#039;][&#039;bodySite&#039;] = ...</code> di luar indeks item ke-<code>N</code>, sehingga menghasilkan node rusak di luar payload FHIR valid.</li>\n<li><strong><code>L577</code> (Typo Case-Sensitive FHIR):</strong> Menulis <code>&#039;Display&#039; =&gt; $perawat-&gt;nama_pegawai</code> (huruf <code>D</code> kapital), padahal spesifikasi HL7 FHIR R4 mewajibkan <code>&#039;display&#039;</code> huruf kecil.</li>\n</ul>\n</li>\n<li><strong>Solusi Konkret agar Segera Terkirim:</strong><ul>\n<li>Patch <code>Service_integrasi.php</code> (Dual-Compat PHP 7.4–8.4): perbaiki struktur entry tunggal <code>Procedure</code> + <code>&#039;display&#039;</code> + <code>bodySite</code>, dan ubah <code>die()</code> menjadi <em>skip &amp; catat ke antrean perbaikan</em> agar <code>Encounter</code> &amp; tindakan lain tetap terkirim.</li>\n<li>Petakan <code>ss_code</code> (ICD-9-CM / SNOMED) untuk tarif IGD (<code>94</code>), Rawat Inap (<code>47</code>), dan Radiologi (<code>48</code>), serta aktifkan/verifikasi job pengiriman tindakan di service bridging produksi.</li>\n</ul>\n</li>\n</ol>"
+            },
+            {
+                "id": "F2",
+                "judul": "2. Sampel / Spesimen Laboratorium (Specimen)",
+                "status_label": "Kritis: 8 Baris Sisa Tes 10–13 Agu 2025 (0 di Nov 2026)",
+                "pct": 4,
+                "badge_cls": "fail",
+                "citations": [
+                    {
+                        "doc": "se",
+                        "anchor": "se-hal2-2a2h",
+                        "label": "SE Hal.2 Angka 2.a.2.h (Specimen)"
+                    },
+                    {
+                        "doc": "nov",
+                        "anchor": "nov-row-1000266393",
+                        "label": "Rapor Nov 2026: Lab Kosong"
+                    }
+                ],
+                "lamp_refs": [
+                    {
+                        "anchor": "lamp-l7-prio",
+                        "label": "L7C: Matriks 4 Prioritas"
+                    },
+                    {
+                        "anchor": "lamp-l2-spesimen",
+                        "label": "L2C: Mapping Spesimen Lab"
+                    },
+                    {
+                        "anchor": "lamp-l3-tbl-integrasi_satusehat_rawat_jalan_lab",
+                        "label": "L3: Tabel Staging Lab"
+                    }
+                ],
+                "bib_refs": [
+                    {
+                        "doc": "bib",
+                        "anchor": "bib-se-8399",
+                        "label": "PUSTAKA-01: SE RS.01.04/D/8399/2026"
+                    },
+                    {
+                        "doc": "bib",
+                        "anchor": "bib-pmk-lab-411-43",
+                        "label": "PUSTAKA-13: PMK 411/2010 & 43/2013 Lab"
+                    },
+                    {
+                        "doc": "bib",
+                        "anchor": "bib-satusehat-playbook",
+                        "label": "PUSTAKA-09: Playbook FHIR SATUSEHAT"
+                    }
+                ],
+                "tech_ref": "tech-t5",
+                "intisari_html": "<p><mark class=\"sb-hl-yellow\">Permintaan Lab (<code>ServiceRequest</code>) sebenarnya sudah aktif mengalir setiap hari hingga hari ini (<strong><code>2.268</code> baris</strong> di <code>integrasi_satusehat_rawat_jalan_lab</code>), tetapi <strong>tahap berikutnya yaitu <code>Specimen</code> baru terisi <code>8</code> baris saja (<code>0,36%</code>) yang semuanya berasal dari uji coba 3 hari pada <code>10–13 Agustus 2025</code></strong></mark>. Sementara pada tahun 2026 sudah ada <strong><code>4.281</code> antrean Lab aktif</strong>.</p>",
+                "flow_steps": [
+                    {
+                        "step": "1. Order / Permintaan Lab dari Poli, IGD, atau Bangsal",
+                        "detail": "Dokter/Perawat (via Standing Order `KRS-01`) mengirim order pemeriksaan ke `lab_antrian` (`tgl_dikirim`). Tahap ini memicu pengiriman `ServiceRequest` ke SATUSEHAT (`2.268` baris aktif).",
+                        "detail_html": "<p>Dokter/Perawat (via Standing Order <code>KRS-01</code>) mengirim order pemeriksaan ke <code>lab_antrian</code> (<code>tgl_dikirim</code>). Tahap ini memicu pengiriman <code>ServiceRequest</code> ke SATUSEHAT (<code>2.268</code> baris aktif).</p>"
+                    },
+                    {
+                        "step": "2. Pengambilan & Penerimaan Sampel oleh Petugas / Analis Lab",
+                        "detail": "Petugas Instalasi Laboratorium mengambil sampel (darah, urin, feses, dll.) dan melakukan verifikasi sampel pada modul Lab (`lab_verifikasi_pasien`).",
+                        "detail_html": "<p>Petugas Instalasi Laboratorium mengambil sampel (darah, urin, feses, dll.) dan melakukan verifikasi sampel pada modul Lab (<code>lab_verifikasi_pasien</code>).</p>"
+                    },
+                    {
+                        "step": "3. Pencocokan Kode Jenis Spesimen (SNOMED CT)",
+                        "detail": "Sistem membaca tabel `lab_layanan_pasien_spesimen` (`spesimen_code` & `spesimen_name` berdasarkan `id_pm` / `id_antrian`) serta kode LOINC pemeriksaan pada `tarif_pelayanan_master.ss_code`.",
+                        "detail_html": "<p>Sistem membaca tabel <code>lab_layanan_pasien_spesimen</code> (<code>spesimen_code</code> &amp; <code>spesimen_name</code> berdasarkan <code>id_pm</code> / <code>id_antrian</code>) serta kode LOINC pemeriksaan pada <code>tarif_pelayanan_master.ss_code</code>.</p>"
+                    },
+                    {
+                        "step": "4. Pengiriman Resource `Specimen` Terikat `ServiceRequest` & `Encounter`",
+                        "detail": "Service bridging mengirim resource `Specimen` (waktu pengambilan sampel, jenis spesimen SNOMED, petugas pengambil ber-**Nomor IHS**, dan referensi `ServiceRequest`), lalu menyimpan ID-nya ke kolom `integrasi_satusehat_rawat_jalan_lab.specimen`.",
+                        "detail_html": "<p>Service bridging mengirim resource <code>Specimen</code> (waktu pengambilan sampel, jenis spesimen SNOMED, petugas pengambil ber-<strong>Nomor IHS</strong>, dan referensi <code>ServiceRequest</code>), lalu menyimpan ID-nya ke kolom <code>integrasi_satusehat_rawat_jalan_lab.specimen</code>.</p>"
+                    }
+                ],
+                "non_teknis_html": "<ul>\n<li><strong>Mengapa Order Lab Jalan, Tapi Sampel (<code>Specimen</code>) Nol?</strong> Ibarat resep yang sudah sampai ke apotek tetapi catatan pengambilan darah/urin-nya tidak pernah dilaporkan ke Kemenkes. Di sistem RSJD, daftar jenis sampel untuk <strong>45 layanan pemeriksaan Lab</strong> baru sebagian kecil terpetakan (<code>7</code> jenis tes), dan fitur pengiriman sampel ke SATUSEHAT belum dinyalakan lagi sejak uji coba singkat Agustus 2025.</li>\n<li><strong>Dampak Langsung:</strong> Tanpa <code>Specimen</code>, data hasil pemeriksaan Lab (<code>Observation</code> &amp; <code>DiagnosticReport</code>) menjadi terputus rantainya.</li>\n</ul>",
+                "teknis_html": "<ol>\n<li><strong>Akar Cacat Empiris:</strong><ul>\n<li>Dari <code>45</code> item layanan <code>lab_layanan</code> (<code>53</code> tarif <code>Laboratorium Klinis</code>), pemetaan di <code>lab_layanan_pasien_spesimen</code> baru mencakup <strong><code>7</code> <code>id_pm</code></strong> (<code>23</code> baris total, <code>19</code> punya <code>spesimen_code</code>) dan sisa <code>15</code> tarif Lab belum punya <code>ss_code</code> (LOINC).</li>\n<li>Kolom <code>integrasi_satusehat_rawat_jalan_lab.specimen</code> hanya terisi <code>8</code> baris pada <strong><code>2025-08-10 s.d. 2025-08-13</code></strong>, dan <code>integrasi_satusehat_rawat_inap_lab</code> masih <strong><code>0</code> baris</strong>.</li>\n</ul>\n</li>\n<li><strong>Solusi Konkret agar Segera Terkirim:</strong><ul>\n<li><strong>Master (<code>S1</code>):</strong> Lengkapi pemetaan <code>spesimen_code</code> SNOMED CT (mis. <code>119297000</code> <em>Blood specimen</em>, <code>122575003</code> <em>Urine specimen</em>) pada seluruh <code>45</code> <code>lab_layanan</code> serta <code>15</code> sisa LOINC <code>tarif_pelayanan_master.ss_code</code>.</li>\n<li><strong>Jembatan Kode &amp; Worker (<code>S4</code>):</strong> Buat/aktifkan builder FHIR <code>Specimen</code> saat proses verifikasi sampel Lab (<code>lab_verifikasi_pasien</code>) — diikatkan ke <code>ServiceRequest</code> yang sudah ada dan <code>Encounter</code> (syarat pasien &amp; petugas ber-Nomor IHS), serta aktifkan kembali job pengirim <code>Specimen</code> di service bridging produksi untuk Rawat Jalan, IGD, dan Rawat Inap.</li>\n</ul>\n</li>\n</ol>"
+            },
+            {
+                "id": "F3",
+                "judul": "3. Laporan Diagnostik Hasil Penunjang (DiagnosticReport + Observation Lab)",
+                "status_label": "Kritis: 5 Baris Sisa Tes 12–13 Agu 2025 (0 di Nov 2026)",
+                "pct": 2,
+                "badge_cls": "fail",
+                "citations": [
+                    {
+                        "doc": "se",
+                        "anchor": "se-hal3-2a2j",
+                        "label": "SE Hal.3 Angka 2.a.2.j (DiagnosticReport)"
+                    },
+                    {
+                        "doc": "nov",
+                        "anchor": "nov-row-1000266393",
+                        "label": "Rapor Nov 2026: Laporan Diagnostik Kosong"
+                    }
+                ],
+                "lamp_refs": [
+                    {
+                        "anchor": "lamp-l7-prio",
+                        "label": "L7C: Matriks 4 Prioritas"
+                    },
+                    {
+                        "anchor": "lamp-l2-tarif-laboratorium_klinis",
+                        "label": "L2B: Tarif Lab LOINC"
+                    },
+                    {
+                        "anchor": "lamp-l3-tbl-integrasi_satusehat_rawat_jalan_lab",
+                        "label": "L3: Tabel Staging Lab"
+                    }
+                ],
+                "bib_refs": [
+                    {
+                        "doc": "bib",
+                        "anchor": "bib-se-8399",
+                        "label": "PUSTAKA-01: SE RS.01.04/D/8399/2026"
+                    },
+                    {
+                        "doc": "bib",
+                        "anchor": "bib-pmk-lab-411-43",
+                        "label": "PUSTAKA-13: PMK 411/2010 & 43/2013 Lab"
+                    },
+                    {
+                        "doc": "bib",
+                        "anchor": "bib-satusehat-playbook",
+                        "label": "PUSTAKA-09: Playbook FHIR SATUSEHAT"
+                    }
+                ],
+                "tech_ref": "tech-t5",
+                "intisari_html": "<p><mark class=\"sb-hl-yellow\">Sepanjang tahun 2026 sudah ada <strong><code>4.167</code> pemeriksaan Laboratorium berstatus selesai (<code>status_periksa = &#039;Y&#039;</code>)</strong>, tetapi pengiriman <code>Observation</code> hasil Lab masih <strong><code>0</code> baris</strong> dan <code>DiagnosticReport</code> baru <strong><code>5</code> baris sisa tes pada <code>12–13 Agustus 2025</code></strong></mark>. Tanpa menerbitkan hasil Lab &amp; bacaan Radiologi sebagai <code>DiagnosticReport</code>, rapor Kemenkes tetap bernilai merah (<code>0</code>).</p>",
+                "flow_steps": [
+                    {
+                        "step": "1. Input Hasil Pemeriksaan oleh Analis Lab",
+                        "detail": "Analis menginput nilai hasil parameter pemeriksaan (mis. Hemoglobin, Leukosit, Glukosa) ke tabel `lab_pemeriksaan_hasil` pada `lab_pemeriksaan` (`no_periksa`).",
+                        "detail_html": "<p>Analis menginput nilai hasil parameter pemeriksaan (mis. Hemoglobin, Leukosit, Glukosa) ke tabel <code>lab_pemeriksaan_hasil</code> pada <code>lab_pemeriksaan</code> (<code>no_periksa</code>).</p>"
+                    },
+                    {
+                        "step": "2. Validasi Hasil oleh Dokter Penanggung Jawab Lab (`id_dokter_pj`)",
+                        "detail": "Dokter PJ Lab memvalidasi hasil dan menandai `status_periksa = 'Y'` + `tgl_selesai`. Wajib memastikan **Nomor IHS Dokter PJ Lab** (`practitioner_ihs_number`) terisi.",
+                        "detail_html": "<p>Dokter PJ Lab memvalidasi hasil dan menandai <code>status_periksa = &#039;Y&#039;</code> + <code>tgl_selesai</code>. Wajib memastikan <strong>Nomor IHS Dokter PJ Lab</strong> (<code>practitioner_ihs_number</code>) terisi.</p>"
+                    },
+                    {
+                        "step": "3. Pengiriman `Observation` Hasil Lab per Parameter (LOINC)",
+                        "detail": "Setiap parameter hasil di `lab_pemeriksaan_hasil` dipetakan ke kode LOINC & satuan UCUM, dikirim sebagai `Observation` Lab, dan dicatat ke `integrasi_satusehat_rawat_jalan_lab_observation` (saat ini masih `0` baris).",
+                        "detail_html": "<p>Setiap parameter hasil di <code>lab_pemeriksaan_hasil</code> dipetakan ke kode LOINC &amp; satuan UCUM, dikirim sebagai <code>Observation</code> Lab, dan dicatat ke <code>integrasi_satusehat_rawat_jalan_lab_observation</code> (saat ini masih <code>0</code> baris).</p>"
+                    },
+                    {
+                        "step": "4. Penerbitan `DiagnosticReport` Penunjang",
+                        "detail": "Service bridging menggabungkan referensi `ServiceRequest` + `Specimen` + daftar `Observation` + `Encounter` (ber-**Nomor IHS Pasien** & **Tanggal Pulang/Pindah**) menjadi 1 `DiagnosticReport` (Lab dan nantinya Radiologi) ke `integrasi_satusehat_rawat_jalan_lab.diagnostic_report`.",
+                        "detail_html": "<p>Service bridging menggabungkan referensi <code>ServiceRequest</code> + <code>Specimen</code> + daftar <code>Observation</code> + <code>Encounter</code> (ber-<strong>Nomor IHS Pasien</strong> &amp; <strong>Tanggal Pulang/Pindah</strong>) menjadi 1 <code>DiagnosticReport</code> (Lab dan nantinya Radiologi) ke <code>integrasi_satusehat_rawat_jalan_lab.diagnostic_report</code>.</p>"
+                    }
+                ],
+                "non_teknis_html": "<ul>\n<li><strong>Mengapa Sudah Ada 4.167 Hasil Lab Selesai, Tetapi Laporan Diagnostiknya Nol?</strong> Analis dan Dokter Lab sudah menuntaskan pemeriksaan di SIMRS, tetapi sistem belum menerjemahkan tiap angka hasil Lab (seperti kadar Hb/gula darah) menjadi pesan standar Kemenkes (<code>Observation</code>) dan laporan penutupnya (<code>DiagnosticReport</code>).</li>\n<li><strong>Catatan Radiologi (<code>29</code> Order 2026):</strong> Untuk Radiologi juga masih <code>0</code> karena belum ada hasil baca teks/file/DICOM di database (<code>KRS-13</code>). Maka jalur <strong>tercepat sebelum 31 Desember</strong> adalah menyalakan <code>DiagnosticReport</code> dari <strong><code>4.167</code> hasil Lab</strong> yang datanya sudah ada, lalu disusul bacaan klinis Radiologi.</li>\n</ul>",
+                "teknis_html": "<ol>\n<li><strong>Akar Cacat Empiris:</strong><ul>\n<li><code>integrasi_satusehat_rawat_jalan_lab.observation</code> = <code>0</code>, <code>integrasi_satusehat_rawat_jalan_lab_observation</code> = <code>0</code>, dan <code>integrasi_satusehat_rawat_jalan_lab.diagnostic_report</code> hanya <code>5</code> baris pada <strong><code>2025-08-12 s.d. 2025-08-13</code></strong>.</li>\n<li><code>lab_pemeriksaan_satuan</code> = <code>0</code> baris, sehingga pemetaan satuan UCUM &amp; kode LOINC di level parameter (<code>lab_layanan_hasil</code>) belum terhubung ke pengirim FHIR.</li>\n<li>Pastikan <code>Encounter</code> kunjungan asal (<code>unit</code> RJ, IGD, dan Ranap) sudah memiliki <code>ss_id_encounter</code> agar <code>DiagnosticReport</code> tidak ditolak.</li>\n</ul>\n</li>\n<li><strong>Solusi Konkret agar Segera Terkirim:</strong><ul>\n<li>Lengkapi tabel referensi kode <strong>LOINC + satuan UCUM</strong> pada <code>lab_layanan_hasil</code> untuk parameter Lab yang paling sering diperiksa di 2026 (<code>4.167</code> pemeriksaan selesai).</li>\n<li>Pastikan <code>id_dokter_pj</code> pada <code>lab_pemeriksaan</code> terpetakan ke <code>pegawai.practitioner_ihs_number</code>.</li>\n<li>Bangun/aktifkan generator bundle <strong><code>Specimen</code> -&gt; <code>Observation</code> -&gt; <code>DiagnosticReport</code></strong> saat <code>status_periksa = &#039;Y&#039;</code> (dan koordinasikan pengaktifan worker <code>diagnostic_report</code> pada service bridging server produksi).</li>\n</ul>\n</li>\n</ol>"
+            },
+            {
+                "id": "F4",
+                "judul": "4. Intoleransi Alergi Pasien (AllergyIntolerance)",
+                "status_label": "Kritis: 0 Terkirim dari 8 Catatan (0 Data Baru di 2026)",
+                "pct": 0,
+                "badge_cls": "fail",
+                "citations": [
+                    {
+                        "doc": "se",
+                        "anchor": "se-hal3-3b",
+                        "label": "SE Hal.3 Angka 3.b (Alergi di SSRME)"
+                    },
+                    {
+                        "doc": "nov",
+                        "anchor": "nov-row-1000266393",
+                        "label": "Rapor Nov 2026: Alergi Kosong"
+                    }
+                ],
+                "lamp_refs": [
+                    {
+                        "anchor": "lamp-l7-prio",
+                        "label": "L7C: Matriks 4 Prioritas"
+                    },
+                    {
+                        "anchor": "lamp-l4-sla-ranap",
+                        "label": "L4: Backlog RME & Alergi"
+                    }
+                ],
+                "bib_refs": [
+                    {
+                        "doc": "bib",
+                        "anchor": "bib-se-8399",
+                        "label": "PUSTAKA-01: SE RS.01.04/D/8399/2026"
+                    },
+                    {
+                        "doc": "bib",
+                        "anchor": "bib-pmk-24-2022",
+                        "label": "PUSTAKA-03: PMK 24/2022 (RME)"
+                    },
+                    {
+                        "doc": "bib",
+                        "anchor": "bib-satusehat-playbook",
+                        "label": "PUSTAKA-09: Playbook FHIR SATUSEHAT"
+                    }
+                ],
+                "tech_ref": "tech-t3",
+                "intisari_html": "<p><mark class=\"sb-hl-yellow\">Dari seluruh kunjungan 2024–2026, tabel <code>pasien_alergi</code> hanya berisi <strong><code>8</code> baris</strong> (terakhir <strong><code>3 Desember 2025</code></strong>, <code>0</code> catatan baru di 2026) dengan <strong><code>0</code> yang terkirim (<code>ss_id = NULL</code>)</strong></mark>. Selain pengisian skrining alergi yang belum rutin, ditemukan <strong>2 bug kode di <code>Service_integrasi.php</code> (<code>L607–L672</code>)</strong> dan <strong>ketidaksesuaian nilai <code>enum</code> kolom <code>category</code> (<code>&#039;medicine&#039;</code> vs standar FHIR <code>&#039;medication&#039;</code>)</strong> yang langsung ditolak oleh server SATUSEHAT.</p>",
+                "flow_steps": [
+                    {
+                        "step": "1. Skrining Alergi oleh Perawat / Dokter saat Asesmen Awal",
+                        "detail": "Pada Loket / Asesmen Awal Poli, IGD, atau Bangsal, petugas menanyakan riwayat alergi obat, makanan, atau lingkungan pasien (termasuk status \"tidak ada alergi\" bila disyaratkan RME).",
+                        "detail_html": "<p>Pada Loket / Asesmen Awal Poli, IGD, atau Bangsal, petugas menanyakan riwayat alergi obat, makanan, atau lingkungan pasien (termasuk status \"tidak ada alergi\" bila disyaratkan RME).</p>"
+                    },
+                    {
+                        "step": "2. Penyimpanan ke Tabel `pasien_alergi`",
+                        "detail": "Data disimpan ke `pasien_alergi` (`no_rm`, `no_reg`, `category`, `kode_ss` SNOMED CT / KFA, `nama_alergi`, `id_dokter`). Catatan: `pasien_alergi_obat` saat ini masih `0` baris.",
+                        "detail_html": "<p>Data disimpan ke <code>pasien_alergi</code> (<code>no_rm</code>, <code>no_reg</code>, <code>category</code>, <code>kode_ss</code> SNOMED CT / KFA, <code>nama_alergi</code>, <code>id_dokter</code>). Catatan: <code>pasien_alergi_obat</code> saat ini masih <code>0</code> baris.</p>"
+                    },
+                    {
+                        "step": "3. Pemetaan Kategori & Kode Standar SATUSEHAT",
+                        "detail": "Kategori harus dipetakan ke standar HL7 FHIR (`food`, `environment`, **`medication`** — BUKAN `'medicine'`) dan `kode_ss` wajib terisi kode SNOMED CT / KFA valid.",
+                        "detail_html": "<p>Kategori harus dipetakan ke standar HL7 FHIR (<code>food</code>, <code>environment</code>, <strong><code>medication</code></strong> — BUKAN <code>&#039;medicine&#039;</code>) dan <code>kode_ss</code> wajib terisi kode SNOMED CT / KFA valid.</p>"
+                    },
+                    {
+                        "step": "4. Pengiriman `AllergyIntolerance` Bersama `Encounter`",
+                        "detail": "Di `Service_integrasi.php` (`L607–L672`), resource `AllergyIntolerance` dikirim menempel pada `Encounter` (butuh **Nomor IHS Pasien**, **Nomor IHS Dokter/Recorder**, dan **Tanggal Pulang/Pindah**), lalu ID balikan disimpan ke `pasien_alergi.ss_id`.",
+                        "detail_html": "<p>Di <code>Service_integrasi.php</code> (<code>L607–L672</code>), resource <code>AllergyIntolerance</code> dikirim menempel pada <code>Encounter</code> (butuh <strong>Nomor IHS Pasien</strong>, <strong>Nomor IHS Dokter/Recorder</strong>, dan <strong>Tanggal Pulang/Pindah</strong>), lalu ID balikan disimpan ke <code>pasien_alergi.ss_id</code>.</p>"
+                    }
+                ],
+                "non_teknis_html": "<ul>\n<li><strong>Mengapa Capaian Alergi Masih 0%?</strong><ol>\n<li><strong>Belum Rutin Diisi di Pelayanan:</strong> Sepanjang tahun 2026 belum ada satu pun data baru yang masuk ke tabel alergi pasien (<code>8</code> data yang ada semuanya berasal dari Okt 2024–Des 2025).</li>\n<li><strong>Salah Penulisan Istilah Kategori Obat &amp; Kesalahan Program:</strong> Sistem menyimpan kategori alergi obat sebagai <code>&#039;medicine&#039;</code>, padahal sistem SATUSEHAT Kemenkes hanya menerima istilah <code>&#039;medication&#039;</code>, ditambah bug penyusunan paket data di kode program sehingga kiriman alergi selalu gagal.</li>\n</ol>\n</li>\n<li><strong>Dampak:</strong> Alergi adalah salah satu elemen wajib tampil di aplikasi <strong>SATUSEHAT Mobile</strong> pasien (<code>SSM</code>) &amp; <strong>SATUSEHAT RME</strong> (<code>SE Hal. 3 Angka 3.b</code>).</li>\n</ul>",
+                "teknis_html": "<ol>\n<li><strong>3 Akar Masalah Teknis Terverifikasi:</strong><ul>\n<li><strong>Ketidakcocokan Enum FHIR (<code>pasien_alergi.category</code>):</strong> Skema DB memakai <code>enum(&#039;food&#039;,&#039;environment&#039;,&#039;medicine&#039;)</code> (<code>2</code> dari <code>8</code> baris memakai <code>&#039;medicine&#039;</code>), sedangkan validator FHIR R4 SATUSEHAT hanya menerima <code>&#039;food&#039; | &#039;medication&#039; | &#039;environment&#039; | &#039;biologic&#039;</code> -&gt; kirim <code>&#039;medicine&#039;</code> pasti ditolak <code>HTTP 422</code>.</li>\n<li><strong>Bug Array 2D di <code>Service_integrasi.php</code> (<code>L611</code> &amp; <code>L671</code>):</strong> Sama seperti bug <code>Procedure</code>, <code>$resourceAlergi[] = [...]</code> lalu <code>$reqBody[&#039;entry&#039;][] = $resourceAlergi;</code> membungkus entry menjadi array 2D tidak valid.</li>\n<li><strong>Master Kode Alergi Kosong &amp; Tidak Ada Sinkronisasi Mandiri:</strong> <code>2</code> dari <code>8</code> baris tidak punya <code>kode_ss</code>, dan <code>Service_integrasi.php</code> tidak menyimpan balik <code>ss_id</code> hasil respons SATUSEHAT ke <code>pasien_alergi.ss_id</code>.</li>\n</ul>\n</li>\n<li><strong>Solusi Konkret agar Segera Terkirim:</strong><ul>\n<li>Pada builder JSON (<code>Service_integrasi.php</code> / service baru): petakan <code>&#039;medicine&#039; -&gt; &#039;medication&#039;</code> sebelum kirim ke FHIR (tanpa merusak kompatibilitas form lama) dan perbaiki <code>$reqBody[&#039;entry&#039;][]</code> menjadi single entry object.</li>\n<li>Lengkapi <code>kode_ss</code> (SNOMED CT) di master/form pilihan alergi cepat (Alergi Obat, Makanan, Lingkungan, atau opsi <em>Tidak Ada Riwayat Alergi</em>), simpan ke <code>pasien_alergi</code>, lalu tulis balik <code>ss_id</code> saat sukses terkirim.</li>\n</ul>\n</li>\n</ol>"
+            }
+        ]
+    },
     "reference_docs": {
         "se_8399": [
             {
@@ -3355,7 +4685,8 @@
             }
         ],
         "pdf_se_url": "assets/docs/SuratEdaranDJKeslan-20261204.pdf",
-        "pdf_nov_url": "assets/docs/data_satusehat_nov_2026.pdf"
+        "pdf_nov_url": "assets/docs/data_satusehat_nov_2026.pdf",
+        "pdf_pemutihan_rj_url": "assets/docs/DAFTAR_PEMUTIHAN_TGL_KELUAR_RJ_JAN_AGU_2026_SIAP_CETAK.pdf"
     },
     "appendices": {
         "media_gallery": {
@@ -3410,7 +4741,7 @@
         },
         "progres_kerja": [
             {
-                "id_progres": 1,
+                "id_progres": "1",
                 "kode_progres": "PRG-01",
                 "judul_progres": "Jalur Kritis Kepatuhan SATUSEHAT SE Dirjen Keslan RS.01.04/D/8399/2026 (Menuju 100% Pra-31 Des 2026)",
                 "kategori_progres": "Integrasi Kemenkes & Akreditasi",
@@ -3425,7 +4756,7 @@
                 "bukti_progres": "Audit Read-Only `jasminersj_lokal` (2026-12-08) & `REGULASI_SATUSEHAT_SE_DJKESLAN_2026.md` + Bundel Pusat Laporan Uji.",
                 "id_temuan_terkait": "50",
                 "kode_konfirmasi_terkait": "KRS-13",
-                "urutan": 1,
+                "urutan": "1",
                 "updated_by": "AI / Lead Dev",
                 "created_at": "2026-12-09 10:54:06",
                 "updated_at": "2026-12-09 10:54:06",
@@ -3434,7 +4765,7 @@
                 "teknis_html": "<ol>\n<li><strong>Deliverable Selesai:</strong> Audit read-only <code>jasminersj_lokal</code> &amp; <code>Service_integrasi.php</code> (<code>#50</code>), registrasi regulasi ke KB (<code>id_pedoman=10</code>, <code>manual_sop id=5</code>, <code>kb id_kb=25</code>), <code>KRS-13</code>, dan <strong>Implementation Plan 4 Gelombang (<code>S1–S4</code>)</strong> (<code>docs/IMPLEMENTATION_PLAN_SATUSEHAT_SE_2026.md</code>).</li>\n<li><strong>Target Berikutnya (<code>75%</code> sisa pengerjaan):</strong> Hotfix <code>Service_integrasi.php</code> (<code>L44</code>, <code>L519</code>, <code>L591</code> <code>$resourceTindakan[&#039;resource&#039;][&#039;bodySite&#039;]</code>, <code>L1626</code>), bridge <code>Encounter</code> Ranap &amp; IGD, pembangun FHIR <code>Specimen</code>/<code>Observation</code>/<code>DiagnosticReport</code>/<code>ImagingStudy</code>, dan sinkronisasi <code>E-Klaim JKN</code> (<strong>Dual-Compat PHP <code>7.4–8.4</code></strong>).</li>\n</ol>"
             },
             {
-                "id_progres": 2,
+                "id_progres": "2",
                 "kode_progres": "PRG-02",
                 "judul_progres": "Kesiapan & Kepatuhan Runtime PHP >= 8.4 (Pemindaian AST Selesai — Planning Pengerjaan Dipisah)",
                 "kategori_progres": "Infrastruktur & Keamanan (Track Terpisah)",
@@ -3449,7 +4780,7 @@
                 "bukti_progres": "`scan_php84_summary_20261208.json` (4.261 file), `LAPORAN_ANALISA_UPGRADE_PHP_8_4_20261208.pdf`.",
                 "id_temuan_terkait": "47",
                 "kode_konfirmasi_terkait": "KRS-14",
-                "urutan": 2,
+                "urutan": "2",
                 "updated_by": "AI / Lead Dev",
                 "created_at": "2026-12-09 10:54:06",
                 "updated_at": "2026-12-09 10:54:06",
@@ -3458,7 +4789,7 @@
                 "teknis_html": "<ol>\n<li><strong>Deliverable Selesai (<code>#47</code>):</strong> Dataset <code>scan_php84_summary_20261208.json</code> &amp; <code>scan_php84_details_20261208.json</code>, dokumen <code>docs/LAPORAN_ANALISA_UPGRADE_PHP_8_4.md</code>, bundel <code>HTML + PDF</code> di <code>Sb_test_report_hub</code>, dan <code>KRS-14</code>.</li>\n<li><strong>Sisa Eksekusi (<code>Fase 0–5</code>):</strong> Patch CI <code>Session.php</code> / <code>Encryption.php</code> / <code>mysqli::ping()</code>, atribut <code>#[\\AllowDynamicProperties]</code> pada <code>246</code> kelas, unifikasi <code>mpdf/mpdf ^8.2.5</code>, helper null-safe <code>2.914</code> input, &amp; staging PHP 8.4.</li>\n</ol>"
             },
             {
-                "id_progres": 3,
+                "id_progres": "3",
                 "kode_progres": "PRG-03",
                 "judul_progres": "Kebersihan Kode & Pengurangan Utang Arsitektur (#48 Cangkang/.bak & #49 131 View DB / 61 Raw MySQLi)",
                 "kategori_progres": "Kualitas Kode & Kebersihan Repo",
@@ -3473,7 +4804,7 @@
                 "bukti_progres": "DevHub `#48` & `#49`, Technical Debt `#2`, audit timestamp non-kode.",
                 "id_temuan_terkait": "48,49",
                 "kode_konfirmasi_terkait": "KRS-14",
-                "urutan": 3,
+                "urutan": "3",
                 "updated_by": "AI / Lead Dev",
                 "created_at": "2026-12-09 10:54:06",
                 "updated_at": "2026-12-09 10:54:06",
@@ -3482,7 +4813,7 @@
                 "teknis_html": "<ol>\n<li><strong>Inventarisasi Pasti:</strong> <code>#48</code> = <code>Cangkang.php:9</code> (<code>-&gt;load-&gt;helper</code> tanpa <code>$this</code>), <code>layout_helper.php.bak</code>, <code>module_mpp.md.bak</code>. <code>#49</code> = <code>admin_pages</code> (<code>114</code> view / <code>354</code> query), <code>igd</code> (<code>8/67</code>), <code>dokter</code> (<code>2/12</code>), <code>61</code> file <code>mysqli_*</code> (<code>121x</code>), plus guardrail <code>LCK-MPP-01/02</code>.</li>\n<li><strong>Eksekusi Berikutnya:</strong> Jalankan patch cepat <code>#48</code> saat sesi eksekusi kode dibuka, lalu jadwalkan ekstraksi View DB bersama Track PHP 8.4.</li>\n</ol>"
             },
             {
-                "id_progres": 4,
+                "id_progres": "4",
                 "kode_progres": "PRG-04",
                 "judul_progres": "Audit Hulu–Hilir E-Resep & Persiapan Perbaikan 6 Fase (#31–#37)",
                 "kategori_progres": "Pelayanan Klinis & Farmasi",
@@ -3497,7 +4828,7 @@
                 "bukti_progres": "DevHub `#18` (SELESAI LOKAL), `#31–#37` (Belum Dikerjakan), validasi DB `2026-12-08` (`14/30 REQUEST`).",
                 "id_temuan_terkait": "31,32,33,34,35,36,37",
                 "kode_konfirmasi_terkait": "KRS-15",
-                "urutan": 4,
+                "urutan": "4",
                 "updated_by": "AI / Lead Dev",
                 "created_at": "2026-12-09 10:54:06",
                 "updated_at": "2026-12-09 10:54:06",
@@ -3506,7 +4837,7 @@
                 "teknis_html": "<ol>\n<li><strong>Sudah Selesai:</strong> <code>BLUEPRINT_RESEP_TERPADU.md</code>, pendaftaran DevHub <code>#31–#37</code>, Implementation Plan 6 Fase, dan <code>#18</code> (<code>dashboard_apotek()</code> Anti-BNL + <code>session_write_close()</code> sudah selesai di lokal).</li>\n<li><strong>Belum Dikerjakan:</strong> Patch Dead Zone <code>selesai=&#039;Y&#039;</code> &amp; filter <code>CURDATE()</code> (<code>Depo_apotek_proses_data.php</code>), transaksi ACID farmasi, fix redirect async <code>pemeriksaan/js.php</code>, penyeragaman Kasir IGD/Ranap, &amp; indeks <code>no_reg</code>/<code>kode_reg</code>/<code>tgl_resep</code>.</li>\n</ol>"
             },
             {
-                "id_progres": 7,
+                "id_progres": "7",
                 "kode_progres": "PRG-07",
                 "judul_progres": "Konsolidasi Konfirmasi RS (KRS-01..15) & Persiapan Pemutihan 8 Kategori Data Anomali (PMT-01..08)",
                 "kategori_progres": "Rekonsiliasi Data & Tata Kelola RS",
@@ -3521,7 +4852,7 @@
                 "bukti_progres": "`KRS-01..15` (`15` item) + Lampiran `KRS-09` (`PMT-01..08`).",
                 "id_temuan_terkait": "38,39,41,42,43",
                 "kode_konfirmasi_terkait": "KRS-01..12",
-                "urutan": 7,
+                "urutan": "7",
                 "updated_by": "AI / Lead Dev",
                 "created_at": "2026-12-09 10:54:06",
                 "updated_at": "2026-12-09 10:54:06",
@@ -3887,6 +5218,96 @@
             }
         ],
         "temuan_simrs": [
+            {
+                "id_temuan": 59,
+                "nama_temuan": "[ERR-G-053] Kebocoran File Internal (.agents/, ai_simrs/) ke Repo Utama pada MR !21 & Divergensi Branch full-2026",
+                "modul_terkait": "Global / Git Release Pipeline, Fork vs Repo Utama",
+                "status_perbaikan": "Menunggu Konfirmasi Pengguna (Hook Aktif & Teruji)",
+                "impact_group": "lainnya",
+                "intisari_html": "<p><mark class=\"sb-hl-pink\">Status: Jaring Pengaman Aktif (Menunggu Konfirmasi)</mark> — Insiden kebocoran MR !21 (2.618 file ai_simrs/ &amp; .agents/) telah dicegah terulang dengan pemasangan Git pre-push hook keras serta SOP branch rilis bersih dari origin/full-2026.</p>",
+                "non_teknis_html": "<ol>\n<li><strong>Kejadian:</strong> Berkas internal pengembangan (ai_simrs &amp; .agents) sempat ikut masuk ke repositori utama RSJD pada MR !21 sehingga harus dibersihkan lewat MR !22.</li>\n<li><strong>Pencegahan:</strong> Sekarang dipasang penjaga otomatis (pre-push hook) yang langsung menolak pengiriman jika ada berkas internal/sampah yang terbawa ke repo utama atau branch rilis.</li>\n<li><strong>Backup Pribadi:</strong> Pengiriman cadangan ke GitHub pribadi tetap berjalan normal.</li>\n</ol>",
+                "teknis_html": "<ol>\n<li><strong>Commit Timeline:</strong> MR !21 <code>c3c0df27</code> (2026-11-03) -&gt; fork <code>8f90da1d</code> -&gt; backup <code>ba54aafe</code> -&gt; MR !22 revert <code>fb8e5544</code> (<code>61efd6f6</code>, 2026-12-18).</li>\n<li><strong>Hook:</strong> <code>.git/hooks/pre-push</code> -&gt; <code>ai_simrs/tools/pre_push_leak_guard.py</code>.</li>\n<li><strong>Pattern Diblokir:</strong> <code>.agents/</code>, <code>ai_simrs/</code>, <code>docs/testing/</code>, <code>scratch/</code>, <code>assets/images/qr_mpp/</code>, <code>*.bak</code>, <code>database.php</code>, <code>test_db.php</code>, <code>Sandbox.php</code>.</li>\n</ol>"
+            },
+            {
+                "id_temuan": 58,
+                "nama_temuan": "[ERR-GIZI-008] Alert DataTables warning (tn/3) datatable_pasien_aktif di Halaman Asuhan Gizi",
+                "modul_terkait": "Gizi, Asuhan Gizi",
+                "status_perbaikan": "SOLVED / Sudah Diperbaiki (Terkonfirmasi User 2026-12-21 14:38 WIB)",
+                "impact_group": "lainnya",
+                "intisari_html": "<p><mark class=\"sb-hl-pink\">Status: SOLVED / Sudah Diperbaiki (2026-12-21 14:38 WIB)</mark> — Alert DataTables tn/3 pada Asuhan Gizi teratasi setelah menghapus load ganda gizi/asuhan_gizi/js di index.php:156 dan telah dikonfirmasi langsung oleh user.</p>",
+                "non_teknis_html": "<ol>\n<li><strong>Masalah:</strong> Muncul pop-up peringatan tabel saat membuka menu Asuhan Gizi.</li>\n<li><strong>Perbaikan (21 Des 2026, 14:26 WIB):</strong> Menghapus pemanggilan skrip tabel yang ganda.</li>\n<li><strong>Status Akhir (21 Des 2026, 14:38 WIB):</strong> <strong>SOLVED</strong> — dikonfirmasi langsung oleh pengguna bahwa peringatan sudah tidak muncul lagi.</li>\n</ol>",
+                "teknis_html": "<ol>\n<li><strong>File:</strong> <code>application/views/gizi/asuhan_gizi/index.php:156</code> (hapus <code>$this-&gt;load-&gt;view(&quot;gizi/asuhan_gizi/js&quot;);</code>).</li>\n<li><strong>Verifikasi:</strong> SHA-256 match worktree &lt;-&gt; live (<code>8ED6567164FC...</code>), PHP <code>8.0.30</code> &amp; <code>8.4.24</code> PASS, <code>simrs_php84_scanner.py</code> PASS, audit <code>#47</code> <code>APPROVE</code>.</li>\n<li><strong>Timeline:</strong> Ditemukan <code>2026-12-21 14:09 WIB</code> -&gt; Diperbaiki <code>2026-12-21 14:26 WIB</code> -&gt; Dikonfirmasi User <code>2026-12-21 14:38 WIB</code>.</li>\n</ol>"
+            },
+            {
+                "id_temuan": 57,
+                "nama_temuan": "[ERR-GIZI-007] Modal Riwayat CPPT Asuhan Gizi Gagal Muat Akibat Eager-Init mPDF di Service_cppt_dokter",
+                "modul_terkait": "Gizi, CPPT Dokter, Service Hideyori (Lintas Unit)",
+                "status_perbaikan": "Teridentifikasi (Akar Masalah Terbukti)",
+                "impact_group": "lainnya",
+                "intisari_html": "<p><mark class=\"sb-hl-pink\">Status: Teridentifikasi</mark> — Tombol Riwayat CPPT gagal memuat karena Service_cppt_dokter memuat mPDF di __construct() dan memicu PHP Warning \"Undefined variable $glyphIDtoUni\" yang merusak JSON.</p>",
+                "non_teknis_html": "<ol>\n<li><strong>Dampak:</strong> Ahli gizi dan petugas tidak dapat membuka riwayat CPPT dari tombol \"Riwayat CPPT (Copy S/O/A/P)\" pada form Asuhan Gizi.</li>\n<li><strong>Solusi:</strong> Memuat komponen cetak PDF hanya saat tombol cetak digunakan, bukan saat membuka data riwayat.</li>\n</ol>",
+                "teknis_html": "<ol>\n<li><strong>Endpoint:</strong> <code>route-service/cppt-dokter/read/{no_rm}/{no_reg}</code> -&gt; <code>application/controllers/service_hideyori/Service_cppt_dokter.php:52-57,416</code>.</li>\n<li><strong>Error:</strong> <code>Warning: Undefined variable $glyphIDtoUni in mpdf_v8.0.13-master/vendor/mpdf/mpdf/src/Mpdf.php:3990</code> (total payload 377.098 byte HTML, merusak JSON).</li>\n<li><strong>Catatan:</strong> Sama seperti pola bug <code>[ERR-GIZI-004]</code> dan dapat diselesaikan sekaligus saat gelombang perapihan Service.</li>\n</ol>"
+            },
+            {
+                "id_temuan": 56,
+                "nama_temuan": "[AUDIT-GIZI-006] Gap Skema Lokal vs Online (user_role, 5 Akun Gizi), Campuran Collation, & Escaping HTML Detail Asuhan",
+                "modul_terkait": "Gizi, Auth/Role, Database & Keamanan UI",
+                "status_perbaikan": "Perlu Tindak Lanjut Bertahap",
+                "impact_group": "lainnya",
+                "intisari_html": "<p><mark class=\"sb-hl-pink\">Status: Perlu Tindak Lanjut Bertahap</mark> — Ditemukan perbedaan penting antara DB lokal &amp; DB online (kolom layout_type/dashboard_url belum ada di online; 5 akun gizi sudah aktif di online), campuran collation 6 tabel gizi, dan escaping HTML yang belum merata di Detail Asuhan.</p>",
+                "non_teknis_html": "<ol>\n<li><strong>Dampak:</strong> Jika data role lokal didorong langsung ke online bisa bentrok/duplikat akun. Untuk sementara fitur Etiologi aman dirilis tanpa menyentuh database.</li>\n<li><strong>Rencana:</strong> Rilis bertahap terpisah setelah sinkronisasi arsitektur role/menu selesai.</li>\n</ol>",
+                "teknis_html": "<ol>\n<li><strong>Cek Online:</strong> <code>user_role</code> online hanya punya <code>(id_role, id_level, id_ms_role)</code>; <code>user_role_menu</code> max ID = <code>75</code>; <code>user_akses_role</code> <code>276..280</code> sudah memuat <code>id_role=15</code> untuk user <code>204..208</code>.</li>\n<li><strong>XSS Guard:</strong> Escape seluruh <code>detail_items[].value</code> non-HTML di <code>Service_asuhan_gizi::get_detail()</code>.</li>\n</ol>"
+            },
+            {
+                "id_temuan": 55,
+                "nama_temuan": "[ERR-GIZI-005] Bug Properti diet_id Tidak Ada & Label Validasi \"ICD\" di Service_diet",
+                "modul_terkait": "Gizi, Poliklinik / Rawat Jalan (Diet)",
+                "status_perbaikan": "Belum Diterapkan di Utama/Online",
+                "impact_group": "lainnya",
+                "intisari_html": "<p><mark class=\"sb-hl-pink\">Status: Ditunda (Di Luar Fokus Etiologi)</mark> — Controller diet poliklinik masih merujuk nama kolom lama diet_id dan menampilkan label error \"ICD\" saat mengedit diet.</p>",
+                "non_teknis_html": "<ol>\n<li><strong>Dampak:</strong> Berpotensi memicu warning teknis dan pesan error yang membingungkan petugas (\"ICD belum diisi\" saat mengubah diet).</li>\n<li><strong>Solusi:</strong> Koreksi 3 baris kode di Service_diet.</li>\n</ol>",
+                "teknis_html": "<ol>\n<li><strong>File:</strong> <code>application/controllers/service_hideyori/Service_diet.php:99,110,143</code>.</li>\n</ol>"
+            },
+            {
+                "id_temuan": 54,
+                "nama_temuan": "[ERR-GIZI-004] Eager-Init mPDF & debug=true di __construct() Service_permintaan_makanan",
+                "modul_terkait": "Gizi, Dokter Rawat Inap, Permintaan Makanan",
+                "status_perbaikan": "Belum Diterapkan di Utama/Online",
+                "impact_group": "lainnya",
+                "intisari_html": "<p><mark class=\"sb-hl-pink\">Status: Ditunda (Di Luar Fokus Etiologi)</mark> — Permintaan makanan memuat library cetak PDF di setiap request AJAX sehingga lambat &amp; rawan merusak JSON di PHP 8.x.</p>",
+                "non_teknis_html": "<ol>\n<li><strong>Dampak:</strong> Proses buka/simpan permintaan makanan lebih berat dan berpotensi gagal tampil jika muncul pesan warning PDF.</li>\n<li><strong>Solusi:</strong> Muat library PDF hanya saat tombol cetak label diklik.</li>\n</ol>",
+                "teknis_html": "<ol>\n<li><strong>File:</strong> <code>application/controllers/service_dokter/Service_permintaan_makanan.php:22-27</code>.</li>\n</ol>"
+            },
+            {
+                "id_temuan": 53,
+                "nama_temuan": "[ERR-GIZI-003] Halaman Profil & Tombol Profile Header Role GIZI Hardcode ke Modul Dokter",
+                "modul_terkait": "Gizi, Layout Topnav (Lintas Role Dokter & Gizi)",
+                "status_perbaikan": "Belum Diterapkan di Utama/Online",
+                "impact_group": "lainnya",
+                "intisari_html": "<p><mark class=\"sb-hl-pink\">Status: Ditunda (Di Luar Fokus Etiologi)</mark> — Tombol dan halaman Profil milik akun Gizi masih mengarah ke modul Dokter. Aman ditunda agar merge Etiologi tetap minimal.</p>",
+                "non_teknis_html": "<ol>\n<li><strong>Dampak:</strong> Saat petugas Gizi mengubah profil/password, sistem mengarah ke halaman/URL milik Dokter.</li>\n<li><strong>Prioritas:</strong> Ditunda ke paket perapihan arsitektur Gizi berikutnya agar tidak menyentuh header bersama.</li>\n</ol>",
+                "teknis_html": "<ol>\n<li><strong>File Terkait:</strong> <code>application/controllers/gizi/Profil.php</code>, <code>application/views/layouts/partials/header_template_topnav.php</code>, <code>application/views/dokter/profil/index.php</code>.</li>\n</ol>"
+            },
+            {
+                "id_temuan": 52,
+                "nama_temuan": "[ERR-GIZI-002] Mismatch ID #ag_extra_feeding_anak, Hilang ag_persen_kh di fieldMap & String \"undefined\" Form Gizi",
+                "modul_terkait": "Gizi, Asuhan Gizi (Anak & Dewasa)",
+                "status_perbaikan": "Menunggu Keputusan Merge",
+                "impact_group": "lainnya",
+                "intisari_html": "<p><mark class=\"sb-hl-pink\">Status: Menunggu Keputusan Merge</mark> — Ditemukan 4 bug kehilangan/korupsi nilai input minor pada form Asuhan Gizi (extra feeding anak, % karbohidrat dewasa, tindak lanjut kosong, dan duplikat keterangan).</p>",
+                "non_teknis_html": "<ol>\n<li><strong>Dampak Pelayanan:</strong> Isian extra feeding anak dan persentase karbohidrat dewasa dari akun Gizi berisiko tidak tersimpan dengan benar atau tersimpan sebagai teks \"undefined\".</li>\n<li><strong>Perbaikan:</strong> Koreksi 4 baris di form Gizi tanpa mengganggu modul lain.</li>\n</ol>",
+                "teknis_html": "<ol>\n<li><strong>File:</strong> <code>application/views/gizi/asuhan_gizi/{input,edit}.php</code> dan <code>application/views/dokter/rawat_inap/pemeriksaan/gizi/js_asuhan_gizi.php</code>.</li>\n<li><strong>Verifikasi DB Online:</strong> Kolom <code>ag_extra_feeding</code>, <code>ag_persen_karbohidrat</code>, dan <code>ag_tindak_lanjut</code> sudah ada di <code>jasminersj_online_mirror.asuhan_gizi</code>.</li>\n</ol>"
+            },
+            {
+                "id_temuan": 51,
+                "nama_temuan": "[ERR-GIZI-001] Input Etiologi (E) Asuhan Gizi Menyalin Seluruh Item Master & Menimpa Data Saat Edit",
+                "modul_terkait": "Gizi, Dokter Rawat Inap, Asuhan Gizi (PAGT/ADIME)",
+                "status_perbaikan": "Siap Uji & Merge",
+                "impact_group": "lainnya",
+                "intisari_html": "<p><mark class=\"sb-hl-pink\">Status: Siap Uji &amp; Merge</mark> — Form Etiologi Asuhan Gizi sebelumnya memaksa seluruh daftar penyebab ikut tersimpan &amp; menimpa data lama saat Edit. Solusi Opsi A Checklist Box bernomor UI-only sudah siap di worktree tanpa perubahan struktur database.</p>",
+                "non_teknis_html": "<ol>\n<li><strong>Dampak Pelayanan (Gizi &amp; Dokter Ranap):</strong> Petugas sebelumnya tidak bisa memilih sebagian penyebab masalah gizi secara akurat karena semua opsi otomatis ikut tersimpan.</li>\n<li><strong>Solusi:</strong> Daftar centang interaktif yang memindahkan pilihan ke atas bernomor rapi tanpa mengubah database.</li>\n</ol>",
+                "teknis_html": "<ol>\n<li><strong>File Terdampak:</strong> <code>application/views/dokter/rawat_inap/pemeriksaan/gizi/input_asuhan_gizi.php</code>, <code>js_asuhan_gizi.php</code>, <code>application/views/gizi/asuhan_gizi/{input,edit}.php</code>, <code>Asuhan_gizi.php</code>, <code>Service_asuhan_gizi.php</code>.</li>\n<li><strong>Kompatibilitas DB Online:</strong> 0 DDL/DML; kolom <code>asuhan_gizi.ag_etiologi</code> (TEXT) dan <code>master_pes_gizi</code> (66 baris) sudah identik dengan mirror online.</li>\n</ol>"
+            },
             {
                 "id_temuan": 50,
                 "nama_temuan": "[AUDIT-SATUSEHAT-SE2026] Kesenjangan Kepatuhan SE Dirjen Keslan RS.01.04/D/8399/2026 (Capaian Nov 2026: 75% vs Target 100% Efektif 1 Jan 2027)",

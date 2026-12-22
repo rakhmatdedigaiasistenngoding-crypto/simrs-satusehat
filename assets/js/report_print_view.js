@@ -32,7 +32,7 @@
             const qp = new URLSearchParams(global.location.search);
             this.preset = (qp.get('preset') === 'formal') ? 'formal' : 'diskusi';
             const scParam = (qp.get('scope') || '').toLowerCase();
-            this.scope = ['ringkas', 'utama', 'lengkap', 'semua'].includes(scParam) ? scParam : 'utama';
+            this.scope = ['ringkas', 'utama', 'bab6_fokus', 'lengkap', 'semua'].includes(scParam) ? scParam : 'utama';
             this.paginate = (qp.get('flow') === '1') ? 'flow' : 'item';
             this.showHl = true;
             this.showNotes = true;
@@ -131,9 +131,10 @@
         scopeLabel() {
             const map = {
                 ringkas: 'Ringkasan Eksekutif & Matriks',
-                utama: 'Laporan Utama (Bab 1-4 & Rujukan)',
-                lengkap: 'Laporan Lengkap (+ Lampiran L2-L5)',
-                semua: 'Semua Utuh (+ Temuan #1-#50 & Pustaka)'
+                utama: 'Laporan Utama (Bab 1-6 + Rujukan)',
+                bab6_fokus: 'Khusus Bab 6: Analisis <10% & 4 Prioritas (+ L7)',
+                lengkap: 'Laporan Lengkap (+ Bab 7 Lampiran L2-L5, L7 & L8)',
+                semua: 'Semua Utuh (+ L6 Temuan #1-#50, L7, L8 & Pustaka)'
             };
             return map[this.scope] || map.utama;
         }
@@ -276,9 +277,10 @@
                         '<button type="button" class="rpt-btn-mode' + (isFormal ? ' active' : '') + '" data-rpt-preset="formal">Format A: Formal Kedinasan</button>' +
                         '<span class="rpt-sep"></span>' +
                         '<label class="rpt-lbl-sel">Cakupan: <select id="selRptScope" class="rpt-select">' +
-                            '<option value="utama"' + (this.scope === 'utama' ? ' selected' : '') + '>Laporan Utama (Bab 1-4 + Rujukan)</option>' +
-                            '<option value="lengkap"' + (this.scope === 'lengkap' ? ' selected' : '') + '>Lengkap (+ Lampiran L2-L5)</option>' +
-                            '<option value="semua"' + (this.scope === 'semua' ? ' selected' : '') + '>Semua Utuh (+ L6 Temuan #1-#50)</option>' +
+                            '<option value="utama"' + (this.scope === 'utama' ? ' selected' : '') + '>Laporan Utama (Bab 1-6 + Rujukan)</option>' +
+                            '<option value="bab6_fokus"' + (this.scope === 'bab6_fokus' ? ' selected' : '') + '>Khusus Bab 6: Analisis &lt;10% &amp; 4 Prioritas (+ L7)</option>' +
+                            '<option value="lengkap"' + (this.scope === 'lengkap' ? ' selected' : '') + '>Lengkap (+ Bab 7 Lampiran L2-L5, L7 &amp; L8)</option>' +
+                            '<option value="semua"' + (this.scope === 'semua' ? ' selected' : '') + '>Semua Utuh (+ L6 Temuan #1-#50, L7 &amp; L8)</option>' +
                             '<option value="ringkas"' + (this.scope === 'ringkas' ? ' selected' : '') + '>Ringkasan Eksekutif &amp; Matriks</option>' +
                         '</select></label>' +
                         '<button type="button" id="btnRptPaginate" class="rpt-btn-mode' + (this.paginate === 'item' ? ' active' : '') + '" title="Standar SIMRS: 1 Item = Halaman Baru agar tidak ada pemotongan di tengah kartu">' +
@@ -586,6 +588,161 @@
             '</div>';
         }
 
+        buildChapter6ForensicReportHtml(d, hasMoreAfter) {
+            const fc = d.forensic_chapter6 || {};
+            const ov = fc.overview || {};
+            const igd = fc.igd_case || {};
+            const prios = Array.isArray(fc.priority_four) ? fc.priority_four : [];
+            const l7 = (d.live_summary && d.live_summary.forensic_l7) || {};
+            const docs = Array.isArray(l7.igd_doctors) ? l7.igd_doctors : [];
+            const months = Array.isArray(l7.igd_monthly) ? l7.igd_monthly : [];
+            const pageCls = (this.paginate === 'item') ? ' page-after' : '';
+
+            const renderRptFlow = (title, steps) => {
+                if (!Array.isArray(steps) || !steps.length) return '';
+                return '<div class="rpt-flow-box">' +
+                    '<div class="rpt-flow-title">' + this.esc(title) + '</div>' +
+                    steps.map((s) =>
+                        '<div class="rpt-flow-step"><b>' + this.escCode(s.step || '') + ':</b> ' +
+                        this.cleanReportHtml(s.detail_html || this.escCode(s.detail || '')) + '</div>'
+                    ).join('') +
+                '</div>';
+            };
+
+            const patRows = (ov.patterns || []).map((p, i) =>
+                '<tr><td style="text-align:center;">' + (i + 1) + '</td><td><b>' + this.esc(p.kode) + '</b></td><td><b>' + this.esc(p.judul) + '</b></td><td>' + this.escCode(p.contoh) + '</td><td>' + this.escCode(p.akar) + '</td></tr>'
+            ).join('');
+
+            const sec61 = '<div class="temuan-item rpt-section-hl' + pageCls + '" data-hl-scope="BAB6-1">' +
+                '<div class="item-head"><div class="item-title"><span class="kode-pill">BAB 6.1</span> Klarifikasi Angka 75% &amp; 3 Pola Penyebab Capaian &lt; 10%</div><span class="badge-rpt badge-warn-rpt">Audit Empiris</span></div>' +
+                (ov.intisari_html ? '<div class="intisari-box" data-hl-scope="BAB6-1" data-hl-section="intisari"><div class="intisari-title">Intisari</div>' + this.cleanReportHtml(ov.intisari_html) + '</div>' : '') +
+                '<table class="detail-table"><colgroup><col style="width:5%;"><col style="width:10%;"><col style="width:24%;"><col style="width:28%;"><col style="width:33%;"></colgroup>' +
+                '<thead><tr><th style="text-align:center;">No.</th><th>Kode</th><th>Pola Penyebab</th><th>Contoh Item</th><th>Akar Masalah</th></tr></thead><tbody>' + patRows + '</tbody></table>' +
+                '<div class="dual-grid">' +
+                    '<div class="dual-box dual-box-nonteknis" data-hl-scope="BAB6-1" data-hl-section="nonteknis"><div class="dual-box-title">Penjelasan Non-Teknis (Manajemen)</div>' + this.cleanReportHtml(ov.non_teknis_html || '-') + '</div>' +
+                    '<div class="dual-box dual-box-teknis" data-hl-scope="BAB6-1" data-hl-section="teknis"><div class="dual-box-title">Penjelasan Teknis (Tim IT)</div>' + this.cleanReportHtml(ov.teknis_html || '-') + '</div>' +
+                '</div>' +
+                this.renderCommentsFooterHtml('BAB6-1') +
+            '</div>';
+
+            const syRows = (igd.syarat_berantai || []).map((s) =>
+                '<tr><td style="text-align:center;">' + s.no + '</td><td><b>' + this.esc(s.umum) + '</b></td><td><code>' + this.esc(s.kolom) + '</code></td><td>' + this.escCode(s.kondisi) + '</td></tr>'
+            ).join('');
+            const docRows = docs.map((dr, i) =>
+                '<tr><td style="text-align:center;">' + (i + 1) + '</td><td><code>' + this.esc(dr.id_dokter || '-') + '</code> / <code>' + this.esc(dr.id_pegawai || '-') + '</code></td><td><b>' + this.esc(dr.nama_dokter || '-') + '</b></td><td style="text-align:center;"><b>' + (dr.status_ihs === 'ADA_IHS' ? 'ADA_IHS' : 'KOSONG') + '</b></td><td style="text-align:right;">' + this.fmtNum(dr.kunj_h1) + '</td><td style="text-align:right;"><b>' + this.fmtNum(dr.kunj_h2) + '</b></td><td style="text-align:right;">' + this.fmtNum(dr.kunj_tot) + '</td><td style="text-align:right;">' + this.fmtNum(dr.sent_tot) + '</td></tr>'
+            ).join('');
+            const monRows = months.map((mr) =>
+                '<tr><td><b>' + this.esc(mr.bulan_nama || mr.ym) + ' 2026</b></td><td style="text-align:right;">' + this.fmtNum(mr.tot) + '</td><td style="text-align:right;"><b>' + this.fmtNum(mr.sent) + ' kunj.</b></td><td style="text-align:right;">' + this.fmtNum(mr.dok_ihs) + '</td><td style="text-align:right;">' + this.fmtNum(mr.pas_ihs) + '</td><td style="text-align:right;">' + this.fmtNum(mr.has_keluar) + '</td><td style="text-align:right;"><b>' + this.fmtNum(mr.all_4_ok) + '</b></td></tr>'
+            ).join('');
+
+            const sec62 = '<div class="temuan-item rpt-section-hl' + pageCls + '" data-hl-scope="BAB6-2">' +
+                '<div class="item-head"><div class="item-title"><span class="kode-pill">BAB 6.2</span> Bedah Forensik IGD (7,74%): Alur Prosedur, Dokter Jaga, &amp; Tren Bulanan 2026</div><span class="badge-rpt badge-fail-rpt">697/698 Jul&ndash;Des Tanpa IHS Dokter</span></div>' +
+                (igd.intisari_html ? '<div class="intisari-box" data-hl-scope="BAB6-2" data-hl-section="intisari"><div class="intisari-title">Intisari</div>' + this.cleanReportHtml(igd.intisari_html) + '</div>' : '') +
+                renderRptFlow('Alur Prosedur Pengiriman Kunjungan IGD & Efek Domino Obat IGD', igd.flow_steps || []) +
+                '<div class="summary-heading" style="margin-top:8px;">4 Syarat Berantai (Penyebutan Umum &amp; Kolom Database)</div>' +
+                '<table class="detail-table"><colgroup><col style="width:5%;"><col style="width:27%;"><col style="width:25%;"><col style="width:43%;"></colgroup>' +
+                '<thead><tr><th style="text-align:center;">No.</th><th>Penyebutan Umum</th><th>Kolom Database</th><th>Kondisi Riil 2026</th></tr></thead><tbody>' + syRows + '</tbody></table>' +
+                '<div class="summary-heading">Daftar Dokter Jaga IGD 2026 (Nama Dokter &amp; Status Nomor IHS)</div>' +
+                '<table class="detail-table"><colgroup><col style="width:5%;"><col style="width:12%;"><col style="width:29%;"><col style="width:14%;"><col style="width:10%;"><col style="width:10%;"><col style="width:10%;"><col style="width:10%;"></colgroup>' +
+                '<thead><tr><th style="text-align:center;">No.</th><th>ID Dok / Peg</th><th>Nama Dokter / Pegawai</th><th style="text-align:center;">Nomor IHS</th><th style="text-align:right;">Jan&ndash;Jun</th><th style="text-align:right;">Jul&ndash;Des</th><th style="text-align:right;">Total</th><th style="text-align:right;">Kirim</th></tr></thead><tbody>' + docRows + '</tbody></table>' +
+                '<div class="summary-heading">Tren Bulanan Kunjungan IGD 2026 (Januari s.d. Desember)</div>' +
+                '<table class="detail-table"><colgroup><col style="width:22%;"><col style="width:12%;"><col style="width:16%;"><col style="width:13%;"><col style="width:13%;"><col style="width:13%;"><col style="width:11%;"></colgroup>' +
+                '<thead><tr><th>Bulan</th><th style="text-align:right;">Total</th><th style="text-align:right;">Terkirim</th><th style="text-align:right;">IHS Dokter</th><th style="text-align:right;">IHS Pasien</th><th style="text-align:right;">Tgl Keluar</th><th style="text-align:right;">4 Syarat</th></tr></thead><tbody>' + monRows + '</tbody></table>' +
+                '<div class="dual-grid">' +
+                    '<div class="dual-box dual-box-nonteknis" data-hl-scope="BAB6-2" data-hl-section="nonteknis"><div class="dual-box-title">Penjelasan Non-Teknis (Manajemen)</div>' + this.cleanReportHtml(igd.non_teknis_html || '-') + '</div>' +
+                    '<div class="dual-box dual-box-teknis" data-hl-scope="BAB6-2" data-hl-section="teknis"><div class="dual-box-title">Penjelasan Teknis (Tim IT)</div>' + this.cleanReportHtml(igd.teknis_html || '-') + '</div>' +
+                '</div>' +
+                this.renderCommentsFooterHtml('BAB6-2') +
+            '</div>';
+
+            const prioCards = prios.map((it, idx) => {
+                const sc = String(it.id || '');
+                const isLast = !hasMoreAfter && idx === prios.length - 1;
+                const cardPage = (!isLast && this.paginate === 'item') ? ' page-after' : '';
+                return '<div class="temuan-item rpt-section-hl' + cardPage + '" data-hl-scope="' + this.esc(sc) + '">' +
+                    '<div class="item-head"><div class="item-title"><span class="kode-pill">' + this.esc(sc) + '</span> ' + this.esc(it.judul) + '</div><span class="badge-rpt badge-fail-rpt">' + this.esc(it.status_label) + '</span></div>' +
+                    (it.intisari_html ? '<div class="intisari-box" data-hl-scope="' + this.esc(sc) + '" data-hl-section="intisari"><div class="intisari-title">Intisari</div>' + this.cleanReportHtml(it.intisari_html) + '</div>' : '') +
+                    renderRptFlow('Alur Prosedur Kerja End-to-End per Unit & Tahapan', it.flow_steps || []) +
+                    '<div class="dual-grid">' +
+                        '<div class="dual-box dual-box-nonteknis" data-hl-scope="' + this.esc(sc) + '" data-hl-section="nonteknis"><div class="dual-box-title">Penjelasan Non-Teknis (Manajemen &amp; Unit)</div>' + this.cleanReportHtml(it.non_teknis_html || '-') + '</div>' +
+                        '<div class="dual-box dual-box-teknis" data-hl-scope="' + this.esc(sc) + '" data-hl-section="teknis"><div class="dual-box-title">Penjelasan Teknis (Tim IT &amp; Bridging)</div>' + this.cleanReportHtml(it.teknis_html || '-') + '</div>' +
+                    '</div>' +
+                    this.renderCommentsFooterHtml(sc) +
+                '</div>';
+            }).join('');
+
+            return '<div class="summary-heading" style="margin-top:6px;">Bab 6 &mdash; Analisis Forensik Capaian &lt; 10%, Alur IGD, &amp; Fokus Percepatan 4 Item Prioritas (F1&ndash;F4)</div>' +
+                sec61 + sec62 +
+                '<div class="summary-heading">6.3 Fokus Percepatan 4 Item Prioritas Agar Data Segera Terkirim (F1&ndash;F4)</div>' +
+                prioCards;
+        }
+
+        buildLampL7ReportHtml(d) {
+            const ls = d.live_summary || {};
+            const fL7 = ls.forensic_l7 || {};
+            const docs = Array.isArray(fL7.igd_doctors) ? fL7.igd_doctors : [];
+            const months = Array.isArray(fL7.igd_monthly) ? fL7.igd_monthly : [];
+            const pm = fL7.priority4_metrics || {};
+
+            const docRows = docs.map((dr, i) =>
+                '<tr><td style="text-align:center;">' + (i + 1) + '</td><td><code>' + this.esc(dr.id_dokter || '-') + '</code> / <code>' + this.esc(dr.id_pegawai || '-') + '</code></td><td><b>' + this.esc(dr.nama_dokter || '-') + '</b></td><td style="text-align:center;"><b>' + (dr.status_ihs === 'ADA_IHS' ? 'ADA_IHS' : 'KOSONG') + '</b></td><td style="text-align:right;">' + this.fmtNum(dr.kunj_h1) + '</td><td style="text-align:right;"><b>' + this.fmtNum(dr.kunj_h2) + '</b></td><td style="text-align:right;">' + this.fmtNum(dr.kunj_tot) + '</td><td style="text-align:right;">' + this.fmtNum(dr.sent_tot) + '</td></tr>'
+            ).join('');
+            const monRows = months.map((mr) =>
+                '<tr><td><b>' + this.esc(mr.bulan_nama || mr.ym) + ' 2026</b></td><td style="text-align:right;">' + this.fmtNum(mr.tot) + '</td><td style="text-align:right;">' + this.fmtNum(mr.sent) + '</td><td style="text-align:right;">' + this.fmtNum(mr.dok_ihs) + '</td><td style="text-align:right;">' + this.fmtNum(mr.pas_ihs) + '</td><td style="text-align:right;">' + this.fmtNum(mr.has_keluar) + '</td><td style="text-align:right;"><b>' + this.fmtNum(mr.all_4_ok) + '</b></td></tr>'
+            ).join('');
+
+            return '<div class="temuan-item">' +
+                '<div class="item-head"><div class="item-title"><span class="kode-pill">L7</span> Lampiran Bukti Forensik Capaian &lt; 10% &amp; 4 Item Prioritas (0 PII)</div></div>' +
+                '<div class="summary-heading">7A. Daftar Dokter Jaga IGD 2026 &amp; Status Nomor IHS (practitioner_ihs_number)</div>' +
+                '<table class="detail-table"><colgroup><col style="width:5%;"><col style="width:12%;"><col style="width:29%;"><col style="width:14%;"><col style="width:10%;"><col style="width:10%;"><col style="width:10%;"><col style="width:10%;"></colgroup>' +
+                '<thead><tr><th style="text-align:center;">No.</th><th>ID Dok / Peg</th><th>Nama Dokter / Pegawai</th><th style="text-align:center;">Nomor IHS</th><th style="text-align:right;">Jan&ndash;Jun</th><th style="text-align:right;">Jul&ndash;Des</th><th style="text-align:right;">Total</th><th style="text-align:right;">Kirim</th></tr></thead><tbody>' + docRows + '</tbody></table>' +
+                '<div class="summary-heading">7B. Tren Bulanan Kunjungan IGD 2026</div>' +
+                '<table class="detail-table"><colgroup><col style="width:22%;"><col style="width:12%;"><col style="width:14%;"><col style="width:13%;"><col style="width:13%;"><col style="width:14%;"><col style="width:12%;"></colgroup>' +
+                '<thead><tr><th>Bulan</th><th style="text-align:right;">Total</th><th style="text-align:right;">Terkirim</th><th style="text-align:right;">IHS Dokter</th><th style="text-align:right;">IHS Pasien</th><th style="text-align:right;">Tgl Keluar</th><th style="text-align:right;">4 Syarat</th></tr></thead><tbody>' + monRows + '</tbody></table>' +
+                '<div class="summary-heading">7C. Matriks Data Aktual &amp; Sumbatan 4 Item Prioritas Terkirim</div>' +
+                '<table class="detail-table"><colgroup><col style="width:7%;"><col style="width:23%;"><col style="width:24%;"><col style="width:20%;"><col style="width:26%;"></colgroup>' +
+                '<thead><tr><th>Kode</th><th>Item Prioritas</th><th>Volume Data DB 2026</th><th>Terkirim di Tabel</th><th>Titik Sumbatan</th></tr></thead><tbody>' +
+                    '<tr><td><b>F1</b></td><td>Tindakan Medis (<code>Procedure</code>)</td><td>' + this.fmtNum(pm.tindakan_rj_2026_has_ss) + ' / ' + this.fmtNum(pm.tindakan_rj_2026_tot) + ' punya ss_code</td><td>RJ ' + this.fmtNum(pm.tindakan_rj_sent) + ', IGD ' + this.fmtNum(pm.tindakan_igd_sent) + ' (' + this.esc(String(pm.tindakan_rj_last_at || '-').slice(0, 10)) + ')</td><td>Bug Service_integrasi.php (L519 die(), array 2D, L591 bodySite, Display) + tarif IGD/Ranap/Rad 0%</td></tr>' +
+                    '<tr><td><b>F2</b></td><td>Sampel Lab (<code>Specimen</code>)</td><td>' + this.fmtNum(pm.lab_antrian_2026_aktif) + ' antrean Lab; ' + this.fmtNum(pm.lab_srv_sent || 0) + ' ServiceRequest</td><td>' + this.fmtNum(pm.lab_spec_sent) + ' (' + this.esc(String(pm.lab_spec_min || '-').slice(0, 10)) + ' s.d. ' + this.esc(String(pm.lab_spec_max || '-').slice(0, 10)) + ')</td><td>Mapping spesimen baru 7 tes + worker Specimen berhenti sejak Agu 2025</td></tr>' +
+                    '<tr><td><b>F3</b></td><td>Laporan Diagnostik (<code>DiagnosticReport</code>)</td><td>' + this.fmtNum(pm.lab_periksa_2026_selesai) + ' hasil Lab selesai</td><td>Obs ' + this.fmtNum(pm.lab_obs_sent) + ', DRpt ' + this.fmtNum(pm.lab_diag_sent) + ' (' + this.esc(String(pm.lab_diag_min || '-').slice(0, 10)) + ' s.d. ' + this.esc(String(pm.lab_diag_max || '-').slice(0, 10)) + ')</td><td>Observation Lab LOINC/UCUM 0 + worker DiagnosticReport berhenti Agu 2025 + Rad 0</td></tr>' +
+                    '<tr><td><b>F4</b></td><td>Intoleransi Alergi (<code>AllergyIntolerance</code>)</td><td>' + this.fmtNum(pm.alergi_total) + ' catatan (2024&ndash;2025); 0 di 2026</td><td>' + this.fmtNum(pm.alergi_sent) + ' (ss_id NULL)</td><td>Enum medicine vs medication + bug array 2D L611/L671 + belum rutin diisi</td></tr>' +
+                '</tbody></table>' +
+                this.renderCommentsFooterHtml('L7') +
+            '</div>';
+        }
+
+        buildLampL8ReportHtml(d) {
+            const ls = d.live_summary || {};
+            const pL8 = ls.pemutihan_rj_l8 || {};
+            if (!pL8 || !pL8.monthly) return '';
+            const pageCls = (this.paginate === 'item') ? ' page-after' : '';
+            const monRows = (pL8.monthly || []).map((mr) => {
+                const isFocus = mr.status === 'MASUK_PEMUTIHAN';
+                return '<tr><td><code>' + this.esc(mr.ym) + '</code></td><td>' + this.esc(mr.bulan) + '</td><td style="text-align:right;"><b>' + this.fmtNum(mr.jumlah) + '</b></td><td>' + (isFocus ? '<b>MASUK PEMUTIHAN (PULANG)</b>' : 'DIBIARKAN DULU (Masuk Laporan)') + '</td></tr>';
+            }).join('');
+            const tierRows = (pL8.tiers || []).map((tr) => {
+                const pct = pL8.total_pulang_jan_agu > 0 ? ((Number(tr.jumlah) / Number(pL8.total_pulang_jan_agu)) * 100).toFixed(1) : '0.0';
+                return '<tr><td>' + this.esc(tr.urutan) + '</td><td><code>' + this.esc(tr.kode) + '</code></td><td style="text-align:right;"><b>' + this.fmtNum(tr.jumlah) + '</b></td><td style="text-align:right;">' + pct.replace('.', ',') + '%</td><td>' + this.esc(tr.dasar) + '</td></tr>';
+            }).join('');
+            const trRows = (pL8.transfer_ranap || []).map((tr, i) =>
+                '<tr><td style="text-align:center;">' + (i + 1) + '</td><td><code>' + this.esc(tr.no_reg) + '</code></td><td><code>' + this.esc(tr.tgl_reg) + '</code></td><td>' + this.esc(tr.ruangan) + '</td><td>' + this.esc(tr.surat_pengantar) + '</td><td>' + this.esc(tr.hasil_lacak) + '</td></tr>'
+            ).join('');
+            return '<div class="temuan-item' + pageCls + '">' +
+                '<div class="item-head"><div class="item-title"><span class="kode-pill">L8</span> Daftar Pemutihan tgl_keluar Rawat Jalan Jan&ndash;Agu 2026 (22.441 PULANG + 3 Transfer, 0 PII)</div><span class="badge-rpt badge-warn-rpt">Menunggu ACC</span></div>' +
+                '<p class="rpt-sub-note">Aturan baku eksekusi: wajib dijalankan di DB Online <code>jasminersj_simrs</code> terlebih dahulu lalu disalin ke DB Lokal. Validasi empiris: ' + this.esc(pL8.validasi_empiris || '') + '</p>' +
+                '<div class="summary-heading">8A. Ringkasan Per Bulan (Jan&ndash;Agu 2026 Fokus vs Sep&ndash;Des 2026 Ditahan)</div>' +
+                '<table class="detail-table"><colgroup><col style="width:14%;"><col style="width:26%;"><col style="width:16%;"><col style="width:44%;"></colgroup>' +
+                '<thead><tr><th>Periode</th><th>Bulan</th><th style="text-align:right;">Record</th><th>Status Tindak Lanjut</th></tr></thead><tbody>' + monRows + '</tbody></table>' +
+                '<div class="summary-heading">8B. Hierarki 8 Tingkat Bukti Penentuan Jam Pulang (Terkunci 1 Hari)</div>' +
+                '<table class="detail-table"><colgroup><col style="width:13%;"><col style="width:23%;"><col style="width:10%;"><col style="width:9%;"><col style="width:45%;"></colgroup>' +
+                '<thead><tr><th>Urutan</th><th>Sumber Bukti</th><th style="text-align:right;">Record</th><th style="text-align:right;">Porsi</th><th>Dasar Kolom &amp; Aturan</th></tr></thead><tbody>' + tierRows + '</tbody></table>' +
+                '<div class="summary-heading">8C. Pemisahan &amp; Pelacakan Rawat Inap 3 Record TRANSFER KE RAWAT INAP (0 No. RM)</div>' +
+                '<table class="detail-table"><colgroup><col style="width:5%;"><col style="width:14%;"><col style="width:16%;"><col style="width:17%;"><col style="width:16%;"><col style="width:32%;"></colgroup>' +
+                '<thead><tr><th style="text-align:center;">No.</th><th>no_reg RJ</th><th>Tgl Reg RJ</th><th>Ruangan</th><th>Surat Pengantar</th><th>Hasil Pelacakan</th></tr></thead><tbody>' + trRows + '</tbody></table>' +
+                this.renderCommentsFooterHtml('L8') +
+            '</div>';
+        }
+
         buildAppendicesReportHtml(d, includeTemuan) {
             const ls = d.live_summary || {};
             const app = d.appendices || {};
@@ -597,19 +754,23 @@
                 const pct = t.total > 0 ? Math.round((t.punya_ss_code / t.total) * 100) : 0;
                 return '<tr><td>' + this.esc(t.kategori_tarif) + '</td><td style="text-align:right;">' + this.fmtNum(t.total) + '</td><td style="text-align:right;">' + this.fmtNum(t.punya_ss_code) + '</td><td style="text-align:center;">' + pct + '%</td></tr>';
             }).join('');
-            const tblRows = (ls.ss_tables || []).map((tb, i) => '<tr><td style="text-align:center;">' + (i + 1) + '</td><td><code>' + this.esc(tb.table_name) + '</code></td><td style="text-align:right;">' + this.fmtNum(tb.row_count) + '</td><td>' + (tb.row_count > 0 ? 'Terisi' : 'Kosong (0)') + '</td></tr>').join('');
+            const tblRows = (ls.ss_tables || []).map((tb, i) => {
+                const act = String(tb.activity_status || (tb.row_count > 0 ? 'Terisi' : 'Kosong (0)'));
+                const rng = (tb.min_at || tb.max_at) ? (String(tb.min_at || '-').slice(0, 10) + ' s.d. ' + String(tb.max_at || '-').slice(0, 10)) : '-';
+                return '<tr><td style="text-align:center;">' + (i + 1) + '</td><td><code>' + this.esc(tb.table_name) + '</code></td><td style="text-align:right;">' + this.fmtNum(tb.row_count) + '</td><td><code>' + this.esc(rng) + '</code></td><td>' + this.esc(act) + '</td></tr>';
+            }).join('');
 
             const l2l3Html = '<div class="temuan-item' + pageCls + '">' +
-                '<div class="item-head"><div class="item-title"><span class="kode-pill">L2&ndash;L3</span> Lampiran Master Data Kosong &amp; 15 Tabel Integrasi SATUSEHAT</div></div>' +
+                '<div class="item-head"><div class="item-title"><span class="kode-pill">L2&ndash;L3</span> Bab 7 Lampiran Master Data Kosong &amp; 15 Tabel Integrasi SATUSEHAT</div></div>' +
                 '<div class="summary-heading">2A. Daftar 13 Ruangan Belum Punya ss_id (master_ruangan)</div>' +
                 '<table class="detail-table"><colgroup><col style="width:7%;"><col style="width:18%;"><col style="width:55%;"><col style="width:20%;"></colgroup>' +
                 '<thead><tr><th style="text-align:center;">No.</th><th>ID Ruangan</th><th>Nama Ruangan</th><th>Status</th></tr></thead><tbody>' + roomRows + '</tbody></table>' +
                 '<div class="summary-heading">2B. Cakupan Tarif Pelayanan ss_code per Kategori</div>' +
                 '<table class="detail-table"><colgroup><col style="width:45%;"><col style="width:18%;"><col style="width:19%;"><col style="width:18%;"></colgroup>' +
                 '<thead><tr><th>Kategori Tarif</th><th style="text-align:right;">Total</th><th style="text-align:right;">Terisi ss_code</th><th style="text-align:center;">Cakupan</th></tr></thead><tbody>' + tarifRows + '</tbody></table>' +
-                '<div class="summary-heading">L3. Peta 15 Tabel Log &amp; Jembatan SATUSEHAT (jasminersj_lokal)</div>' +
-                '<table class="detail-table"><colgroup><col style="width:7%;"><col style="width:53%;"><col style="width:20%;"><col style="width:20%;"></colgroup>' +
-                '<thead><tr><th style="text-align:center;">No.</th><th>Nama Tabel</th><th style="text-align:right;">Jumlah Baris</th><th>Status</th></tr></thead><tbody>' + tblRows + '</tbody></table>' +
+                '<div class="summary-heading">L3. Peta 15 Tabel Log &amp; Jembatan SATUSEHAT (jasminersj_lokal) + Periode Data</div>' +
+                '<table class="detail-table"><colgroup><col style="width:6%;"><col style="width:41%;"><col style="width:11%;"><col style="width:22%;"><col style="width:20%;"></colgroup>' +
+                '<thead><tr><th style="text-align:center;">No.</th><th>Nama Tabel</th><th style="text-align:right;">Baris</th><th>Periode Data</th><th>Status Aktivitas</th></tr></thead><tbody>' + tblRows + '</tbody></table>' +
             '</div>';
 
             // L5: ADR & KRS
@@ -637,7 +798,34 @@
                 '</div>';
             }
 
-            return l2l3Html + l5Html + l6Html;
+            const l7Html = this.buildLampL7ReportHtml(d);
+            const l8Html = this.buildLampL8ReportHtml(d);
+            return '<div class="summary-heading" style="margin-top:6px;">Bab 7 &mdash; Lampiran Pendukung Lengkap (L2&ndash;L8)</div>' + l2l3Html + l5Html + l6Html + l7Html + l8Html;
+        }
+
+        buildDashboard16ReportHtml(d) {
+            const d16 = (d.live_summary && d.live_summary.dashboard_16) || null;
+            if (!d16 || !Array.isArray(d16.items) || !d16.items.length) return '';
+            const rows = d16.items.map((it, idx) =>
+                '<tr>' +
+                    '<td style="text-align:center; font-weight:700;">' + this.esc(String(it.no || (idx + 1))) + '</td>' +
+                    '<td><b>' + this.esc(it.id) + '</b> &mdash; ' + this.esc(it.judul) +
+                        (it.item_dimaksud ? '<div style="font-size:8.5pt; color:#0f766e; margin-top:2px;"><b>' + this.esc(it.item_dimaksud) + '</b></div>' : '') +
+                        (it.cakupan_terkait ? '<div style="font-size:8pt; color:#475569;">' + this.esc(it.cakupan_terkait) + '</div>' : '') +
+                    '</td>' +
+                    '<td style="text-align:right;">' + this.esc(String(it.pct_sebelum)) + '%</td>' +
+                    '<td style="text-align:center;"><b>' + this.esc(it.pct_label || (it.pct_sekarang + '%')) + '</b></td>' +
+                    '<td>' + this.esc(it.alasan_awam || '-') + '</td>' +
+                    '<td>' + this.esc(it.penyebab_sebelum) + '</td>' +
+                    '<td>' + this.esc(it.progres_sekarang) + '</td>' +
+                '</tr>'
+            ).join('');
+            return '<div class="temuan-item">' +
+                '<div class="item-head"><div class="item-title"><span class="kode-pill">DASH</span> Dashboard Progres Keseluruhan 16 Poin Wajib (6 Modul + 10 Resource)</div><span class="badge-rpt badge-ok-rpt">' + this.esc(d16.updated_at || '') + '</span></div>' +
+                '<p class="rpt-sub-note">' + this.esc(d16.note_policy || '') + '</p>' +
+                '<table class="detail-table"><colgroup><col style="width:4%;"><col style="width:21%;"><col style="width:6%;"><col style="width:12%;"><col style="width:23%;"><col style="width:16%;"><col style="width:18%;"></colgroup>' +
+                '<thead><tr><th style="text-align:center;">No</th><th>Kode &amp; Rincian Item Wajib</th><th style="text-align:right;">% Awal</th><th style="text-align:center;">Progres Kini</th><th>Alasan Belum Bisa Sinkron (Bahasa Awam)</th><th>Penyebab Sebelumnya</th><th>Volume Progres Sekarang &amp; Sisa</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+            '</div>';
         }
 
         buildClosureHtml(stamp) {
@@ -681,30 +869,37 @@
 
             let bodyParts = '';
             bodyParts += this.buildHeaderHtml(d, ws, stamp);
-            bodyParts += this.buildBab1Html(d);
 
-            if (this.scope === 'ringkas') {
-                bodyParts += this.buildExecutiveMatrixHtml(d);
+            if (this.scope === 'bab6_fokus') {
+                bodyParts += this.buildChapter6ForensicReportHtml(d, true);
+                bodyParts += this.buildLampL7ReportHtml(d);
             } else {
-                const hasMoreAfterBab4 = (this.scope === 'lengkap' || this.scope === 'semua');
-                bodyParts += this.buildStructuredItemsChapterHtml(
-                    'Bab 2 — Kelompok 6 Modul Wajib Terintegrasi (M1–M6)',
-                    'SE Dirjen Keslan RS.01.04/D/8399/2026 Hal. 2 Angka 2.a.1',
-                    d.six_modules || [],
-                    d,
-                    false
-                );
-                bodyParts += this.buildStructuredItemsChapterHtml(
-                    'Bab 3 — Kelompok 10 Resource FHIR 100% & Kepatuhan RME / E-Klaim (R1–R12)',
-                    'SE Dirjen Keslan RS.01.04/D/8399/2026 Hal. 2–5 & Rapor Nov 2026',
-                    d.ten_resources || [],
-                    d,
-                    false
-                );
-                bodyParts += this.buildChapter4ReportHtml(d, false);
-                bodyParts += this.buildChapter5BibliographyReportHtml(d, this.scope === 'semua', hasMoreAfterBab4);
-                if (hasMoreAfterBab4) {
-                    bodyParts += this.buildAppendicesReportHtml(d, this.scope === 'semua');
+                bodyParts += this.buildDashboard16ReportHtml(d);
+                bodyParts += this.buildBab1Html(d);
+                if (this.scope === 'ringkas') {
+                    bodyParts += this.buildExecutiveMatrixHtml(d);
+                } else {
+                    const hasMoreAfterBab6 = (this.scope === 'lengkap' || this.scope === 'semua');
+                    bodyParts += this.buildStructuredItemsChapterHtml(
+                        'Bab 2 — Kelompok 6 Modul Wajib Terintegrasi (M1–M6)',
+                        'SE Dirjen Keslan RS.01.04/D/8399/2026 Hal. 2 Angka 2.a.1',
+                        d.six_modules || [],
+                        d,
+                        false
+                    );
+                    bodyParts += this.buildStructuredItemsChapterHtml(
+                        'Bab 3 — Kelompok 10 Resource FHIR 100% & Kepatuhan RME / E-Klaim (R1–R12)',
+                        'SE Dirjen Keslan RS.01.04/D/8399/2026 Hal. 2–5 & Rapor Nov 2026',
+                        d.ten_resources || [],
+                        d,
+                        false
+                    );
+                    bodyParts += this.buildChapter4ReportHtml(d, false);
+                    bodyParts += this.buildChapter5BibliographyReportHtml(d, this.scope === 'semua', true);
+                    bodyParts += this.buildChapter6ForensicReportHtml(d, hasMoreAfterBab6);
+                    if (hasMoreAfterBab6) {
+                        bodyParts += this.buildAppendicesReportHtml(d, this.scope === 'semua');
+                    }
                 }
             }
 

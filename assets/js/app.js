@@ -888,7 +888,151 @@
         '<div id="docPanelBib"' + (STATE.docTab !== 'bib' ? ' class="hidden"' : '') + ' style="margin-top:8px;">' + bibHtml + '<div data-hl-notes-slot="BIB"></div>' + commentFooterHtml('BAB5-BIB') + '</div>';
     }
 
-    function buildChapter6AppendicesHtml(d) {
+    function buildChapter6ForensicHtml(d) {
+        const fc = d.forensic_chapter6 || {};
+        const ov = fc.overview || {};
+        const igd = fc.igd_case || {};
+        const prios = Array.isArray(fc.priority_four) ? fc.priority_four : [];
+        const l7 = (d.live_summary && d.live_summary.forensic_l7) || {};
+        const docs = Array.isArray(l7.igd_doctors) ? l7.igd_doctors : [];
+        const months = Array.isArray(l7.igd_monthly) ? l7.igd_monthly : [];
+
+        const renderFlowHtml = (title, steps) => {
+            if (!Array.isArray(steps) || !steps.length) return '';
+            return '<div class="flow-box">' +
+                '<div class="flow-box-title">&#128260; ' + esc(title) + '</div>' +
+                '<div class="flow-steps-list">' +
+                    steps.map((s) =>
+                        '<div class="flow-step-item">' +
+                            '<div class="flow-step-title">' + escCode(s.step || '') + '</div>' +
+                            '<div class="flow-step-desc">' + (s.detail_html || escCode(s.detail || '')) + '</div>' +
+                        '</div>'
+                    ).join('') +
+                '</div>' +
+            '</div>';
+        };
+
+        const patHtml = Array.isArray(ov.patterns) && ov.patterns.length
+            ? '<div class="pattern-grid">' + ov.patterns.map((p) =>
+                '<div class="pattern-card is-' + esc(p.badge_cls || 'info') + '">' +
+                    '<div style="display:flex; justify-content:space-between; gap:6px; align-items:center; margin-bottom:5px; flex-wrap:wrap;">' +
+                        '<span class="badge badge-' + esc(p.badge_cls || 'info') + '">' + esc(p.kode) + '</span>' +
+                        '<span style="font-size:11px; font-weight:700; color:#475569;">' + esc(p.status) + '</span>' +
+                    '</div>' +
+                    '<div style="font-weight:800; font-size:12.5px; color:#0f172a; margin-bottom:4px;">' + esc(p.judul) + '</div>' +
+                    '<div style="font-size:11.5px; color:#334155; margin-bottom:4px;"><b>Contoh:</b> ' + escCode(p.contoh) + '</div>' +
+                    '<div style="font-size:11.5px; color:#475569;"><b>Akar Masalah:</b> ' + escCode(p.akar) + '</div>' +
+                '</div>'
+            ).join('') + '</div>'
+            : '';
+
+        const card61Html = '<article class="item-card" id="bab6-klarifikasi-75" data-toc-target="bab6-klarifikasi-75" data-toc-chap="chap-6" data-hl-scope="BAB6-1">' +
+            '<div class="item-head"><div class="item-title-wrap"><span class="item-code-pill">6.1</span><span class="item-title">Klarifikasi Angka 75% &amp; 3 Pola Penyebab Item &gt; 0% Tetapi Capaian &lt; 10%</span></div>' +
+            '<div class="item-meta-right"><span class="badge badge-info">Audit Empiris 16 Des 2026</span><button type="button" class="btn btn-outline btn-sm" data-card-toggle>&minus; Sembunyikan</button></div></div>' +
+            '<div class="item-body">' +
+                renderCitationBarHtml([{ doc: 'nov', anchor: 'nov-row-1000266393', label: 'Rapor Nov 2026 (75%)' }, { doc: 'se', anchor: 'se-hal2-2a2', label: 'SE Hal.2 (10 Resource)' }]) +
+                renderLampBarHtml([{ anchor: 'lamp-l3', label: 'L3: Peta 15 Tabel & Periode Data' }, { anchor: 'lamp-l7', label: 'L7: Bukti Forensik' }]) +
+                (ov.intisari_html ? '<div class="intisari-box" data-hl-scope="BAB6-1" data-hl-section="intisari"><div class="intisari-title">&#128161; Intisari</div>' + ov.intisari_html + '</div>' : '') +
+                patHtml +
+                '<div class="aud-grid">' +
+                    '<div class="aud-box nt" data-hl-scope="BAB6-1" data-hl-section="nonteknis"><div class="aud-box-title"><span>&#128188; Penjelasan Non-Teknis (Manajemen)</span></div>' + (ov.non_teknis_html || '-') + '</div>' +
+                    '<div class="aud-box tk" data-hl-scope="BAB6-1" data-hl-section="teknis"><div class="aud-box-title"><span>&#9881; Penjelasan Teknis (Tim IT)</span></div>' + (ov.teknis_html || '-') + '</div>' +
+                '</div>' +
+                commentFooterHtml('BAB6-1') +
+            '</div></article>';
+
+        const syaratRows = (igd.syarat_berantai || []).map((s) =>
+            '<tr><td style="text-align:center;">' + s.no + '</td><td><b>' + esc(s.umum) + '</b></td><td><code>' + esc(s.kolom) + '</code></td><td>' + escCode(s.kondisi) + '</td></tr>'
+        ).join('');
+
+        const docRows = docs.map((dr, i) => {
+            const isEmpty = dr.status_ihs !== 'ADA_IHS';
+            return '<tr>' +
+                '<td style="text-align:center;">' + (i + 1) + '</td>' +
+                '<td><code>' + esc(dr.id_dokter || '-') + '</code> / <code>' + esc(dr.id_pegawai || '-') + '</code></td>' +
+                '<td><b>' + esc(dr.nama_dokter || '-') + '</b></td>' +
+                '<td><span class="badge badge-' + (isEmpty ? 'fail' : 'ok') + '">' + (isEmpty ? 'KOSONG' : 'ADA_IHS') + '</span></td>' +
+                '<td style="text-align:right;">' + fmtNum(dr.kunj_h1) + '</td>' +
+                '<td style="text-align:right;"><b>' + fmtNum(dr.kunj_h2) + '</b></td>' +
+                '<td style="text-align:right;">' + fmtNum(dr.kunj_tot) + '</td>' +
+                '<td style="text-align:right;">' + fmtNum(dr.sent_tot) + '</td>' +
+            '</tr>';
+        }).join('');
+
+        const monRows = months.map((mr) => {
+            const isDrop = mr.ym >= '2026-07';
+            return '<tr' + (isDrop ? ' style="background:#fffafb;"' : '') + '>' +
+                '<td><b>' + esc(mr.bulan_nama || mr.ym) + ' 2026</b></td>' +
+                '<td style="text-align:right;">' + fmtNum(mr.tot) + '</td>' +
+                '<td style="text-align:right;"><span class="badge badge-' + (Number(mr.sent) > 0 ? 'warn' : 'fail') + '">' + fmtNum(mr.sent) + ' kunjungan</span></td>' +
+                '<td style="text-align:right;">' + fmtNum(mr.dok_ihs) + '</td>' +
+                '<td style="text-align:right;">' + fmtNum(mr.pas_ihs) + '</td>' +
+                '<td style="text-align:right;">' + fmtNum(mr.has_keluar) + '</td>' +
+                '<td style="text-align:right;"><b>' + fmtNum(mr.all_4_ok) + '</b></td>' +
+            '</tr>';
+        }).join('');
+
+        const card62Html = '<article class="item-card" id="bab6-forensik-igd" data-toc-target="bab6-forensik-igd" data-toc-chap="chap-6" data-hl-scope="BAB6-2">' +
+            '<div class="item-head"><div class="item-title-wrap"><span class="item-code-pill">6.2</span><span class="item-title">Bedah Forensik IGD (7,74%): Alur Prosedur, 4 Syarat Berantai, &amp; Anjloknya Kiriman Mulai Bulan Juli 2026</span></div>' +
+            '<div class="item-meta-right"><span class="badge badge-fail">697/698 Kunj. Jul&ndash;Des Tanpa IHS Dokter</span><button type="button" class="btn btn-outline btn-sm" data-card-toggle>&minus; Sembunyikan</button></div></div>' +
+            '<div class="item-body">' +
+                renderCitationBarHtml([{ doc: 'se', anchor: 'se-hal2-2a1d', label: 'SE Hal.2 (Modul IGD)' }, { doc: 'nov', anchor: 'nov-row-1000266393', label: 'Rapor Nov 2026' }]) +
+                renderLampBarHtml([{ anchor: 'lamp-l7-dokter', label: 'L7A: Daftar Dokter IGD' }, { anchor: 'lamp-l7-bulanan', label: 'L7B: Tren Bulanan IGD' }, { anchor: 'lamp-l4-sla-rj', label: 'L4: Backlog tgl_keluar RJ' }]) +
+                (igd.intisari_html ? '<div class="intisari-box" data-hl-scope="BAB6-2" data-hl-section="intisari"><div class="intisari-title">&#128161; Intisari</div>' + igd.intisari_html + '</div>' : '') +
+                renderFlowHtml('Alur Prosedur Pengiriman Kunjungan IGD & Efek Domino Obat IGD', igd.flow_steps || []) +
+                '<div class="lamp-block" style="margin-top:8px;"><h4>4 Syarat Wajib Sekaligus (Penyebutan Umum &amp; Kolom Database)</h4>' +
+                '<div class="table-wrap"><table class="data-table"><thead><tr><th style="width:36px;">No</th><th>Penyebutan Umum</th><th>Kolom Database SIMRS</th><th>Kondisi Riil Tahun 2026</th></tr></thead><tbody>' + syaratRows + '</tbody></table></div></div>' +
+                '<div class="lamp-block"><h4>Daftar Dokter Jaga IGD 2026 (ID Dokter, ID Pegawai, Nama Dokter, &amp; Status Nomor IHS)</h4>' +
+                '<div class="table-wrap"><table class="data-table"><thead><tr><th>No</th><th>ID Dokter / Pegawai</th><th>Nama Dokter / Pegawai</th><th>Nomor IHS Dokter (<code>practitioner_ihs_number</code>)</th><th>Kunj. Jan&ndash;Jun</th><th>Kunj. Jul&ndash;Des</th><th>Total</th><th>Terkirim</th></tr></thead><tbody>' + docRows + '</tbody></table></div></div>' +
+                '<div class="lamp-block"><h4>Tren Bulanan Kunjungan IGD 2026 (Anjlok Mulai Bulan Juli 2026)</h4>' +
+                '<div class="table-wrap"><table class="data-table"><thead><tr><th>Bulan</th><th>Total Kunjungan</th><th>Terkirim (<code>ss_id_encounter</code>)</th><th>Punya Nomor IHS Dokter</th><th>Punya Nomor IHS Pasien</th><th>Punya Tgl Pulang / Pindah (<code>tgl_keluar</code>)</th><th>Lolos 4 Syarat Sekaligus</th></tr></thead><tbody>' + monRows + '</tbody></table></div></div>' +
+                '<div class="aud-grid">' +
+                    '<div class="aud-box nt" data-hl-scope="BAB6-2" data-hl-section="nonteknis"><div class="aud-box-title"><span>&#128188; Penjelasan Non-Teknis (Manajemen)</span></div>' + (igd.non_teknis_html || '-') + '</div>' +
+                    '<div class="aud-box tk" data-hl-scope="BAB6-2" data-hl-section="teknis"><div class="aud-box-title"><span>&#9881; Penjelasan Teknis (Tim IT)</span></div>' + (igd.teknis_html || '-') + '</div>' +
+                '</div>' +
+                commentFooterHtml('BAB6-2') +
+            '</div></article>';
+
+        const prioCardsHtml = prios.map((it) => {
+            const pCls = pctClass(it.pct);
+            const sc = String(it.id || '');
+            return '<article class="item-card" id="prio-' + esc(sc) + '" data-toc-target="prio-' + esc(sc) + '" data-toc-chap="chap-6" data-hl-scope="' + esc(sc) + '">' +
+                '<div class="item-head">' +
+                    '<div class="item-title-wrap"><span class="item-code-pill">' + esc(sc) + '</span><span class="item-title" data-hl-scope="' + esc(sc) + '" data-hl-section="judul">' + esc(it.judul) + '</span></div>' +
+                    '<div class="item-meta-right">' +
+                        '<span class="badge badge-' + esc(it.badge_cls || pCls) + '">' + esc(it.status_label) + '</span>' +
+                        '<span class="prog-mini ' + pCls + '" title="' + esc(it.pct) + '%"><span style="width:' + Math.max(3, Number(it.pct || 0)) + '%;"></span></span>' +
+                        '<button type="button" class="btn btn-outline btn-sm" data-card-toggle>&minus; Sembunyikan</button>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="item-body">' +
+                    renderCitationBarHtml(it.citations) +
+                    renderLampBarHtml(it.lamp_refs) +
+                    renderBibBarHtml(it.bib_refs) +
+                    (it.tech_ref ? '<div style="margin-bottom:8px;"><button type="button" class="btn btn-teal btn-sm" data-jump-tech="' + esc(it.tech_ref) + '">&#128295; Lihat Rincian Teknis (' + esc(it.tech_ref.replace('tech-', '').toUpperCase()) + ') di Bab 4</button></div>' : '') +
+                    (it.intisari_html ? '<div class="intisari-box" data-hl-scope="' + esc(sc) + '" data-hl-section="intisari"><div class="intisari-title">&#128161; Intisari</div>' + it.intisari_html + '</div>' : '') +
+                    renderFlowHtml('Alur Prosedur Kerja End-to-End per Unit & Tahapan', it.flow_steps || []) +
+                    '<div class="aud-grid">' +
+                        '<div class="aud-box nt" data-hl-scope="' + esc(sc) + '" data-hl-section="nonteknis"><div class="aud-box-title"><span>&#128188; Penjelasan Non-Teknis (Manajemen &amp; Unit Layanan)</span></div>' + (it.non_teknis_html || '-') + '</div>' +
+                        '<div class="aud-box tk" data-hl-scope="' + esc(sc) + '" data-hl-section="teknis"><div class="aud-box-title"><span>&#9881; Penjelasan Teknis (Tim IT &amp; Service Bridging)</span></div>' + (it.teknis_html || '-') + '</div>' +
+                    '</div>' +
+                    commentFooterHtml(sc) +
+                '</div>' +
+            '</article>';
+        }).join('');
+
+        const sub3Wrap = '<div id="bab6-prioritas-4" style="margin-top:12px;">' +
+            '<h3 style="margin:6px 0 8px; font-size:15px; color:#0f766e;">6.3 Fokus Percepatan 4 Item Prioritas Agar Data Segera Terkirim (<code>F1&ndash;F4</code>)</h3>' +
+            '<p class="subchap-intro">Keempat item di bawah ini merupakan komponen berstatus merah/kosong pada rapor Kemenkes November 2026 (<b>Tindakan Medis</b>, <b>Sampel/Spesimen Lab</b>, <b>Laporan Diagnostik</b>, dan <b>Intoleransi Alergi</b>) yang diprioritaskan alur perbaikannya agar data riil yang sudah ada di SIMRS segera mengalir ke SATUSEHAT.</p>' +
+            prioCardsHtml +
+        '</div>';
+
+        const intro6 = '<div class="chap-intro" data-hl-scope="BAB6-INTRO"><b>Pengantar Bab 6:</b> Bab ini menjawab secara forensik mengapa item yang sudah berstatus di atas <code>0%</code> masih tertahan di bawah <code>10%</code>, membedah lengkap alur prosedur IGD beserta nama dokter &amp; tren bulanannya (Sub-bab 6.1&ndash;6.2), serta menyusun peta alur kerja dan langkah percepatan khusus untuk <b>4 item prioritas</b> agar segera terkirim (<code>F1</code> Tindakan, <code>F2</code> Lab Specimen, <code>F3</code> Laporan Diagnostik, dan <code>F4</code> Intoleransi Alergi).</div>';
+
+        return intro6 + card61Html + card62Html + sub3Wrap;
+    }
+
+    function buildChapter7AppendicesHtml(d) {
         const ls = d.live_summary || {};
         const app = d.appendices || {};
         const galleryEntries = Object.entries(app.media_gallery || {}).map(([k, v]) => Object.assign({ key: k }, v));
@@ -896,10 +1040,11 @@
         const refDocs = d.reference_docs || {};
         const seUrl = String(refDocs.pdf_se_url || 'assets/docs/SuratEdaranDJKeslan-20261204.pdf');
         const novUrl = String(refDocs.pdf_nov_url || 'assets/docs/data_satusehat_nov_2026.pdf');
+        const pemRjUrl = String(refDocs.pdf_pemutihan_rj_url || 'assets/docs/DAFTAR_PEMUTIHAN_TGL_KELUAR_RJ_JAN_AGU_2026_SIAP_CETAK.pdf');
 
-        // L1: Unduhan 2 PDF Resmi Kemenkes + HANYA Gambar Pendukung yang BELUM Ditampilkan pada Bab 1-5
+        // L1: Unduhan 2 PDF Resmi Kemenkes + HANYA Gambar Pendukung yang BELUM Ditampilkan pada Bab 1-6
         const l1MediaHtml = renderMediaStripHtml(unshownGallery.map((m) => m.key));
-        const l1Html = '<article class="item-card" id="lamp-l1" data-toc-target="lamp-l1" data-toc-chap="chap-6" data-hl-scope="L1">' +
+        const l1Html = '<article class="item-card" id="lamp-l1" data-toc-target="lamp-l1" data-toc-chap="chap-7" data-hl-scope="L1">' +
             '<div class="item-head"><div class="item-title-wrap"><span class="item-code-pill">L1</span><span class="item-title">Unduhan PDF Resmi Kemenkes &amp; Galeri Bukti Visual Tambahan (Di Luar Bab 1&ndash;4)</span></div>' +
             '<div class="item-meta-right"><button type="button" class="btn btn-outline btn-sm" data-card-toggle>&minus; Sembunyikan</button></div></div>' +
             '<div class="item-body">' +
@@ -925,6 +1070,16 @@
                             '</div>' +
                         '</div>' +
                     '</div>' +
+                    '<div class="pdf-preview-card">' +
+                        '<div class="pdf-preview-head">' +
+                            '<span>&#128221; <b>Daftar Pemutihan tgl_keluar RJ Jan&ndash;Agu 2026</b> (22.441 PULANG + 3 Transfer)</span>' +
+                            '<div style="display:flex; gap:4px; flex-wrap:wrap;">' +
+                                '<a href="#lamp-l8" class="btn btn-outline btn-sm">Buka di L8</a>' +
+                                '<button type="button" class="btn btn-warn btn-sm" data-open-pdf="' + esc(pemRjUrl) + '#page=1&view=FitH&navpanes=0" data-open-pdf-title="PDF Siap Cetak: Daftar Pemutihan tgl_keluar RJ Jan-Agu 2026 (0 PII)">Perbesar</button>' +
+                                '<a href="' + esc(pemRjUrl) + '" target="_blank" rel="noopener" class="btn btn-teal btn-sm">Unduh PDF</a>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>' +
                 '</div>' +
                 (l1MediaHtml || '<div style="font-size:12px; color:#64748b; padding:6px 0;">Seluruh gambar telah ditampilkan pada bab terkait sebelumnya.</div>') +
                 commentFooterHtml('L1') +
@@ -939,7 +1094,7 @@
         }).join('');
         const specRows = (ls.lab_specimen || []).map((s) => '<tr><td><code>' + esc(s.id_pm) + '</code></td><td>' + esc(s.nama_pelayanan) + '</td><td><code>' + esc(s.ss_code) + '</code></td><td><span class="badge badge-' + (s.status_spec === 'TERPETA' ? 'ok' : 'fail') + '">' + esc(s.status_spec) + '</span></td><td>' + esc(s.contoh_spesimen) + '</td></tr>').join('');
 
-        const l2Html = '<article class="item-card" id="lamp-l2" data-toc-target="lamp-l2" data-toc-chap="chap-6" data-hl-scope="L2">' +
+        const l2Html = '<article class="item-card" id="lamp-l2" data-toc-target="lamp-l2" data-toc-chap="chap-7" data-hl-scope="L2">' +
             '<div class="item-head"><div class="item-title-wrap"><span class="item-code-pill">L2</span><span class="item-title">Rincian Kekosongan Master Data (13 Ruangan, Tarif per Unit, &amp; Pemetaan Spesimen Lab)</span></div>' +
             '<div class="item-meta-right"><button type="button" class="btn btn-outline btn-sm" data-card-toggle>&minus; Sembunyikan</button></div></div>' +
             '<div class="item-body" data-hl-scope="L2" data-hl-section="master">' +
@@ -953,20 +1108,25 @@
             commentFooterHtml('L2') +
         '</div></article>';
 
-        // L3: 15 Tabel Integrasi SATUSEHAT di DB
-        const tblRows = (ls.ss_tables || []).map((tb, i) => '<tr id="lamp-l3-tbl-' + esc(tb.table_name) + '"><td>' + (i + 1) + '</td><td><code>' + esc(tb.table_name) + '</code></td><td><b>' + fmtNum(tb.row_count) + '</b></td><td><span class="badge badge-' + (tb.row_count > 10 ? 'ok' : (tb.row_count > 0 ? 'warn' : 'fail')) + '">' + (tb.row_count === 0 ? 'Kosong (0)' : 'Terisi') + '</span></td></tr>').join('');
-        const l3Html = '<article class="item-card" id="lamp-l3" data-toc-target="lamp-l3" data-toc-chap="chap-6" data-hl-scope="L3">' +
+        // L3: 15 Tabel Integrasi SATUSEHAT di DB (+ Periode Data & Status Aktivitas)
+        const tblRows = (ls.ss_tables || []).map((tb, i) => {
+            const act = String(tb.activity_status || (tb.row_count === 0 ? 'Kosong (0)' : 'Terisi'));
+            const cls = act.indexOf('Aktif') !== -1 ? 'ok' : (tb.row_count > 0 ? 'warn' : 'fail');
+            const rng = (tb.min_at || tb.max_at) ? (String(tb.min_at || '-').slice(0, 10) + ' s.d. ' + String(tb.max_at || '-').slice(0, 10)) : '-';
+            return '<tr id="lamp-l3-tbl-' + esc(tb.table_name) + '"><td>' + (i + 1) + '</td><td><code>' + esc(tb.table_name) + '</code></td><td><b>' + fmtNum(tb.row_count) + '</b></td><td><code>' + esc(rng) + '</code></td><td><span class="badge badge-' + cls + '">' + esc(act) + '</span></td></tr>';
+        }).join('');
+        const l3Html = '<article class="item-card" id="lamp-l3" data-toc-target="lamp-l3" data-toc-chap="chap-7" data-hl-scope="L3">' +
             '<div class="item-head"><div class="item-title-wrap"><span class="item-code-pill">L3</span><span class="item-title">Peta 15 Tabel Integrasi SATUSEHAT di Database &amp; 4 Controller Aktif</span></div>' +
             '<div class="item-meta-right"><button type="button" class="btn btn-outline btn-sm" data-card-toggle>&minus; Sembunyikan</button></div></div>' +
             '<div class="item-body" data-hl-scope="L3" data-hl-section="tabel">' +
-            '<p class="subchap-intro">Pemetaan 15 tabel log dan jembatan SATUSEHAT pada database lokal <code>jasminersj_lokal</code> serta 4 controller PHP yang aktif mengirim payload FHIR (<code>resourceType</code>).</p>' +
-            '<p style="margin:0 0 8px;">Controller sumber kode SATUSEHAT yang terdeteksi memakai <code>resourceType</code>: <code>Service_integrasi.php</code>, <code>Mc_master_data.php</code>, <code>Pendaftaran.php</code>, dan <code>Pendaftaran_detail_proses.php</code>.</p>' +
-            '<div class="table-wrap"><table class="data-table"><thead><tr><th>No</th><th>Nama Tabel (<code>jasminersj_lokal</code>)</th><th>Jumlah Baris Saat Ini</th><th>Status</th></tr></thead><tbody>' + tblRows + '</tbody></table></div>' +
+            '<p class="subchap-intro">Pemetaan 15 tabel log dan jembatan SATUSEHAT pada database lokal <code>jasminersj_lokal</code> (lengkap dengan rentang tanggal data untuk membedakan mana yang masih aktif hingga Desember 2026 vs sisa uji coba 2025) serta 4 controller PHP yang menyebut <code>resourceType</code>.</p>' +
+            '<p style="margin:0 0 8px;">Controller sumber kode SATUSEHAT yang terdeteksi memakai <code>resourceType</code>: <code>Service_integrasi.php</code>, <code>Mc_master_data.php</code>, <code>Pendaftaran.php</code>, dan <code>Pendaftaran_detail_proses.php</code> (catatan: <code>0</code> file di <code>application/</code> menulis ke tabel <code>integrasi_satusehat_*</code>).</p>' +
+            '<div class="table-wrap"><table class="data-table"><thead><tr><th>No</th><th>Nama Tabel (<code>jasminersj_lokal</code>)</th><th>Jumlah Baris</th><th>Periode Data (Awal &ndash; Terakhir)</th><th>Status Aktivitas</th></tr></thead><tbody>' + tblRows + '</tbody></table></div>' +
             commentFooterHtml('L3') +
         '</div></article>';
 
         // L4: SLA RME & E-Klaim + E-Resep Pendukung
-        const l4Html = '<article class="item-card" id="lamp-l4" data-toc-target="lamp-l4" data-toc-chap="chap-6" data-hl-scope="L4">' +
+        const l4Html = '<article class="item-card" id="lamp-l4" data-toc-target="lamp-l4" data-toc-chap="chap-7" data-hl-scope="L4">' +
             '<div class="item-head"><div class="item-title-wrap"><span class="item-code-pill">L4</span><span class="item-title">Ringkasan Backlog SLA RME (1x24 / 2x24 Jam), E-Resep, &amp; Konflik Collation E-Klaim JKN</span></div>' +
             '<div class="item-meta-right"><button type="button" class="btn btn-outline btn-sm" data-card-toggle>&minus; Sembunyikan</button></div></div>' +
             '<div class="item-body" data-hl-scope="L4" data-hl-section="sla">' +
@@ -1042,7 +1202,7 @@
             '</div>';
         }).join('');
 
-        const l5Html = '<article class="item-card" id="lamp-l5" data-toc-target="lamp-l5" data-toc-chap="chap-6" data-hl-scope="L5">' +
+        const l5Html = '<article class="item-card" id="lamp-l5" data-toc-target="lamp-l5" data-toc-chap="chap-7" data-hl-scope="L5">' +
             '<div class="item-head"><div class="item-title-wrap"><span class="item-code-pill">L5</span><span class="item-title">Keputusan ADR (ADR-001..008), Konfirmasi RS (KRS-01..15), &amp; Rincian Progres PRG SATUSEHAT</span></div>' +
             '<div class="item-meta-right"><button type="button" class="btn btn-outline btn-sm" data-card-toggle>&minus; Sembunyikan</button></div></div>' +
             '<div class="item-body">' +
@@ -1080,7 +1240,7 @@
             '</div>';
         }).join('');
 
-        const l6Html = '<article class="item-card" id="lamp-l6" data-toc-target="lamp-l6" data-toc-chap="chap-6" data-hl-scope="L6">' +
+        const l6Html = '<article class="item-card" id="lamp-l6" data-toc-target="lamp-l6" data-toc-chap="chap-7" data-hl-scope="L6">' +
             '<div class="item-head"><div class="item-title-wrap"><span class="item-code-pill">L6</span><span class="item-title">Lampiran Seluruh Temuan SIMRS (#1 s/d #50): Kaitan SATUSEHAT, E-Resep, PHP 8.4, Billing, &amp; Modul Klinis (0 PII)</span></div>' +
             '<div class="item-meta-right"><button type="button" class="btn btn-outline btn-sm" data-card-toggle>&minus; Sembunyikan</button></div></div>' +
             '<div class="item-body">' +
@@ -1095,9 +1255,94 @@
             commentFooterHtml('L6') +
         '</div></article>';
 
-        const intro6 = '<div class="chap-intro"><b>Pengantar Bab 6:</b> Bab lampiran ini menghimpun seluruh data bukti rinci di luar badan naskah utama (Bab 1&ndash;4), mencakup bukti gambar tambahan yang belum ditayangkan pada bab sebelumnya serta tautan unduh PDF (<code>L1</code>), rincian master kosong (<code>L2</code>), peta 15 tabel integrasi (<code>L3</code>), ringkasan backlog SLA &amp; E-Klaim (<code>L4</code>), arsip keputusan/kebijakan/PRG (<code>L5</code>), hingga arsip lengkap temuan #1&ndash;#50 (<code>L6</code>).</div>';
+        // L7: Bukti Forensik Capaian <10% (Dokter IGD, Tren Bulanan, & Matriks 4 Prioritas)
+        const fL7 = ls.forensic_l7 || {};
+        const l7Docs = (fL7.igd_doctors || []).map((dr, i) => {
+            const isEmpty = dr.status_ihs !== 'ADA_IHS';
+            return '<tr><td>' + (i + 1) + '</td><td><code>' + esc(dr.id_dokter || '-') + '</code> / <code>' + esc(dr.id_pegawai || '-') + '</code></td><td><b>' + esc(dr.nama_dokter || '-') + '</b></td><td><span class="badge badge-' + (isEmpty ? 'fail' : 'ok') + '">' + (isEmpty ? 'KOSONG' : 'ADA_IHS') + '</span></td><td>' + fmtNum(dr.kunj_h1) + '</td><td><b>' + fmtNum(dr.kunj_h2) + '</b></td><td>' + fmtNum(dr.kunj_tot) + '</td><td>' + fmtNum(dr.sent_tot) + '</td></tr>';
+        }).join('');
+        const l7Mon = (fL7.igd_monthly || []).map((mr) =>
+            '<tr><td><b>' + esc(mr.bulan_nama || mr.ym) + ' 2026</b></td><td>' + fmtNum(mr.tot) + '</td><td><span class="badge badge-' + (Number(mr.sent) > 0 ? 'warn' : 'fail') + '">' + fmtNum(mr.sent) + ' kunjungan</span></td><td>' + fmtNum(mr.dok_ihs) + '</td><td>' + fmtNum(mr.pas_ihs) + '</td><td>' + fmtNum(mr.has_keluar) + '</td><td><b>' + fmtNum(mr.all_4_ok) + '</b></td></tr>'
+        ).join('');
+        const pm = fL7.priority4_metrics || {};
+        const l7Html = '<article class="item-card" id="lamp-l7" data-toc-target="lamp-l7" data-toc-chap="chap-7" data-hl-scope="L7">' +
+            '<div class="item-head"><div class="item-title-wrap"><span class="item-code-pill">L7</span><span class="item-title">Bukti Forensik Capaian &lt; 10%: Daftar Dokter IGD, Tren Bulanan 2026, &amp; Data 4 Item Prioritas</span></div>' +
+            '<div class="item-meta-right"><button type="button" class="btn btn-outline btn-sm" data-card-toggle>&minus; Sembunyikan</button></div></div>' +
+            '<div class="item-body" data-hl-scope="L7" data-hl-section="forensik">' +
+                '<p class="subchap-intro">Lampiran bukti empiris pendukung Bab 6 (0 PII pasien, tanpa NIK/HP/NIP). Klik kode ' + codeJumpBtn('lamp', 'bab6-forensik-igd', 'Bab 6.2') + ' atau ' + codeJumpBtn('lamp', 'prio-F1', 'F1') + ' ' + codeJumpBtn('lamp', 'prio-F2', 'F2') + ' ' + codeJumpBtn('lamp', 'prio-F3', 'F3') + ' ' + codeJumpBtn('lamp', 'prio-F4', 'F4') + ' untuk kembali ke narasi analisisnya.</p>' +
+                '<div class="lamp-block" id="lamp-l7-dokter"><h4>7A. Daftar Dokter Jaga IGD 2026 &amp; Status Nomor IHS (<code>practitioner_ihs_number</code>)</h4>' +
+                '<div class="table-wrap"><table class="data-table"><thead><tr><th>No</th><th>ID Dokter / Pegawai</th><th>Nama Dokter / Pegawai</th><th>Status Nomor IHS</th><th>Jan&ndash;Jun</th><th>Jul&ndash;Des</th><th>Total</th><th>Terkirim</th></tr></thead><tbody>' + l7Docs + '</tbody></table></div></div>' +
+                '<div class="lamp-block" id="lamp-l7-bulanan"><h4>7B. Tren Bulanan Kunjungan IGD 2026 (Januari s.d. Desember)</h4>' +
+                '<div class="table-wrap"><table class="data-table"><thead><tr><th>Bulan</th><th>Total Kunjungan</th><th>Terkirim (<code>ss_id_encounter</code>)</th><th>Nomor IHS Dokter</th><th>Nomor IHS Pasien</th><th>Tgl Pulang / Pindah</th><th>Lolos 4 Syarat</th></tr></thead><tbody>' + l7Mon + '</tbody></table></div></div>' +
+                '<div class="lamp-block" id="lamp-l7-prio"><h4>7C. Matriks Data Aktual &amp; Titik Sumbatan 4 Item Prioritas Terkirim</h4>' +
+                '<div class="table-wrap"><table class="data-table"><thead><tr><th>Kode</th><th>Item Prioritas</th><th>Volume Data Siap di DB (2026)</th><th>Terkirim di Tabel Integrasi</th><th>Titik Sumbatan Utama</th></tr></thead><tbody>' +
+                    '<tr><td>' + codeJumpBtn('lamp', 'prio-F1', 'F1') + '</td><td><b>Tindakan Medis (<code>Procedure</code>)</b></td><td><code>' + fmtNum(pm.tindakan_rj_2026_has_ss) + '</code> / <code>' + fmtNum(pm.tindakan_rj_2026_tot) + '</code> tindakan RJ punya <code>ss_code</code></td><td>RJ <code>' + fmtNum(pm.tindakan_rj_sent) + '</code>, IGD <code>' + fmtNum(pm.tindakan_igd_sent) + '</code> (terakhir <code>' + esc(String(pm.tindakan_rj_last_at || '-').slice(0, 10)) + '</code>)</td><td>Bug <code>Service_integrasi.php</code> (<code>L519 die()</code>, array 2D, <code>L591 bodySite</code>, <code>Display</code>) + tarif IGD/Ranap/Rad 0%</td></tr>' +
+                    '<tr><td>' + codeJumpBtn('lamp', 'prio-F2', 'F2') + '</td><td><b>Sampel Lab (<code>Specimen</code>)</b></td><td><code>' + fmtNum(pm.lab_antrian_2026_aktif) + '</code> antrean Lab 2026 non-batal; <code>' + fmtNum(pm.lab_srv_sent || 0) + '</code> <code>ServiceRequest</code></td><td><code>' + fmtNum(pm.lab_spec_sent) + '</code> baris (<code>' + esc(String(pm.lab_spec_min || '-').slice(0, 10)) + '</code> s.d. <code>' + esc(String(pm.lab_spec_max || '-').slice(0, 10)) + '</code>)</td><td>Mapping <code>lab_layanan_pasien_spesimen</code> baru 7 tes + worker <code>Specimen</code> terhenti sejak Agu 2025</td></tr>' +
+                    '<tr><td>' + codeJumpBtn('lamp', 'prio-F3', 'F3') + '</td><td><b>Laporan Diagnostik (<code>DiagnosticReport</code>)</b></td><td><code>' + fmtNum(pm.lab_periksa_2026_selesai) + '</code> hasil Lab selesai (<code>status_periksa=Y</code>)</td><td>Obs <code>' + fmtNum(pm.lab_obs_sent) + '</code>, DiagRpt <code>' + fmtNum(pm.lab_diag_sent) + '</code> (<code>' + esc(String(pm.lab_diag_min || '-').slice(0, 10)) + '</code> s.d. <code>' + esc(String(pm.lab_diag_max || '-').slice(0, 10)) + '</code>)</td><td><code>Observation</code> Lab (LOINC+UCUM) <code>0</code> + worker <code>DiagnosticReport</code> terhenti Agu 2025 + Radiologi 0 hasil</td></tr>' +
+                    '<tr><td>' + codeJumpBtn('lamp', 'prio-F4', 'F4') + '</td><td><b>Intoleransi Alergi (<code>AllergyIntolerance</code>)</b></td><td><code>' + fmtNum(pm.alergi_total) + '</code> catatan historis (<code>' + esc(String(pm.alergi_min_dt || '-').slice(0, 10)) + '</code> s.d. <code>' + esc(String(pm.alergi_max_dt || '-').slice(0, 10)) + '</code>); <code>0</code> di 2026</td><td><code>' + fmtNum(pm.alergi_sent) + '</code> (<code>ss_id</code> NULL semua)</td><td>Enum <code>medicine</code> vs FHIR <code>medication</code> + bug array 2D <code>Service_integrasi.php L611/L671</code> + belum diisi rutin</td></tr>' +
+                '</tbody></table></div></div>' +
+                commentFooterHtml('L7') +
+            '</div></article>';
 
-        return intro6 + l1Html + l2Html + l3Html + l4Html + l5Html + l6Html;
+        // L8: Daftar Pemutihan tgl_keluar RJ Jan-Agu 2026 (22.441 PULANG + 3 Transfer Ranap + PDF)
+        const pL8 = ls.pemutihan_rj_l8 || {};
+        const pL8Pdf = String(pL8.pdf_url || pemRjUrl);
+        const pL8Csv = String(pL8.csv_local_url || '');
+        const pL8Months = (pL8.monthly || []).map((mr) => {
+            const isFocus = mr.status === 'MASUK_PEMUTIHAN';
+            return '<tr><td><code>' + esc(mr.ym) + '</code></td><td>' + esc(mr.bulan) + '</td><td style="text-align:right;"><b>' + fmtNum(mr.jumlah) + '</b></td><td><span class="badge badge-' + (isFocus ? 'ok' : 'warn') + '">' + (isFocus ? 'MASUK PEMUTIHAN (PULANG)' : 'DIBIARKAN DULU (Masuk Laporan)') + '</span></td></tr>';
+        }).join('');
+        const pL8Tiers = (pL8.tiers || []).map((tr) => {
+            const pct = pL8.total_pulang_jan_agu > 0 ? ((Number(tr.jumlah) / Number(pL8.total_pulang_jan_agu)) * 100).toFixed(1) : '0.0';
+            return '<tr><td>' + esc(tr.urutan) + '</td><td><code>' + esc(tr.kode) + '</code></td><td style="text-align:right;"><b>' + fmtNum(tr.jumlah) + '</b></td><td style="text-align:right;">' + pct.replace('.', ',') + '%</td><td>' + esc(tr.dasar) + '</td></tr>';
+        }).join('');
+        const pL8Transfers = (pL8.transfer_ranap || []).map((tr, i) => {
+            const isRanap = tr.status_badge === 'ADA_LANJUTAN_RANAP';
+            return '<tr><td>' + (i + 1) + '</td><td><code>' + esc(tr.no_reg) + '</code></td><td><code>' + esc(tr.tgl_reg) + '</code></td><td>' + esc(tr.ruangan) + '</td><td>' + esc(tr.surat_pengantar) + '</td><td><span class="badge badge-' + (isRanap ? 'ok' : 'info') + '">' + (isRanap ? 'ADA LANJUTAN RANAP' : '0 DATA RANAP 2026') + '</span><div style="margin-top:3px; font-size:11.5px;">' + esc(tr.hasil_lacak) + '</div></td></tr>';
+        }).join('');
+        const pL8Samples = (pL8.sample_rows || []);
+        let pL8SampleHtml = '';
+        if (pL8Samples.length) {
+            pL8SampleHtml = pL8Samples.map((sr, idx) => {
+                const gapRow = (idx === 10 && Number(sr.no_urut) > 11)
+                    ? '<tr style="background:#f1f5f9;"><td colspan="6" style="text-align:center; font-style:italic; color:#475569;">&bull;&bull;&bull; Baris lainnya tersimpan utuh pada berkas CSV (22.441 baris) &bull;&bull;&bull;</td></tr>'
+                    : '';
+                return gapRow + '<tr><td style="text-align:right;">' + fmtNum(sr.no_urut) + '</td><td><code>' + esc(sr.no_reg) + '</code></td><td><code>' + esc(sr.tgl_reg) + '</code></td><td>' + esc(sr.status_rawat) + '</td><td><code>' + esc(sr.usulan_tgl_keluar) + '</code></td><td><code>' + esc(sr.sumber_bukti) + '</code></td></tr>';
+            }).join('');
+        } else {
+            pL8SampleHtml = '<tr><td colspan="6" style="text-align:center; color:#64748b;">Cuplikan tersedia pada PDF siap cetak dan berkas CSV lengkap.</td></tr>';
+        }
+        const l8Html = '<article class="item-card" id="lamp-l8" data-toc-target="lamp-l8" data-toc-chap="chap-7" data-hl-scope="L8">' +
+            '<div class="item-head"><div class="item-title-wrap"><span class="item-code-pill">L8</span><span class="item-title">Daftar Pemutihan <code>tgl_keluar</code> Rawat Jalan Jan&ndash;Agu 2026 (22.441 PULANG + 3 Transfer Ranap &amp; PDF)</span></div>' +
+            '<div class="item-meta-right"><span class="badge badge-warn">READ-ONLY &bull; MENUNGGU ACC</span> <button type="button" class="btn btn-outline btn-sm" data-card-toggle>&minus; Sembunyikan</button></div></div>' +
+            '<div class="item-body" data-hl-scope="L8" data-hl-section="pemutihan">' +
+                '<p class="subchap-intro">Bahan pengajuan izin / ACC manajemen untuk pemutihan <code>tgl_keluar IS NULL</code> Rawat Jalan <b>Januari&ndash;Agustus 2026</b> (<b>0 PII, 0 No. RM, 0 lintas hari, 0 DML</b>). Aturan baku eksekusi: bila disetujui, dijalankan ke <b>DB Online <code>jasminersj_simrs</code> terlebih dahulu</b> lalu disalin ke DB Lokal.</p>' +
+                '<div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;" class="no-print">' +
+                    '<button type="button" class="btn btn-warn btn-sm" data-open-pdf="' + esc(pL8Pdf) + '#page=1&view=FitH&navpanes=0" data-open-pdf-title="PDF Siap Cetak: Daftar Pemutihan tgl_keluar RJ Jan-Agu 2026 (0 PII)">&#128196; Pratinjau PDF Siap Cetak</button>' +
+                    '<a href="' + esc(pL8Pdf) + '" target="_blank" rel="noopener" class="btn btn-teal btn-sm">&#11015; Unduh PDF Siap Cetak (A4)</a>' +
+                    (pL8Csv ? '<a href="' + esc(pL8Csv) + '" target="_blank" rel="noopener" class="btn btn-outline btn-sm">&#128202; Berkas CSV Lengkap (22.441 Baris, Lokal)</a>' : '') +
+                '</div>' +
+                '<div class="kpi-grid" style="margin-bottom:10px;">' +
+                    '<div class="kpi-box ok"><div class="kpi-num">' + fmtNum(pL8.total_pulang_jan_agu || 22441) + '</div><div class="kpi-lbl">PULANG Jan&ndash;Agu 2026 (0 lintas hari)</div></div>' +
+                    '<div class="kpi-box info"><div class="kpi-num">' + esc(String(pL8.pct_bukti_asli || 98.0).replace('.', ',')) + '%</div><div class="kpi-lbl">Bukti Asli (' + fmtNum(pL8.total_bukti_asli || 21994) + ' / ' + fmtNum(pL8.total_fallback || 447) + ' fallback)</div></div>' +
+                    '<div class="kpi-box warn"><div class="kpi-num">' + fmtNum(pL8.total_transfer_ranap || 3) + '</div><div class="kpi-lbl">Transfer Ranap Dipisah &amp; Dilacak</div></div>' +
+                    '<div class="kpi-box"><div class="kpi-num">' + fmtNum(pL8.total_sep_des_ditahan || 2977) + '</div><div class="kpi-lbl">Sep&ndash;Des 2026 Ditahan</div></div>' +
+                '</div>' +
+                '<div class="intisari-box" style="margin-bottom:10px;"><div class="intisari-title">&#128202; Dasar Validasi Empiris Jam Pulang</div>' + esc(pL8.validasi_empiris || '') + '</div>' +
+                '<div class="lamp-block" id="lamp-l8-bulanan"><h4>8A. Ringkasan Per Bulan (Jan&ndash;Agu 2026 Fokus vs Sep&ndash;Des 2026 Ditahan)</h4>' +
+                '<div class="table-wrap"><table class="data-table"><thead><tr><th>Periode</th><th>Nama Bulan</th><th style="text-align:right;">Jumlah Record</th><th>Status Tindak Lanjut</th></tr></thead><tbody>' + pL8Months + '</tbody></table></div></div>' +
+                '<div class="lamp-block" id="lamp-l8-tier"><h4>8B. Hierarki 8 Tingkat Bukti Penentuan Jam Pulang (<code>usulan_tgl_keluar</code>, Terkunci 1 Hari)</h4>' +
+                '<div class="table-wrap"><table class="data-table"><thead><tr><th>Urutan</th><th>Kode Sumber Bukti</th><th style="text-align:right;">Record</th><th style="text-align:right;">Porsi</th><th>Dasar Kolom &amp; Aturan</th></tr></thead><tbody>' + pL8Tiers + '</tbody></table></div></div>' +
+                '<div class="lamp-block" id="lamp-l8-transfer"><h4>8C. Pemisahan &amp; Pelacakan Rawat Inap 3 Record <code>TRANSFER KE RAWAT INAP</code> (0 No. RM)</h4>' +
+                '<div class="table-wrap"><table class="data-table"><thead><tr><th>No</th><th><code>no_reg</code> RJ</th><th>Tgl Reg RJ</th><th>Ruangan RJ</th><th>Surat Pengantar</th><th>Hasil Pelacakan Rawat Inap</th></tr></thead><tbody>' + pL8Transfers + '</tbody></table></div></div>' +
+                '<div class="lamp-block" id="lamp-l8-sample"><h4>8D. Cuplikan Daftar Record (10 Pertama &amp; 10 Terakhir dari 22.441 Baris)</h4>' +
+                '<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:right;">No</th><th><code>no_reg</code></th><th><code>tgl_reg</code></th><th>Status</th><th>Usulan <code>tgl_keluar</code></th><th>Sumber Bukti</th></tr></thead><tbody>' + pL8SampleHtml + '</tbody></table></div></div>' +
+                commentFooterHtml('L8') +
+            '</div></article>';
+
+        const intro7 = '<div class="chap-intro"><b>Pengantar Bab 7:</b> Bab lampiran ini menghimpun seluruh data bukti rinci di luar badan naskah utama (Bab 1&ndash;6), mencakup bukti gambar tambahan yang belum ditayangkan pada bab sebelumnya serta tautan unduh PDF (<code>L1</code>), rincian master kosong (<code>L2</code>), peta 15 tabel integrasi beserta periode aktifnya (<code>L3</code>), ringkasan backlog SLA &amp; E-Klaim (<code>L4</code>), arsip keputusan/kebijakan/PRG (<code>L5</code>), arsip lengkap temuan #1&ndash;#50 (<code>L6</code>), bukti forensik dokter IGD/tren bulanan/4 item prioritas (<code>L7</code>), hingga daftar pemutihan <code>tgl_keluar</code> RJ Jan&ndash;Agu 2026 lengkap dengan PDF siap cetak (<code>L8</code>).</div>';
+
+        return intro7 + l1Html + l2Html + l3Html + l4Html + l5Html + l6Html + l7Html + l8Html;
     }
 
     function renderToc() {
@@ -1134,21 +1379,89 @@
             '<a class="toc-sub-link" href="#docPanelNov" data-toc-item="docPanelNov" data-cite-doc="nov" data-cite-anchor="nov-row-1000266393"><span>5B. Data SATUSEHAT Nov 2026 (22 RS)</span></a>' +
             '<a class="toc-sub-link" href="#docPanelBib" data-toc-item="docPanelBib" data-cite-doc="bib" data-cite-anchor="bib-pmk-24-2022"><span>5C. Daftar Pustaka &amp; Sumber Aturan</span></a>';
 
+        const prios6 = ((d.forensic_chapter6 || {}).priority_four) || [];
+        const bab6Sub =
+            '<a class="toc-sub-link" href="#bab6-klarifikasi-75" data-toc-item="bab6-klarifikasi-75"><span><b>6.1</b> Klarifikasi 75% &amp; 3 Pola &lt;10%</span></a>' +
+            '<a class="toc-sub-link" href="#bab6-forensik-igd" data-toc-item="bab6-forensik-igd"><span><b>6.2</b> Forensik IGD &amp; Nama Dokter</span></a>' +
+            prios6.map((p) =>
+                '<a class="toc-sub-link" href="#prio-' + esc(p.id) + '" data-toc-item="prio-' + esc(p.id) + '">' +
+                    '<span><b>' + esc(p.id) + '</b> ' + esc(String(p.judul || '').replace(/^\d+\.\s*/, '').slice(0, 34)) + '</span>' +
+                    '<span class="toc-pct fail">' + esc(p.pct) + '%</span>' +
+                '</a>'
+            ).join('');
+
         const appSub =
             '<a class="toc-sub-link" href="#lamp-l1" data-toc-item="lamp-l1"><span>L1. Unduhan PDF &amp; Galeri Tambahan</span></a>' +
             '<a class="toc-sub-link" href="#lamp-l2" data-toc-item="lamp-l2"><span>L2. Master Kosong (13 Ruang/Tarif/Lab)</span></a>' +
-            '<a class="toc-sub-link" href="#lamp-l3" data-toc-item="lamp-l3"><span>L3. Peta 15 Tabel Integrasi DB</span></a>' +
+            '<a class="toc-sub-link" href="#lamp-l3" data-toc-item="lamp-l3"><span>L3. Peta 15 Tabel &amp; Periode Data</span></a>' +
             '<a class="toc-sub-link" href="#lamp-l4" data-toc-item="lamp-l4"><span>L4. Backlog SLA RME &amp; E-Klaim</span></a>' +
             '<a class="toc-sub-link" href="#lamp-l5" data-toc-item="lamp-l5"><span>L5. ADR, KRS-01..15, &amp; Detail PRG</span></a>' +
-            '<a class="toc-sub-link" href="#lamp-l6" data-toc-item="lamp-l6"><span>L6. Temuan #1&ndash;#50 SIMRS (Filterable)</span></a>';
+            '<a class="toc-sub-link" href="#lamp-l6" data-toc-item="lamp-l6"><span>L6. Temuan #1&ndash;#50 SIMRS (Filterable)</span></a>' +
+            '<a class="toc-sub-link" href="#lamp-l7" data-toc-item="lamp-l7"><span>L7. Forensik Dokter IGD &amp; 4 Prioritas</span></a>' +
+            '<a class="toc-sub-link" href="#lamp-l8" data-toc-item="lamp-l8"><span>L8. Pemutihan tgl_keluar RJ (22.441 + PDF)</span></a>';
 
         $('tocNav').innerHTML =
+            '<div class="toc-group"><div class="toc-chap-row"><a class="toc-chap-link" href="dashboard.html" title="Buka Halaman Mandiri Dashboard Progres 16 Poin"><span>&#128202; Dashboard Progres 16 Poin &#8599;</span><span class="toc-pct ok">6+10</span></a></div></div>' +
             wrapGroup('chap-1', 'Bab 1. Pendahuluan &amp; Kondisi', '<span class="toc-pct warn">75%</span>', bab1Sub) +
             wrapGroup('chap-2', 'Bab 2. Kelompok 6 Poin (Modul)', '<span class="toc-pct warn">6</span>', makeSub(d.six_modules || [])) +
             wrapGroup('chap-3', 'Bab 3. Kelompok 10 Poin (Resource)', '<span class="toc-pct fail">10+2</span>', makeSub(d.ten_resources || [])) +
             wrapGroup('chap-4', 'Bab 4. Rincian Detail Teknis', '<span class="toc-pct">7</span>', techSub) +
             wrapGroup('chap-5', 'Bab 5. Rujukan &amp; Daftar Pustaka', '<span class="toc-pct ok">3 Tab</span>', docSub) +
-            wrapGroup('chap-6', 'Bab 6. Lampiran Pendukung', '<span class="toc-pct">L1-L6</span>', appSub);
+            wrapGroup('chap-6', 'Bab 6. Analisis &lt;10% &amp; 4 Prioritas', '<span class="toc-pct fail">F1-F4</span>', bab6Sub) +
+            wrapGroup('chap-7', 'Bab 7. Lampiran Pendukung', '<span class="toc-pct">L1-L8</span>', appSub);
+    }
+
+    function buildDashboard16Html(d) {
+        const d16 = (d.live_summary && d.live_summary.dashboard_16) || null;
+        if (!d16 || !Array.isArray(d16.items) || !d16.items.length) return '';
+        const kpis = (d16.kpi_cards || []).map((k) =>
+            '<div class="dash16-kpi ' + esc(k.tone || 'info') + '">' +
+                '<div class="dash16-kpi-lbl">' + esc(k.label) + '</div>' +
+                '<div class="dash16-kpi-val">' + esc(k.value) + '</div>' +
+                '<div class="dash16-kpi-sub">' + esc(k.sub) + '</div>' +
+                '<div class="dash16-bar-track"><div class="dash16-bar-fill ' + esc(k.tone || 'info') + '" style="width:' + Math.max(0, Math.min(100, Number(k.pct || 0))) + '%;"></div></div>' +
+            '</div>'
+        ).join('');
+        const rows = d16.items.map((it, idx) => {
+            const pBef = Math.max(0, Math.min(100, Number(it.pct_sebelum || 0)));
+            const pNow = Math.max(0, Math.min(100, Number(it.pct_sekarang || 0)));
+            const grpLbl = it.group === 'modul' ? '6 Modul Wajib' : '10 Resource FHIR';
+            return '<tr class="dash16-row" data-d16-group="' + esc(it.group) + '" data-d16-anchor="' + esc(it.anchor) + '" title="Klik untuk melompat ke detail ' + esc(it.id) + '">' +
+                '<td style="text-align:center; font-weight:800;">' + Number(it.no || (idx + 1)) + '</td>' +
+                '<td><div><span class="item-code-pill">' + esc(it.id) + '</span> <b>' + esc(it.judul) + '</b></div>' +
+                    '<div class="dash16-item-meta"><span class="dash16-grp-tag ' + esc(it.group) + '">' + grpLbl + '</span>' + (it.item_dimaksud ? '<span class="dash16-item-spec">' + esc(it.item_dimaksud) + '</span>' : '') + '</div>' +
+                    (it.cakupan_terkait ? '<div class="dash16-item-rel">&#128279; ' + esc(it.cakupan_terkait) + '</div>' : '') +
+                '</td>' +
+                '<td style="text-align:right; white-space:nowrap;"><b>' + pBef + '%</b></td>' +
+                '<td><div class="dash16-dual-wrap">' +
+                    '<div class="dash16-dual-row"><span style="width:36px;">Awal</span><div class="dash16-dual-track"><div class="dash16-dual-before" style="width:' + pBef + '%;"></div></div></div>' +
+                    '<div class="dash16-dual-row"><span style="width:36px;">Kini</span><div class="dash16-dual-track"><div class="dash16-dual-now" style="width:' + pNow + '%;"></div></div></div>' +
+                    '<div style="font-size:11px; font-weight:700; color:#0f766e;">' + esc(it.pct_label || (pNow + '%')) + '</div>' +
+                '</div></td>' +
+                '<td class="dash16-awam-cell">' + esc(it.alasan_awam || '-') + '</td>' +
+                '<td>' + esc(it.penyebab_sebelum) + '</td>' +
+                '<td>' + esc(it.progres_sekarang) + '</td>' +
+            '</tr>';
+        }).join('');
+        return '<section class="dash16-card" id="dashboard-16" data-hl-scope="DASH16">' +
+            '<div class="dash16-head">' +
+                '<div>' +
+                    '<h2 class="dash16-title">Dashboard Progres Keseluruhan 16 Poin Wajib (6 Modul + 10 Resource FHIR)</h2>' +
+                    '<div class="dash16-sub">Perbandingan kondisi awal vs progres terkini &bull; Diperbarui: <b>' + esc(d16.updated_at || '-') + '</b> &bull; Klik baris untuk membuka detail lengkap</div>' +
+                '</div>' +
+                '<div class="dash16-filter-bar no-print">' +
+                    '<button type="button" class="tab-btn active" data-d16-filter="all">Semua (16)</button>' +
+                    '<button type="button" class="tab-btn" data-d16-filter="modul">6 Modul (M1&ndash;M6)</button>' +
+                    '<button type="button" class="tab-btn" data-d16-filter="resource">10 Resource (R1&ndash;R10)</button>' +
+                '</div>' +
+            '</div>' +
+            '<div class="dash16-kpi-grid">' + kpis + '</div>' +
+            '<div class="dash16-note">&#8505; ' + esc(d16.note_policy || '') + '</div>' +
+            '<div class="table-wrap"><table class="data-table" id="dash16Table">' +
+                '<thead><tr><th style="width:4%; text-align:center;">No</th><th style="width:21%;">Kode &amp; Rincian Item Wajib</th><th style="width:6%; text-align:right;">% Awal</th><th style="width:14%;">Progres (Awal vs Kini)</th><th style="width:22%;">Alasan Belum Bisa Sinkron (Bahasa Awam)</th><th style="width:16%;">Penyebab Sebelumnya</th><th style="width:17%;">Volume Progres Sekarang &amp; Sisa</th></tr></thead>' +
+                '<tbody>' + rows + '</tbody>' +
+            '</table></div>' +
+        '</section>';
     }
 
     function renderAll() {
@@ -1169,8 +1482,10 @@
                 '<div class="kpi-box info"><div class="kpi-num">75% &rarr; 100%</div><div class="kpi-lbl">Capaian Rapor Nov 2026</div></div>' +
                 '<div class="kpi-box warn"><div class="kpi-num">6 Modul Wajib</div><div class="kpi-lbl">Daftar Isi Kelompok 6 Poin</div></div>' +
                 '<div class="kpi-box fail"><div class="kpi-num">10 Resource FHIR</div><div class="kpi-lbl">4 Resource Masih 0 di Nov 2026</div></div>' +
-                '<div class="kpi-box"><div class="kpi-num">3 Tab Rujukan &amp; Pustaka</div><div class="kpi-lbl">SE, Nov 2026, &amp; Daftar Pustaka + L1–L6</div></div>' +
+                '<div class="kpi-box"><div class="kpi-num">3 Tab Rujukan &amp; Pustaka</div><div class="kpi-lbl">SE, Nov 2026, Pustaka, Bab 6 &amp; L1–L8</div></div>' +
             '</div>';
+
+        const dash16Html = buildDashboard16Html(d);
 
         const intro2 = '<div class="chap-intro"><b>Pengantar Bab 2:</b> Menindaklanjuti kewajiban pada Sub-bab 1.2 mengenai integrasi 6 modul inti SIMRS, bab ini membahas satu per satu tingkat kesiapan 6 modul wajib (<code>M1&ndash;M6</code>) lengkap dengan bukti empiris Non-Teknis &amp; Teknis, unit terdampak, dampak akreditasi/klaim, serta rencana solusi dan tahapannya.</div>';
         const intro3 = '<div class="chap-intro"><b>Pengantar Bab 3:</b> Melanjutkan pembahasan tingkat modul pada Bab 2, bab ini mengaudit kelengkapan pengiriman per jenis data klinis berstandar HL7 FHIR (10 Resource wajib 100% beserta penunjang <code>ImagingStudy</code>, kepatuhan SSRME/SSM, serta sinkronisasi E-Klaim JKN dan kepatuhan sistem pada <code>R1&ndash;R12</code>).</div>';
@@ -1180,9 +1495,10 @@
         const ch3 = buildChapterShell('chap-3', 'Bab 3 — Kelompok Permintaan 10 Poin (10 Resource FHIR 100%) & Kewajiban RME / E-Klaim', 'SE Dirjen Keslan RS.01.04/D/8399/2026 Hal. 2–5 • Sitasi langsung ke pasal & data Nov 2026', intro3 + (d.ten_resources || []).map(buildStructuredPointCardHtml).join(''), false);
         const ch4 = buildChapterShell('chap-4', 'Bab 4 — Strategi Eksekusi & Rincian Detail Teknis Pengerjaan Solusi (T1–T7)', 'Spesifikasi pemrograman, file target, perbaikan array Service_integrasi.php, OOP Service, SQL COLLATE, & batas Track 2 PHP 8.4', buildChapter4TechHtml(d), false);
         const ch5 = buildChapterShell('chap-5', 'Bab 5 — Dokumen Rujukan Utuh & Daftar Pustaka Resmi (5A, 5B, & 5C)', 'Menampilkan Surat Edaran, Data SATUSEHAT Nov 2026, serta Daftar Pustaka Regulasi/Standar FHIR/PHP 8.4 dalam 3 tab', buildChapter5DocsHtml(d), false);
-        const ch6 = buildChapterShell('chap-6', 'Bab 6 — Lampiran Pendukung Lengkap (L1–L6): Bukti Tambahan, Master Kosong, PRG, KRS, & Temuan #1–#50', 'Data pendukung terverifikasi 0-PII di luar ringkasan utama', buildChapter6AppendicesHtml(d), false);
+        const ch6 = buildChapterShell('chap-6', 'Bab 6 — Analisis Forensik Capaian <10%, Alur IGD, & Fokus 4 Item Prioritas (F1–F4)', 'Klarifikasi 75%, nama 5 dokter IGD tanpa Nomor IHS, tren bulanan Jan–Des 2026, & alur percepatan Tindakan, Lab Specimen, Laporan Diagnostik, serta Alergi', buildChapter6ForensicHtml(d), false);
+        const ch7 = buildChapterShell('chap-7', 'Bab 7 — Lampiran Pendukung Lengkap (L1–L8): Bukti Tambahan, Master Kosong, PRG, KRS, Temuan #1–#50, Forensik, & Pemutihan RJ', 'Data pendukung terverifikasi 0-PII di luar ringkasan utama', buildChapter7AppendicesHtml(d), false);
 
-        $('chaptersRoot').innerHTML = ch1 + ch2 + ch3 + ch4 + ch5 + ch6;
+        $('chaptersRoot').innerHTML = ch1 + ch2 + ch3 + ch4 + ch5 + ch6 + ch7;
         renderToc();
         linkInlineEvidenceInChapters();
         renderAllCommentSlots();
@@ -1191,6 +1507,17 @@
         bindDynamicEvents();
         assignFigureNumbers();
         updateScrollSpyNow();
+
+        const initHash = String(global.location.hash || '').replace(/^#/, '').trim();
+        if (initHash === 'dashboard-16') {
+            global.location.replace('dashboard.html');
+            return;
+        }
+        if (initHash && $(initHash)) {
+            const targetEl = $(initHash);
+            const chapEl = targetEl.closest('.chapter-sec');
+            setTimeout(() => flashAndScrollTo(targetEl, initHash, chapEl ? chapEl.id : ''), 90);
+        }
 
         if (urlParams.get('view') === 'cetak' && STATE.reportView) {
             enterReportPreview(false);
@@ -1502,7 +1829,7 @@
     function ensureElementVisible(el) {
         if (!el) return;
         const chap = el.closest('.chapter-sec');
-        if (chap && chap.id === 'chap-6' && !STATE.showLampiran) {
+        if (chap && chap.id === 'chap-7' && !STATE.showLampiran) {
             STATE.showLampiran = true;
             persistPrefs();
             applyToggleBodyClasses();
@@ -1673,7 +2000,7 @@
             return;
         }
         const chap = target.closest('.chapter-sec');
-        if (chap && chap.id === 'chap-6') {
+        if (chap && chap.id === 'chap-7') {
             jumpToLampiran(targetId);
             return;
         }
@@ -1714,7 +2041,8 @@
             '#chap-3 .item-card .item-title, #chap-3 .item-card .item-body, ' +
             '#chap-4 .item-card .item-title, #chap-4 .item-card .item-body, ' +
             '#chap-5 .chap-intro, #chap-5 .subchap-intro, #chap-5 .se-clause-card, #docPanelBib .bib-card, ' +
-            '#chap-6 .chap-intro, #chap-6 .item-card .item-title, #chap-6 .item-card .item-body'
+            '#chap-6 .chap-intro, #chap-6 .subchap-intro, #chap-6 .item-card .item-title, #chap-6 .item-card .item-body, ' +
+            '#chap-7 .chap-intro, #chap-7 .item-card .item-title, #chap-7 .item-card .item-body'
         );
         if (!scopes.length) return;
 
@@ -1761,18 +2089,24 @@
                 hint: (m) => 'Lompat ke Resource / Kepatuhan ' + m[0] + ' (Bab 3)'
             },
 
-            // 4. Lampiran L1..L6 (L2A/B/C) & Nomor Temuan #1..#50 (aman terhadap L591/L1626 & SE #1)
+            // 3B. Kode Fokus Prioritas Bab 6 (F1..F4)
+            { re: /\bF([1-4])\b/g, cls: 'code-jump-pill', resolve: (m) => 'prio-F' + m[1], hint: (m) => 'Lompat ke Fokus Prioritas ' + m[0] + ' (Bab 6)' },
+
+            // 4. Lampiran L1..L8 (L2A/B/C, L7A/B/C) & Nomor Temuan #1..#50 (aman terhadap L591/L1626 & SE #1)
             {
-                re: /\bL(2[ABC]|[1-6])\b/g,
+                re: /\bL(2[ABC]|7[ABC]|[1-8])\b/g,
                 cls: 'code-jump-pill lamp',
                 resolve: (m) => {
                     const k = m[1];
                     if (k === '2A') return 'lamp-l2-ruangan';
                     if (k === '2B') return 'lamp-l2-tarif';
                     if (k === '2C') return 'lamp-l2-spesimen';
+                    if (k === '7A') return 'lamp-l7-dokter';
+                    if (k === '7B') return 'lamp-l7-bulanan';
+                    if (k === '7C') return 'lamp-l7-prio';
                     return 'lamp-l' + k.toLowerCase();
                 },
-                hint: (m) => 'Lompat ke Lampiran ' + m[0] + ' (Bab 6)'
+                hint: (m) => 'Lompat ke Lampiran ' + m[0] + ' (Bab 7)'
             },
             {
                 re: /\bTemuan\s+#(50|[1-4]?\d)\b|#(1[478]|3[1-9]|4[1-57-9]|50)\b/g,
@@ -2232,6 +2566,28 @@
                     flashAndScrollTo(target, itemId || '', grpChap);
                     $('tocSidebar').classList.remove('mobile-open');
                     document.body.classList.remove('mobile-toc-open');
+                }
+            });
+        });
+
+        document.querySelectorAll('[data-d16-filter]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const flt = btn.getAttribute('data-d16-filter') || 'all';
+                document.querySelectorAll('[data-d16-filter]').forEach((b) => b.classList.toggle('active', b === btn));
+                document.querySelectorAll('#dash16Table tbody tr[data-d16-group]').forEach((tr) => {
+                    const show = (flt === 'all') || (tr.getAttribute('data-d16-group') === flt);
+                    tr.classList.toggle('hidden', !show);
+                });
+            });
+        });
+
+        document.querySelectorAll('#dash16Table tbody tr[data-d16-anchor]').forEach((tr) => {
+            tr.addEventListener('click', () => {
+                const anc = tr.getAttribute('data-d16-anchor');
+                const el = anc ? $(anc) : null;
+                if (el) {
+                    const grp = tr.getAttribute('data-d16-group') === 'modul' ? 'chap-2' : 'chap-3';
+                    flashAndScrollTo(el, anc, grp);
                 }
             });
         });

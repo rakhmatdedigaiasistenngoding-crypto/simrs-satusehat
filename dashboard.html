@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Dashboard Progres 16 Poin SATUSEHAT (6 Modul + 10 Resource) &mdash; SIMRS Jasmine RSJD Lampung</title>
+    <meta name="theme-color" content="#0f766e">
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=20261210f">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png?v=20261210f">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16x16.png?v=20261210f">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png?v=20261210f">
+    <link rel="shortcut icon" href="favicon.ico?v=20261210f">
+    <link rel="stylesheet" href="assets/css/app.css?v=20261222c">
+</head>
+<body class="ss-gate-checking">
+    <section id="ssGateView" class="ss-gate-wrap hidden no-print" aria-label="Gerbang Keamanan PIN SATUSEHAT">
+        <div class="ss-gate-card">
+            <div class="ss-gate-brand">
+                <img src="assets/img/favicon.svg?v=20261210f" alt="Logo RSJD Provinsi Lampung" class="ss-gate-logo">
+                <div>
+                    <span class="ss-gate-badge">&#128274; Terenkripsi AES-256-GCM &bull; 0 PII</span>
+                    <h1 class="ss-gate-title">Dashboard Progres SATUSEHAT &mdash; SIMRS Jasmine</h1>
+                </div>
+            </div>
+            <p class="ss-gate-sub">
+                Akses portal sedang dalam mode <b>Wajib PIN</b>. Masukkan <b>Nama</b>, <b>Unit Kerja</b>, dan <b>PIN Akses</b> Anda untuk membuka Dashboard Progres 16 Poin.
+            </p>
+            <div id="ssGateAlert" class="ss-gate-alert hidden" role="alert"></div>
+            <form id="ssGateForm" autocomplete="off">
+                <div class="ss-gate-field">
+                    <label for="ssGateName">Nama Lengkap / Jabatan Anda:</label>
+                    <input type="text" id="ssGateName" class="ss-gate-input" maxlength="80" autocomplete="off" spellcheck="false" placeholder="Mis. dr. Andi / Ns. Rina / Staf IT" required>
+                </div>
+                <div class="ss-gate-field">
+                    <label for="ssGateUnit">Bagian / Unit Kerja:</label>
+                    <input type="text" id="ssGateUnit" class="ss-gate-input" maxlength="80" autocomplete="off" spellcheck="false" placeholder="Mis. Komite Medik / Farmasi / Instalasi Lab" required>
+                </div>
+                <div class="ss-gate-field">
+                    <label for="ssGatePin">PIN Akses Portal:</label>
+                    <input type="password" id="ssGatePin" class="ss-gate-input ss-gate-pin" maxlength="24" autocomplete="one-time-code" spellcheck="false" placeholder="Masukkan PIN Akses" required>
+                </div>
+                <button type="submit" id="ssGateSubmitBtn" class="btn btn-teal ss-gate-submit">&#128275; Buka Dashboard Terenkripsi</button>
+            </form>
+        </div>
+    </section>
+
+    <header class="topbar no-print" id="topToolbar">
+        <div class="tb-main-row">
+            <div class="tb-brand">
+                <div class="tb-brand-text">
+                    <div class="tb-title">Dashboard Progres 16 Poin SATUSEHAT &mdash; SIMRS Jasmine</div>
+                    <div class="tb-sub" id="tbMetaSub">Kode Fasyankes 1000266393 &bull; 0 PII &bull; Memuat data...</div>
+                </div>
+                <nav class="tb-page-nav" aria-label="Menu Halaman Portal SATUSEHAT">
+                    <a href="dashboard.html" class="tb-page-link active" aria-current="page" title="Halaman Fokus Dashboard Progres 16 Poin (6 Modul + 10 Resource)">&#128202; Dashboard Progres 16 Poin</a>
+                    <a href="index.html" class="tb-page-link" title="Buka Portal Laporan Utama Lengkap (Bab 1–7)">&#128214; Portal Laporan Utama</a>
+                </nav>
+            </div>
+
+            <div class="tb-search-group">
+                <input type="search" id="dashSearchInp" class="search-input" placeholder="Saring cepat kode (M1..R10) / modul / penyebab...">
+                <span id="dashCountBadge" class="hit-badge">16 / 16</span>
+            </div>
+
+            <div class="tb-controls">
+                <a href="index.html#lamp-l8" class="btn btn-dark btn-sm" title="Buka Lampiran L8 Pemutihan tgl_keluar RJ di Portal Utama">&#128206; Lampiran L8</a>
+                <button type="button" id="btnPrintDash" class="btn btn-emerald btn-sm" title="Cetak Ringkasan Dashboard Progres 16 Poin">&#128424; Cetak Dashboard</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="dash-standalone-main" id="dashMainContent">
+        <div id="dashRoot">
+            <div class="hero-card" style="padding:18px; color:#475569;">Memuat data live dari <code>data/satusehat_portal_data.json</code>...</div>
+        </div>
+
+        <footer class="spinoff-footer" id="spinoffFooter">
+            <div class="spinoff-footer-main">
+                <strong>TIM IT - Rakhmat Dedi G - RSJD Provinsi Lampung</strong>
+                <span class="footer-sep">&bull;</span>
+                <span>Dashboard Fokus Progres 16 Poin SATUSEHAT &mdash; Terhubung dengan <a href="index.html" style="color:#0f766e; font-weight:700;">Portal Laporan Utama (7 Bab)</a></span>
+            </div>
+            <div class="spinoff-footer-meta">
+                <span>&copy; 2026 Rumah Sakit Jiwa Daerah Provinsi Lampung</span>
+                <span class="footer-sep">&bull;</span>
+                <span>Kode Fasyankes 1000266393 &bull; Internal Non-PII (0 PII)</span>
+            </div>
+        </footer>
+    </main>
+
+    <button type="button" id="btnBackToTop" class="btn-back-to-top no-print" title="Kembali ke Atas" aria-label="Kembali ke Atas">&#8593;</button>
+
+    <script src="assets/js/crypto-helper.js?v=20261216a"></script>
+    <script src="assets/js/dashboard.js?v=20261222d"></script>
+</body>
+</html>
