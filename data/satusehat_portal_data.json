@@ -3,7 +3,7 @@
         "app_name": "simrs-satusehat",
         "title": "Portal Kesiapan, Roadmap, & Progres Implementasi SATUSEHAT — SIMRS Jasmine",
         "subtitle": "Kepatuhan SE Dirjen Keslan No. RS.01.04/D/8399/2026 • RSJD Provinsi Lampung (Kode 1000266393)",
-        "generated_at": "23 Dec 2026 08:07 WIB",
+        "generated_at": "23 Dec 2026 09:14 WIB",
         "fasyankes_code": "1000266393",
         "transition_end": "2026-12-31",
         "effective_date": "2027-01-01",
@@ -242,17 +242,17 @@
                 "punya_ss_code": "0"
             },
             {
+                "kategori_tarif": "Layanan Laundry",
+                "total": "1",
+                "punya_ss_code": "0"
+            },
+            {
                 "kategori_tarif": "Pelayanan Farmasi",
                 "total": "1",
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Layanan Administrasi",
-                "total": "1",
-                "punya_ss_code": "0"
-            },
-            {
-                "kategori_tarif": "Layanan Laundry",
                 "total": "1",
                 "punya_ss_code": "0"
             }
@@ -1354,14 +1354,14 @@
             ]
         },
         "dashboard_16": {
-            "updated_at": "23 Dec 2026 08:07 WIB",
+            "updated_at": "23 Dec 2026 09:14 WIB",
             "pdf_lembar_kerja": {
                 "url": "lembar-kerja.html",
                 "print_url": "lembar-kerja.html?autoprint=1",
                 "legacy_pdf_url": "assets/docs/LEMBAR_KERJA_TERPADU_UNIT_RS_SATUSEHAT_TERBARU.pdf",
                 "mode": "on_demand_web_pdf",
                 "source_name": "Dinamis dari data/satusehat_portal_data.json",
-                "updated_at": "23 Dec 2026 08:07 WIB",
+                "updated_at": "23 Dec 2026 09:14 WIB",
                 "size_kb": 1098.1,
                 "exists": true
             },
@@ -2106,7 +2106,7 @@
         "meta": {
             "title": "Lembar Kerja Konfirmasi Terpadu Unit RS & Draft Usulan LOINC Pre-Filled — SATUSEHAT",
             "subtitle": "RS Jiwa Daerah Provinsi Lampung (Kode Fasyankes 1000266393) • Generate PDF On-Demand A4 • Dokumen Internal 0 PII",
-            "updated_at": "23 Dec 2026 08:07 WIB",
+            "updated_at": "23 Dec 2026 09:14 WIB",
             "playbook_url": "https://satusehat.kemkes.go.id/platform/docs/id/playbook/",
             "mode": "on_demand_web_pdf",
             "cards": [
@@ -2119,8 +2119,8 @@
                     "sub": "Pre-filled dari 4 Excel LOINC Kemenkes (77 terverifikasi Excel)."
                 },
                 {
-                    "title": "39 Obat + 130/131 Kamar",
-                    "sub": "Farmasi (73 TUBE/74 BOTOL) & Ranap (Lokal 1 contoh kode_ss, Online 131 kosong)."
+                    "title": "39 Obat + 131 Kamar",
+                    "sub": "Farmasi (73 TUBE/74 BOTOL) & Ranap (131 kamar produksi belum punya kode lokasi)."
                 },
                 {
                     "title": "6 Kolom Frame Oranye",
@@ -2183,7 +2183,7 @@
                     "nama_ruangan": "Poliklinik Gigi Jiwa"
                 }
             ],
-            "alergi_info": "Di kode API lokal (23 Des 2026), mapping kategori \"medicine\" → \"medication\" sudah terverifikasi aktif dan skip guard kode_ss kosong sudah ditambahkan. Di DB Lokal terdapat 10 catatan uji/alergi (Online saat ini 4 baris, 1 punya kode_ss). Mohon lengkapi kode SNOMED yang masih kosong.",
+            "alergi_info": "Periksa 4 catatan alergi yang masih kosong lalu beri catatan jenis alergi yang benar atau konfirmasi hapus bila hanya data percobaan lama.",
             "alergi_rows": [
                 {
                     "id_alergi": "1",
@@ -2245,7 +2245,18 @@
                     "nama_alergi": "Ambroxol",
                     "kode_ss": "698024002"
                 }
-            ]
+            ],
+            "guide_box": {
+                "title": "Panduan Pengisian Bagian 1 (Pendaftaran & Rekam Medis)",
+                "ringkasan_items": [
+                    "Terdapat 13 nama ruangan/poliklinik di SIMRS yang belum memiliki kode lokasi SATUSEHAT.",
+                    "Terdapat 10 catatan riwayat alergi pada daftar SIMRS lokal (4 catatan di data utama; 4 baris belum memiliki kode alergi Kemenkes)."
+                ],
+                "panduan_items": [
+                    "Tabel 1A (Daftar 13 Ruangan): Centang ☐ Aktif bila ruangan atau poliklinik masih melayani pasien. Centang ☐ Nonaktif bila sudah ditutup atau digabung ke ruangan lain, lalu tuliskan nama ruangan gabungannya di kolom Keterangan.",
+                    "Tabel 1B (Daftar Catatan Alergi): Periksa baris yang masih tertulis (Kosong), tuliskan jenis alerginya bila ada atau tandai untuk dihapus bila hanya data uji coba, lalu centang kolom Cek."
+                ]
+            }
         },
         "bagian_2": {
             "ringkasan_items": [
@@ -3867,7 +3878,20 @@
                     "nama": "WATER FOR INEJEKSI 25 ML (WFI)",
                     "kfa": "92000248"
                 }
-            ]
+            ],
+            "guide_box": {
+                "title": "Panduan Pengisian Bagian 3 (Instalasi Farmasi)",
+                "ringkasan_items": [
+                    "Sebanyak 11 jenis satuan obat yang sudah pasti (tablet, kapsul, puyer, tetes, serta 41 obat suntik vial/ampul) sudah aktif.",
+                    "Tersisa 39 obat dalam kemasan campuran yang perlu konfirmasi Farmasi: 9 obat satuan TUBE (Tabel 3A) dan 30 obat satuan BOTOL (Tabel 3B).",
+                    "Pilihan ini tidak mengubah etiket obat pasien di apotek, hanya menentukan kelompok bentuk obat saat dilaporkan ke Kemenkes."
+                ],
+                "panduan_items": [
+                    "☐ Setuju pada Tabel 3A (73 TUBE): Centang bila setuju obat tersebut dikirim dengan label bentuk sediaan umum Krim.",
+                    "☐ Setuju pada Tabel 3B (74 BOTOL): Centang bila setuju obat tersebut dikirim dengan label bentuk sediaan umum Larutan.",
+                    "☐ Pisah: Centang bila obat perlu dipisahkan bentuk sediaannya secara khusus (misalnya Salep Mata, Sirup, Infus, atau Inhaler), lalu tulis bentuk yang diinginkan di kolom Keterangan Farmasi."
+                ]
+            }
         },
         "bagian_4": {
             "lokal_total": 131,
@@ -3902,7 +3926,8 @@
                     "bangsal": "Ruang Anggrek",
                     "kelas": "Kelas III",
                     "kamar": "Angrek I",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 2,
@@ -3910,7 +3935,8 @@
                     "bangsal": "Ruang Anggrek",
                     "kelas": "Kelas III",
                     "kamar": "Angrek II",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 3,
@@ -3918,7 +3944,8 @@
                     "bangsal": "Ruang Anggrek",
                     "kelas": "Kelas III",
                     "kamar": "Angrek III",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 4,
@@ -3926,7 +3953,8 @@
                     "bangsal": "Ruang Anggrek",
                     "kelas": "Kelas III",
                     "kamar": "Angrek IV",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 5,
@@ -3934,7 +3962,8 @@
                     "bangsal": "Ruang Anggrek",
                     "kelas": "Kelas III",
                     "kamar": "Angrek V",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 6,
@@ -3942,7 +3971,8 @@
                     "bangsal": "Ruang Anggrek",
                     "kelas": "Kelas III",
                     "kamar": "Angrek VI",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 7,
@@ -3950,7 +3980,8 @@
                     "bangsal": "Ruang Garuda",
                     "kelas": "Kelas I",
                     "kamar": "Garuda A-1",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 8,
@@ -3958,7 +3989,8 @@
                     "bangsal": "Ruang Garuda",
                     "kelas": "Kelas I",
                     "kamar": "Garuda A-2",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 9,
@@ -3966,7 +3998,8 @@
                     "bangsal": "Ruang Garuda",
                     "kelas": "Kelas I",
                     "kamar": "Garuda B-1",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 10,
@@ -3974,7 +4007,8 @@
                     "bangsal": "Ruang Garuda",
                     "kelas": "Kelas I",
                     "kamar": "Garuda B-2",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 11,
@@ -3982,7 +4016,8 @@
                     "bangsal": "Ruang Garuda",
                     "kelas": "Kelas I",
                     "kamar": "Garuda C-1",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 12,
@@ -3990,7 +4025,8 @@
                     "bangsal": "Ruang Garuda",
                     "kelas": "Kelas I",
                     "kamar": "Garuda C-2",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 13,
@@ -3998,7 +4034,8 @@
                     "bangsal": "Ruang Garuda",
                     "kelas": "Kelas Utama (VIP)",
                     "kamar": "Garuda VIP-A",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 14,
@@ -4006,7 +4043,8 @@
                     "bangsal": "Ruang Garuda",
                     "kelas": "Kelas Utama (VIP)",
                     "kamar": "Garuda VIP-B",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 15,
@@ -4014,7 +4052,8 @@
                     "bangsal": "Ruang Garuda",
                     "kelas": "Kelas Utama (VIP)",
                     "kamar": "Garuda VIP-C",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 16,
@@ -4022,7 +4061,8 @@
                     "bangsal": "Ruang Garuda",
                     "kelas": "Kelas I",
                     "kamar": "Seklusi",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 17,
@@ -4030,7 +4070,8 @@
                     "bangsal": "Ruang Gelatik",
                     "kelas": "Kelas I",
                     "kamar": "Gelatik I-A",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 18,
@@ -4038,7 +4079,8 @@
                     "bangsal": "Ruang Gelatik",
                     "kelas": "Kelas II",
                     "kamar": "Gelatik II-A",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 19,
@@ -4046,7 +4088,8 @@
                     "bangsal": "Ruang Gelatik",
                     "kelas": "Kelas II",
                     "kamar": "Gelatik II-B",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 20,
@@ -4054,7 +4097,8 @@
                     "bangsal": "Ruang Gelatik",
                     "kelas": "Kelas III",
                     "kamar": "Gelatik III-A",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 21,
@@ -4062,7 +4106,8 @@
                     "bangsal": "Ruang Gelatik",
                     "kelas": "Kelas III",
                     "kamar": "Gelatik III-B",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 22,
@@ -4070,7 +4115,8 @@
                     "bangsal": "Ruang Gelatik",
                     "kelas": "Kelas III",
                     "kamar": "Gelatik III-C",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 23,
@@ -4078,7 +4124,8 @@
                     "bangsal": "Ruang Gelatik",
                     "kelas": "Kelas I",
                     "kamar": "Seklusi I-A",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 24,
@@ -4086,7 +4133,8 @@
                     "bangsal": "Ruang Gelatik",
                     "kelas": "Kelas Utama (VIP)",
                     "kamar": "Upip",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 25,
@@ -4094,7 +4142,8 @@
                     "bangsal": "Ruang Gelatik",
                     "kelas": "Kelas Utama (VIP)",
                     "kamar": "Visum",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 26,
@@ -4102,7 +4151,8 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang A.1",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 27,
@@ -4110,7 +4160,8 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang A.2",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 28,
@@ -4118,7 +4169,8 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang A.3",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 29,
@@ -4126,7 +4178,8 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang A.4",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 30,
@@ -4134,7 +4187,8 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang A.5",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 31,
@@ -4142,7 +4196,8 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang A.6",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 32,
@@ -4150,7 +4205,8 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang A.7",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 33,
@@ -4158,7 +4214,8 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang A.8",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 34,
@@ -4166,7 +4223,8 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang B.1",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 35,
@@ -4174,7 +4232,8 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang B.2",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 36,
@@ -4182,7 +4241,8 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang B.3",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 37,
@@ -4190,7 +4250,8 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang B.4",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 38,
@@ -4198,7 +4259,8 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang B.5",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 39,
@@ -4206,7 +4268,8 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang B.6",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 40,
@@ -4214,7 +4277,8 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang B.7",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 41,
@@ -4222,7 +4286,8 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang B.8",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 42,
@@ -4230,7 +4295,8 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang C.1",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 43,
@@ -4238,7 +4304,8 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang C.2",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 44,
@@ -4246,7 +4313,8 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang C.3",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 45,
@@ -4254,7 +4322,8 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang C.4",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 46,
@@ -4262,7 +4331,8 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang C.5",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 47,
@@ -4270,7 +4340,8 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang C.6",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 48,
@@ -4278,7 +4349,8 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang C.7",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 49,
@@ -4286,7 +4358,8 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang C.8",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 50,
@@ -4294,7 +4367,8 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang D.1",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 51,
@@ -4302,7 +4376,8 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang D.2",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 52,
@@ -4310,7 +4385,8 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang D.3",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 53,
@@ -4318,7 +4394,8 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang D.4",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 54,
@@ -4326,7 +4403,8 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang D.5",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 55,
@@ -4334,7 +4412,8 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang D.6",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 56,
@@ -4342,7 +4421,8 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang D.7",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 57,
@@ -4350,7 +4430,8 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang D.8",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 58,
@@ -4358,7 +4439,8 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang E.1",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 59,
@@ -4366,7 +4448,8 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang E.2",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 60,
@@ -4374,7 +4457,8 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang E.3",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 61,
@@ -4382,7 +4466,8 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang E.4",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 62,
@@ -4390,7 +4475,8 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang E.5",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 63,
@@ -4398,7 +4484,8 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang E.6",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 64,
@@ -4406,7 +4493,8 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang E.7",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 65,
@@ -4414,7 +4502,8 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang E.8",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 66,
@@ -4422,7 +4511,8 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas III",
                     "kamar": "Imonocompramise (High Care)",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 67,
@@ -4430,7 +4520,8 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas III",
                     "kamar": "Melati Anak III.1",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 68,
@@ -4438,7 +4529,8 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas III",
                     "kamar": "Melati Anak III.2",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 69,
@@ -4446,7 +4538,8 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas I",
                     "kamar": "Melati Dewasa I.1",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 70,
@@ -4454,7 +4547,8 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas I",
                     "kamar": "Melati Dewasa I.2",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 71,
@@ -4462,7 +4556,8 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas II",
                     "kamar": "Melati Dewasa II.1",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 72,
@@ -4470,7 +4565,8 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas II",
                     "kamar": "Melati Dewasa II.2",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 73,
@@ -4478,7 +4574,8 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas II",
                     "kamar": "Melati Dewasa II.3",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 74,
@@ -4486,7 +4583,8 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas II",
                     "kamar": "Melati Dewasa II.4",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 75,
@@ -4494,7 +4592,8 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas III",
                     "kamar": "Melati Dewasa III.1",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 76,
@@ -4502,7 +4601,8 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas III",
                     "kamar": "Melati Dewasa III.10",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 77,
@@ -4510,7 +4610,8 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas III",
                     "kamar": "Melati Dewasa III.11",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 78,
@@ -4518,7 +4619,8 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas III",
                     "kamar": "Melati Dewasa III.12",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 79,
@@ -4526,7 +4628,8 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas III",
                     "kamar": "Melati Dewasa III.13",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 80,
@@ -4534,7 +4637,8 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas III",
                     "kamar": "Melati Dewasa III.14",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 81,
@@ -4542,7 +4646,8 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas III",
                     "kamar": "Melati Dewasa III.2",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 82,
@@ -4550,7 +4655,8 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas III",
                     "kamar": "Melati Dewasa III.3",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 83,
@@ -4558,7 +4664,8 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas III",
                     "kamar": "Melati Dewasa III.4",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 84,
@@ -4566,7 +4673,8 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas III",
                     "kamar": "Melati Dewasa III.5",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 85,
@@ -4574,7 +4682,8 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas III",
                     "kamar": "Melati Dewasa III.6",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 86,
@@ -4582,7 +4691,8 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas III",
                     "kamar": "Melati Dewasa III.7",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 87,
@@ -4590,7 +4700,8 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas III",
                     "kamar": "Melati Dewasa III.8",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 88,
@@ -4598,7 +4709,8 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas III",
                     "kamar": "Melati Dewasa III.9",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 89,
@@ -4606,7 +4718,8 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas III",
                     "kamar": "Seklusi / Isolasi Anak",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 90,
@@ -4614,7 +4727,8 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas III",
                     "kamar": "Seklusi / Isolasi Dewasa 1",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 91,
@@ -4622,7 +4736,8 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas III",
                     "kamar": "Seklusi / Isolasi Dewasa 2",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 92,
@@ -4630,7 +4745,8 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas III",
                     "kamar": "TB Airbone",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 93,
@@ -4638,7 +4754,8 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas III",
                     "kamar": "Upip 1",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 94,
@@ -4646,7 +4763,8 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas III",
                     "kamar": "Upip 2",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 95,
@@ -4654,7 +4772,8 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas III",
                     "kamar": "Upip 3",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 96,
@@ -4662,7 +4781,8 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas III",
                     "kamar": "Upip 4",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 97,
@@ -4670,7 +4790,8 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas Utama (VIP)",
                     "kamar": "Visum",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 98,
@@ -4678,7 +4799,8 @@
                     "bangsal": "Ruang Murai/UPIP",
                     "kelas": "Kelas II",
                     "kamar": "I-A",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 99,
@@ -4686,7 +4808,8 @@
                     "bangsal": "Ruang Murai/UPIP",
                     "kelas": "Kelas II",
                     "kamar": "I-B",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 100,
@@ -4694,7 +4817,8 @@
                     "bangsal": "Ruang Murai/UPIP",
                     "kelas": "Kelas II",
                     "kamar": "I-C",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": "Kamar I-C produksi belum punya kode_ss. (Catatan: di komputer uji coba lokal, nomor ID 3 berisi data latihan bernama \"Picu III\" dengan contoh bentuk kode: d911f287-3469-48d6-89eb-6ea1d5904f7e). Tetap centang Aktif bila kamar I-C masih dipakai."
                 },
                 {
                     "no": 101,
@@ -4702,7 +4826,8 @@
                     "bangsal": "Ruang Murai/UPIP",
                     "kelas": "Kelas II",
                     "kamar": "I-D",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 102,
@@ -4710,7 +4835,8 @@
                     "bangsal": "Ruang Murai/UPIP",
                     "kelas": "Kelas II",
                     "kamar": "II-A",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 103,
@@ -4718,7 +4844,8 @@
                     "bangsal": "Ruang Murai/UPIP",
                     "kelas": "Kelas II",
                     "kamar": "II-B",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 104,
@@ -4726,7 +4853,8 @@
                     "bangsal": "Ruang Murai/UPIP",
                     "kelas": "Kelas II",
                     "kamar": "II-C",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 105,
@@ -4734,7 +4862,8 @@
                     "bangsal": "Ruang Murai/UPIP",
                     "kelas": "Kelas II",
                     "kamar": "III-A",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 106,
@@ -4742,7 +4871,8 @@
                     "bangsal": "Ruang Murai/UPIP",
                     "kelas": "Kelas II",
                     "kamar": "III-B",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 107,
@@ -4750,7 +4880,8 @@
                     "bangsal": "Ruang Murai/UPIP",
                     "kelas": "Kelas II",
                     "kamar": "Seklusi / III-C",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 108,
@@ -4758,7 +4889,8 @@
                     "bangsal": "Ruang Nuri",
                     "kelas": "Kelas III",
                     "kamar": "Bangsal A.1",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 109,
@@ -4766,7 +4898,8 @@
                     "bangsal": "Ruang Nuri",
                     "kelas": "Kelas III",
                     "kamar": "Bangsal A.2",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 110,
@@ -4774,7 +4907,8 @@
                     "bangsal": "Ruang Nuri",
                     "kelas": "Kelas III",
                     "kamar": "Bangsal A.3",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 111,
@@ -4782,7 +4916,8 @@
                     "bangsal": "Ruang Nuri",
                     "kelas": "Kelas III",
                     "kamar": "Bangsal A.4",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 112,
@@ -4790,7 +4925,8 @@
                     "bangsal": "Ruang Nuri",
                     "kelas": "Kelas III",
                     "kamar": "Bangsal A.5",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 113,
@@ -4798,7 +4934,8 @@
                     "bangsal": "Ruang Nuri",
                     "kelas": "Kelas III",
                     "kamar": "Bangsal A.6",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 114,
@@ -4806,7 +4943,8 @@
                     "bangsal": "Ruang Nuri",
                     "kelas": "Kelas III",
                     "kamar": "Bangsal A.7",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 115,
@@ -4814,7 +4952,8 @@
                     "bangsal": "Ruang Nuri",
                     "kelas": "Kelas III",
                     "kamar": "Bangsal B.1",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 116,
@@ -4822,7 +4961,8 @@
                     "bangsal": "Ruang Nuri",
                     "kelas": "Kelas III",
                     "kamar": "Bangsal B.2",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 117,
@@ -4830,7 +4970,8 @@
                     "bangsal": "Ruang Nuri",
                     "kelas": "Kelas III",
                     "kamar": "Bangsal B.3",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 118,
@@ -4838,7 +4979,8 @@
                     "bangsal": "Ruang Nuri",
                     "kelas": "Kelas III",
                     "kamar": "Bangsal B.4",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 119,
@@ -4846,7 +4988,8 @@
                     "bangsal": "Ruang Nuri",
                     "kelas": "Kelas III",
                     "kamar": "Bangsal B.5",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 120,
@@ -4854,7 +4997,8 @@
                     "bangsal": "Ruang Nuri",
                     "kelas": "Kelas III",
                     "kamar": "Bangsal B.6",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 121,
@@ -4862,7 +5006,8 @@
                     "bangsal": "Ruang Nuri",
                     "kelas": "Kelas III",
                     "kamar": "Bangsal B.7",
-                    "status_snap": "TERISI"
+                    "status_snap": "TERISI",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 122,
@@ -4870,7 +5015,8 @@
                     "bangsal": "Ruang Nuri",
                     "kelas": "Kelas III",
                     "kamar": "Bangsal C.1",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 123,
@@ -4878,7 +5024,8 @@
                     "bangsal": "Ruang Nuri",
                     "kelas": "Kelas III",
                     "kamar": "Bangsal C.2",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 124,
@@ -4886,7 +5033,8 @@
                     "bangsal": "Ruang Nuri",
                     "kelas": "Kelas III",
                     "kamar": "Bangsal C.3",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 125,
@@ -4894,7 +5042,8 @@
                     "bangsal": "Ruang Nuri",
                     "kelas": "Kelas III",
                     "kamar": "Bangsal C.4",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 126,
@@ -4902,7 +5051,8 @@
                     "bangsal": "Ruang Nuri",
                     "kelas": "Kelas III",
                     "kamar": "Bangsal D.1",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 127,
@@ -4910,7 +5060,8 @@
                     "bangsal": "Ruang Nuri",
                     "kelas": "Kelas III",
                     "kamar": "Bangsal D.2",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 128,
@@ -4918,7 +5069,8 @@
                     "bangsal": "Ruang Nuri",
                     "kelas": "Kelas III",
                     "kamar": "Bangsal D.3",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 129,
@@ -4926,7 +5078,8 @@
                     "bangsal": "Ruang Nuri",
                     "kelas": "Kelas III",
                     "kamar": "Bangsal D.4",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 130,
@@ -4934,7 +5087,8 @@
                     "bangsal": "Ruang Nuri",
                     "kelas": "Kelas III",
                     "kamar": "Seklusi I",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 },
                 {
                     "no": 131,
@@ -4942,13 +5096,34 @@
                     "bangsal": "Ruang Nuri",
                     "kelas": "Kelas III",
                     "kamar": "Seklusi II",
-                    "status_snap": "KOSONG"
+                    "status_snap": "KOSONG",
+                    "catatan_awal": ""
                 }
             ],
-            "note_alur": "Tim Rawat Inap cukup mencentang kamar/bed yang masih aktif dipakai (atau catat bila ditutup, digabung, duplikat nama seperti Kutilang A.1 vs A1, atau salah ketik seperti Angrek). Setelah konfirmasi diterima dan disetujui (ACC), Tim IT yang mendaftarkan kamar aktif secara otomatis melalui API SATUSEHAT (POST /Location) untuk mendapatkan kode_ss berbentuk UUID 36 karakter (seperti contoh Picu III di atas), lalu menyimpannya ke DB Online → DB Lokal.",
-            "note_status": "Kolom Status SIMRS (TERISI / KOSONG) hanyalah potret sesaat saat data ditarik (18 Des 2026) dan dapat berubah sewaktu-waktu sesuai pergerakan pasien."
+            "guide_box": {
+                "title": "Panduan Pengisian Bagian 4 (Tim Rawat Inap / Kepala Ruang)",
+                "ringkasan_items": [
+                    "Di data utama rumah sakit (produksi), seluruh 131 kamar/tempat tidur pada 7 bangsal (100%) belum memiliki kode lokasi SATUSEHAT (kode_ss).",
+                    "Pada komputer uji coba Tim IT terdapat 1 contoh kode lokasi dari server latihan Kemenkes (bernama uji \"Picu III\" di nomor ID 3) yaitu d911f287-3469-48d6-89eb-6ea1d5904f7e. Kode ini hanya sebagai contoh bentuk kode, bukan kode produksi kamar asli I-C."
+                ],
+                "panduan_items": [
+                    "Kolom Status* (TERISI / KOSONG): Hanya potret kondisi kamar saat penarikan data (18 Des 2026) dan dapat berubah sewaktu-waktu.",
+                    "Kolom Aktif (☐): Centang apabila nama kamar/tempat tidur tersebut memang benar ada dan masih aktif dipakai di bangsal.",
+                    "Kolom Keterangan / Nonaktif / Gabung: Tuliskan catatan bila kamar sudah ditutup, digabung, memiliki nama ganda (contoh Kutilang A.1 vs Kutilang A1), atau salah ketik (contoh Angrek). Setelah dikonfirmasi, Tim IT yang akan mendaftarkan kode resminya ke Kemenkes."
+                ]
+            }
         },
         "bagian_5": {
+            "guide_box": {
+                "title": "Panduan Pengisian Bagian 5 (SDM, Gizi, Komite Medik, & Radiologi)",
+                "ringkasan_items": [
+                    "Memuat 4 agenda tindak lanjut lintas unit & keputusan manajemen (Gelombang B–D).",
+                    "Poin bertanda Frame Oranye berada di luar 16 syarat wajib SE, namun tetap dihitung dalam kelengkapan 16 kolom Rapor Kemenkes."
+                ],
+                "panduan_items": [
+                    "Setiap unit cukup memeriksa poin sesuai tugasnya, mencentang kolom Cek, lalu menuliskan keputusan atau tindak lanjut singkat pada kolom paling kanan."
+                ]
+            },
             "gizi_stats": {
                 "staff_total": 9,
                 "staff_ihs": 9,
@@ -4967,20 +5142,20 @@
                     "is_orange": false,
                     "title": "Validasi NIK & Nomor IHS Konflik / Akun Ganda",
                     "bullets": [
-                        "Cek kecocokan NIK & IHS atas 1 konflik IHS kembar beda orang di DB Online (ID 203 vs ID 263).",
-                        "Cek status IHS ID 202 (kosong di Online, terjaga di Lokal).",
-                        "Konfirmasi 4 pasang akun pegawai ganda (tanpa mengubah akun klinis aktif)."
+                        "Cek kecocokan NIK & IHS atas 1 konflik nomor IHS kembar pada 2 pegawai berbeda (ID 203 vs ID 263).",
+                        "Cek status nomor IHS pegawai ID 202.",
+                        "Konfirmasi 4 pasang akun pegawai ganda (tanpa mengubah akun klinis yang sedang aktif)."
                     ]
                 },
                 {
                     "no": 2,
                     "unit": "Instalasi Gizi (Frame Oranye — Kolom Rapor #16)",
                     "is_orange": true,
-                    "title": "Aktivasi NutritionOrder & Pengumpulan Data Excel Desember 2026",
+                    "title": "Pengumpulan Data Gizi Desember 2026 untuk Laporan Kemenkes",
                     "bullets": [
-                        "Kesiapan Petugas: 9/9 (100%) pegawai gizi & pemegang Role GIZI sudah memiliki Nomor IHS.",
-                        "Kunjungan Desember 2026 Siap Sinkron: 2.020 kunjungan (2.005 Rawat Jalan + 15 IGD) sudah ber-Encounter & ber-IHS pasien, ditambah 49 kunjungan Rawat Inap Des/aktif (34 masuk Des, 39 pasien ber-IHS).",
-                        "Berkas Excel Internal Telah Siap: LEMBAR_KERJA_ISIAN_MODUL_GIZI_DESEMBER_2026.xlsx (disimpan internal di folder sandbox/outputs, tidak diunggah ke web publik) memuat 72 kolom kerja asuhan_gizi & 37 kolom kerja skrining_gizi untuk diisi dari catatan Excel Instalasi Gizi (pasien yang sudah PULANG tidak dapat disimpan lewat layar SIMRS sehingga akan diimpor Tim IT setelah ACC)."
+                        "Kesiapan Petugas: Seluruh 9 dari 9 petugas terkait Gizi (100%) sudah memiliki Nomor ID SATUSEHAT (IHS).",
+                        "Daftar Pasien Bulan Desember 2026: Tersedia 2.020 kunjungan siap kirim (2.005 Rawat Jalan dan 15 IGD) yang data kunjungannya sudah masuk ke SATUSEHAT, ditambah 49 kunjungan Rawat Inap (34 masuk bulan Desember; dapat langsung diisi sekarang menggunakan Nomor Registrasi & Nomor RM sambil menunggu pengiriman modul Rawat Inap aktif).",
+                        "Berkas Excel Lembar Isian: Berkas Excel khusus Instalasi Gizi sudah disiapkan (dapat diunduh melalui menu Cetak & Download di bagian atas halaman ini). Berkas berisi daftar pasien tersebut hanya digunakan untuk keperluan internal rumah sakit dan tidak diunggah atau disebarkan ke publik. Bagi pasien yang sudah pulang, data gizi cukup diisi pada berkas Excel ini untuk selanjutnya dimasukkan ke SIMRS oleh Tim IT."
                     ]
                 },
                 {
@@ -5006,6 +5181,66 @@
             ]
         }
     },
+    "downloads_menu": [
+        {
+            "id": "lk_pdf",
+            "kind": "page_print",
+            "label": "Lembar Kerja Terpadu Unit RS (Cetak / PDF A4)",
+            "sub": "5 Bagian Unit RS • Selalu sinkron otomatis (0 PII)",
+            "url": "lembar-kerja.html",
+            "print_url": "lembar-kerja.html?autoprint=1",
+            "badge": "PDF On-Demand",
+            "tone": "teal"
+        },
+        {
+            "id": "gizi_xlsx_full",
+            "kind": "protected_xlsx",
+            "label": "Excel Isian Modul Gizi Des 2026 — Lengkap (+ Pasien)",
+            "sub": "Internal RS • Lokal/LAN langsung unduh, Online wajib PIN",
+            "enc_url": "data/gizi_des2026_xlsx.enc",
+            "local_direct_url": "/sim-rsj-new/ai_simrs/sandbox/outputs/LEMBAR_KERJA_ISIAN_MODUL_GIZI_DESEMBER_2026.xlsx",
+            "filename": "LEMBAR_KERJA_ISIAN_MODUL_GIZI_DESEMBER_2026.xlsx",
+            "badge": "Internal Ber-PIN",
+            "tone": "orange"
+        },
+        {
+            "id": "gizi_xlsx_tpl",
+            "kind": "direct",
+            "label": "Excel Template Form & Kamus Gizi (Kosong / 0 PII)",
+            "sub": "72 kolom Asuhan + 37 kolom Skrining + Kamus (Tanpa PIN)",
+            "url": "assets/docs/TEMPLATE_FORM_ISIAN_MODUL_GIZI_SATUSEHAT_0PII.xlsx",
+            "filename": "TEMPLATE_FORM_ISIAN_MODUL_GIZI_SATUSEHAT_0PII.xlsx",
+            "badge": "0 PII • Bebas",
+            "tone": "ok"
+        },
+        {
+            "id": "rj_pemutihan_pdf",
+            "kind": "direct_tab",
+            "label": "PDF Daftar Pemutihan Jam Pulang RJ (Jan–Agu 2026)",
+            "sub": "Dokumen referensi 22.330 kunjungan RJ (0 PII)",
+            "url": "assets/docs/DAFTAR_PEMUTIHAN_TGL_KELUAR_RJ_JAN_AGU_2026_SIAP_CETAK.pdf",
+            "badge": "PDF Referensi",
+            "tone": "slate"
+        },
+        {
+            "id": "se_8399_pdf",
+            "kind": "direct_tab",
+            "label": "PDF Surat Edaran Kemenkes No. RS.01.04/D/8399/2026",
+            "sub": "Regulasi resmi 6 Modul & 10 Resource SATUSEHAT",
+            "url": "assets/docs/SuratEdaranDJKeslan-20261204.pdf",
+            "badge": "Regulasi",
+            "tone": "slate"
+        },
+        {
+            "id": "rapor_nov_pdf",
+            "kind": "direct_tab",
+            "label": "PDF Data Rapor SATUSEHAT Kemenkes (Nov 2026)",
+            "sub": "Perbandingan 16 kolom rapor 22 RS di Provinsi Lampung",
+            "url": "assets/docs/data_satusehat_nov_2026.pdf",
+            "badge": "Rapor",
+            "tone": "slate"
+        }
+    ],
     "six_modules": [
         {
             "id": "M1",
@@ -8065,7 +8300,7 @@
             "legacy_pdf_url": "assets/docs/LEMBAR_KERJA_TERPADU_UNIT_RS_SATUSEHAT_TERBARU.pdf",
             "mode": "on_demand_web_pdf",
             "source_name": "Dinamis dari data/satusehat_portal_data.json",
-            "updated_at": "23 Dec 2026 08:07 WIB",
+            "updated_at": "23 Dec 2026 09:14 WIB",
             "size_kb": 1098.1,
             "exists": true
         }

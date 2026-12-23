@@ -284,6 +284,9 @@
             $('dashRoot').innerHTML = '<div class="hero-card" style="color:#991b1b; font-weight:700;">Data dashboard_16 belum tersedia di JSON portal.</div>';
             return;
         }
+        if (global.PortalDownloads && typeof global.PortalDownloads.mount === 'function') {
+            global.PortalDownloads.mount('portalDownloadsMount', d.downloads_menu || null);
+        }
 
         const pdfLk = d16.pdf_lembar_kerja || (d.reference_docs && d.reference_docs.pdf_lembar_kerja_meta) || null;
         const pdfLkUrl = (pdfLk && pdfLk.url) || 'lembar-kerja.html';
