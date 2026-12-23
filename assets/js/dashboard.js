@@ -439,15 +439,17 @@
         const workLogBody = workLogArr.length
             ? '<div class="table-wrap"><table class="data-table dash16-worklog-table" id="dash16WorkLogTable">' +
                 '<thead><tr>' +
-                    '<th style="width:14%;">Waktu</th>' +
+                    '<th style="width:4%; text-align:center;">No</th>' +
+                    '<th style="width:13%;">Waktu</th>' +
                     '<th style="width:10%; text-align:center;">Lokasi</th>' +
-                    '<th style="width:13%;">Item Terkait</th>' +
-                    '<th style="width:19%;">Masalah</th>' +
-                    '<th style="width:24%;">Yang Dikerjakan</th>' +
+                    '<th style="width:12%;">Item Terkait</th>' +
+                    '<th style="width:18%;">Masalah</th>' +
+                    '<th style="width:23%;">Yang Dikerjakan</th>' +
                     '<th style="width:20%;">Hasil</th>' +
                 '</tr></thead>' +
-                '<tbody>' + workLogArr.map((w) =>
+                '<tbody>' + workLogArr.map((w, idx) =>
                     '<tr>' +
+                        '<td style="text-align:center; font-weight:800; color:#0f172a;">' + (idx + 1) + '</td>' +
                         '<td style="white-space:nowrap;"><b>' + esc(w.waktu || '-') + '</b></td>' +
                         '<td style="text-align:center;"><span class="dash16-loc-badge">' + esc(w.lokasi || '-') + '</span></td>' +
                         '<td><b>' + esc(w.items || '-') + '</b></td>' +
@@ -457,11 +459,11 @@
                     '</tr>'
                 ).join('') + '</tbody>' +
               '</table></div>'
-            : '<div style="font-size:12px; color:#64748b;">Belum ada riwayat pekerjaan terbaru.</div>';
+            : '<div style="font-size:12px; color:#64748b;">Belum ada riwayat pekerjaan integrasi SATUSEHAT terbaru.</div>';
         const workLogHtml = wrapCollapsibleSec(
             'sec-worklog',
-            '&#128736; Update Pekerjaan Terkini (10 Terakhir &mdash; Lokal &amp; Online)',
-            'Menampilkan ' + workLogArr.length + ' progres terbaru (maks. 10, Lokal &amp; Online) &bull; Klik + untuk membuka',
+            '&#128736; Update Pekerjaan Terkini Integrasi SATUSEHAT (10 Terakhir &mdash; Lokal &amp; Online)',
+            'Menampilkan ' + workLogArr.length + ' progres integrasi SATUSEHAT terbaru (maks. 10, tanpa item tampilan portal) &bull; Klik + untuk membuka',
             workLogBody,
             'dash16-acc-guard'
         );

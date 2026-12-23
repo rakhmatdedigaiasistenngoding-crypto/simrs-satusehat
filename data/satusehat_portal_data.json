@@ -3,7 +3,7 @@
         "app_name": "simrs-satusehat",
         "title": "Portal Kesiapan, Roadmap, & Progres Implementasi SATUSEHAT — SIMRS Jasmine",
         "subtitle": "Kepatuhan SE Dirjen Keslan No. RS.01.04/D/8399/2026 • RSJD Provinsi Lampung (Kode 1000266393)",
-        "generated_at": "23 Dec 2026 10:45 WIB",
+        "generated_at": "23 Dec 2026 12:15 WIB",
         "fasyankes_code": "1000266393",
         "transition_end": "2026-12-31",
         "effective_date": "2027-01-01",
@@ -242,17 +242,17 @@
                 "punya_ss_code": "0"
             },
             {
-                "kategori_tarif": "Layanan Laundry",
-                "total": "1",
-                "punya_ss_code": "0"
-            },
-            {
                 "kategori_tarif": "Pelayanan Farmasi",
                 "total": "1",
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Layanan Administrasi",
+                "total": "1",
+                "punya_ss_code": "0"
+            },
+            {
+                "kategori_tarif": "Layanan Laundry",
                 "total": "1",
                 "punya_ss_code": "0"
             }
@@ -1354,14 +1354,14 @@
             ]
         },
         "dashboard_16": {
-            "updated_at": "23 Dec 2026 10:45 WIB",
+            "updated_at": "23 Dec 2026 12:15 WIB",
             "pdf_lembar_kerja": {
                 "url": "lembar-kerja.html",
                 "print_url": "lembar-kerja.html?autoprint=1",
                 "legacy_pdf_url": "assets/docs/LEMBAR_KERJA_TERPADU_UNIT_RS_SATUSEHAT_TERBARU.pdf",
                 "mode": "on_demand_web_pdf",
                 "source_name": "Dinamis dari data/satusehat_portal_data.json",
-                "updated_at": "23 Dec 2026 10:45 WIB",
+                "updated_at": "23 Dec 2026 12:15 WIB",
                 "size_kb": 1098.1,
                 "exists": true
             },
@@ -1655,28 +1655,20 @@
             },
             "work_log": [
                 {
-                    "waktu": "23 Des 2026 10:40 WIB",
-                    "lokasi": "Lokal & Portal",
-                    "items": "Dashboard, Lembar Kerja",
-                    "masalah": "Panel catatan lama kurang terstruktur & bilah filter cetak terlalu tinggi.",
-                    "pekerjaan": "Mengganti panel catatan menjadi tabel Update Pekerjaan Terkini (10 Terakhir), mengganti judul tabel rincian menjadi Progres Pekerjaan Seluruh Poin (22 Item), serta menambah tombol −/+ (default terbuka) pada panel Cetak & Download di lembar-kerja.html.",
-                    "hasil": "Tampilan lebih ringkas dan riwayat pekerjaan lokal/online terlacak kronologis (0 PII)."
-                },
-                {
-                    "waktu": "23 Des 2026 09:16 WIB",
-                    "lokasi": "Lokal & Portal",
-                    "items": "K-GIZI, M3, Lembar Kerja",
-                    "masalah": "Format Excel no_reg berubah ilmiah (2,02612E+11), unduhan Excel pasien perlu proteksi PIN online, & keterangan kamar I-C (ID 3) membingungkan.",
-                    "pekerjaan": "Mengunci kolom kode/tanggal Excel dengan format teks (@), mengenkripsi Excel lengkap (gizi_des2026_xlsx.enc AES-256-GCM ber-PIN online / bebas PIN lokal-LAN), membuat template 0-PII + dropdown Cetak & Download, kotak kuning −/+ default terbuka (Bag 1–5 non-IT), serta meluruskan keterangan kamar I-C (ID 3).",
-                    "hasil": "Commit 424783f, Audit #57 APPROVE (0 BLOCKER), EXACT_MD5_OK, 0 file pasien polos di GitHub."
+                    "waktu": "23 Des 2026 12:09 WIB",
+                    "lokasi": "Online → Lokal",
+                    "items": "M3, R1",
+                    "masalah": "131 unit kamar/ranjang Rawat Inap produksi belum memiliki kode_ss lokasi SATUSEHAT & koordinat/tipe bd-ro di kode lama belum tepat.",
+                    "pekerjaan": "Memperbaiki deteksi otomatis 94 ranjang (bd) vs 37 kamar (ro), koordinat, & managingOrganization Unit Rawat Inap; pasca Re-Audit APPROVE (0 BLOCKER), mengeksekusi uji 1 kamar produksi (POST /Location ID 3: I-C Ruang Murai/UPIP) ke Kemenkes.",
+                    "hasil": "HTTP 201 Created — kode_ss resmi d2b735ce-67bf-407b-889f-8790b9dc2d47 tersimpan di DB Online → Mirror → DB Lokal (sisa 130/131 siap batch)."
                 },
                 {
                     "waktu": "23 Des 2026 08:08 WIB",
-                    "lokasi": "Lokal & Portal",
-                    "items": "K-GIZI, M6, M3, K-EP, K-IMUN, R9",
-                    "masalah": "Pembuatan file PDF biner berulang tidak efisien & Instalasi Gizi belum punya lembar kerja isian Desember 2026.",
-                    "pekerjaan": "Membangun halaman dinamis lembar-kerja.html (Generate PDF A4 On-Demand) + paket Excel Gizi Desember 2026 (9/9 petugas ber-IHS, 2.020 RJ/IGD siap sinkron + 49 Ranap Des/aktif, 72 kolom Asuhan + 37 kolom Skrining).",
-                    "hasil": "Commit 6614dc7, Audit #56 APPROVE (0 BLOCKER), leak=0."
+                    "lokasi": "Lokal",
+                    "items": "K-GIZI",
+                    "masalah": "Kolom Instruksi Gizi (NutritionOrder) & Diet masih 0 pada Rapor Kemenkes karena pencatatan asuhan gizi selama ini masih di luar SIMRS.",
+                    "pekerjaan": "Memverifikasi 9/9 petugas Gizi sudah ber-IHS (100%) serta memetakan 2.020 kunjungan RJ/IGD Des 2026 siap sinkron dan struktur 72 kolom asuhan_gizi + 37 kolom skrining_gizi untuk 49 kunjungan Rawat Inap.",
+                    "hasil": "Data kunjungan & struktur isian Gizi Desember 2026 siap diisi Instalasi Gizi untuk injeksi ke SIMRS."
                 },
                 {
                     "waktu": "23 Des 2026 01:28 WIB",
@@ -1685,14 +1677,6 @@
                     "masalah": "Bug kode API Lab (masih SNOMED bukan LOINC), alergi kode_ss kosong (10030), _prognosis undefined properti dokter, model Ranap salah tabel, & error duplikat 20002.",
                     "pekerjaan": "Memperbaiki observationHasilLab(), diagnostikReportLab(), _alergi(), _prognosis(), 3 model Ranap, guard kamar BUG-API-13, helper recoverEncounter20002(), & TrackController case 2 + track_ranap.blade.php.",
                     "hasil": "php -l lulus 9/9, Re-Audit #55b APPROVE (0 BLOCKER); siap lanjut _medicationReq & _tindakan_procedure Ranap."
-                },
-                {
-                    "waktu": "22 Des 2026 16:57 WIB",
-                    "lokasi": "Portal",
-                    "items": "Dashboard 22 Item",
-                    "masalah": "Halaman dashboard terlalu panjang saat pertama dibuka.",
-                    "pekerjaan": "Menambahkan 5 tombol −/+ (expand/minimize default minimize) dengan auto-expand saat pencarian & cetak.",
-                    "hasil": "Commit 9050928, Audit #54 APPROVE."
                 },
                 {
                     "waktu": "22 Des 2026 08:27 WIB",
@@ -1717,6 +1701,14 @@
                     "masalah": "Error RuleNumber 10025 & 10030 pada satuan resep obat & kemasan suntik.",
                     "pekerjaan": "Mengaktifkan 11 baris satuan pasti (8 signa + 75 VIAL, 76 AMPUL, 79 PASANG AMPUL = 41 obat suntik) di DB Online & Lokal.",
                     "hasil": "Uji Staging Kemenkes RJ lulus 0 error 10030; sisa 39 obat TUBE/BOTOL menunggu konfirmasi Farmasi."
+                },
+                {
+                    "waktu": "18 Des 2026",
+                    "lokasi": "Lokal",
+                    "items": "M6, R8, R10",
+                    "masalah": "108 parameter hasil Laboratorium & 5 baris spesimen belum terpetakan ke standar LOINC / SNOMED-CT Kemenkes.",
+                    "pekerjaan": "Menyusun pra-pemetaan otomatis 108 parameter Lab terhadap 4 buku Excel LOINC resmi Kemenkes serta 5 kode SNOMED-CT spesimen untuk verifikasi Analis Lab.",
+                    "hasil": "24 parameter berstatus PASTI, 72 siap dicek metode/satuan/spesimen oleh Lab, & 12 teridentifikasi header/opsi."
                 }
             ],
             "kpi_cards": [
@@ -2165,7 +2157,7 @@
         "meta": {
             "title": "Lembar Kerja Konfirmasi Terpadu Unit RS & Draft Usulan LOINC Pre-Filled — SATUSEHAT",
             "subtitle": "RS Jiwa Daerah Provinsi Lampung (Kode Fasyankes 1000266393) • Generate PDF On-Demand A4 • Dokumen Internal 0 PII",
-            "updated_at": "23 Dec 2026 10:45 WIB",
+            "updated_at": "23 Dec 2026 12:15 WIB",
             "playbook_url": "https://satusehat.kemkes.go.id/platform/docs/id/playbook/",
             "mode": "on_demand_web_pdf",
             "cards": [
@@ -2179,7 +2171,7 @@
                 },
                 {
                     "title": "39 Obat + 131 Kamar",
-                    "sub": "Farmasi (73 TUBE/74 BOTOL) & Ranap (131 kamar produksi belum punya kode lokasi)."
+                    "sub": "Farmasi (73 TUBE/74 BOTOL) & Ranap (1/131 sudah ber-kode_ss produksi; 130 siap batch)."
                 },
                 {
                     "title": "6 Kolom Frame Oranye",
@@ -3957,16 +3949,16 @@
             "lokal_ada": 1,
             "lokal_kosong": 130,
             "online_total": 131,
-            "online_ada": 0,
-            "online_kosong": 131,
+            "online_ada": 1,
+            "online_kosong": 130,
             "contoh_rows": [
                 {
                     "id_kamar": "3",
                     "bangsal": "Ruang Murai/UPIP",
                     "kelas": "Kelas II",
-                    "kamar": "Picu III",
+                    "kamar": "I-C",
                     "status_kmr": "KOSONG",
-                    "kode_ss": "d911f287-3469-48d6-89eb-6ea1d5904f7e"
+                    "kode_ss": "d2b735ce-67bf-407b-889f-8790b9dc2d47"
                 }
             ],
             "bangsal_sum": {
@@ -4877,7 +4869,7 @@
                     "kelas": "Kelas II",
                     "kamar": "I-C",
                     "status_snap": "TERISI",
-                    "catatan_awal": "Kamar I-C produksi belum punya kode_ss. (Catatan: di komputer uji coba lokal, nomor ID 3 berisi data latihan bernama \"Picu III\" dengan contoh bentuk kode: d911f287-3469-48d6-89eb-6ea1d5904f7e). Tetap centang Aktif bila kamar I-C masih dipakai."
+                    "catatan_awal": "SUDAH TERDAFTAR PRODUKSI (23 Des 2026 12:09 WIB): kode_ss resmi Kemenkes = d2b735ce-67bf-407b-889f-8790b9dc2d47 (tersinkron DB Online & DB Lokal)."
                 },
                 {
                     "no": 101,
@@ -5162,8 +5154,8 @@
             "guide_box": {
                 "title": "Panduan Pengisian Bagian 4 (Tim Rawat Inap / Kepala Ruang)",
                 "ringkasan_items": [
-                    "Di data utama rumah sakit (produksi), seluruh 131 kamar/tempat tidur pada 7 bangsal (100%) belum memiliki kode lokasi SATUSEHAT (kode_ss).",
-                    "Pada komputer uji coba Tim IT terdapat 1 contoh kode lokasi dari server latihan Kemenkes (bernama uji \"Picu III\" di nomor ID 3) yaitu d911f287-3469-48d6-89eb-6ea1d5904f7e. Kode ini hanya sebagai contoh bentuk kode, bukan kode produksi kamar asli I-C."
+                    "Seluruh 131 unit kamar/tempat tidur pada 7 bangsal telah dikonfirmasi aktif (1 unit sudah terdaftar resmi di SATUSEHAT Produksi Kemenkes dan 130 unit sisanya siap pendaftaran batch).",
+                    "Uji pendaftaran produksi 1 kamar (ID 3: kamar I-C pada Ruang Murai/UPIP) berhasil memperoleh kode lokasi resmi Kemenkes: d2b735ce-67bf-407b-889f-8790b9dc2d47 (tersinkron di DB Online & DB Lokal)."
                 ],
                 "panduan_items": [
                     "Kolom Status* (TERISI / KOSONG): Hanya potret kondisi kamar saat penarikan data (18 Des 2026) dan dapat berubah sewaktu-waktu.",
@@ -8359,7 +8351,7 @@
             "legacy_pdf_url": "assets/docs/LEMBAR_KERJA_TERPADU_UNIT_RS_SATUSEHAT_TERBARU.pdf",
             "mode": "on_demand_web_pdf",
             "source_name": "Dinamis dari data/satusehat_portal_data.json",
-            "updated_at": "23 Dec 2026 10:45 WIB",
+            "updated_at": "23 Dec 2026 12:15 WIB",
             "size_kb": 1098.1,
             "exists": true
         }

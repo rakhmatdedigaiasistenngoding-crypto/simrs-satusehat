@@ -253,7 +253,7 @@
             '<ul class="lk-bullet-list">' + (b4G.panduan_items || []).map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul>'
         );
         const b4ContohRows = (b4.contoh_rows || []).map((c) =>
-            '<tr><td style="text-align:center;">' + esc(c.id_kamar) + '</td><td><b>' + esc(c.kamar) + '</b> (' + esc(c.bangsal) + ' — data latihan)</td><td>I-C (Ruang Murai/UPIP — <b>belum punya kode produksi</b>)</td><td><code class="lk-uuid-code">' + esc(c.kode_ss) + '</code></td></tr>'
+            '<tr><td style="text-align:center;">' + esc(c.id_kamar) + '</td><td><b>' + esc(c.kamar) + '</b> (' + esc(c.bangsal) + ')</td><td><b>TERDAFTAR PRODUKSI</b> (DB Online &amp; DB Lokal sinkron)</td><td><code class="lk-uuid-code">' + esc(c.kode_ss) + '</code></td></tr>'
         ).join('');
         const b4SumEntries = Object.entries(b4.bangsal_sum || {});
         const b4SumRows = b4SumEntries.map(([bg, cnt], i) =>
@@ -324,11 +324,11 @@
 
             // BAGIAN 4
             '<section class="lk-section lk-page-break" data-sec-id="bag4" id="sec-bag4">' +
-                '<h2 class="lk-sec-bar">BAGIAN 4 &mdash; TIM RAWAT INAP (SELURUH ' + esc(b4.online_kosong) + ' / ' + esc(b4.online_total) + ' KAMAR PRODUKSI BELUM PUNYA KODE LOKASI)</h2>' +
+                '<h2 class="lk-sec-bar">BAGIAN 4 &mdash; TIM RAWAT INAP (' + esc(b4.online_ada) + ' / ' + esc(b4.online_total) + ' TERDAFTAR PRODUKSI &bull; ' + esc(b4.online_kosong) + ' KAMAR SIAP PENDAFTARAN BATCH)</h2>' +
                 b4BoxHtml +
-                '<h3 class="lk-h3">4A. Contoh Bentuk Kode Lokasi SATUSEHAT (Dari Komputer Uji Coba — Bukan Kode Kamar I-C Asli)</h3>' +
-                '<table class="lk-tbl"><thead><tr><th style="width:8%;">ID</th><th style="width:26%;">Nama Uji Coba (Lokal)</th><th style="width:31%;">Padanan di Data Asli RSJD</th><th style="width:35%;">Contoh Bentuk Kode (UUID 36 Karakter)</th></tr></thead><tbody>' + b4ContohRows + '</tbody></table>' +
-                '<h3 class="lk-h3">4B. Ringkasan 7 Bangsal (' + esc(b4.online_kosong) + ' Kamar Belum Punya Kode Lokasi Produksi)</h3>' +
+                '<h3 class="lk-h3">4A. Kamar Produksi yang Sudah Memiliki Kode Lokasi Resmi SATUSEHAT (' + esc(b4.online_ada) + ' Unit)</h3>' +
+                '<table class="lk-tbl"><thead><tr><th style="width:8%;">ID</th><th style="width:26%;">Nama Kamar (Bangsal)</th><th style="width:31%;">Status Sinkronisasi</th><th style="width:35%;">Kode Lokasi Resmi SATUSEHAT (kode_ss)</th></tr></thead><tbody>' + b4ContohRows + '</tbody></table>' +
+                '<h3 class="lk-h3">4B. Ringkasan 7 Bangsal (' + esc(b4.online_total) + ' Unit Aktif &bull; ' + esc(b4.online_kosong) + ' Menunggu Pendaftaran Batch)</h3>' +
                 '<table class="lk-tbl" style="max-width:460px;"><thead><tr><th style="width:12%;">No</th><th style="width:60%;">Bangsal / Ruang Rawat Inap</th><th style="width:28%;">Jumlah Baris</th></tr></thead><tbody>' + b4SumRows + '<tr><td colspan="2" style="text-align:right;"><b>TOTAL</b></td><td style="text-align:right;"><b>' + esc((b4.kamar_rows || []).length) + '</b></td></tr></tbody></table>' +
                 '<h3 class="lk-h3">4C. Daftar Lengkap ' + esc((b4.kamar_rows || []).length) + ' Baris Kamar / Bed untuk Konfirmasi Keaktifan</h3>' +
                 '<table class="lk-tbl lk-searchable"><thead><tr><th style="width:4%;">No</th><th style="width:6%;">ID</th><th style="width:16%;">Bangsal</th><th style="width:12%;">Kelas</th><th style="width:18%;">Nama Kamar / Bed</th><th style="width:9%;">Status*</th><th style="width:5%;">Aktif</th><th style="width:30%;">Keterangan / Nonaktif / Gabung</th></tr></thead><tbody>' + b4KamarRows + '</tbody></table>' +
