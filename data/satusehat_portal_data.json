@@ -3,7 +3,7 @@
         "app_name": "simrs-satusehat",
         "title": "Portal Kesiapan, Roadmap, & Progres Implementasi SATUSEHAT — SIMRS Jasmine",
         "subtitle": "Kepatuhan SE Dirjen Keslan No. RS.01.04/D/8399/2026 • RSJD Provinsi Lampung (Kode 1000266393)",
-        "generated_at": "23 Dec 2026 09:14 WIB",
+        "generated_at": "23 Dec 2026 10:45 WIB",
         "fasyankes_code": "1000266393",
         "transition_end": "2026-12-31",
         "effective_date": "2027-01-01",
@@ -1354,14 +1354,14 @@
             ]
         },
         "dashboard_16": {
-            "updated_at": "23 Dec 2026 09:14 WIB",
+            "updated_at": "23 Dec 2026 10:45 WIB",
             "pdf_lembar_kerja": {
                 "url": "lembar-kerja.html",
                 "print_url": "lembar-kerja.html?autoprint=1",
                 "legacy_pdf_url": "assets/docs/LEMBAR_KERJA_TERPADU_UNIT_RS_SATUSEHAT_TERBARU.pdf",
                 "mode": "on_demand_web_pdf",
                 "source_name": "Dinamis dari data/satusehat_portal_data.json",
-                "updated_at": "23 Dec 2026 09:14 WIB",
+                "updated_at": "23 Dec 2026 10:45 WIB",
                 "size_kb": 1098.1,
                 "exists": true
             },
@@ -1653,12 +1653,71 @@
                     }
                 ]
             },
-            "guardrail_notes": [
-                "Penjaga Anti-Kecolongan AKTIF (Kunci 1 & Kunci 2): Sinkron Produksi dikunci wajib melalui DB Online (jasminersj_simrs) terlebih dahulu baru disalin ke DB Lokal; Mode Uji Lokal/Staging dikunci ke DB Lokal (jasminersj_lokal) & dilarang menyentuh DB Online.",
-                "Sinkron Pegawai & Dokter Online→Lokal (22 Des 2026): +15 IHS pegawai baru masuk ke Lokal (termasuk Fiskaria ID 319 -> 10017342893) & tabel dokter tersinkron (30/31 = 96,8% ber-IHS; 100% dokter aktif pelayanan 2026 sudah ber-IHS!).",
-                "Perbaikan Kode Lokal Batch 23 Des (A.1 + P2 Inti — Re-Audit #55b APPROVE, 0 BLOCKER): observationHasilLab() & diagnostikReportLab() memakai kode_loinc (http://loinc.org), skip guard alergi kode_ss kosong, fix _prognosis ($this->perawat), 3 model Ranap, guard kamar BUG-API-13, recoverEncounter20002 di RJ/RI/IGD, serta TrackController case 2 + track_ranap.blade.php.",
-                "Lembar Kerja On-Demand PDF (23 Des 2026): Kini tersedia di halaman lembar-kerja.html (Generate PDF A4 langsung dari data terbaru tanpa menumpuk file PDF biner baru). Paket Excel internal Gizi Desember 2026 (9/9 petugas IHS; 2.020 RJ/IGD siap sinkron + 49 Ranap Des/aktif) siap diserahkan ke Instalasi Gizi.",
-                "Temuan Proaktif Ditahan untuk Cek SDM: (1) Bentrok IHS kembar beda orang di DB Online antara ID 203 Dini Ineke Putri & ID 263 Agus Tomi Nur (10001922708 — di Lokal ID 263 tetap dijaga 10014949753); (2) ID 202 M. Efendi kosong di Online tetap dijaga 10010139997 di Lokal; (3) Tercatat 4 pasang akun pegawai ganda orang yang sama (Meilinda/Melinda, Ady/Adi, Anggardi Safar/Sapar, Deni Try/Denny Tri)."
+            "work_log": [
+                {
+                    "waktu": "23 Des 2026 10:40 WIB",
+                    "lokasi": "Lokal & Portal",
+                    "items": "Dashboard, Lembar Kerja",
+                    "masalah": "Panel catatan lama kurang terstruktur & bilah filter cetak terlalu tinggi.",
+                    "pekerjaan": "Mengganti panel catatan menjadi tabel Update Pekerjaan Terkini (10 Terakhir), mengganti judul tabel rincian menjadi Progres Pekerjaan Seluruh Poin (22 Item), serta menambah tombol −/+ (default terbuka) pada panel Cetak & Download di lembar-kerja.html.",
+                    "hasil": "Tampilan lebih ringkas dan riwayat pekerjaan lokal/online terlacak kronologis (0 PII)."
+                },
+                {
+                    "waktu": "23 Des 2026 09:16 WIB",
+                    "lokasi": "Lokal & Portal",
+                    "items": "K-GIZI, M3, Lembar Kerja",
+                    "masalah": "Format Excel no_reg berubah ilmiah (2,02612E+11), unduhan Excel pasien perlu proteksi PIN online, & keterangan kamar I-C (ID 3) membingungkan.",
+                    "pekerjaan": "Mengunci kolom kode/tanggal Excel dengan format teks (@), mengenkripsi Excel lengkap (gizi_des2026_xlsx.enc AES-256-GCM ber-PIN online / bebas PIN lokal-LAN), membuat template 0-PII + dropdown Cetak & Download, kotak kuning −/+ default terbuka (Bag 1–5 non-IT), serta meluruskan keterangan kamar I-C (ID 3).",
+                    "hasil": "Commit 424783f, Audit #57 APPROVE (0 BLOCKER), EXACT_MD5_OK, 0 file pasien polos di GitHub."
+                },
+                {
+                    "waktu": "23 Des 2026 08:08 WIB",
+                    "lokasi": "Lokal & Portal",
+                    "items": "K-GIZI, M6, M3, K-EP, K-IMUN, R9",
+                    "masalah": "Pembuatan file PDF biner berulang tidak efisien & Instalasi Gizi belum punya lembar kerja isian Desember 2026.",
+                    "pekerjaan": "Membangun halaman dinamis lembar-kerja.html (Generate PDF A4 On-Demand) + paket Excel Gizi Desember 2026 (9/9 petugas ber-IHS, 2.020 RJ/IGD siap sinkron + 49 Ranap Des/aktif, 72 kolom Asuhan + 37 kolom Skrining).",
+                    "hasil": "Commit 6614dc7, Audit #56 APPROVE (0 BLOCKER), leak=0."
+                },
+                {
+                    "waktu": "23 Des 2026 01:28 WIB",
+                    "lokasi": "Lokal",
+                    "items": "M3, M6, R3, R10, K-ALERGI",
+                    "masalah": "Bug kode API Lab (masih SNOMED bukan LOINC), alergi kode_ss kosong (10030), _prognosis undefined properti dokter, model Ranap salah tabel, & error duplikat 20002.",
+                    "pekerjaan": "Memperbaiki observationHasilLab(), diagnostikReportLab(), _alergi(), _prognosis(), 3 model Ranap, guard kamar BUG-API-13, helper recoverEncounter20002(), & TrackController case 2 + track_ranap.blade.php.",
+                    "hasil": "php -l lulus 9/9, Re-Audit #55b APPROVE (0 BLOCKER); siap lanjut _medicationReq & _tindakan_procedure Ranap."
+                },
+                {
+                    "waktu": "22 Des 2026 16:57 WIB",
+                    "lokasi": "Portal",
+                    "items": "Dashboard 22 Item",
+                    "masalah": "Halaman dashboard terlalu panjang saat pertama dibuka.",
+                    "pekerjaan": "Menambahkan 5 tombol −/+ (expand/minimize default minimize) dengan auto-expand saat pencarian & cetak.",
+                    "hasil": "Commit 9050928, Audit #54 APPROVE."
+                },
+                {
+                    "waktu": "22 Des 2026 08:27 WIB",
+                    "lokasi": "Online → Lokal",
+                    "items": "M1, M4, R1",
+                    "masalah": "5 dokter IGD & beberapa nakes aktif 2026 belum memiliki Nomor IHS di snapshot lokal.",
+                    "pekerjaan": "Menarik & menyinkronkan data pegawai/dokter satu arah Online → Lokal (termasuk ID 319) sambil menahan konflik ID 203 vs ID 263, ID 202, & 4 pasang akun ganda untuk cek SDM.",
+                    "hasil": "+15 IHS pegawai masuk ke Lokal (295/343), 100% dokter aktif 2026 ber-IHS (30/31 master)."
+                },
+                {
+                    "waktu": "21 Des 2026",
+                    "lokasi": "Lokal",
+                    "items": "M2, R1",
+                    "masalah": "22.362 kunjungan Rawat Jalan Jan–Agu 2026 kosong tgl_keluar sehingga tertolak SATUSEHAT.",
+                    "pekerjaan": "Menjalankan uji pemutihan tgl_keluar di DB Lokal (0 sentuh DB Online, dengan backup pra-eksekusi) & memasang Penjaga Kunci 1 & Kunci 2.",
+                    "hasil": "22.330 baris terisi bersih di DB Lokal (0 lintas hari); DB Online menunggu ACC manajemen."
+                },
+                {
+                    "waktu": "18 Des 2026",
+                    "lokasi": "Online & Lokal",
+                    "items": "M5, R5, R6",
+                    "masalah": "Error RuleNumber 10025 & 10030 pada satuan resep obat & kemasan suntik.",
+                    "pekerjaan": "Mengaktifkan 11 baris satuan pasti (8 signa + 75 VIAL, 76 AMPUL, 79 PASANG AMPUL = 41 obat suntik) di DB Online & Lokal.",
+                    "hasil": "Uji Staging Kemenkes RJ lulus 0 error 10030; sisa 39 obat TUBE/BOTOL menunggu konfirmasi Farmasi."
+                }
             ],
             "kpi_cards": [
                 {
@@ -2106,7 +2165,7 @@
         "meta": {
             "title": "Lembar Kerja Konfirmasi Terpadu Unit RS & Draft Usulan LOINC Pre-Filled — SATUSEHAT",
             "subtitle": "RS Jiwa Daerah Provinsi Lampung (Kode Fasyankes 1000266393) • Generate PDF On-Demand A4 • Dokumen Internal 0 PII",
-            "updated_at": "23 Dec 2026 09:14 WIB",
+            "updated_at": "23 Dec 2026 10:45 WIB",
             "playbook_url": "https://satusehat.kemkes.go.id/platform/docs/id/playbook/",
             "mode": "on_demand_web_pdf",
             "cards": [
@@ -8300,7 +8359,7 @@
             "legacy_pdf_url": "assets/docs/LEMBAR_KERJA_TERPADU_UNIT_RS_SATUSEHAT_TERBARU.pdf",
             "mode": "on_demand_web_pdf",
             "source_name": "Dinamis dari data/satusehat_portal_data.json",
-            "updated_at": "23 Dec 2026 09:14 WIB",
+            "updated_at": "23 Dec 2026 10:45 WIB",
             "size_kb": 1098.1,
             "exists": true
         }

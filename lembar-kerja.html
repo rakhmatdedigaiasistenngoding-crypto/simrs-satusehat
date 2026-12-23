@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lembar Kerja Terpadu Unit RS &amp; Draft Usulan LOINC (On-Demand PDF) — SATUSEHAT</title>
-    <link rel="stylesheet" href="assets/css/app.css?v=20261223b">
+    <link rel="stylesheet" href="assets/css/app.css?v=20261223c">
     <style>
         @page {
             size: A4 portrait;
@@ -71,21 +71,29 @@
                 <button type="button" id="btnLkSearchClear" class="btn btn-dark btn-sm hidden" title="Bersihkan Pencarian">&times;</button>
             </div>
 
-            <div class="tb-controls">
-                <span id="portalDownloadsMount"></span>
-                <button type="button" id="btnLkPrintPdf" class="btn btn-emerald btn-sm" title="Pilih Destination: Save as PDF • Ukuran A4 Portrait">&#128424; Generate / Simpan PDF (A4)</button>
-            </div>
         </div>
-        <div class="tb-ctrl-bar lk-filter-strip">
-            <div class="lk-filter-tabs" role="tablist" aria-label="Pilih Bagian Cetak Lembar Kerja">
-                <button type="button" class="tab-btn active" data-lk-sec="all">Semua Bagian (1&ndash;5)</button>
-                <button type="button" class="tab-btn" data-lk-sec="bag1">Bagian 1: Ruang &amp; Alergi</button>
-                <button type="button" class="tab-btn" data-lk-sec="bag2">Bagian 2: 108 LOINC Lab</button>
-                <button type="button" class="tab-btn" data-lk-sec="bag3">Bagian 3: 39 Obat Farmasi</button>
-                <button type="button" class="tab-btn" data-lk-sec="bag4">Bagian 4: 131 Kamar Ranap</button>
-                <button type="button" class="tab-btn" data-lk-sec="bag5">Bagian 5: SDM, Gizi, &amp; Kebijakan</button>
+        <div class="tb-ctrl-bar lk-tools-acc" id="lkToolsAcc">
+            <div class="lk-tools-head" data-lk-tools-toggle role="button" tabindex="0" aria-expanded="true" aria-controls="lkToolsBody">
+                <span class="lk-tools-title">&#128229; Cetak, Download, &amp; Pilih Bagian</span>
+                <button type="button" class="lk-tools-btn" id="btnLkToolsToggle" aria-label="Ringkas atau bentangkan panel Cetak &amp; Download">&minus;</button>
             </div>
-            <div class="lk-print-hint">&#128161; Pilih 1 bagian bila ingin mencetak untuk 1 unit saja. Di dialog cetak, pilih <b>Save as PDF</b> &amp; kertas <b>A4</b> (nomor <i>Halaman X / Y</i> otomatis).</div>
+            <div class="lk-tools-body" id="lkToolsBody">
+                <div class="lk-tools-actions">
+                    <span id="portalDownloadsMount"></span>
+                    <button type="button" id="btnLkPrintPdf" class="btn btn-emerald btn-sm" title="Pilih Destination: Save as PDF • Ukuran A4 Portrait">&#128424; Generate / Simpan PDF (A4)</button>
+                </div>
+                <div class="lk-filter-strip">
+                    <div class="lk-filter-tabs" role="tablist" aria-label="Pilih Bagian Cetak Lembar Kerja">
+                        <button type="button" class="tab-btn active" data-lk-sec="all">Semua Bagian (1&ndash;5)</button>
+                        <button type="button" class="tab-btn" data-lk-sec="bag1">Bagian 1: Ruang &amp; Alergi</button>
+                        <button type="button" class="tab-btn" data-lk-sec="bag2">Bagian 2: 108 LOINC Lab</button>
+                        <button type="button" class="tab-btn" data-lk-sec="bag3">Bagian 3: 39 Obat Farmasi</button>
+                        <button type="button" class="tab-btn" data-lk-sec="bag4">Bagian 4: 131 Kamar Ranap</button>
+                        <button type="button" class="tab-btn" data-lk-sec="bag5">Bagian 5: SDM, Gizi, &amp; Kebijakan</button>
+                    </div>
+                    <div class="lk-print-hint">&#128161; Pilih 1 bagian bila ingin mencetak untuk 1 unit saja. Di dialog cetak, pilih <b>Save as PDF</b> &amp; kertas <b>A4</b> (nomor <i>Halaman X / Y</i> otomatis).</div>
+                </div>
+            </div>
         </div>
     </header>
 
@@ -112,6 +120,6 @@
 
     <script src="assets/js/crypto-helper.js?v=20261216a"></script>
     <script src="assets/js/portal_downloads.js?v=20261223b"></script>
-    <script src="assets/js/lembar_kerja.js?v=20261223b"></script>
+    <script src="assets/js/lembar_kerja.js?v=20261223c"></script>
 </body>
 </html>

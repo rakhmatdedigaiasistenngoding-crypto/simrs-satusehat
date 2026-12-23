@@ -3366,3 +3366,33 @@ tr.row-rsj-highlight td.col-out-16 {
 }
 .pd-modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
 .pd-modal-note { font-size: 10.5px; color: #64748b; margin-top: 10px; line-height: 1.35; }
+
+/* === COLLAPSIBLE TOOLS BAR (CETAK, DOWNLOAD, & PILIH BAGIAN) === */
+.lk-tools-acc {
+    display: flex; flex-direction: column; gap: 6px; overflow: visible !important;
+}
+.lk-tools-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    width: 100%; cursor: pointer; user-select: none;
+}
+.lk-tools-title { font-size: 12px; font-weight: 800; color: #e2e8f0; }
+.lk-tools-btn {
+    flex: 0 0 26px; width: 26px; height: 26px; border-radius: 6px;
+    border: 1.5px solid #5eead4; background: #0f172a; color: #5eead4;
+    font-size: 16px; font-weight: 800; line-height: 1;
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.lk-tools-btn:hover { background: #0f766e; color: #fff; }
+.lk-tools-body {
+    display: flex; flex-direction: column; gap: 8px; width: 100%; overflow: visible !important;
+}
+.lk-tools-acc.is-collapsed .lk-tools-body { display: none; }
+.lk-tools-actions {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px; overflow: visible !important;
+}
+.lk-tools-actions .pd-panel { left: 0; right: auto; }
+.dash16-loc-badge {
+    display: inline-block; padding: 2px 6px; border-radius: 999px; font-size: 10px;
+    font-weight: 800; background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; white-space: nowrap;
+}
+.dash16-worklog-table td { font-size: 11.4px; line-height: 1.4; }

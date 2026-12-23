@@ -364,6 +364,21 @@
     }
 
     function bindEvents() {
+        const toolsAcc = $('lkToolsAcc');
+        const toolsHead = document.querySelector('[data-lk-tools-toggle]');
+        const toolsBtn = $('btnLkToolsToggle');
+        if (toolsAcc && toolsHead) {
+            const toggleTools = (ev) => {
+                if (ev && ev.target && ev.target.closest && ev.target.closest('#portalDownloadsMount')) return;
+                const collapsed = toolsAcc.classList.toggle('is-collapsed');
+                toolsHead.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+                if (toolsBtn) toolsBtn.innerHTML = collapsed ? '+' : '&minus;';
+            };
+            toolsHead.addEventListener('click', toggleTools);
+            toolsHead.addEventListener('keydown', (ev) => {
+                if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); toggleTools(ev); }
+            });
+        }
         document.querySelectorAll('[data-lk-sec]').forEach((btn) => {
             btn.addEventListener('click', () => {
                 STATE.secFilter = btn.getAttribute('data-lk-sec') || 'all';

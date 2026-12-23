@@ -435,15 +435,36 @@
             '</article>';
         }).join('');
 
-        const guardNotes = Array.isArray(d16.guardrail_notes) && d16.guardrail_notes.length
-            ? wrapCollapsibleSec(
-                'sec-guardrail',
-                '&#128737; Status Penjaga Keamanan (Online &rarr; Lokal) &amp; Catatan Sinkronisasi Terkini',
-                d16.guardrail_notes.length + ' catatan keamanan &amp; sinkronisasi aktif &bull; Klik + untuk membuka',
-                '<ul>' + d16.guardrail_notes.map((n) => '<li>' + esc(n) + '</li>').join('') + '</ul>',
-                'dash16-acc-guard'
-            )
-            : '';
+        const workLogArr = Array.isArray(d16.work_log) ? d16.work_log.slice(0, 10) : [];
+        const workLogBody = workLogArr.length
+            ? '<div class="table-wrap"><table class="data-table dash16-worklog-table" id="dash16WorkLogTable">' +
+                '<thead><tr>' +
+                    '<th style="width:14%;">Waktu</th>' +
+                    '<th style="width:10%; text-align:center;">Lokasi</th>' +
+                    '<th style="width:13%;">Item Terkait</th>' +
+                    '<th style="width:19%;">Masalah</th>' +
+                    '<th style="width:24%;">Yang Dikerjakan</th>' +
+                    '<th style="width:20%;">Hasil</th>' +
+                '</tr></thead>' +
+                '<tbody>' + workLogArr.map((w) =>
+                    '<tr>' +
+                        '<td style="white-space:nowrap;"><b>' + esc(w.waktu || '-') + '</b></td>' +
+                        '<td style="text-align:center;"><span class="dash16-loc-badge">' + esc(w.lokasi || '-') + '</span></td>' +
+                        '<td><b>' + esc(w.items || '-') + '</b></td>' +
+                        '<td>' + esc(w.masalah || '-') + '</td>' +
+                        '<td>' + esc(w.pekerjaan || '-') + '</td>' +
+                        '<td>' + esc(w.hasil || '-') + '</td>' +
+                    '</tr>'
+                ).join('') + '</tbody>' +
+              '</table></div>'
+            : '<div style="font-size:12px; color:#64748b;">Belum ada riwayat pekerjaan terbaru.</div>';
+        const workLogHtml = wrapCollapsibleSec(
+            'sec-worklog',
+            '&#128736; Update Pekerjaan Terkini (10 Terakhir &mdash; Lokal &amp; Online)',
+            'Menampilkan ' + workLogArr.length + ' progres terbaru (maks. 10, Lokal &amp; Online) &bull; Klik + untuk membuka',
+            workLogBody,
+            'dash16-acc-guard'
+        );
 
         const rows = d16.items.map((it, idx) => {
             const noUrut = Number(it.no || (idx + 1));
@@ -496,7 +517,7 @@
 
         const tableSecHtml = wrapCollapsibleSec(
             'sec-table16',
-            '&#128202; Menampilkan 16 Poin Wajib SE + ' + cntExt + ' Kolom Rapor Kemenkes (Tabel Rincian ' + totalItems + ' Item)',
+            '&#128202; Progres Pekerjaan Seluruh Poin (' + totalItems + ' Item)',
             'Catatan kebijakan + rincian lengkap alasan bahasa awam, penyebab sebelumnya, &amp; progres &bull; Klik + untuk membuka',
             '<div class="dash16-note" style="margin-top:0;">&#8505; ' + esc(d16.note_policy || '') + '</div>' +
             '<div class="table-wrap"><table class="data-table" id="dash16Table">' +
@@ -525,7 +546,7 @@
                 raporStripHtml +
                 cardsSecHtml +
                 stratHtml +
-                guardNotes +
+                workLogHtml +
                 tableSecHtml +
             '</section>';
 
