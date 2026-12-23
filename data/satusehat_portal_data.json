@@ -3,7 +3,7 @@
         "app_name": "simrs-satusehat",
         "title": "Portal Kesiapan, Roadmap, & Progres Implementasi SATUSEHAT — SIMRS Jasmine",
         "subtitle": "Kepatuhan SE Dirjen Keslan No. RS.01.04/D/8399/2026 • RSJD Provinsi Lampung (Kode 1000266393)",
-        "generated_at": "23 Dec 2026 14:03 WIB",
+        "generated_at": "23 Dec 2026 15:34 WIB",
         "fasyankes_code": "1000266393",
         "transition_end": "2026-12-31",
         "effective_date": "2027-01-01",
@@ -1027,8 +1027,8 @@
             }
         },
         "pemutihan_rj_l8": {
-            "updated_at": "21 Des 2026",
-            "status": "READ_ONLY_SIAP_ACC",
+            "updated_at": "23 Des 2026 14:44 WIB",
+            "status": "SELESAI_ONLINE_DAN_LOKAL",
             "total_pulang_jan_agu": 22441,
             "total_bukti_asli": 21994,
             "pct_bukti_asli": 98,
@@ -1354,14 +1354,14 @@
             ]
         },
         "dashboard_16": {
-            "updated_at": "23 Dec 2026 14:03 WIB",
+            "updated_at": "23 Dec 2026 15:34 WIB",
             "pdf_lembar_kerja": {
                 "url": "lembar-kerja.html",
                 "print_url": "lembar-kerja.html?autoprint=1",
                 "legacy_pdf_url": "assets/docs/LEMBAR_KERJA_TERPADU_UNIT_RS_SATUSEHAT_TERBARU.pdf",
                 "mode": "on_demand_web_pdf",
                 "source_name": "Dinamis dari data/satusehat_portal_data.json",
-                "updated_at": "23 Dec 2026 14:03 WIB",
+                "updated_at": "23 Dec 2026 15:34 WIB",
                 "size_kb": 1098.1,
                 "exists": true
             },
@@ -1583,8 +1583,8 @@
                     "pic": "Tim IT + Instalasi Gizi + Rawat Inap",
                     "items": [
                         "1. Instruksi Gizi / NutritionOrder (K-GIZI — Oranye): Kumpulkan isian Excel Desember 2026 dari Instalasi Gizi (9/9 petugas IHS; 2.020 RJ/IGD siap sinkron + 49 Ranap Des/aktif), impor ke asuhan_gizi/skrining_gizi, lalu aktifkan pengiriman NutritionOrder.",
-                        "2. Rawat Inap (M3 — Wajib SE): 131/131 (100%) kamar/ranjang produksi pada 7 bangsal SUDAH RESMI TERDAFTAR di Kemenkes (23 Des) & P2 Inti sudah beres lokal. Tinggal wiring _medicationReq & _tindakan_procedure Ranap lalu rilis ke server RSJ.",
-                        "3. Farmasi & IGD (R5/R6/M4): Konfirmasi 39 obat TUBE/BOTOL (+ 13 usulan KFA v2 sudah siap di Tabel 3A/3B), sisa 16 obat KFA kosong di luar TUBE/BOTOL, & rilis pemutihan tgl_keluar RJ Jan–Agu (ACC Manajemen)."
+                        "2. Rawat Inap (M3 — Wajib SE): SELESAI 100% KODE & KAMAR (23 Des) — 131/131 kamar/ranjang produksi terdaftar di Kemenkes & seluruh P1+P2 Ranap (_tindakan_procedure, _medicationReq, _dispenseResep, _administrasiResep inpatient, model ritl_*) tuntas di lokal. Tinggal rilis ke server RSJ!",
+                        "3. Farmasi & IGD (R5/R6/M4): Pemutihan 22.441 tgl_keluar RJ Jan–Agu SUDAH SELESAI di DB Online (23 Des)! Sisa: konfirmasi 39 obat TUBE/BOTOL (+ 13 usulan KFA v2 siap di Tabel 3A/3B) & sisa 16 obat KFA kosong di luar TUBE/BOTOL."
                     ]
                 },
                 {
@@ -1654,6 +1654,22 @@
                 ]
             },
             "work_log": [
+                {
+                    "waktu": "23 Des 2026 15:15 WIB",
+                    "lokasi": "Lokal",
+                    "items": "M3, R4, R5, R6",
+                    "masalah": "RawatInapController belum memiliki _tindakan_procedure & _medicationReq, serta _dispenseResep/_administrasiResep warisan berisiko duplikat N^2 & memakai kategori outpatient.",
+                    "pekerjaan": "Merampungkan P2 Akhir RawatInapController.php (delegasi Muse Code muse-spark-1.3 + pengerasan Zero-Trust): _tindakan_procedure, resolveSatuanObat, _medicationReq (updateOrCreate + inpatient), serta pengerasan _dispenseResep & _administrasiResep per id_resep_detail.",
+                    "hasil": "P1 + P2 Rawat Inap TUNTAS 100% di lokal (php -l lulus); paket kode siap dirilis ke server RSJ."
+                },
+                {
+                    "waktu": "23 Des 2026 14:44 WIB",
+                    "lokasi": "Online → Mirror",
+                    "items": "M2, R1",
+                    "masalah": "22.441 kunjungan Rawat Jalan PULANG Jan–Agu 2026 di DB Online masih kosong tgl_keluar sehingga tertolak SATUSEHAT.",
+                    "pekerjaan": "Menjalankan pemutihan atomik tervalidasi (98,0% bukti jam asli RSJD, 0 lintas hari baru, backup JSON 2,75 MB 0 PII) pada DB Online → Mirror (DB Lokal 22.330 sudah selesai 22 Des) sambil menahan 3 Transfer, 425 Batal, & 3.472 Sep–Des.",
+                    "hasil": "TUNTAS 22.441/22.441 (after_null_pulang = 0 di DB Online & Mirror; 0 lintas hari dari batch ini)."
+                },
                 {
                     "waktu": "23 Des 2026 13:54 WIB",
                     "lokasi": "Online → Lokal",
@@ -1781,10 +1797,10 @@
                     "pct_real": 34,
                     "pct_proyeksi": 82,
                     "pct_sekarang": 82,
-                    "pct_label": "Real Online 34% • Proyeksi 82% (Pemutihan + P1)",
-                    "card_status": "+22.330 tgl_keluar RJ Jan-Agu & fix 10030/UI siap dorong ke 82%",
-                    "penyebab_sebelum": "22.362 RJ Jan-Agu (Lokal) kosong tgl_keluar + bug API 10030 + 3 bug UI.",
-                    "progres_sekarang": "Uji pemutihan DB Lokal: 40.957/44.807 RJ 2026 sudah ber-tgl_keluar (+22.330; 3 Transfer Ranap & Sep-Des ditahan sesuai arahan; Online saat ini terkirim 15.404/44.804 = 34,4%, proyeksi siap kirim 36.867/44.804 = 82,3%)."
+                    "pct_label": "Real Online 34% (+22.441 tgl_keluar TUNTAS!) • Proyeksi 82%",
+                    "card_status": "Pemutihan 22.441 tgl_keluar Online TUNTAS (23 Des)! Siap kirim 82%",
+                    "penyebab_sebelum": "22.441 RJ PULANG Jan-Agu Online dulu kosong tgl_keluar + bug API 10030 + 3 bug UI.",
+                    "progres_sekarang": "TUNTAS di DB Online & Mirror (23 Des 14:44 WIB): +22.441 RJ PULANG Jan–Agu 2026 terisi bersih (after_null_pulang = 0, 0 lintas hari baru; 3 Transfer Ranap, 425 Batal, & 3.472 Sep–Des ditahan). Online saat ini terkirim 15.404/44.804 = 34,4%, kini 36.867/44.804 = 82,3% kunjungan RJ siap disinkronkan pasca rilis kode!"
                 },
                 {
                     "no": 3,
@@ -1793,16 +1809,16 @@
                     "judul": "Modul Rawat Inap (Admission, Bangsal, & Pulang)",
                     "item_dimaksud": "Modul Wajib #3 dari 6 (SE 2.a.1.c): Pelayanan Rawat Inap / Opname",
                     "cakupan_terkait": "Mengirim 8 dari 10 Resource: R1 Kunjungan, R2 Diagnosis, R3 TTV, R4 Tindakan, R5 Resep, R6 Tebus Obat, R7 & R10 Penunjang",
-                    "alasan_awam": "Hambatan kode lokasi kamar/ranjang Rawat Inap KINI SUDAH TUNTAS 100%: seluruh 131/131 unit aktif pada 7 bangsal (94 ranjang/bd + 37 kamar/ro) telah resmi terdaftar di SATUSEHAT Produksi Kemenkes dan tersinkron di DB Online & DB Lokal (23 Des 2026). Agar kunjungan pasien opname bisa mulai terkirim penuh, tinggal merampungkan 2 fungsi akhir modul pengirim Rawat Inap (_medicationReq & _tindakan_procedure), merilis perbaikan P1+P2 ke server RSJ, serta memastikan dokter mengisi diagnosis pasien pulang tepat waktu.",
+                    "alasan_awam": "Hambatan teknis Rawat Inap KINI SUDAH TUNTAS 100%: (1) seluruh 131/131 unit kamar/ranjang aktif pada 7 bangsal telah resmi terdaftar di SATUSEHAT Produksi Kemenkes (DB Online & DB Lokal sinkron), dan (2) seluruh fungsi modul pengirim Rawat Inap (P1 + P2 Inti + P2 Akhir: _tindakan_procedure, _medicationReq, _dispenseResep, & _administrasiResep kategori inpatient) sudah selesai 100% di lokal (23 Des 2026). Tinggal merilis paket kode ke server RSJ serta memastikan dokter mengisi diagnosis pasien pulang tepat waktu.",
                     "anchor": "item-M3",
                     "pct_sebelum": 2,
                     "pct_real": 0,
                     "pct_proyeksi": 65,
                     "pct_sekarang": 65,
-                    "pct_label": "Real Online 0% (131/131 Kamar Siap!) • Proyeksi ~65% Pasca Rilis P2",
-                    "card_status": "131/131 (100%) kode_ss kamar produksi TUNTAS! Tinggal P2 Akhir & rilis",
+                    "pct_label": "Real Online 0% (131/131 Kamar + Kode P2 SIAP!) • Proyeksi ~65%",
+                    "card_status": "131/131 kamar produksi + Kode P1/P2 Ranap TUNTAS 100%! Siap rilis RSJ",
                     "penyebab_sebelum": "0/827 terkirim; tgl_keluar terbalik, PATCH hilang, 2 model salah tabel, 131 kamar dulu belum kode_ss.",
-                    "progres_sekarang": "131/131 (100%) kamar/ranjang produksi pada 7 bangsal RESMI TERDAFTAR di SATUSEHAT Kemenkes (Online & Lokal sinkron, 23 Des)! P1 + P2 Inti selesai lokal (Re-Audit #55b APPROVE). Tinggal wiring _medicationReq/_tindakan_procedure Ranap & rilis kode ke server RSJ."
+                    "progres_sekarang": "131/131 (100%) kamar/ranjang produksi pada 7 bangsal RESMI TERDAFTAR di SATUSEHAT Kemenkes (Online & Lokal sinkron)! Kode lokal P1 + P2 Inti + P2 Akhir (_tindakan_procedure, _medicationReq, _dispenseResep, _administrasiResep inpatient) SELESAI 100% (23 Des). Siap deploy/rilis di jaringan RSJ!"
                 },
                 {
                     "no": 4,
@@ -2165,7 +2181,7 @@
         "meta": {
             "title": "Lembar Kerja Konfirmasi Terpadu Unit RS & Draft Usulan LOINC Pre-Filled — SATUSEHAT",
             "subtitle": "RS Jiwa Daerah Provinsi Lampung (Kode Fasyankes 1000266393) • Generate PDF On-Demand A4 • Dokumen Internal 0 PII",
-            "updated_at": "23 Dec 2026 14:03 WIB",
+            "updated_at": "23 Dec 2026 15:34 WIB",
             "playbook_url": "https://satusehat.kemkes.go.id/platform/docs/id/playbook/",
             "mode": "on_demand_web_pdf",
             "cards": [
@@ -8654,7 +8670,7 @@
             "legacy_pdf_url": "assets/docs/LEMBAR_KERJA_TERPADU_UNIT_RS_SATUSEHAT_TERBARU.pdf",
             "mode": "on_demand_web_pdf",
             "source_name": "Dinamis dari data/satusehat_portal_data.json",
-            "updated_at": "23 Dec 2026 14:03 WIB",
+            "updated_at": "23 Dec 2026 15:34 WIB",
             "size_kb": 1098.1,
             "exists": true
         }
