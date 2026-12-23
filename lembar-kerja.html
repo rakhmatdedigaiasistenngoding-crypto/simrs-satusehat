@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lembar Kerja Terpadu Unit RS &amp; Draft Usulan LOINC (On-Demand PDF) — SATUSEHAT</title>
+    <link rel="stylesheet" href="assets/css/app.css?v=20261223a">
+    <style>
+        @page {
+            size: A4 portrait;
+            margin: 12mm 10mm 14mm 10mm;
+            @bottom-left {
+                content: "RSJD Provinsi Lampung (1000266393) • 0 PII • Lembar Kerja Dinamis";
+                font-size: 7.5pt;
+                color: #64748b;
+            }
+            @bottom-right {
+                content: "Halaman " counter(page) " / " counter(pages);
+                font-size: 8.5pt;
+                font-weight: 700;
+                color: #334155;
+            }
+        }
+        @media print {
+            body { background: #fff !important; }
+            .lk-main { padding: 0 !important; max-width: none !important; margin: 0 !important; }
+            .lk-sheet { box-shadow: none !important; border: 0 !important; padding: 0 !important; }
+            .lk-section { break-before: auto; page-break-inside: auto; }
+            .lk-section.lk-page-break { break-before: page; page-break-before: always; }
+            table.lk-tbl thead { display: table-header-group; }
+            table.lk-tbl tr { break-inside: avoid; page-break-inside: avoid; }
+            .lk-yellow-box, .lk-info-box, .lk-kpi-grid { break-inside: avoid; page-break-inside: avoid; }
+            a { color: #0f172a !important; text-decoration: none !important; }
+        }
+    </style>
+</head>
+<body class="aud-all dash-standalone-body lk-body">
+    <section id="ssAccessGate" class="ss-gate-overlay no-print hidden" aria-label="Gerbang PIN Portal SATUSEHAT">
+        <div class="ss-gate-card">
+            <div class="ss-gate-badge">&#128274; PORTAL TERENKRIPSI &bull; MODE PIN AKTIF</div>
+            <h1 class="ss-gate-title">Lembar Kerja Terpadu SATUSEHAT</h1>
+            <p class="ss-gate-sub">Masukkan PIN Akses untuk membuka dan mencetak lembar kerja unit RS (0 PII).</p>
+            <div id="ssGateErr" class="ss-gate-err hidden" role="alert"></div>
+            <form id="ssGateForm" class="ss-gate-form" autocomplete="off">
+                <div class="ss-gate-field">
+                    <label for="ssGatePin">PIN Akses Portal:</label>
+                    <input type="password" id="ssGatePin" class="ss-gate-input ss-gate-pin" maxlength="24" autocomplete="one-time-code" spellcheck="false" placeholder="Masukkan PIN Akses" required>
+                </div>
+                <button type="submit" id="ssGateSubmitBtn" class="btn btn-teal ss-gate-submit">&#128275; Buka Lembar Kerja</button>
+            </form>
+        </div>
+    </section>
+
+    <header class="topbar no-print" id="topToolbar">
+        <div class="tb-main-row">
+            <div class="tb-brand">
+                <div class="tb-brand-text">
+                    <div class="tb-title">Lembar Kerja Terpadu Unit RS &mdash; SATUSEHAT</div>
+                    <div class="tb-sub" id="tbMetaSub">Kode Fasyankes 1000266393 &bull; Generate PDF On-Demand A4 &bull; 0 PII</div>
+                </div>
+                <nav class="tb-page-nav" aria-label="Menu Halaman Portal SATUSEHAT">
+                    <a href="dashboard.html" class="tb-page-link" title="Buka Halaman Fokus Dashboard Progres 22 Item">&#128202; Dashboard Progres (22 Item)</a>
+                    <a href="index.html" class="tb-page-link" title="Buka Portal Laporan Utama Lengkap (Bab 1–7)">&#128214; Portal Laporan Utama</a>
+                    <a href="lembar-kerja.html" class="tb-page-link active" aria-current="page" title="Halaman Lembar Kerja Unit RS Siap Cetak PDF On-Demand">&#128203; Lembar Kerja Unit</a>
+                </nav>
+            </div>
+
+            <div class="tb-search-group">
+                <input type="search" id="lkSearchInp" class="search-input" placeholder="Cari parameter LOINC, obat, kamar, atau ruangan...">
+                <span id="lkSearchCount" class="hit-badge">Semua</span>
+                <button type="button" id="btnLkSearchClear" class="btn btn-dark btn-sm hidden" title="Bersihkan Pencarian">&times;</button>
+            </div>
+
+            <div class="tb-controls">
+                <button type="button" id="btnLkPrintPdf" class="btn btn-emerald btn-sm" title="Pilih Destination: Save as PDF • Ukuran A4 Portrait">&#128424; Generate / Simpan PDF (A4)</button>
+            </div>
+        </div>
+        <div class="tb-ctrl-bar lk-filter-strip">
+            <div class="lk-filter-tabs" role="tablist" aria-label="Pilih Bagian Cetak Lembar Kerja">
+                <button type="button" class="tab-btn active" data-lk-sec="all">Semua Bagian (1&ndash;5)</button>
+                <button type="button" class="tab-btn" data-lk-sec="bag1">Bagian 1: Ruang &amp; Alergi</button>
+                <button type="button" class="tab-btn" data-lk-sec="bag2">Bagian 2: 108 LOINC Lab</button>
+                <button type="button" class="tab-btn" data-lk-sec="bag3">Bagian 3: 39 Obat Farmasi</button>
+                <button type="button" class="tab-btn" data-lk-sec="bag4">Bagian 4: 131 Kamar Ranap</button>
+                <button type="button" class="tab-btn" data-lk-sec="bag5">Bagian 5: SDM, Gizi, &amp; Kebijakan</button>
+            </div>
+            <div class="lk-print-hint">&#128161; Pilih 1 bagian bila ingin mencetak untuk 1 unit saja. Di dialog cetak, pilih <b>Save as PDF</b> &amp; kertas <b>A4</b> (nomor <i>Halaman X / Y</i> otomatis).</div>
+        </div>
+    </header>
+
+    <main class="lk-main" id="lkMainContent">
+        <div id="lkRoot" class="lk-sheet">
+            <div class="hero-card" style="padding:18px; color:#475569;">Memuat data lembar kerja dinamis dari <code>data/satusehat_portal_data.json</code>...</div>
+        </div>
+
+        <footer class="spinoff-footer no-print" id="spinoffFooter">
+            <div class="spinoff-footer-main">
+                <strong>TIM IT - Rakhmat Dedi G - RSJD Provinsi Lampung</strong>
+                <span class="footer-sep">&bull;</span>
+                <span>Lembar Kerja Dinamis (On-Demand PDF) &mdash; Selalu sinkron otomatis tanpa menumpuk file PDF biner</span>
+            </div>
+            <div class="spinoff-footer-meta">
+                <span>&copy; 2026 Rumah Sakit Jiwa Daerah Provinsi Lampung</span>
+                <span class="footer-sep">&bull;</span>
+                <span>Kode Fasyankes 1000266393 &bull; Internal Non-PII (0 PII)</span>
+            </div>
+        </footer>
+    </main>
+
+    <button type="button" id="btnBackToTop" class="btn-back-to-top no-print" title="Kembali ke Atas" aria-label="Kembali ke Atas">&#8593;</button>
+
+    <script src="assets/js/crypto-helper.js?v=20261216a"></script>
+    <script src="assets/js/lembar_kerja.js?v=20261223a"></script>
+</body>
+</html>

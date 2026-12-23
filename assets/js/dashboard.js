@@ -286,12 +286,11 @@
         }
 
         const pdfLk = d16.pdf_lembar_kerja || (d.reference_docs && d.reference_docs.pdf_lembar_kerja_meta) || null;
-        const pdfLkUrl = (pdfLk && pdfLk.url) || (d.reference_docs && d.reference_docs.pdf_lembar_kerja_url) || 'assets/docs/LEMBAR_KERJA_TERPADU_UNIT_RS_SATUSEHAT_TERBARU.pdf';
-        const pdfLkUpd = (pdfLk && pdfLk.updated_at) ? pdfLk.updated_at : '';
-        const pdfLkKb = (pdfLk && pdfLk.size_kb) ? (' • ' + String(pdfLk.size_kb).replace('.', ',') + ' KB') : '';
+        const pdfLkUrl = (pdfLk && pdfLk.url) || 'lembar-kerja.html';
+        const pdfLkUpd = (pdfLk && pdfLk.updated_at) ? pdfLk.updated_at : (d16.updated_at || '');
         if ($('btnPdfTerpadu')) {
             $('btnPdfTerpadu').setAttribute('href', pdfLkUrl);
-            $('btnPdfTerpadu').setAttribute('title', 'Buka & cetak PDF Lembar Kerja Terpadu Unit RS + Draft Usulan 108 LOINC Pre-Filled terbaru' + (pdfLkUpd ? ' (Diperbarui: ' + pdfLkUpd + pdfLkKb + ')' : '') + ' — 0 PII');
+            $('btnPdfTerpadu').setAttribute('title', 'Buka Lembar Kerja Terpadu Unit RS & Generate PDF A4 On-Demand' + (pdfLkUpd ? ' (Sync: ' + pdfLkUpd + ')' : '') + ' — 0 PII');
         }
 
         const ov = d16.overall_progress || null;
@@ -484,7 +483,7 @@
             'Perbandingan 3 nilai (Awal / Real / Proyeksi) &bull; Klik + untuk membuka kartu',
             '<div class="dash16-cards-legend" style="margin-bottom:8px;">' +
                 '<span><i class="dash16-leg-dot bef"></i>Awal (Nov 2026)</span>' +
-                '<span><i class="dash16-leg-dot real"></i>Real DB Online (22 Des)</span>' +
+                '<span><i class="dash16-leg-dot real"></i>Real DB Online (' + esc((d16.updated_at || m.generated_at || '').split(' ').slice(0, 2).join(' ')) + ')</span>' +
                 '<span><i class="dash16-leg-dot proj"></i>Proyeksi (Hasil Kerja Saat Ini)</span>' +
                 '<span style="color:#c2410c;">&#9633; Frame Oranye = Di Luar 16 Poin SE</span>' +
             '</div>' +
@@ -509,7 +508,7 @@
                 '<div class="dash16-head">' +
                     '<div>' +
                         '<h1 class="dash16-title" style="font-size:18px;">Dashboard Progres SATUSEHAT: 16 Poin Wajib SE + 6 Kolom Rapor Kemenkes (Total ' + totalItems + ' Item)</h1>' +
-                        '<div class="dash16-sub">RSJD Provinsi Lampung (Kode <code>' + esc(m.fasyankes_code || '1000266393') + '</code>) &bull; Diperbarui: <b>' + esc(d16.updated_at || m.generated_at || '-') + '</b> &bull; Item berbingkai <b style="color:#c2410c;">ORANYE</b> = di luar 16 Poin SE namun ada di Rapor Kemenkes &bull; <a href="index.html" style="color:#0f766e; font-weight:700;">Portal Laporan Utama</a> &bull; <a href="' + esc(pdfLkUrl) + '" target="_blank" rel="noopener" style="color:#0f766e; font-weight:700;" id="dashInlinePdfLink">&#128196; PDF Terpadu Terbaru' + (pdfLkUpd ? ' (' + esc(pdfLkUpd) + ')' : '') + '</a></div>' +
+                        '<div class="dash16-sub">RSJD Provinsi Lampung (Kode <code>' + esc(m.fasyankes_code || '1000266393') + '</code>) &bull; Diperbarui: <b>' + esc(d16.updated_at || m.generated_at || '-') + '</b> &bull; Item berbingkai <b style="color:#c2410c;">ORANYE</b> = di luar 16 Poin SE namun ada di Rapor Kemenkes &bull; <a href="index.html" style="color:#0f766e; font-weight:700;">Portal Laporan Utama</a> &bull; <a href="' + esc(pdfLkUrl) + '" style="color:#0f766e; font-weight:700;" id="dashInlinePdfLink">&#128203; Lembar Kerja Terpadu (On-Demand PDF' + (pdfLkUpd ? ' &bull; ' + esc(pdfLkUpd) : '') + ')</a></div>' +
                     '</div>' +
                     '<div class="dash16-filter-bar no-print">' +
                         '<span id="dashCountBadge" class="hit-badge" style="color:#fff;">' + totalItems + ' / ' + totalItems + ' item</span>' +

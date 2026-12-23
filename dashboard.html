@@ -11,7 +11,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16x16.png?v=20261210f">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png?v=20261210f">
     <link rel="shortcut icon" href="favicon.ico?v=20261210f">
-    <link rel="stylesheet" href="assets/css/app.css?v=20261222j">
+    <link rel="stylesheet" href="assets/css/app.css?v=20261223a">
 </head>
 <body class="ss-gate-checking">
     <section id="ssGateView" class="ss-gate-wrap hidden no-print" aria-label="Gerbang Keamanan PIN SATUSEHAT">
@@ -55,6 +55,7 @@
                 <nav class="tb-page-nav" aria-label="Menu Halaman Portal SATUSEHAT">
                     <a href="dashboard.html" class="tb-page-link active" aria-current="page" title="Halaman Fokus Dashboard Progres 16 Poin SE + 6 Kolom Rapor Kemenkes">&#128202; Dashboard Progres (22 Item)</a>
                     <a href="index.html" class="tb-page-link" title="Buka Portal Laporan Utama Lengkap (Bab 1–7)">&#128214; Portal Laporan Utama</a>
+                    <a href="lembar-kerja.html" class="tb-page-link" title="Buka &amp; Generate PDF Lembar Kerja Terpadu Unit RS (Selalu Sinkron)">&#128203; Lembar Kerja Unit</a>
                 </nav>
                 <div class="tb-mob-actions">
                     <button type="button" id="btnMobTopbarToggle" class="btn btn-dark btn-sm tb-mob-toggle" aria-expanded="true" aria-controls="topToolbar" title="Ringkaskan atau bentangkan bilah atas di layar HP">&#9652; Ringkas</button>
@@ -70,7 +71,7 @@
             </div>
 
             <div class="tb-controls">
-                <a href="assets/docs/LEMBAR_KERJA_TERPADU_UNIT_RS_SATUSEHAT_TERBARU.pdf" id="btnPdfTerpadu" target="_blank" rel="noopener" class="btn btn-teal btn-sm" title="Buka &amp; cetak PDF Lembar Kerja Terpadu Unit RS + Draft Usulan 108 LOINC Pre-Filled terbaru (0 PII, selalu diperbarui otomatis)">&#128196; Cetak PDF Terpadu</a>
+                <a href="lembar-kerja.html" id="btnPdfTerpadu" class="btn btn-teal btn-sm" title="Buka Lembar Kerja Terpadu Unit RS &amp; Generate / Simpan PDF A4 On-Demand (selalu sinkron otomatis tanpa menumpuk file PDF)">&#128424; Generate PDF Lembar Kerja</a>
                 <a href="index.html#lamp-l8" class="btn btn-dark btn-sm" title="Buka Lampiran L8 Pemutihan tgl_keluar RJ di Portal Utama">&#128206; Lampiran L8</a>
                 <button type="button" id="btnPrintDash" class="btn btn-emerald btn-sm" title="Cetak Ringkasan Halaman Dashboard Progres">&#128424; Cetak Dashboard</button>
             </div>
@@ -99,6 +100,6 @@
     <button type="button" id="btnBackToTop" class="btn-back-to-top no-print" title="Kembali ke Atas" aria-label="Kembali ke Atas">&#8593;</button>
 
     <script src="assets/js/crypto-helper.js?v=20261216a"></script>
-    <script src="assets/js/dashboard.js?v=20261222j"></script>
+    <script src="assets/js/dashboard.js?v=20261223a"></script>
 </body>
 </html>

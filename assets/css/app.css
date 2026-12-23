@@ -3234,3 +3234,53 @@ tr.row-rsj-highlight td.col-out-16 {
     .dash16-acc-body { display: block !important; }
     .dash16-acc-btn { display: none !important; }
 }
+
+/* === LEMBAR KERJA TERPADU ON-DEMAND PDF (2026-12-23) === */
+.lk-main { max-width: 1180px; margin: 14px auto 40px; padding: 0 14px; }
+.lk-sheet { background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 20px 22px; box-shadow: 0 4px 18px rgba(15,23,42,0.06); }
+.lk-filter-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.lk-filter-tabs { display: flex; flex-wrap: wrap; gap: 5px; }
+.lk-print-hint { font-size: 11.2px; color: #cbd5e1; }
+.lk-doc-head h1 { font-size: 18px; color: #0f172a; margin: 0 0 4px; line-height: 1.25; }
+.lk-doc-sub { font-size: 11.5px; color: #475569; margin-bottom: 12px; }
+.lk-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+.lk-kpi-card { border: 1px solid #cbd5e1; border-top: 3px solid #0f766e; border-radius: 8px; padding: 8px 10px; background: #f8fafc; }
+.lk-kpi-val { font-size: 15px; font-weight: 800; color: #0f172a; }
+.lk-kpi-sub { font-size: 10.5px; color: #475569; margin-top: 2px; line-height: 1.3; }
+.lk-rm-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; margin-top: 6px; }
+.lk-rm-chip { border: 1px solid #cbd5e1; border-radius: 6px; padding: 4px 5px; font-size: 9.5px; background: #fff; line-height: 1.2; }
+.lk-rm-chip b { display: block; color: #0f172a; }
+.lk-rm-chip span { color: #334155; font-weight: 700; }
+.lk-rm-chip.is-ok { border-color: #86efac; background: #f0fdf4; }
+.lk-rm-chip.is-zero { border-color: #fca5a5; background: #fef2f2; }
+.lk-rm-chip.is-orange { border: 2px solid #ea580c; background: #fff7ed; }
+.lk-sec-bar { background: #0f766e; color: #fff; font-size: 12.5px; font-weight: 800; padding: 7px 12px; border-radius: 7px; margin: 16px 0 8px; letter-spacing: 0.2px; }
+.lk-h3 { font-size: 12.2px; font-weight: 800; color: #0f172a; margin: 10px 0 5px; }
+.lk-yellow-box { background: #fefce8; border: 1px solid #fde047; border-left: 4px solid #ca8a04; border-radius: 7px; padding: 8px 12px; font-size: 11.4px; color: #422006; margin-bottom: 8px; line-height: 1.45; }
+.lk-yellow-structured { display: flex; flex-direction: column; gap: 8px; }
+.lk-yb-title { font-size: 11.8px; font-weight: 800; color: #78350f; margin-bottom: 3px; }
+.lk-info-box { background: #f0f9ff; border: 1px solid #bae6fd; border-left: 4px solid #0284c7; border-radius: 7px; padding: 8px 12px; font-size: 11.2px; color: #0c4a6e; margin-bottom: 8px; line-height: 1.45; }
+.lk-bullet-list { margin: 3px 0 2px; padding-left: 18px; }
+.lk-bullet-list li { margin-bottom: 3px; }
+.lk-status-legend-list li { margin-bottom: 4px; }
+.lk-tbl { width: 100%; border-collapse: collapse; font-size: 10.6px; margin-bottom: 10px; }
+.lk-tbl th { background: #0f172a; color: #fff; border: 1px solid #334155; padding: 5px 6px; text-align: left; font-weight: 700; }
+.lk-tbl td { border: 1px solid #cbd5e1; padding: 4.5px 6px; vertical-align: top; color: #0f172a; line-height: 1.32; }
+.lk-tbl tbody tr:nth-child(even) { background: #f8fafc; }
+.lk-row-orange td { background: #fff7ed !important; border-color: #fdba74; }
+.lk-orange-pill { display: inline-block; margin-top: 3px; font-size: 9px; font-weight: 800; color: #c2410c; border: 1px solid #ea580c; background: #ffedd5; border-radius: 4px; padding: 1px 4px; }
+.lk-subtxt { font-size: 9.4px; color: #64748b; margin-top: 1px; }
+.lk-loinc-pill { display: inline-block; padding: 1px 6px; border-radius: 4px; border: 1px solid #0f766e; background: #f0fdfa; color: #0f766e; font-family: monospace; font-weight: 800; font-size: 10.5px; }
+.lk-excel-ok { font-size: 9px; color: #166534; font-weight: 700; margin-top: 1px; }
+.lk-excel-cek { font-size: 9px; color: #9a3412; font-weight: 700; margin-top: 1px; }
+.lk-empty-tag { color: #b91c1c; font-style: italic; font-weight: 600; }
+.lk-uuid-code { background: #f0fdf4; border: 1px solid #86efac; color: #166534; padding: 2px 5px; border-radius: 4px; font-size: 10.2px; word-break: break-all; }
+.lk-st { display: inline-block; padding: 1.5px 5px; border-radius: 4px; font-size: 9.5px; font-weight: 800; white-space: nowrap; }
+.lk-st.ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.lk-st.warn { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+.lk-st.info { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
+@media (max-width: 900px) {
+    .lk-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lk-rm-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .lk-sheet { padding: 12px; }
+}
