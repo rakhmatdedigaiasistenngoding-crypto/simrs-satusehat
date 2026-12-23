@@ -3,7 +3,7 @@
         "app_name": "simrs-satusehat",
         "title": "Portal Kesiapan, Roadmap, & Progres Implementasi SATUSEHAT — SIMRS Jasmine",
         "subtitle": "Kepatuhan SE Dirjen Keslan No. RS.01.04/D/8399/2026 • RSJD Provinsi Lampung (Kode 1000266393)",
-        "generated_at": "23 Dec 2026 15:34 WIB",
+        "generated_at": "23 Dec 2026 19:15 WIB",
         "fasyankes_code": "1000266393",
         "transition_end": "2026-12-31",
         "effective_date": "2027-01-01",
@@ -24,7 +24,7 @@
             },
             "ruangan_ihs": {
                 "total": "27",
-                "ber_ihs": "14"
+                "ber_ihs": "27"
             },
             "obat_kfa": {
                 "total": "2933",
@@ -71,60 +71,7 @@
             "tarif_mapped": 44,
             "sep_local_count": 0
         },
-        "ruangan_null": [
-            {
-                "id_ruangan": "3",
-                "nama_ruangan": "Poliklinik Psikologi"
-            },
-            {
-                "id_ruangan": "4",
-                "nama_ruangan": "Poliklinik Napza"
-            },
-            {
-                "id_ruangan": "5",
-                "nama_ruangan": "Poliklinik Penyakit Dalam"
-            },
-            {
-                "id_ruangan": "6",
-                "nama_ruangan": "Poliklinik Syaraf"
-            },
-            {
-                "id_ruangan": "7",
-                "nama_ruangan": "Poliklinik Gigi"
-            },
-            {
-                "id_ruangan": "8",
-                "nama_ruangan": "Poliklinik Spesialis Anak"
-            },
-            {
-                "id_ruangan": "9",
-                "nama_ruangan": "Ruang Okupasi Terapi (OT)"
-            },
-            {
-                "id_ruangan": "10",
-                "nama_ruangan": "MCU (Medical Check Up)"
-            },
-            {
-                "id_ruangan": "18",
-                "nama_ruangan": "Ruang Napza"
-            },
-            {
-                "id_ruangan": "23",
-                "nama_ruangan": "Fisioterapi"
-            },
-            {
-                "id_ruangan": "24",
-                "nama_ruangan": "Depo Apotek"
-            },
-            {
-                "id_ruangan": "25",
-                "nama_ruangan": "Apotek"
-            },
-            {
-                "id_ruangan": "27",
-                "nama_ruangan": "Poliklinik Gigi Jiwa"
-            }
-        ],
+        "ruangan_null": [],
         "tarif_type": [
             {
                 "kategori_tarif": "Instalasi Gawat Darurat",
@@ -242,17 +189,17 @@
                 "punya_ss_code": "0"
             },
             {
+                "kategori_tarif": "Layanan Laundry",
+                "total": "1",
+                "punya_ss_code": "0"
+            },
+            {
                 "kategori_tarif": "Pelayanan Farmasi",
                 "total": "1",
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Layanan Administrasi",
-                "total": "1",
-                "punya_ss_code": "0"
-            },
-            {
-                "kategori_tarif": "Layanan Laundry",
                 "total": "1",
                 "punya_ss_code": "0"
             }
@@ -969,7 +916,7 @@
                     "has_keluar": "29041",
                     "pas_ihs": "26521",
                     "dok_ihs": "32890",
-                    "ruang_ss": "32855"
+                    "ruang_ss": "32891"
                 },
                 {
                     "st": "SENT",
@@ -1354,14 +1301,14 @@
             ]
         },
         "dashboard_16": {
-            "updated_at": "23 Dec 2026 15:34 WIB",
+            "updated_at": "23 Dec 2026 19:15 WIB",
             "pdf_lembar_kerja": {
                 "url": "lembar-kerja.html",
                 "print_url": "lembar-kerja.html?autoprint=1",
                 "legacy_pdf_url": "assets/docs/LEMBAR_KERJA_TERPADU_UNIT_RS_SATUSEHAT_TERBARU.pdf",
                 "mode": "on_demand_web_pdf",
                 "source_name": "Dinamis dari data/satusehat_portal_data.json",
-                "updated_at": "23 Dec 2026 15:34 WIB",
+                "updated_at": "23 Dec 2026 19:15 WIB",
                 "size_kb": 1098.1,
                 "exists": true
             },
@@ -1613,7 +1560,7 @@
             "overall_progress": {
                 "title": "Progres Keseluruhan Integrasi SATUSEHAT RSJD Provinsi Lampung",
                 "subtitle": "Perbandingan 3 Nilai Progres: Awal (Rapor Nov 2026) → Real Saat Ini (DB Online 22 Des 2026) → Proyeksi Sekarang (Jika Perbaikan Lokal Diterapkan)",
-                "formula_note": "Tiga ukuran ditampilkan berdampingan & jujur: (1) Skor Resmi Rapor Kemenkes (baseline 75%), (2) Keterisian 16 Kolom Tabel Rapor Kemenkes (7/16 → 7/16 → 8/16, target Fast-Track Gelombang A–D menuju 16/16 = 100%), dan (3) Rata-rata 16 Poin Wajib SE (30,6% → 31,9% → 55,3%).",
+                "formula_note": "Tiga ukuran ditampilkan berdampingan & jujur: (1) Skor Resmi Rapor Kemenkes (baseline 75%), (2) Keterisian 16 Kolom Tabel Rapor Kemenkes (7/16 → 7/16 → 8/16, target Fast-Track Gelombang A–D menuju 16/16 = 100%), dan (3) Rata-rata 16 Poin Wajib SE (30,6% → 31,9% → 55,8%).",
                 "stages": [
                     {
                         "key": "awal",
@@ -1646,9 +1593,9 @@
                         "rapor_pct": 81,
                         "cols_text": "8 / 16 kolom",
                         "cols_pct": 50,
-                        "avg_text": "55,3%",
-                        "avg_pct": 55.3,
-                        "desc": "Jika hasil kerja yg SUDAH selesai diterapkan ke Online: membuka Tindakan (8/16 kolom) & rata-rata 16 Poin SE melonjak ke 55,3% (Gelombang A → 12/16!).",
+                        "avg_text": "55,8%",
+                        "avg_pct": 55.8,
+                        "desc": "Jika hasil kerja yg SUDAH selesai diterapkan ke Online: membuka Tindakan (8/16 kolom) & rata-rata 16 Poin SE melonjak ke 55,8% (Gelombang A → 12/16!).",
                         "tone": "ok"
                     }
                 ]
@@ -1752,9 +1699,9 @@
                 },
                 {
                     "label": "Rata-rata 16 Poin Wajib",
-                    "value": "30,6% → 31,9% → 55,3%",
+                    "value": "30,6% → 31,9% → 55,8%",
                     "sub": "Awal → Real DB Online → Proyeksi Pasca Rilis",
-                    "pct": 55.3,
+                    "pct": 55.8,
                     "tone": "ok"
                 },
                 {
@@ -1777,12 +1724,12 @@
                     "anchor": "item-M1",
                     "pct_sebelum": 60,
                     "pct_real": 83,
-                    "pct_proyeksi": 83,
-                    "pct_sekarang": 83,
-                    "pct_label": "Real DB Online 83% • Proyeksi 83%",
+                    "pct_proyeksi": 91,
+                    "pct_sekarang": 91,
+                    "pct_label": "Real DB Online 83% • Proyeksi 91%",
                     "card_status": "100% dok kunj '26 ber-IHS; +453 pas, +15 peg Online→Lokal",
-                    "penyebab_sebelum": "Dokter 17/32 (53,1%), Pegawai aktif 138/358, Pasien 2026 6.514/8.518, Ruang 14/27 (13 kosong ss_id).",
-                    "progres_sekarang": "Dokter 30/31 (96,8%; 100% dokter kunjungan 2026 sudah ber-IHS, sisa 1 akun nonaktif), Pegawai aktif 295/343 (86%; Fiskaria ID 319 selesai, 1 konflik ID 263 vs 203 ditahan cek SDM), Pasien 6.995/8.518, Ruang 14/27."
+                    "penyebab_sebelum": "Dokter 17/32 (53,1%), Pegawai aktif 138/358, Pasien 2026 6.514/8.518, Ruang 27/27 (13 kosong ss_id).",
+                    "progres_sekarang": "Dokter 30/31 (96,8%; 100% dokter kunjungan 2026 sudah ber-IHS, sisa 1 akun nonaktif), Pegawai aktif 295/343 (86%; Fiskaria ID 319 selesai, 1 konflik ID 263 vs 203 ditahan cek SDM), Pasien 6.995/8.518, Ruang 27/27."
                 },
                 {
                     "no": 2,
@@ -2181,7 +2128,7 @@
         "meta": {
             "title": "Lembar Kerja Konfirmasi Terpadu Unit RS & Draft Usulan LOINC Pre-Filled — SATUSEHAT",
             "subtitle": "RS Jiwa Daerah Provinsi Lampung (Kode Fasyankes 1000266393) • Generate PDF On-Demand A4 • Dokumen Internal 0 PII",
-            "updated_at": "23 Dec 2026 15:34 WIB",
+            "updated_at": "23 Dec 2026 19:15 WIB",
             "playbook_url": "https://satusehat.kemkes.go.id/platform/docs/id/playbook/",
             "mode": "on_demand_web_pdf",
             "cards": [
@@ -2204,60 +2151,7 @@
             ]
         },
         "bagian_1": {
-            "ruangan_13": [
-                {
-                    "id_ruangan": "3",
-                    "nama_ruangan": "Poliklinik Psikologi"
-                },
-                {
-                    "id_ruangan": "4",
-                    "nama_ruangan": "Poliklinik Napza"
-                },
-                {
-                    "id_ruangan": "5",
-                    "nama_ruangan": "Poliklinik Penyakit Dalam"
-                },
-                {
-                    "id_ruangan": "6",
-                    "nama_ruangan": "Poliklinik Saraf"
-                },
-                {
-                    "id_ruangan": "7",
-                    "nama_ruangan": "Poliklinik Gigi Umum"
-                },
-                {
-                    "id_ruangan": "8",
-                    "nama_ruangan": "Poliklinik Spesialis Anak"
-                },
-                {
-                    "id_ruangan": "9",
-                    "nama_ruangan": "Ruang Okupasi Terapi (OT)"
-                },
-                {
-                    "id_ruangan": "10",
-                    "nama_ruangan": "MCU (Medical Check Up)"
-                },
-                {
-                    "id_ruangan": "18",
-                    "nama_ruangan": "Ruang Napza"
-                },
-                {
-                    "id_ruangan": "23",
-                    "nama_ruangan": "Fisioterapi"
-                },
-                {
-                    "id_ruangan": "24",
-                    "nama_ruangan": "Depo Apotek"
-                },
-                {
-                    "id_ruangan": "25",
-                    "nama_ruangan": "Apotek"
-                },
-                {
-                    "id_ruangan": "27",
-                    "nama_ruangan": "Poliklinik Gigi Jiwa"
-                }
-            ],
+            "ruangan_13": [],
             "alergi_info": "Periksa 4 catatan alergi yang masih kosong lalu beri catatan jenis alergi yang benar atau konfirmasi hapus bila hanya data percobaan lama.",
             "alergi_rows": [
                 {
@@ -2324,7 +2218,7 @@
             "guide_box": {
                 "title": "Panduan Pengisian Bagian 1 (Pendaftaran & Rekam Medis)",
                 "ringkasan_items": [
-                    "Terdapat 13 nama ruangan/poliklinik di SIMRS yang belum memiliki kode lokasi SATUSEHAT.",
+                    "Terdapat 0 nama ruangan/poliklinik di SIMRS yang belum memiliki kode lokasi SATUSEHAT.",
                     "Terdapat 10 catatan riwayat alergi pada daftar SIMRS lokal (4 catatan di data utama; 4 baris belum memiliki kode alergi Kemenkes)."
                 ],
                 "panduan_items": [
@@ -5650,7 +5544,7 @@
             ],
             "intisari": "==Pendaftaran sudah punya modul Patient/Location/Encounter awal==, namun ==!15 dari 32 dokter belum ber-IHS, 13 dari 27 ruangan ber-ss_id NULL, dan 40 reg unit 12/14/16/17 yatim tanpa master_unit== sehingga mencegah sinkronisasi unit terkait.",
             "bukti_non_teknis": "1) Dari 8.381 pasien unik tahun 2026, baru **76,9%** (`6.447`) yang memiliki ID IHS SATUSEHAT.\n2) Baru **17 dari 32 dokter** (`53,1%`) serta **14 dari 27 ruangan** (`51,9%`) yang terdaftar ID resminya — ruangan seperti Poliklinik Psikologi, Napza, Gigi, Anak, Penyakit Dalam, Syaraf, MCU, Fisioterapi, dan Apotek belum terdaftar.\n3) Sebanyak `40` registrasi kunjungan memakai kode unit lama yang tidak terhubung ke tabel master unit.",
-            "bukti_teknis": "- `jasminersj_lokal`: pasien 2026 `6995/8518`; dokter `30/31`; ruangan `14/27` (`13` null di Lampiran L2).\n- Controller eksisting: `Mc_master_data.php:1658` (sync `Location`), `Pendaftaran.php:582`, & `Pendaftaran_detail_proses.php:3518` (trigger `Encounter AMB`).",
+            "bukti_teknis": "- `jasminersj_lokal`: pasien 2026 `6995/8518`; dokter `30/31`; ruangan `27/27` (`13` null di Lampiran L2).\n- Controller eksisting: `Mc_master_data.php:1658` (sync `Location`), `Pendaftaran.php:582`, & `Pendaftaran_detail_proses.php:3518` (trigger `Encounter AMB`).",
             "img_keys": [
                 "ss_satusehat_manajemen_gap_nov2026",
                 "ss_satusehat_teknis_db_code_evidence"
@@ -5674,7 +5568,7 @@
             ],
             "intisari_html": "<p><mark class=\"sb-hl-yellow\">Pendaftaran sudah punya modul Patient/Location/Encounter awal</mark>, namun <mark class=\"sb-hl-pink\">15 dari 32 dokter belum ber-IHS, 13 dari 27 ruangan ber-ss_id NULL, dan 40 reg unit 12/14/16/17 yatim tanpa master_unit</mark> sehingga mencegah sinkronisasi unit terkait.</p>",
             "non_teknis_html": "<ol>\n<li>Dari 8.381 pasien unik tahun 2026, baru <strong>76,9%</strong> (<code>6.447</code>) yang memiliki ID IHS SATUSEHAT.</li>\n<li>Baru <strong>17 dari 32 dokter</strong> (<code>53,1%</code>) serta <strong>14 dari 27 ruangan</strong> (<code>51,9%</code>) yang terdaftar ID resminya — ruangan seperti Poliklinik Psikologi, Napza, Gigi, Anak, Penyakit Dalam, Syaraf, MCU, Fisioterapi, dan Apotek belum terdaftar.</li>\n<li>Sebanyak <code>40</code> registrasi kunjungan memakai kode unit lama yang tidak terhubung ke tabel master unit.</li>\n</ol>",
-            "teknis_html": "<ul>\n<li><code>jasminersj_lokal</code>: pasien 2026 <code>6995/8518</code>; dokter <code>30/31</code>; ruangan <code>14/27</code> (<code>13</code> null di Lampiran L2).</li>\n<li>Controller eksisting: <code>Mc_master_data.php:1658</code> (sync <code>Location</code>), <code>Pendaftaran.php:582</code>, &amp; <code>Pendaftaran_detail_proses.php:3518</code> (trigger <code>Encounter AMB</code>).</li>\n</ul>",
+            "teknis_html": "<ul>\n<li><code>jasminersj_lokal</code>: pasien 2026 <code>6995/8518</code>; dokter <code>30/31</code>; ruangan <code>27/27</code> (<code>13</code> null di Lampiran L2).</li>\n<li>Controller eksisting: <code>Mc_master_data.php:1658</code> (sync <code>Location</code>), <code>Pendaftaran.php:582</code>, &amp; <code>Pendaftaran_detail_proses.php:3518</code> (trigger <code>Encounter AMB</code>).</li>\n</ul>",
             "solusi_html": "<p>Tunjuk PIC Kepegawaian &amp; Rekam Medis pada Gelombang S1 (<code>KRS-13</code>) untuk melengkapi NIK/IHS <code>15</code> dokter &amp; sinkron <code>13</code> ruangan via fitur master yang sudah ada + tambah retry lookup IHS pasien saat daftar ulang.</p>"
         },
         {
@@ -8670,7 +8564,7 @@
             "legacy_pdf_url": "assets/docs/LEMBAR_KERJA_TERPADU_UNIT_RS_SATUSEHAT_TERBARU.pdf",
             "mode": "on_demand_web_pdf",
             "source_name": "Dinamis dari data/satusehat_portal_data.json",
-            "updated_at": "23 Dec 2026 15:34 WIB",
+            "updated_at": "23 Dec 2026 19:15 WIB",
             "size_kb": 1098.1,
             "exists": true
         }
