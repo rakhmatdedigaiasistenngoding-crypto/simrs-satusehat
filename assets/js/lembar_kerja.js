@@ -236,12 +236,30 @@
             'Penjelasan Pilihan & Apa yang Harus Dilakukan Petugas Farmasi',
             '<ul class="lk-bullet-list">' + (b3G.panduan_items || []).map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul>'
         );
-        const b3TubeRows = (b3.tube_rows || []).map((o) =>
-            '<tr><td style="text-align:center;">' + esc(o.no) + '</td><td style="text-align:center;">' + esc(o.id_brg) + '</td><td><b>' + esc(o.nama) + '</b></td><td style="text-align:center;">' + (o.kfa && o.kfa !== '(Kosong)' ? '<code>' + esc(o.kfa) + '</code>' : '<span class="lk-empty-tag">(Kosong)</span>') + '</td><td style="white-space:nowrap;">&#9744; Setuju &nbsp; &#9744; Pisah</td><td></td></tr>'
-        ).join('');
-        const b3BotolRows = (b3.botol_rows || []).map((o) =>
-            '<tr><td style="text-align:center;">' + esc(o.no) + '</td><td style="text-align:center;">' + esc(o.id_brg) + '</td><td><b>' + esc(o.nama) + '</b></td><td style="text-align:center;">' + (o.kfa && o.kfa !== '(Kosong)' ? '<code>' + esc(o.kfa) + '</code>' : '<span class="lk-empty-tag">(Kosong)</span>') + '</td><td style="white-space:nowrap;">&#9744; Setuju &nbsp; &#9744; Pisah</td><td></td></tr>'
-        ).join('');
+        const renderKfaCell = (o) => {
+            if (o.kfa && o.kfa !== '(Kosong)') {
+                return '<code>' + esc(o.kfa) + '</code>';
+            }
+            if (o.usulan_kfa) {
+                return '<span class="lk-empty-tag">(Kosong di SIMRS)</span>' +
+                    '<div style="margin-top:3px;"><span class="lk-loinc-pill" title="' + esc(o.usulan_note || '') + '">Usulan: ' + esc(o.usulan_kfa) + '</span></div>' +
+                    (o.usulan_alt ? '<div class="lk-subtxt">Alt: ' + esc(o.usulan_alt) + '</div>' : '');
+            }
+            return '<span class="lk-empty-tag">(Kosong)</span>';
+        };
+        const renderFarmasiRow = (o) => {
+            const hasProp = (!o.kfa || o.kfa === '(Kosong)') && Boolean(o.usulan_kfa);
+            return '<tr>' +
+                '<td style="text-align:center;">' + esc(o.no) + '</td>' +
+                '<td style="text-align:center;">' + esc(o.id_brg) + '</td>' +
+                '<td><b>' + esc(o.nama) + '</b>' + (hasProp && o.usulan_note ? '<div class="lk-subtxt">KFA v2: ' + esc(o.usulan_note) + '</div>' : '') + '</td>' +
+                '<td style="text-align:center;">' + renderKfaCell(o) + '</td>' +
+                '<td style="white-space:nowrap;">&#9744; Setuju &nbsp; &#9744; Pisah' + (hasProp ? '<div style="margin-top:3px; font-weight:700; color:#0f766e;">&#9744; ACC KFA</div>' : '') + '</td>' +
+                '<td></td>' +
+            '</tr>';
+        };
+        const b3TubeRows = (b3.tube_rows || []).map(renderFarmasiRow).join('');
+        const b3BotolRows = (b3.botol_rows || []).map(renderFarmasiRow).join('');
 
         // Bagian 4
         const b4G = b4.guide_box || {};
@@ -260,7 +278,7 @@
             '<tr><td style="text-align:center;">' + (i + 1) + '</td><td>' + esc(bg) + '</td><td style="text-align:right;"><b>' + esc(cnt) + '</b></td></tr>'
         ).join('');
         const b4KamarRows = (b4.kamar_rows || []).map((k) =>
-            '<tr><td style="text-align:center;">' + esc(k.no) + '</td><td style="text-align:center;">' + esc(k.id_kamar) + '</td><td>' + esc(k.bangsal) + '</td><td>' + esc(k.kelas) + '</td><td><b>' + esc(k.kamar) + '</b></td><td style="text-align:center;">' + esc(k.status_snap) + '</td><td style="text-align:center;">&#9744;</td><td style="font-size:10px; color:#334155;">' + esc(k.catatan_awal || '') + '</td></tr>'
+            '<tr><td style="text-align:center;">' + esc(k.no) + '</td><td style="text-align:center;">' + esc(k.id_kamar) + '</td><td>' + esc(k.bangsal) + '</td><td>' + esc(k.kelas) + '</td><td><b>' + esc(k.kamar) + '</b></td><td style="text-align:center;">' + esc(k.status_snap) + '</td><td style="text-align:center;">' + (k.kode_ss ? '&#9745;' : '&#9744;') + '</td><td style="font-size:10px; color:#0f766e;">' + (k.kode_ss ? '<code class="lk-uuid-code">' + esc(k.kode_ss) + '</code>' : esc(k.catatan_awal || '')) + '</td></tr>'
         ).join('');
 
         // Bagian 5
@@ -314,24 +332,24 @@
 
             // BAGIAN 3
             '<section class="lk-section lk-page-break" data-sec-id="bag3" id="sec-bag3">' +
-                '<h2 class="lk-sec-bar">BAGIAN 3 &mdash; TIM FARMASI (KONFIRMASI ' + esc((b3.tube_rows || []).length + (b3.botol_rows || []).length) + ' OBAT: 73 TUBE &amp; 74 BOTOL)</h2>' +
+                '<h2 class="lk-sec-bar">BAGIAN 3 &mdash; TIM FARMASI (KONFIRMASI ' + esc((b3.tube_rows || []).length + (b3.botol_rows || []).length) + ' OBAT: 73 TUBE &amp; 74 BOTOL + 13 USULAN KFA)</h2>' +
                 b3BoxHtml +
-                '<h3 class="lk-h3">3A. 73 TUBE (' + esc((b3.tube_rows || []).length) + ' Obat) &mdash; Pilihan: Krim vs Pisah Bentuk Sediaan</h3>' +
-                '<table class="lk-tbl lk-searchable"><thead><tr><th style="width:5%;">No</th><th style="width:8%;">ID Brg</th><th style="width:36%;">Nama Obat di SIMRS</th><th style="width:14%;">Kode KFA</th><th style="width:19%;">Cek Pilihan</th><th style="width:18%;">Keterangan Farmasi</th></tr></thead><tbody>' + b3TubeRows + '</tbody></table>' +
-                '<h3 class="lk-h3">3B. 74 BOTOL (' + esc((b3.botol_rows || []).length) + ' Obat) &mdash; Pilihan: Larutan vs Sirup/Infus</h3>' +
-                '<table class="lk-tbl lk-searchable"><thead><tr><th style="width:5%;">No</th><th style="width:8%;">ID Brg</th><th style="width:36%;">Nama Obat di SIMRS</th><th style="width:14%;">Kode KFA</th><th style="width:19%;">Cek Pilihan</th><th style="width:18%;">Keterangan Farmasi</th></tr></thead><tbody>' + b3BotolRows + '</tbody></table>' +
+                '<h3 class="lk-h3">3A. 73 TUBE (' + esc((b3.tube_rows || []).length) + ' Obat) &mdash; Pilihan: Krim vs Pisah Bentuk Sediaan (+ 2 Usulan KFA)</h3>' +
+                '<table class="lk-tbl lk-searchable"><thead><tr><th style="width:5%;">No</th><th style="width:7%;">ID Brg</th><th style="width:33%;">Nama Obat di SIMRS</th><th style="width:19%;">Kode KFA / Usulan</th><th style="width:18%;">Cek Pilihan</th><th style="width:18%;">Keterangan Farmasi</th></tr></thead><tbody>' + b3TubeRows + '</tbody></table>' +
+                '<h3 class="lk-h3">3B. 74 BOTOL (' + esc((b3.botol_rows || []).length) + ' Obat) &mdash; Pilihan: Larutan vs Sirup/Infus (+ 11 Usulan KFA)</h3>' +
+                '<table class="lk-tbl lk-searchable"><thead><tr><th style="width:5%;">No</th><th style="width:7%;">ID Brg</th><th style="width:33%;">Nama Obat di SIMRS</th><th style="width:19%;">Kode KFA / Usulan</th><th style="width:18%;">Cek Pilihan</th><th style="width:18%;">Keterangan Farmasi</th></tr></thead><tbody>' + b3BotolRows + '</tbody></table>' +
             '</section>' +
 
             // BAGIAN 4
             '<section class="lk-section lk-page-break" data-sec-id="bag4" id="sec-bag4">' +
-                '<h2 class="lk-sec-bar">BAGIAN 4 &mdash; TIM RAWAT INAP (' + esc(b4.online_ada) + ' / ' + esc(b4.online_total) + ' TERDAFTAR PRODUKSI &bull; ' + esc(b4.online_kosong) + ' KAMAR SIAP PENDAFTARAN BATCH)</h2>' +
+                '<h2 class="lk-sec-bar">BAGIAN 4 &mdash; TIM RAWAT INAP (SELESAI 100%: ' + esc(b4.online_ada) + ' / ' + esc(b4.online_total) + ' KAMAR &amp; RANJANG TERDAFTAR PRODUKSI)</h2>' +
                 b4BoxHtml +
-                '<h3 class="lk-h3">4A. Kamar Produksi yang Sudah Memiliki Kode Lokasi Resmi SATUSEHAT (' + esc(b4.online_ada) + ' Unit)</h3>' +
+                '<h3 class="lk-h3">4A. Sampel Perwakilan 7 Bangsal yang Terdaftar di SATUSEHAT Produksi</h3>' +
                 '<table class="lk-tbl"><thead><tr><th style="width:8%;">ID</th><th style="width:26%;">Nama Kamar (Bangsal)</th><th style="width:31%;">Status Sinkronisasi</th><th style="width:35%;">Kode Lokasi Resmi SATUSEHAT (kode_ss)</th></tr></thead><tbody>' + b4ContohRows + '</tbody></table>' +
-                '<h3 class="lk-h3">4B. Ringkasan 7 Bangsal (' + esc(b4.online_total) + ' Unit Aktif &bull; ' + esc(b4.online_kosong) + ' Menunggu Pendaftaran Batch)</h3>' +
+                '<h3 class="lk-h3">4B. Ringkasan 7 Bangsal (' + esc(b4.online_ada) + ' / ' + esc(b4.online_total) + ' Unit Aktif Terdaftar Produksi)</h3>' +
                 '<table class="lk-tbl" style="max-width:460px;"><thead><tr><th style="width:12%;">No</th><th style="width:60%;">Bangsal / Ruang Rawat Inap</th><th style="width:28%;">Jumlah Baris</th></tr></thead><tbody>' + b4SumRows + '<tr><td colspan="2" style="text-align:right;"><b>TOTAL</b></td><td style="text-align:right;"><b>' + esc((b4.kamar_rows || []).length) + '</b></td></tr></tbody></table>' +
-                '<h3 class="lk-h3">4C. Daftar Lengkap ' + esc((b4.kamar_rows || []).length) + ' Baris Kamar / Bed untuk Konfirmasi Keaktifan</h3>' +
-                '<table class="lk-tbl lk-searchable"><thead><tr><th style="width:4%;">No</th><th style="width:6%;">ID</th><th style="width:16%;">Bangsal</th><th style="width:12%;">Kelas</th><th style="width:18%;">Nama Kamar / Bed</th><th style="width:9%;">Status*</th><th style="width:5%;">Aktif</th><th style="width:30%;">Keterangan / Nonaktif / Gabung</th></tr></thead><tbody>' + b4KamarRows + '</tbody></table>' +
+                '<h3 class="lk-h3">4C. Daftar Lengkap ' + esc((b4.kamar_rows || []).length) + ' Kamar / Bed Beserta Kode Lokasi Produksi (kode_ss)</h3>' +
+                '<table class="lk-tbl lk-searchable"><thead><tr><th style="width:4%;">No</th><th style="width:6%;">ID</th><th style="width:16%;">Bangsal</th><th style="width:12%;">Kelas</th><th style="width:17%;">Nama Kamar / Bed</th><th style="width:8%;">Status*</th><th style="width:5%;">Aktif</th><th style="width:32%;">Kode Lokasi Resmi (kode_ss) / Catatan</th></tr></thead><tbody>' + b4KamarRows + '</tbody></table>' +
             '</section>' +
 
             // BAGIAN 5

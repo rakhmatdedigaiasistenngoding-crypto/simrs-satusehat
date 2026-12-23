@@ -3,7 +3,7 @@
         "app_name": "simrs-satusehat",
         "title": "Portal Kesiapan, Roadmap, & Progres Implementasi SATUSEHAT — SIMRS Jasmine",
         "subtitle": "Kepatuhan SE Dirjen Keslan No. RS.01.04/D/8399/2026 • RSJD Provinsi Lampung (Kode 1000266393)",
-        "generated_at": "23 Dec 2026 12:15 WIB",
+        "generated_at": "23 Dec 2026 14:03 WIB",
         "fasyankes_code": "1000266393",
         "transition_end": "2026-12-31",
         "effective_date": "2027-01-01",
@@ -1354,14 +1354,14 @@
             ]
         },
         "dashboard_16": {
-            "updated_at": "23 Dec 2026 12:15 WIB",
+            "updated_at": "23 Dec 2026 14:03 WIB",
             "pdf_lembar_kerja": {
                 "url": "lembar-kerja.html",
                 "print_url": "lembar-kerja.html?autoprint=1",
                 "legacy_pdf_url": "assets/docs/LEMBAR_KERJA_TERPADU_UNIT_RS_SATUSEHAT_TERBARU.pdf",
                 "mode": "on_demand_web_pdf",
                 "source_name": "Dinamis dari data/satusehat_portal_data.json",
-                "updated_at": "23 Dec 2026 12:15 WIB",
+                "updated_at": "23 Dec 2026 14:03 WIB",
                 "size_kb": 1098.1,
                 "exists": true
             },
@@ -1583,8 +1583,8 @@
                     "pic": "Tim IT + Instalasi Gizi + Rawat Inap",
                     "items": [
                         "1. Instruksi Gizi / NutritionOrder (K-GIZI — Oranye): Kumpulkan isian Excel Desember 2026 dari Instalasi Gizi (9/9 petugas IHS; 2.020 RJ/IGD siap sinkron + 49 Ranap Des/aktif), impor ke asuhan_gizi/skrining_gizi, lalu aktifkan pengiriman NutritionOrder.",
-                        "2. Rawat Inap (M3 — Wajib SE): P2 Inti (3 model rad/tindakan, BUG-API-13, recoverEncounter20002, TrackController case 2) sudah beres lokal (23 Des). Lanjut: _medicationReq & _tindakan_procedure Ranap + konfirmasi kamar aktif (Online 131 kosong; Lokal 130 kosong + 1 contoh Picu III).",
-                        "3. Farmasi & IGD (R5/R6/M4): Tuntaskan sisa 39 obat TUBE/BOTOL, 29 KFA aktif 2026, & rilis pemutihan tgl_keluar RJ Jan–Agu (ACC Manajemen)."
+                        "2. Rawat Inap (M3 — Wajib SE): 131/131 (100%) kamar/ranjang produksi pada 7 bangsal SUDAH RESMI TERDAFTAR di Kemenkes (23 Des) & P2 Inti sudah beres lokal. Tinggal wiring _medicationReq & _tindakan_procedure Ranap lalu rilis ke server RSJ.",
+                        "3. Farmasi & IGD (R5/R6/M4): Konfirmasi 39 obat TUBE/BOTOL (+ 13 usulan KFA v2 sudah siap di Tabel 3A/3B), sisa 16 obat KFA kosong di luar TUBE/BOTOL, & rilis pemutihan tgl_keluar RJ Jan–Agu (ACC Manajemen)."
                     ]
                 },
                 {
@@ -1613,7 +1613,7 @@
             "overall_progress": {
                 "title": "Progres Keseluruhan Integrasi SATUSEHAT RSJD Provinsi Lampung",
                 "subtitle": "Perbandingan 3 Nilai Progres: Awal (Rapor Nov 2026) → Real Saat Ini (DB Online 22 Des 2026) → Proyeksi Sekarang (Jika Perbaikan Lokal Diterapkan)",
-                "formula_note": "Tiga ukuran ditampilkan berdampingan & jujur: (1) Skor Resmi Rapor Kemenkes (baseline 75%), (2) Keterisian 16 Kolom Tabel Rapor Kemenkes (7/16 → 7/16 → 8/16, target Fast-Track Gelombang A–D menuju 16/16 = 100%), dan (3) Rata-rata 16 Poin Wajib SE (30,6% → 31,9% → 51,3%).",
+                "formula_note": "Tiga ukuran ditampilkan berdampingan & jujur: (1) Skor Resmi Rapor Kemenkes (baseline 75%), (2) Keterisian 16 Kolom Tabel Rapor Kemenkes (7/16 → 7/16 → 8/16, target Fast-Track Gelombang A–D menuju 16/16 = 100%), dan (3) Rata-rata 16 Poin Wajib SE (30,6% → 31,9% → 55,3%).",
                 "stages": [
                     {
                         "key": "awal",
@@ -1646,21 +1646,29 @@
                         "rapor_pct": 81,
                         "cols_text": "8 / 16 kolom",
                         "cols_pct": 50,
-                        "avg_text": "51,3%",
-                        "avg_pct": 51.3,
-                        "desc": "Jika hasil kerja yg SUDAH selesai diterapkan ke Online: membuka Tindakan (8/16 kolom) & rata-rata 16 Poin SE melonjak ke 51,3% (Gelombang A → 12/16!).",
+                        "avg_text": "55,3%",
+                        "avg_pct": 55.3,
+                        "desc": "Jika hasil kerja yg SUDAH selesai diterapkan ke Online: membuka Tindakan (8/16 kolom) & rata-rata 16 Poin SE melonjak ke 55,3% (Gelombang A → 12/16!).",
                         "tone": "ok"
                     }
                 ]
             },
             "work_log": [
                 {
-                    "waktu": "23 Des 2026 12:09 WIB",
+                    "waktu": "23 Des 2026 13:54 WIB",
                     "lokasi": "Online → Lokal",
                     "items": "M3, R1",
-                    "masalah": "131 unit kamar/ranjang Rawat Inap produksi belum memiliki kode_ss lokasi SATUSEHAT & koordinat/tipe bd-ro di kode lama belum tepat.",
-                    "pekerjaan": "Memperbaiki deteksi otomatis 94 ranjang (bd) vs 37 kamar (ro), koordinat, & managingOrganization Unit Rawat Inap; pasca Re-Audit APPROVE (0 BLOCKER), mengeksekusi uji 1 kamar produksi (POST /Location ID 3: I-C Ruang Murai/UPIP) ke Kemenkes.",
-                    "hasil": "HTTP 201 Created — kode_ss resmi d2b735ce-67bf-407b-889f-8790b9dc2d47 tersimpan di DB Online → Mirror → DB Lokal (sisa 130/131 siap batch)."
+                    "masalah": "131 unit kamar/ranjang Rawat Inap pada 7 bangsal belum memiliki kode_ss lokasi produksi SATUSEHAT.",
+                    "pekerjaan": "Mendaftarkan seluruh 131/131 unit aktif (1 uji awal ID 3 I-C + 130 batch; 94 ranjang/bd + 37 kamar/ro; managingOrganization Unit Rawat Inap & partOf bangsal) ke API Produksi Kemenkes serta menyinkronkan ke DB Online → Mirror → DB Lokal.",
+                    "hasil": "TUNTAS 100% (131/131 HTTP 201 Created, 0 gagal) — seluruh kamar/bed Rawat Inap kini ber-kode_ss produksi resmi."
+                },
+                {
+                    "waktu": "23 Des 2026 13:52 WIB",
+                    "lokasi": "Lokal",
+                    "items": "M5, R5, R6",
+                    "masalah": "13 dari 39 obat kemasan campuran (2 pada 73 TUBE & 11 pada 74 BOTOL) belum memiliki kode KFA di SIMRS (pemicu RuleNumber 10024).",
+                    "pekerjaan": "Menarik kandidat resmi dari API KFA v2 Kemenkes (POV generik 9200xxxx & POA merek 9300xxxx) sebagai Usulan Kode KFA pada daftar konfirmasi Farmasi tanpa menyentuh DB sebelum ACC Apoteker.",
+                    "hasil": "13/13 obat kosong kini memiliki Usulan Kode KFA resmi Kemenkes siap dicentang ACC oleh Tim Farmasi."
                 },
                 {
                     "waktu": "23 Des 2026 08:08 WIB",
@@ -1728,9 +1736,9 @@
                 },
                 {
                     "label": "Rata-rata 16 Poin Wajib",
-                    "value": "30,6% → 31,9% → 51,3%",
+                    "value": "30,6% → 31,9% → 55,3%",
                     "sub": "Awal → Real DB Online → Proyeksi Pasca Rilis",
-                    "pct": 51.3,
+                    "pct": 55.3,
                     "tone": "ok"
                 },
                 {
@@ -1785,16 +1793,16 @@
                     "judul": "Modul Rawat Inap (Admission, Bangsal, & Pulang)",
                     "item_dimaksud": "Modul Wajib #3 dari 6 (SE 2.a.1.c): Pelayanan Rawat Inap / Opname",
                     "cakupan_terkait": "Mengirim 8 dari 10 Resource: R1 Kunjungan, R2 Diagnosis, R3 TTV, R4 Tindakan, R5 Resep, R6 Tebus Obat, R7 & R10 Penunjang",
-                    "alasan_awam": "Seluruh pasien opname belum bisa terkirim karena 131 baris kamar/bed di 7 bangsal pada DB Online belum memiliki kode lokasi produksi Kemenkes (di DB Lokal 1 kamar sudah punya contoh kode_ss uji yaitu Picu III: d911f287-3469-48d6-89eb-6ea1d5904f7e, sisa 130 kosong), sekitar sepertiga pasien pulang belum terisi diagnosis dokter tepat waktu, serta modul pengirim Rawat Inap masih menunggu penyelesaian 2 fungsi akhir (_medicationReq & _tindakan_procedure).",
+                    "alasan_awam": "Hambatan kode lokasi kamar/ranjang Rawat Inap KINI SUDAH TUNTAS 100%: seluruh 131/131 unit aktif pada 7 bangsal (94 ranjang/bd + 37 kamar/ro) telah resmi terdaftar di SATUSEHAT Produksi Kemenkes dan tersinkron di DB Online & DB Lokal (23 Des 2026). Agar kunjungan pasien opname bisa mulai terkirim penuh, tinggal merampungkan 2 fungsi akhir modul pengirim Rawat Inap (_medicationReq & _tindakan_procedure), merilis perbaikan P1+P2 ke server RSJ, serta memastikan dokter mengisi diagnosis pasien pulang tepat waktu.",
                     "anchor": "item-M3",
                     "pct_sebelum": 2,
                     "pct_real": 0,
-                    "pct_proyeksi": 0,
-                    "pct_sekarang": 0,
-                    "pct_label": "Real Online 0% • Proyeksi 0% (Tunggu P2 Akhir & 131 Online / 130 Lokal)",
-                    "card_status": "P1 + P2 Inti selesai lokal (23 Des); tunggu konfirmasi kamar aktif",
-                    "penyebab_sebelum": "0/827 terkirim; tgl_keluar terbalik, PATCH hilang, 2 model salah tabel, 131 kamar Online (130 Lokal) belum kode_ss.",
-                    "progres_sekarang": "P1 + P2 Inti selesai lokal & Re-Audit #55b APPROVE (3 model rad/tindakan, guard kamar BUG-API-13, recoverEncounter20002, TrackController case 2); 1 kamar uji lokal sudah ber-kode_ss (Picu III: d911f287-3469-48d6-89eb-6ea1d5904f7e). Antre: _medicationReq/_tindakan_procedure Ranap & konfirmasi kamar aktif."
+                    "pct_proyeksi": 65,
+                    "pct_sekarang": 65,
+                    "pct_label": "Real Online 0% (131/131 Kamar Siap!) • Proyeksi ~65% Pasca Rilis P2",
+                    "card_status": "131/131 (100%) kode_ss kamar produksi TUNTAS! Tinggal P2 Akhir & rilis",
+                    "penyebab_sebelum": "0/827 terkirim; tgl_keluar terbalik, PATCH hilang, 2 model salah tabel, 131 kamar dulu belum kode_ss.",
+                    "progres_sekarang": "131/131 (100%) kamar/ranjang produksi pada 7 bangsal RESMI TERDAFTAR di SATUSEHAT Kemenkes (Online & Lokal sinkron, 23 Des)! P1 + P2 Inti selesai lokal (Re-Audit #55b APPROVE). Tinggal wiring _medicationReq/_tindakan_procedure Ranap & rilis kode ke server RSJ."
                 },
                 {
                     "no": 4,
@@ -2157,7 +2165,7 @@
         "meta": {
             "title": "Lembar Kerja Konfirmasi Terpadu Unit RS & Draft Usulan LOINC Pre-Filled — SATUSEHAT",
             "subtitle": "RS Jiwa Daerah Provinsi Lampung (Kode Fasyankes 1000266393) • Generate PDF On-Demand A4 • Dokumen Internal 0 PII",
-            "updated_at": "23 Dec 2026 12:15 WIB",
+            "updated_at": "23 Dec 2026 14:03 WIB",
             "playbook_url": "https://satusehat.kemkes.go.id/platform/docs/id/playbook/",
             "mode": "on_demand_web_pdf",
             "cards": [
@@ -2171,7 +2179,7 @@
                 },
                 {
                     "title": "39 Obat + 131 Kamar",
-                    "sub": "Farmasi (73 TUBE/74 BOTOL) & Ranap (1/131 sudah ber-kode_ss produksi; 130 siap batch)."
+                    "sub": "Farmasi (+13 usulan KFA) & Ranap SELESAI 131/131 (100% ber-kode_ss produksi!)."
                 },
                 {
                     "title": "6 Kolom Frame Oranye",
@@ -3697,55 +3705,82 @@
                     "no": 1,
                     "id_brg": "5",
                     "nama": "ACYCLOVIR CREAM 5%",
-                    "kfa": "92001095"
+                    "kfa": "92001095",
+                    "usulan_kfa": "",
+                    "usulan_alt": "",
+                    "usulan_note": ""
                 },
                 {
                     "no": 2,
                     "id_brg": "33",
                     "nama": "CHLORAMFECORT CREAM 10 G",
-                    "kfa": "92002820"
+                    "kfa": "92002820",
+                    "usulan_kfa": "",
+                    "usulan_alt": "",
+                    "usulan_note": ""
                 },
                 {
                     "no": 3,
                     "id_brg": "159",
                     "nama": "DESOXIMETHASONE CREAM",
-                    "kfa": "(Kosong)"
+                    "kfa": "(Kosong)",
+                    "usulan_kfa": "92000446",
+                    "usulan_alt": "93013711 (10g) / 93001339 (15g)",
+                    "usulan_note": "Desoximetasone 0,25% Krim (POV Generik)"
                 },
                 {
                     "no": 4,
                     "id_brg": "55",
                     "nama": "GENTAMYCIN SALEP KULIT 0,1%",
-                    "kfa": "92001655"
+                    "kfa": "92001655",
+                    "usulan_kfa": "",
+                    "usulan_alt": "",
+                    "usulan_note": ""
                 },
                 {
                     "no": 5,
                     "id_brg": "142",
                     "nama": "GENTAMYCIN SALEP MATA 0,3%",
-                    "kfa": "92000731"
+                    "kfa": "92000731",
+                    "usulan_kfa": "",
+                    "usulan_alt": "",
+                    "usulan_note": ""
                 },
                 {
                     "no": 6,
                     "id_brg": "64",
                     "nama": "KETOCONAZOLE CREAM 2%",
-                    "kfa": "92000415"
+                    "kfa": "92000415",
+                    "usulan_kfa": "",
+                    "usulan_alt": "",
+                    "usulan_note": ""
                 },
                 {
                     "no": 7,
                     "id_brg": "221",
                     "nama": "MOMETASONE FUROATE CREAM 1MG/G",
-                    "kfa": "(Kosong)"
+                    "kfa": "(Kosong)",
+                    "usulan_kfa": "92000339",
+                    "usulan_alt": "93012036 (10g) / 93001305 (5g)",
+                    "usulan_note": "Mometasone Furoate 1 mg/g Krim (POV Generik)"
                 },
                 {
                     "no": 8,
                     "id_brg": "89",
                     "nama": "PERMETHRIN CREAM 5 %",
-                    "kfa": "92000326"
+                    "kfa": "92000326",
+                    "usulan_kfa": "",
+                    "usulan_alt": "",
+                    "usulan_note": ""
                 },
                 {
                     "no": 9,
                     "id_brg": "116",
                     "nama": "STESOLID RECTAL 5 MG / 2,5 ML",
-                    "kfa": "92000246"
+                    "kfa": "92000246",
+                    "usulan_kfa": "",
+                    "usulan_alt": "",
+                    "usulan_note": ""
                 }
             ],
             "botol_rows": [
@@ -3753,212 +3788,349 @@
                     "no": 1,
                     "id_brg": "132",
                     "nama": "ABILIFY SYRUP 60 ML ( ARIPIPRAZOLE SYRUP )",
-                    "kfa": "92000828"
+                    "kfa": "92000828",
+                    "usulan_kfa": "",
+                    "usulan_alt": "",
+                    "usulan_note": ""
                 },
                 {
                     "no": 2,
                     "id_brg": "10",
                     "nama": "AMBROXOL SYRUP 15MG/ML",
-                    "kfa": "92001049"
+                    "kfa": "92001049",
+                    "usulan_kfa": "",
+                    "usulan_alt": "",
+                    "usulan_note": ""
                 },
                 {
                     "no": 3,
                     "id_brg": "15",
                     "nama": "ANTASIDA DOEN SYRUP 60 ML",
-                    "kfa": "92001091"
+                    "kfa": "92001091",
+                    "usulan_kfa": "",
+                    "usulan_alt": "",
+                    "usulan_note": ""
                 },
                 {
                     "no": 4,
                     "id_brg": "182",
                     "nama": "BEROTEC INHALER 0.1 MG",
-                    "kfa": "(Kosong)"
+                    "kfa": "(Kosong)",
+                    "usulan_kfa": "93007748",
+                    "usulan_alt": "POV 92001551 / Cair 93021095",
+                    "usulan_note": "Fenoterol HBr 100 mcg (0,1 mg) Aerosol (BEROTEC)"
                 },
                 {
                     "no": 5,
                     "id_brg": "220",
                     "nama": "CHLORAMPHENICOL SALEP MATA 1%",
-                    "kfa": "(Kosong)"
+                    "kfa": "(Kosong)",
+                    "usulan_kfa": "92001727",
+                    "usulan_alt": "92002158 (10 mg/g) / 93011655",
+                    "usulan_note": "Chloramphenicol 1% Salep Mata (POV Generik)"
                 },
                 {
                     "no": 6,
                     "id_brg": "219",
                     "nama": "CHLORAMPHENICOL TETES TELINGA 3%",
-                    "kfa": "(Kosong)"
+                    "kfa": "(Kosong)",
+                    "usulan_kfa": "92003266",
+                    "usulan_alt": "POA Erela 93012233",
+                    "usulan_note": "Chloramphenicol 30 mg/mL (3%) Tetes Telinga"
                 },
                 {
                     "no": 7,
                     "id_brg": "133",
                     "nama": "DEXTROSE 40 / D40 25 ML",
-                    "kfa": "92002327"
+                    "kfa": "92002327",
+                    "usulan_kfa": "",
+                    "usulan_alt": "",
+                    "usulan_note": ""
                 },
                 {
                     "no": 8,
                     "id_brg": "20",
                     "nama": "DIVALPROEX SODIUM SYRUP 250 MG / 5 ML",
-                    "kfa": "91000580"
+                    "kfa": "91000580",
+                    "usulan_kfa": "",
+                    "usulan_alt": "",
+                    "usulan_note": ""
                 },
                 {
                     "no": 9,
                     "id_brg": "170",
                     "nama": "ERLAMYCETIN EAR DROP ( TELINGA )",
-                    "kfa": "(Kosong)"
+                    "kfa": "(Kosong)",
+                    "usulan_kfa": "93007986",
+                    "usulan_alt": "POV 92001711",
+                    "usulan_note": "Chloramphenicol 10 mg/mL Tetes Telinga (ERLAMYCETIN)"
                 },
                 {
                     "no": 10,
                     "id_brg": "171",
                     "nama": "ERLAMYCETIN EYE DROP ( MATA )",
-                    "kfa": "(Kosong)"
+                    "kfa": "(Kosong)",
+                    "usulan_kfa": "93008275",
+                    "usulan_alt": "POV 92001168 / Plus 93011957",
+                    "usulan_note": "Chloramphenicol 5 mg/mL Tetes Mata (ERLAMYCETIN)"
                 },
                 {
                     "no": 11,
                     "id_brg": "218",
                     "nama": "GENTAMYCIN TETES MATA 0,3%",
-                    "kfa": "(Kosong)"
+                    "kfa": "(Kosong)",
+                    "usulan_kfa": "92000883",
+                    "usulan_alt": "Erela 93001537 / Genoint 93008277",
+                    "usulan_note": "Gentamicin Sulfate 3 mg/mL (0,3%) Tetes Mata"
                 },
                 {
                     "no": 12,
                     "id_brg": "143",
                     "nama": "INFUS D5% 100 ML",
-                    "kfa": "92000176"
+                    "kfa": "92000176",
+                    "usulan_kfa": "",
+                    "usulan_alt": "",
+                    "usulan_note": ""
                 },
                 {
                     "no": 13,
                     "id_brg": "59",
                     "nama": "INFUS D5% 500 ML",
-                    "kfa": "92000176"
+                    "kfa": "92000176",
+                    "usulan_kfa": "",
+                    "usulan_alt": "",
+                    "usulan_note": ""
                 },
                 {
                     "no": 14,
                     "id_brg": "62",
                     "nama": "INFUS KA-EN 3B",
-                    "kfa": "93001134"
+                    "kfa": "93001134",
+                    "usulan_kfa": "",
+                    "usulan_alt": "",
+                    "usulan_note": ""
                 },
                 {
                     "no": 15,
                     "id_brg": "149",
                     "nama": "INFUS KCL 100 ML",
-                    "kfa": "93012515"
+                    "kfa": "93012515",
+                    "usulan_kfa": "",
+                    "usulan_alt": "",
+                    "usulan_note": ""
                 },
                 {
                     "no": 16,
                     "id_brg": "135",
                     "nama": "INFUS NACL 100 ML",
-                    "kfa": "92000174"
+                    "kfa": "92000174",
+                    "usulan_kfa": "",
+                    "usulan_alt": "",
+                    "usulan_note": ""
                 },
                 {
                     "no": 17,
                     "id_brg": "60",
                     "nama": "INFUS NACL 500 ML",
-                    "kfa": "93001134"
+                    "kfa": "93001134",
+                    "usulan_kfa": "",
+                    "usulan_alt": "",
+                    "usulan_note": ""
                 },
                 {
                     "no": 18,
                     "id_brg": "61",
                     "nama": "INFUS RL ( RINGER LACTAT ) 500 ML",
-                    "kfa": "93001134"
+                    "kfa": "93001134",
+                    "usulan_kfa": "",
+                    "usulan_alt": "",
+                    "usulan_note": ""
                 },
                 {
                     "no": 19,
                     "id_brg": "175",
                     "nama": "KAEN 3B",
-                    "kfa": "(Kosong)"
+                    "kfa": "(Kosong)",
+                    "usulan_kfa": "93001134",
+                    "usulan_alt": "KFA v2: 93020775 / POV 92004294",
+                    "usulan_note": "Sama dgn ID 62 INFUS KA-EN 3B (cek duplikat barang)"
                 },
                 {
                     "no": 20,
                     "id_brg": "70",
                     "nama": "LEVOFLOXACINE 500 MG INFUS",
-                    "kfa": "92000484"
+                    "kfa": "92000484",
+                    "usulan_kfa": "",
+                    "usulan_alt": "",
+                    "usulan_note": ""
                 },
                 {
                     "no": 21,
                     "id_brg": "71",
                     "nama": "LEVOFLOXACINE 750 MG INFUS",
-                    "kfa": "92002876"
+                    "kfa": "92002876",
+                    "usulan_kfa": "",
+                    "usulan_alt": "",
+                    "usulan_note": ""
                 },
                 {
                     "no": 22,
                     "id_brg": "75",
                     "nama": "MERSITROPIL SYRUP (PIRACETAM SYRUP)",
-                    "kfa": "92003858"
+                    "kfa": "92003858",
+                    "usulan_kfa": "",
+                    "usulan_alt": "",
+                    "usulan_note": ""
                 },
                 {
                     "no": 23,
                     "id_brg": "208",
                     "nama": "NERIPROS ORAL SOL ( RISPERIDONE )",
-                    "kfa": "(Kosong)"
+                    "kfa": "(Kosong)",
+                    "usulan_kfa": "93011769",
+                    "usulan_alt": "POV 92000169",
+                    "usulan_note": "Risperidone 1 mg/mL Oral Solution (NERIPROS)"
                 },
                 {
                     "no": 24,
                     "id_brg": "81",
                     "nama": "NOPRENIA ORAL SOLUTION (RISPERIDONE SYRUP)",
-                    "kfa": "92003721"
+                    "kfa": "92003721",
+                    "usulan_kfa": "",
+                    "usulan_alt": "",
+                    "usulan_note": ""
                 },
                 {
                     "no": 25,
                     "id_brg": "206",
                     "nama": "OBH SYRUP",
-                    "kfa": "(Kosong)"
+                    "kfa": "(Kosong)",
+                    "usulan_kfa": "92001409",
+                    "usulan_alt": "POA OBH 93002542 / Combi 93012269",
+                    "usulan_note": "Ammonium Chloride + Succus Liquiritiae Sirup (OBH)"
                 },
                 {
                     "no": 26,
                     "id_brg": "88",
                     "nama": "PARACETAMOL INFUS 100 ML",
-                    "kfa": "92000855"
+                    "kfa": "92000855",
+                    "usulan_kfa": "",
+                    "usulan_alt": "",
+                    "usulan_note": ""
                 },
                 {
                     "no": 27,
                     "id_brg": "207",
                     "nama": "PARACETAMOL SYRUP 125 MG/5 ML",
-                    "kfa": "(Kosong)"
+                    "kfa": "(Kosong)",
+                    "usulan_kfa": "92000511",
+                    "usulan_alt": "POA Generik 93002461",
+                    "usulan_note": "Paracetamol Sirup (standar KFA 120 mg/5 mL — cek etiket RSJ)"
                 },
                 {
                     "no": 28,
                     "id_brg": "226",
                     "nama": "RECO TETES MATA ( CHLORAMPHENICOL EYE DROP )",
-                    "kfa": "(Kosong)"
+                    "kfa": "(Kosong)",
+                    "usulan_kfa": "93003714",
+                    "usulan_alt": "5mL: 93003713 / POV 92001168",
+                    "usulan_note": "Chloramphenicol 5 mg/mL Tetes Mata (RECO 10 mL / 5 mL)"
                 },
                 {
                     "no": 29,
                     "id_brg": "111",
                     "nama": "SUCRALFATE SYRUP 100 ML",
-                    "kfa": "92000104"
+                    "kfa": "92000104",
+                    "usulan_kfa": "",
+                    "usulan_alt": "",
+                    "usulan_note": ""
                 },
                 {
                     "no": 30,
                     "id_brg": "6",
                     "nama": "WATER FOR INEJEKSI 25 ML (WFI)",
-                    "kfa": "92000248"
+                    "kfa": "92000248",
+                    "usulan_kfa": "",
+                    "usulan_alt": "",
+                    "usulan_note": ""
                 }
             ],
             "guide_box": {
-                "title": "Panduan Pengisian Bagian 3 (Instalasi Farmasi)",
+                "title": "Panduan Pengisian Bagian 3 (Instalasi Farmasi — Bentuk Sediaan & 13 Usulan Kode KFA)",
                 "ringkasan_items": [
                     "Sebanyak 11 jenis satuan obat yang sudah pasti (tablet, kapsul, puyer, tetes, serta 41 obat suntik vial/ampul) sudah aktif.",
                     "Tersisa 39 obat dalam kemasan campuran yang perlu konfirmasi Farmasi: 9 obat satuan TUBE (Tabel 3A) dan 30 obat satuan BOTOL (Tabel 3B).",
-                    "Pilihan ini tidak mengubah etiket obat pasien di apotek, hanya menentukan kelompok bentuk obat saat dilaporkan ke Kemenkes."
+                    "Untuk 13 obat yang Kode KFA-nya masih kosong di SIMRS (2 pada TUBE & 11 pada BOTOL), kini sudah ditampilkan Usulan Kode KFA resmi dari katalog KFA v2 Kemenkes (9200xxxx = generik/POV, 9300xxxx = merek/POA) agar Apoteker cukup mencentang ☐ ACC KFA atau menuliskan kode alternatifnya."
                 ],
                 "panduan_items": [
-                    "☐ Setuju pada Tabel 3A (73 TUBE): Centang bila setuju obat tersebut dikirim dengan label bentuk sediaan umum Krim.",
-                    "☐ Setuju pada Tabel 3B (74 BOTOL): Centang bila setuju obat tersebut dikirim dengan label bentuk sediaan umum Larutan.",
-                    "☐ Pisah: Centang bila obat perlu dipisahkan bentuk sediaannya secara khusus (misalnya Salep Mata, Sirup, Infus, atau Inhaler), lalu tulis bentuk yang diinginkan di kolom Keterangan Farmasi."
+                    "☐ Setuju / ☐ Pisah Bentuk Sediaan: Centang Setuju bila mengikuti label umum (Krim untuk TUBE, Larutan untuk BOTOL), atau centang Pisah bila ingin dipisahkan (misalnya Salep Mata, Sirup, Infus, atau Inhaler).",
+                    "☐ ACC KFA (khusus 13 baris yang belum punya KFA di SIMRS): Centang bila Usulan Kode KFA sudah sesuai dengan sediaan fisik di gudang Farmasi RSJD, atau tulis koreksi ukuran/merek di kolom Keterangan Farmasi."
                 ]
             }
         },
         "bagian_4": {
             "lokal_total": 131,
-            "lokal_ada": 1,
-            "lokal_kosong": 130,
+            "lokal_ada": 7,
+            "lokal_kosong": 0,
             "online_total": 131,
-            "online_ada": 1,
-            "online_kosong": 130,
+            "online_ada": 131,
+            "online_kosong": 0,
             "contoh_rows": [
                 {
-                    "id_kamar": "3",
+                    "id_kamar": "11",
+                    "bangsal": "Ruang Anggrek",
+                    "kelas": "Kelas III",
+                    "kamar": "Angrek I",
+                    "status_kmr": "KOSONG",
+                    "kode_ss": "0ade7793-61a7-45ee-ac6f-4b16ac02f20a"
+                },
+                {
+                    "id_kamar": "26",
+                    "bangsal": "Ruang Garuda",
+                    "kelas": "Kelas I",
+                    "kamar": "Garuda A-1",
+                    "status_kmr": "TERISI",
+                    "kode_ss": "f76fc307-a03c-42bb-b041-597dfecd1eb4"
+                },
+                {
+                    "id_kamar": "17",
+                    "bangsal": "Ruang Gelatik",
+                    "kelas": "Kelas Utama (VIP)",
+                    "kamar": "Visum",
+                    "status_kmr": "KOSONG",
+                    "kode_ss": "c2acbd20-729e-4dbd-a8e1-0dd432da39db"
+                },
+                {
+                    "id_kamar": "68",
+                    "bangsal": "Ruang Kutilang",
+                    "kelas": "Kelas III",
+                    "kamar": "Kutilang A.1",
+                    "status_kmr": "TERISI",
+                    "kode_ss": "a16e2610-5ffd-4e36-8a42-c013bed7b339"
+                },
+                {
+                    "id_kamar": "36",
+                    "bangsal": "Ruang Melati ",
+                    "kelas": "Kelas III",
+                    "kamar": "TB Airbone",
+                    "status_kmr": "TERISI",
+                    "kode_ss": "b37caf84-55ec-46e9-885e-c82c4b0eb8c3"
+                },
+                {
+                    "id_kamar": "1",
                     "bangsal": "Ruang Murai/UPIP",
                     "kelas": "Kelas II",
-                    "kamar": "I-C",
+                    "kamar": "I-A",
                     "status_kmr": "KOSONG",
-                    "kode_ss": "d2b735ce-67bf-407b-889f-8790b9dc2d47"
+                    "kode_ss": "426d3d35-28cc-4b6c-a123-9f97c838fdb1"
+                },
+                {
+                    "id_kamar": "108",
+                    "bangsal": "Ruang Nuri",
+                    "kelas": "Kelas III",
+                    "kamar": "Bangsal A.1",
+                    "status_kmr": "TERISI",
+                    "kode_ss": "b648795b-4245-4ca3-892d-b0fdcf5e1b8e"
                 }
             ],
             "bangsal_sum": {
@@ -3978,7 +4150,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Angrek I",
                     "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "kode_ss": "0ade7793-61a7-45ee-ac6f-4b16ac02f20a",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 0ade7793-61a7-45ee-ac6f-4b16ac02f20a"
                 },
                 {
                     "no": 2,
@@ -3986,8 +4159,9 @@
                     "bangsal": "Ruang Anggrek",
                     "kelas": "Kelas III",
                     "kamar": "Angrek II",
-                    "status_snap": "TERISI",
-                    "catatan_awal": ""
+                    "status_snap": "KOSONG",
+                    "kode_ss": "d1a0b832-3263-4e6e-8011-45bd9432b75f",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: d1a0b832-3263-4e6e-8011-45bd9432b75f"
                 },
                 {
                     "no": 3,
@@ -3996,7 +4170,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Angrek III",
                     "status_snap": "TERISI",
-                    "catatan_awal": ""
+                    "kode_ss": "11ca380e-15de-402b-9400-79b93bfa5ba6",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 11ca380e-15de-402b-9400-79b93bfa5ba6"
                 },
                 {
                     "no": 4,
@@ -4004,8 +4179,9 @@
                     "bangsal": "Ruang Anggrek",
                     "kelas": "Kelas III",
                     "kamar": "Angrek IV",
-                    "status_snap": "TERISI",
-                    "catatan_awal": ""
+                    "status_snap": "KOSONG",
+                    "kode_ss": "a9d3279b-dd9a-45b2-9dc5-216075b61ab9",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: a9d3279b-dd9a-45b2-9dc5-216075b61ab9"
                 },
                 {
                     "no": 5,
@@ -4013,8 +4189,9 @@
                     "bangsal": "Ruang Anggrek",
                     "kelas": "Kelas III",
                     "kamar": "Angrek V",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "c8579ff2-5ed9-43c2-aae5-afac8069ddd2",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: c8579ff2-5ed9-43c2-aae5-afac8069ddd2"
                 },
                 {
                     "no": 6,
@@ -4023,7 +4200,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Angrek VI",
                     "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "kode_ss": "332127fc-2012-4d1e-bdd4-5f3d9d4df078",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 332127fc-2012-4d1e-bdd4-5f3d9d4df078"
                 },
                 {
                     "no": 7,
@@ -4031,8 +4209,9 @@
                     "bangsal": "Ruang Garuda",
                     "kelas": "Kelas I",
                     "kamar": "Garuda A-1",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "f76fc307-a03c-42bb-b041-597dfecd1eb4",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: f76fc307-a03c-42bb-b041-597dfecd1eb4"
                 },
                 {
                     "no": 8,
@@ -4040,8 +4219,9 @@
                     "bangsal": "Ruang Garuda",
                     "kelas": "Kelas I",
                     "kamar": "Garuda A-2",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "48049ac2-6d71-4c7f-8493-a3ca38beb359",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 48049ac2-6d71-4c7f-8493-a3ca38beb359"
                 },
                 {
                     "no": 9,
@@ -4049,8 +4229,9 @@
                     "bangsal": "Ruang Garuda",
                     "kelas": "Kelas I",
                     "kamar": "Garuda B-1",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "82d5bf1b-5fce-42ed-b59f-39cda3774dc1",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 82d5bf1b-5fce-42ed-b59f-39cda3774dc1"
                 },
                 {
                     "no": 10,
@@ -4058,8 +4239,9 @@
                     "bangsal": "Ruang Garuda",
                     "kelas": "Kelas I",
                     "kamar": "Garuda B-2",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "3a07d022-7ce8-4bc0-8fc1-dc5cedf89976",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 3a07d022-7ce8-4bc0-8fc1-dc5cedf89976"
                 },
                 {
                     "no": 11,
@@ -4067,8 +4249,9 @@
                     "bangsal": "Ruang Garuda",
                     "kelas": "Kelas I",
                     "kamar": "Garuda C-1",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "e28da945-ae8a-4ae4-b3ac-034dc7c17dec",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: e28da945-ae8a-4ae4-b3ac-034dc7c17dec"
                 },
                 {
                     "no": 12,
@@ -4076,8 +4259,9 @@
                     "bangsal": "Ruang Garuda",
                     "kelas": "Kelas I",
                     "kamar": "Garuda C-2",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "1504d726-f64e-4a0b-a887-9cc78bdf3e75",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 1504d726-f64e-4a0b-a887-9cc78bdf3e75"
                 },
                 {
                     "no": 13,
@@ -4086,7 +4270,8 @@
                     "kelas": "Kelas Utama (VIP)",
                     "kamar": "Garuda VIP-A",
                     "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "kode_ss": "f3a17f9f-03ab-4e6f-b77f-d2c0e97b84ba",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: f3a17f9f-03ab-4e6f-b77f-d2c0e97b84ba"
                 },
                 {
                     "no": 14,
@@ -4095,7 +4280,8 @@
                     "kelas": "Kelas Utama (VIP)",
                     "kamar": "Garuda VIP-B",
                     "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "kode_ss": "bc4d814a-d905-4cbd-97a9-76cd5484c4e5",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: bc4d814a-d905-4cbd-97a9-76cd5484c4e5"
                 },
                 {
                     "no": 15,
@@ -4104,7 +4290,8 @@
                     "kelas": "Kelas Utama (VIP)",
                     "kamar": "Garuda VIP-C",
                     "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "kode_ss": "71a1b355-0673-4dcd-99d2-ac4c09154391",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 71a1b355-0673-4dcd-99d2-ac4c09154391"
                 },
                 {
                     "no": 16,
@@ -4113,7 +4300,8 @@
                     "kelas": "Kelas I",
                     "kamar": "Seklusi",
                     "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "kode_ss": "9c569298-5b5b-45d4-813f-12c10ff40013",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 9c569298-5b5b-45d4-813f-12c10ff40013"
                 },
                 {
                     "no": 17,
@@ -4122,7 +4310,8 @@
                     "kelas": "Kelas I",
                     "kamar": "Gelatik I-A",
                     "status_snap": "TERISI",
-                    "catatan_awal": ""
+                    "kode_ss": "fcc33cea-2e38-4e45-85af-c57af3b94db7",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: fcc33cea-2e38-4e45-85af-c57af3b94db7"
                 },
                 {
                     "no": 18,
@@ -4130,8 +4319,9 @@
                     "bangsal": "Ruang Gelatik",
                     "kelas": "Kelas II",
                     "kamar": "Gelatik II-A",
-                    "status_snap": "TERISI",
-                    "catatan_awal": ""
+                    "status_snap": "KOSONG",
+                    "kode_ss": "f0fa6517-aedb-4fec-8dd2-0f4ea33a2732",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: f0fa6517-aedb-4fec-8dd2-0f4ea33a2732"
                 },
                 {
                     "no": 19,
@@ -4140,7 +4330,8 @@
                     "kelas": "Kelas II",
                     "kamar": "Gelatik II-B",
                     "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "kode_ss": "b88cb21f-5c60-4361-80d7-09644dadbbc8",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: b88cb21f-5c60-4361-80d7-09644dadbbc8"
                 },
                 {
                     "no": 20,
@@ -4149,7 +4340,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Gelatik III-A",
                     "status_snap": "TERISI",
-                    "catatan_awal": ""
+                    "kode_ss": "6391a709-befe-47d5-bf16-95733dc7c739",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 6391a709-befe-47d5-bf16-95733dc7c739"
                 },
                 {
                     "no": 21,
@@ -4158,7 +4350,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Gelatik III-B",
                     "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "kode_ss": "377d97bc-c759-4ed3-92bf-bae5a74aaf70",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 377d97bc-c759-4ed3-92bf-bae5a74aaf70"
                 },
                 {
                     "no": 22,
@@ -4167,7 +4360,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Gelatik III-C",
                     "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "kode_ss": "75dbe086-9a05-450c-90a5-feac8adc019f",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 75dbe086-9a05-450c-90a5-feac8adc019f"
                 },
                 {
                     "no": 23,
@@ -4176,7 +4370,8 @@
                     "kelas": "Kelas I",
                     "kamar": "Seklusi I-A",
                     "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "kode_ss": "f406e70e-d66d-42f1-a2f0-512ff0206be6",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: f406e70e-d66d-42f1-a2f0-512ff0206be6"
                 },
                 {
                     "no": 24,
@@ -4185,7 +4380,8 @@
                     "kelas": "Kelas Utama (VIP)",
                     "kamar": "Upip",
                     "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "kode_ss": "49fcf0cd-c328-40bf-ae00-efc8e39e7194",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 49fcf0cd-c328-40bf-ae00-efc8e39e7194"
                 },
                 {
                     "no": 25,
@@ -4194,7 +4390,8 @@
                     "kelas": "Kelas Utama (VIP)",
                     "kamar": "Visum",
                     "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "kode_ss": "c2acbd20-729e-4dbd-a8e1-0dd432da39db",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: c2acbd20-729e-4dbd-a8e1-0dd432da39db"
                 },
                 {
                     "no": 26,
@@ -4203,7 +4400,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Kutilang A.1",
                     "status_snap": "TERISI",
-                    "catatan_awal": ""
+                    "kode_ss": "a16e2610-5ffd-4e36-8a42-c013bed7b339",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: a16e2610-5ffd-4e36-8a42-c013bed7b339"
                 },
                 {
                     "no": 27,
@@ -4212,7 +4410,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Kutilang A.2",
                     "status_snap": "TERISI",
-                    "catatan_awal": ""
+                    "kode_ss": "b4e982ec-1195-4690-8dd9-b8fa4c458251",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: b4e982ec-1195-4690-8dd9-b8fa4c458251"
                 },
                 {
                     "no": 28,
@@ -4221,7 +4420,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Kutilang A.3",
                     "status_snap": "TERISI",
-                    "catatan_awal": ""
+                    "kode_ss": "4788e454-9ff7-40cf-b32e-cbd477040e5e",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 4788e454-9ff7-40cf-b32e-cbd477040e5e"
                 },
                 {
                     "no": 29,
@@ -4230,7 +4430,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Kutilang A.4",
                     "status_snap": "TERISI",
-                    "catatan_awal": ""
+                    "kode_ss": "34c84d43-b70a-49ca-adca-a0b4574866b5",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 34c84d43-b70a-49ca-adca-a0b4574866b5"
                 },
                 {
                     "no": 30,
@@ -4239,7 +4440,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Kutilang A.5",
                     "status_snap": "TERISI",
-                    "catatan_awal": ""
+                    "kode_ss": "409e5afd-3051-48d6-a69e-956521acf7a0",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 409e5afd-3051-48d6-a69e-956521acf7a0"
                 },
                 {
                     "no": 31,
@@ -4248,7 +4450,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Kutilang A.6",
                     "status_snap": "TERISI",
-                    "catatan_awal": ""
+                    "kode_ss": "55d11c56-5839-48cb-b0a3-e600e44b4560",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 55d11c56-5839-48cb-b0a3-e600e44b4560"
                 },
                 {
                     "no": 32,
@@ -4257,7 +4460,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Kutilang A.7",
                     "status_snap": "TERISI",
-                    "catatan_awal": ""
+                    "kode_ss": "c4ad8acc-184e-47e3-9170-121903601d65",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: c4ad8acc-184e-47e3-9170-121903601d65"
                 },
                 {
                     "no": 33,
@@ -4266,7 +4470,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Kutilang A.8",
                     "status_snap": "TERISI",
-                    "catatan_awal": ""
+                    "kode_ss": "a7d38c4a-2a3e-4443-8c45-e644d5def96e",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: a7d38c4a-2a3e-4443-8c45-e644d5def96e"
                 },
                 {
                     "no": 34,
@@ -4275,7 +4480,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Kutilang B.1",
                     "status_snap": "TERISI",
-                    "catatan_awal": ""
+                    "kode_ss": "33d53b39-cd1d-4af2-8fdb-6b1c97da3186",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 33d53b39-cd1d-4af2-8fdb-6b1c97da3186"
                 },
                 {
                     "no": 35,
@@ -4284,7 +4490,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Kutilang B.2",
                     "status_snap": "TERISI",
-                    "catatan_awal": ""
+                    "kode_ss": "788187e6-9188-4d03-a7b4-d1fbe9b0e048",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 788187e6-9188-4d03-a7b4-d1fbe9b0e048"
                 },
                 {
                     "no": 36,
@@ -4292,8 +4499,9 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang B.3",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "9528f4e9-714d-43f1-bb5e-a73ca064115e",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 9528f4e9-714d-43f1-bb5e-a73ca064115e"
                 },
                 {
                     "no": 37,
@@ -4301,8 +4509,9 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang B.4",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "da4e4c13-a7bf-45d8-bbd0-f0e57a5d467e",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: da4e4c13-a7bf-45d8-bbd0-f0e57a5d467e"
                 },
                 {
                     "no": 38,
@@ -4310,8 +4519,9 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang B.5",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "2d5c4d8c-cb17-4f26-8668-764defc9296f",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 2d5c4d8c-cb17-4f26-8668-764defc9296f"
                 },
                 {
                     "no": 39,
@@ -4319,8 +4529,9 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang B.6",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "ca768dd9-dd37-4367-8854-14e39ba812af",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: ca768dd9-dd37-4367-8854-14e39ba812af"
                 },
                 {
                     "no": 40,
@@ -4328,8 +4539,9 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang B.7",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "eefc07ad-f097-406c-8080-f1c65e6ab1ad",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: eefc07ad-f097-406c-8080-f1c65e6ab1ad"
                 },
                 {
                     "no": 41,
@@ -4337,8 +4549,9 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang B.8",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "757c7dbb-897f-41dc-a6a6-9642ac92abf2",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 757c7dbb-897f-41dc-a6a6-9642ac92abf2"
                 },
                 {
                     "no": 42,
@@ -4346,8 +4559,9 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang C.1",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "f5447f1c-8130-43a3-a34b-79f284ab4dbe",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: f5447f1c-8130-43a3-a34b-79f284ab4dbe"
                 },
                 {
                     "no": 43,
@@ -4355,8 +4569,9 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang C.2",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "6b3ca71a-d3c0-4062-ae35-b919711e351e",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 6b3ca71a-d3c0-4062-ae35-b919711e351e"
                 },
                 {
                     "no": 44,
@@ -4364,8 +4579,9 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang C.3",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "d73d48f1-7a81-42fd-9678-10cbe9389825",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: d73d48f1-7a81-42fd-9678-10cbe9389825"
                 },
                 {
                     "no": 45,
@@ -4373,8 +4589,9 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang C.4",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "d7d52b38-19eb-4436-b0fe-0e407b0379f2",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: d7d52b38-19eb-4436-b0fe-0e407b0379f2"
                 },
                 {
                     "no": 46,
@@ -4382,8 +4599,9 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang C.5",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "e9d76298-d48b-441f-ab3f-e9ea5212383c",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: e9d76298-d48b-441f-ab3f-e9ea5212383c"
                 },
                 {
                     "no": 47,
@@ -4391,8 +4609,9 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang C.6",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "db42ed82-4bba-46dc-95d5-b44c521f88fc",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: db42ed82-4bba-46dc-95d5-b44c521f88fc"
                 },
                 {
                     "no": 48,
@@ -4400,8 +4619,9 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang C.7",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "96bfb53e-582f-4e1e-9682-7b29b909b2bb",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 96bfb53e-582f-4e1e-9682-7b29b909b2bb"
                 },
                 {
                     "no": 49,
@@ -4410,7 +4630,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Kutilang C.8",
                     "status_snap": "TERISI",
-                    "catatan_awal": ""
+                    "kode_ss": "39bdb5fb-cc33-4f12-bd02-793311e428a7",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 39bdb5fb-cc33-4f12-bd02-793311e428a7"
                 },
                 {
                     "no": 50,
@@ -4418,8 +4639,9 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang D.1",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "d309f271-d50f-4780-9647-ea512e999c1a",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: d309f271-d50f-4780-9647-ea512e999c1a"
                 },
                 {
                     "no": 51,
@@ -4427,8 +4649,9 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang D.2",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "165411f3-6032-4607-9a6c-52b170d16ad6",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 165411f3-6032-4607-9a6c-52b170d16ad6"
                 },
                 {
                     "no": 52,
@@ -4437,7 +4660,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Kutilang D.3",
                     "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "kode_ss": "4e4a9470-bbd1-4b96-8c46-87489db6a020",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 4e4a9470-bbd1-4b96-8c46-87489db6a020"
                 },
                 {
                     "no": 53,
@@ -4445,8 +4669,9 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang D.4",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "941522de-2f0f-4187-b31b-2f3c66db146c",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 941522de-2f0f-4187-b31b-2f3c66db146c"
                 },
                 {
                     "no": 54,
@@ -4454,8 +4679,9 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang D.5",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "9db3a733-6069-4321-8847-92166df4aa3f",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 9db3a733-6069-4321-8847-92166df4aa3f"
                 },
                 {
                     "no": 55,
@@ -4464,7 +4690,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Kutilang D.6",
                     "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "kode_ss": "9285c62d-8721-44da-a431-5bf4a59fa6e4",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 9285c62d-8721-44da-a431-5bf4a59fa6e4"
                 },
                 {
                     "no": 56,
@@ -4472,8 +4699,9 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang D.7",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "4ed79a22-f4f9-4d08-9620-40b1b4c6a6a3",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 4ed79a22-f4f9-4d08-9620-40b1b4c6a6a3"
                 },
                 {
                     "no": 57,
@@ -4481,8 +4709,9 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang D.8",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "3baf6bbe-2318-4399-8e3f-5c1a48b86a73",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 3baf6bbe-2318-4399-8e3f-5c1a48b86a73"
                 },
                 {
                     "no": 58,
@@ -4490,8 +4719,9 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang E.1",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "8ee5c9fe-1d5e-491d-a3a7-7d7adeff4f69",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 8ee5c9fe-1d5e-491d-a3a7-7d7adeff4f69"
                 },
                 {
                     "no": 59,
@@ -4499,8 +4729,9 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang E.2",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "52cb7be4-d774-489c-aeeb-5a126f099ce4",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 52cb7be4-d774-489c-aeeb-5a126f099ce4"
                 },
                 {
                     "no": 60,
@@ -4508,8 +4739,9 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang E.3",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "b3c6a2ea-2cd9-4c76-aef0-f0c4e018c2d1",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: b3c6a2ea-2cd9-4c76-aef0-f0c4e018c2d1"
                 },
                 {
                     "no": 61,
@@ -4517,8 +4749,9 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang E.4",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "c7bf4f81-4418-47a8-9f23-6b7b26631979",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: c7bf4f81-4418-47a8-9f23-6b7b26631979"
                 },
                 {
                     "no": 62,
@@ -4526,8 +4759,9 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang E.5",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "9d30b285-b82e-4de2-89b9-e470e13d3a92",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 9d30b285-b82e-4de2-89b9-e470e13d3a92"
                 },
                 {
                     "no": 63,
@@ -4535,8 +4769,9 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang E.6",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "eb17b7e9-09d9-4188-a49b-676dc73800a7",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: eb17b7e9-09d9-4188-a49b-676dc73800a7"
                 },
                 {
                     "no": 64,
@@ -4544,8 +4779,9 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang E.7",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "e5ea6f49-7595-4c13-835d-ce32dd182e49",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: e5ea6f49-7595-4c13-835d-ce32dd182e49"
                 },
                 {
                     "no": 65,
@@ -4553,8 +4789,9 @@
                     "bangsal": "Ruang Kutilang",
                     "kelas": "Kelas III",
                     "kamar": "Kutilang E.8",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "c70a025d-2df5-47c9-a70c-3cde6944e3df",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: c70a025d-2df5-47c9-a70c-3cde6944e3df"
                 },
                 {
                     "no": 66,
@@ -4563,7 +4800,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Imonocompramise (High Care)",
                     "status_snap": "TERISI",
-                    "catatan_awal": ""
+                    "kode_ss": "450613e8-882b-4aff-bcc5-2907e10d841a",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 450613e8-882b-4aff-bcc5-2907e10d841a"
                 },
                 {
                     "no": 67,
@@ -4572,7 +4810,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Melati Anak III.1",
                     "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "kode_ss": "f85f7698-d4c5-4852-bb23-95e24b8d0d29",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: f85f7698-d4c5-4852-bb23-95e24b8d0d29"
                 },
                 {
                     "no": 68,
@@ -4581,7 +4820,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Melati Anak III.2",
                     "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "kode_ss": "49ecb449-0019-47a9-9f97-785ec25a02ea",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 49ecb449-0019-47a9-9f97-785ec25a02ea"
                 },
                 {
                     "no": 69,
@@ -4589,8 +4829,9 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas I",
                     "kamar": "Melati Dewasa I.1",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "17ce2573-e8b9-4b0b-b63a-fec1afb635f5",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 17ce2573-e8b9-4b0b-b63a-fec1afb635f5"
                 },
                 {
                     "no": 70,
@@ -4599,7 +4840,8 @@
                     "kelas": "Kelas I",
                     "kamar": "Melati Dewasa I.2",
                     "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "kode_ss": "368594ac-12fc-4df9-846d-cefb6669fce4",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 368594ac-12fc-4df9-846d-cefb6669fce4"
                 },
                 {
                     "no": 71,
@@ -4607,8 +4849,9 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas II",
                     "kamar": "Melati Dewasa II.1",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "99857ec6-a4d0-48c1-88f2-c1999ebb3b77",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 99857ec6-a4d0-48c1-88f2-c1999ebb3b77"
                 },
                 {
                     "no": 72,
@@ -4616,8 +4859,9 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas II",
                     "kamar": "Melati Dewasa II.2",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "f226b74e-f4fb-4197-be9a-bb631dd51d60",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: f226b74e-f4fb-4197-be9a-bb631dd51d60"
                 },
                 {
                     "no": 73,
@@ -4625,8 +4869,9 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas II",
                     "kamar": "Melati Dewasa II.3",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "8d3226c2-3067-4db7-a5aa-a07f4f9625a6",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 8d3226c2-3067-4db7-a5aa-a07f4f9625a6"
                 },
                 {
                     "no": 74,
@@ -4635,7 +4880,8 @@
                     "kelas": "Kelas II",
                     "kamar": "Melati Dewasa II.4",
                     "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "kode_ss": "df85911f-123e-4b1f-8aed-5cdec8c658b3",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: df85911f-123e-4b1f-8aed-5cdec8c658b3"
                 },
                 {
                     "no": 75,
@@ -4644,7 +4890,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Melati Dewasa III.1",
                     "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "kode_ss": "d5908ea8-8726-4b1e-8d29-f985f4df2523",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: d5908ea8-8726-4b1e-8d29-f985f4df2523"
                 },
                 {
                     "no": 76,
@@ -4652,8 +4899,9 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas III",
                     "kamar": "Melati Dewasa III.10",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "d95ee70c-0135-4c09-8540-293de93feac9",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: d95ee70c-0135-4c09-8540-293de93feac9"
                 },
                 {
                     "no": 77,
@@ -4662,7 +4910,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Melati Dewasa III.11",
                     "status_snap": "TERISI",
-                    "catatan_awal": ""
+                    "kode_ss": "5c817dda-078c-4145-b924-9c32cd305c5c",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 5c817dda-078c-4145-b924-9c32cd305c5c"
                 },
                 {
                     "no": 78,
@@ -4671,7 +4920,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Melati Dewasa III.12",
                     "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "kode_ss": "56bd7b22-2c96-4f27-9df2-530515733f4c",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 56bd7b22-2c96-4f27-9df2-530515733f4c"
                 },
                 {
                     "no": 79,
@@ -4680,7 +4930,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Melati Dewasa III.13",
                     "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "kode_ss": "457547a7-364e-4454-b405-0dae0c041cf3",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 457547a7-364e-4454-b405-0dae0c041cf3"
                 },
                 {
                     "no": 80,
@@ -4689,7 +4940,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Melati Dewasa III.14",
                     "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "kode_ss": "0d31bf04-5ca5-46f1-94f8-91c8abbbaaa8",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 0d31bf04-5ca5-46f1-94f8-91c8abbbaaa8"
                 },
                 {
                     "no": 81,
@@ -4697,8 +4949,9 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas III",
                     "kamar": "Melati Dewasa III.2",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "8f625988-acbd-4d23-ab0f-1a877b9acd1a",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 8f625988-acbd-4d23-ab0f-1a877b9acd1a"
                 },
                 {
                     "no": 82,
@@ -4707,7 +4960,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Melati Dewasa III.3",
                     "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "kode_ss": "bef17ff5-178c-4869-9213-8f20735a21a6",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: bef17ff5-178c-4869-9213-8f20735a21a6"
                 },
                 {
                     "no": 83,
@@ -4716,7 +4970,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Melati Dewasa III.4",
                     "status_snap": "TERISI",
-                    "catatan_awal": ""
+                    "kode_ss": "51914fcd-76f8-4c9a-86ea-20882b5da2e3",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 51914fcd-76f8-4c9a-86ea-20882b5da2e3"
                 },
                 {
                     "no": 84,
@@ -4724,8 +4979,9 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas III",
                     "kamar": "Melati Dewasa III.5",
-                    "status_snap": "TERISI",
-                    "catatan_awal": ""
+                    "status_snap": "KOSONG",
+                    "kode_ss": "39e79a41-f829-4de6-8d9c-c96aa4e58c88",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 39e79a41-f829-4de6-8d9c-c96aa4e58c88"
                 },
                 {
                     "no": 85,
@@ -4733,8 +4989,9 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas III",
                     "kamar": "Melati Dewasa III.6",
-                    "status_snap": "TERISI",
-                    "catatan_awal": ""
+                    "status_snap": "KOSONG",
+                    "kode_ss": "6ca10b63-0155-40b9-bcab-58d0dbbbac34",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 6ca10b63-0155-40b9-bcab-58d0dbbbac34"
                 },
                 {
                     "no": 86,
@@ -4743,7 +5000,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Melati Dewasa III.7",
                     "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "kode_ss": "3dda7a58-1e51-4578-9d98-bd1af548716e",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 3dda7a58-1e51-4578-9d98-bd1af548716e"
                 },
                 {
                     "no": 87,
@@ -4752,7 +5010,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Melati Dewasa III.8",
                     "status_snap": "TERISI",
-                    "catatan_awal": ""
+                    "kode_ss": "6d2d663c-9de0-4b2d-8723-de7d3a23f27a",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 6d2d663c-9de0-4b2d-8723-de7d3a23f27a"
                 },
                 {
                     "no": 88,
@@ -4761,7 +5020,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Melati Dewasa III.9",
                     "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "kode_ss": "d4ca4736-47b1-416d-a5bf-ae93fe34088d",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: d4ca4736-47b1-416d-a5bf-ae93fe34088d"
                 },
                 {
                     "no": 89,
@@ -4769,8 +5029,9 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas III",
                     "kamar": "Seklusi / Isolasi Anak",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "6b436f53-92d7-4fd1-8cf8-da78a437f6c9",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 6b436f53-92d7-4fd1-8cf8-da78a437f6c9"
                 },
                 {
                     "no": 90,
@@ -4779,7 +5040,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Seklusi / Isolasi Dewasa 1",
                     "status_snap": "TERISI",
-                    "catatan_awal": ""
+                    "kode_ss": "8cf5a4c7-0a0e-41ed-afcf-83d7d0cec949",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 8cf5a4c7-0a0e-41ed-afcf-83d7d0cec949"
                 },
                 {
                     "no": 91,
@@ -4787,8 +5049,9 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas III",
                     "kamar": "Seklusi / Isolasi Dewasa 2",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "5b6ddb5b-76a6-4040-98a1-cddf4d53610e",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 5b6ddb5b-76a6-4040-98a1-cddf4d53610e"
                 },
                 {
                     "no": 92,
@@ -4797,7 +5060,8 @@
                     "kelas": "Kelas III",
                     "kamar": "TB Airbone",
                     "status_snap": "TERISI",
-                    "catatan_awal": ""
+                    "kode_ss": "b37caf84-55ec-46e9-885e-c82c4b0eb8c3",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: b37caf84-55ec-46e9-885e-c82c4b0eb8c3"
                 },
                 {
                     "no": 93,
@@ -4806,7 +5070,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Upip 1",
                     "status_snap": "TERISI",
-                    "catatan_awal": ""
+                    "kode_ss": "91ec30b0-334a-4fd3-9fe7-33ead068e23a",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 91ec30b0-334a-4fd3-9fe7-33ead068e23a"
                 },
                 {
                     "no": 94,
@@ -4814,8 +5079,9 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas III",
                     "kamar": "Upip 2",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "b3b06b3a-24d7-49d0-b525-7a07be19c0c9",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: b3b06b3a-24d7-49d0-b525-7a07be19c0c9"
                 },
                 {
                     "no": 95,
@@ -4824,7 +5090,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Upip 3",
                     "status_snap": "TERISI",
-                    "catatan_awal": ""
+                    "kode_ss": "fb393e12-741c-4f3f-899e-97460ddefeab",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: fb393e12-741c-4f3f-899e-97460ddefeab"
                 },
                 {
                     "no": 96,
@@ -4832,8 +5099,9 @@
                     "bangsal": "Ruang Melati",
                     "kelas": "Kelas III",
                     "kamar": "Upip 4",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "aac002b4-2c90-4361-870d-4d5856f567c1",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: aac002b4-2c90-4361-870d-4d5856f567c1"
                 },
                 {
                     "no": 97,
@@ -4842,7 +5110,8 @@
                     "kelas": "Kelas Utama (VIP)",
                     "kamar": "Visum",
                     "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "kode_ss": "81f70f65-4c0e-4005-9c1c-c6ac647fae54",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 81f70f65-4c0e-4005-9c1c-c6ac647fae54"
                 },
                 {
                     "no": 98,
@@ -4850,8 +5119,9 @@
                     "bangsal": "Ruang Murai/UPIP",
                     "kelas": "Kelas II",
                     "kamar": "I-A",
-                    "status_snap": "TERISI",
-                    "catatan_awal": ""
+                    "status_snap": "KOSONG",
+                    "kode_ss": "426d3d35-28cc-4b6c-a123-9f97c838fdb1",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 426d3d35-28cc-4b6c-a123-9f97c838fdb1"
                 },
                 {
                     "no": 99,
@@ -4859,8 +5129,9 @@
                     "bangsal": "Ruang Murai/UPIP",
                     "kelas": "Kelas II",
                     "kamar": "I-B",
-                    "status_snap": "TERISI",
-                    "catatan_awal": ""
+                    "status_snap": "KOSONG",
+                    "kode_ss": "bee47a14-ec7f-4506-80ea-15e240205cc1",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: bee47a14-ec7f-4506-80ea-15e240205cc1"
                 },
                 {
                     "no": 100,
@@ -4868,8 +5139,9 @@
                     "bangsal": "Ruang Murai/UPIP",
                     "kelas": "Kelas II",
                     "kamar": "I-C",
-                    "status_snap": "TERISI",
-                    "catatan_awal": "SUDAH TERDAFTAR PRODUKSI (23 Des 2026 12:09 WIB): kode_ss resmi Kemenkes = d2b735ce-67bf-407b-889f-8790b9dc2d47 (tersinkron DB Online & DB Lokal)."
+                    "status_snap": "KOSONG",
+                    "kode_ss": "d2b735ce-67bf-407b-889f-8790b9dc2d47",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: d2b735ce-67bf-407b-889f-8790b9dc2d47"
                 },
                 {
                     "no": 101,
@@ -4877,8 +5149,9 @@
                     "bangsal": "Ruang Murai/UPIP",
                     "kelas": "Kelas II",
                     "kamar": "I-D",
-                    "status_snap": "TERISI",
-                    "catatan_awal": ""
+                    "status_snap": "KOSONG",
+                    "kode_ss": "cfca80f6-a50b-4121-a263-3fe06be179e9",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: cfca80f6-a50b-4121-a263-3fe06be179e9"
                 },
                 {
                     "no": 102,
@@ -4886,8 +5159,9 @@
                     "bangsal": "Ruang Murai/UPIP",
                     "kelas": "Kelas II",
                     "kamar": "II-A",
-                    "status_snap": "TERISI",
-                    "catatan_awal": ""
+                    "status_snap": "KOSONG",
+                    "kode_ss": "dbd0c12b-9267-4ae8-be55-cea633564a74",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: dbd0c12b-9267-4ae8-be55-cea633564a74"
                 },
                 {
                     "no": 103,
@@ -4895,8 +5169,9 @@
                     "bangsal": "Ruang Murai/UPIP",
                     "kelas": "Kelas II",
                     "kamar": "II-B",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "782e4256-d586-4085-8783-7ba6a3a66c62",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 782e4256-d586-4085-8783-7ba6a3a66c62"
                 },
                 {
                     "no": 104,
@@ -4904,8 +5179,9 @@
                     "bangsal": "Ruang Murai/UPIP",
                     "kelas": "Kelas II",
                     "kamar": "II-C",
-                    "status_snap": "TERISI",
-                    "catatan_awal": ""
+                    "status_snap": "KOSONG",
+                    "kode_ss": "9d122dde-9378-4e07-83da-b4f22d62afcf",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 9d122dde-9378-4e07-83da-b4f22d62afcf"
                 },
                 {
                     "no": 105,
@@ -4914,7 +5190,8 @@
                     "kelas": "Kelas II",
                     "kamar": "III-A",
                     "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "kode_ss": "2d03a5f1-ddf4-444a-b749-1948ba765e61",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 2d03a5f1-ddf4-444a-b749-1948ba765e61"
                 },
                 {
                     "no": 106,
@@ -4923,7 +5200,8 @@
                     "kelas": "Kelas II",
                     "kamar": "III-B",
                     "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "kode_ss": "1da55bd4-d3c7-46ed-a989-e6a4c2e65d4f",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 1da55bd4-d3c7-46ed-a989-e6a4c2e65d4f"
                 },
                 {
                     "no": 107,
@@ -4932,7 +5210,8 @@
                     "kelas": "Kelas II",
                     "kamar": "Seklusi / III-C",
                     "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "kode_ss": "79c85147-e8ac-4d2b-a62f-138154bfc747",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 79c85147-e8ac-4d2b-a62f-138154bfc747"
                 },
                 {
                     "no": 108,
@@ -4941,7 +5220,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Bangsal A.1",
                     "status_snap": "TERISI",
-                    "catatan_awal": ""
+                    "kode_ss": "b648795b-4245-4ca3-892d-b0fdcf5e1b8e",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: b648795b-4245-4ca3-892d-b0fdcf5e1b8e"
                 },
                 {
                     "no": 109,
@@ -4949,8 +5229,9 @@
                     "bangsal": "Ruang Nuri",
                     "kelas": "Kelas III",
                     "kamar": "Bangsal A.2",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "eb0eeb0e-651d-45ef-bb17-9ef9a7e4f6f7",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: eb0eeb0e-651d-45ef-bb17-9ef9a7e4f6f7"
                 },
                 {
                     "no": 110,
@@ -4959,7 +5240,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Bangsal A.3",
                     "status_snap": "TERISI",
-                    "catatan_awal": ""
+                    "kode_ss": "8640e9cc-f5e7-4f3e-9648-936aa6799b76",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 8640e9cc-f5e7-4f3e-9648-936aa6799b76"
                 },
                 {
                     "no": 111,
@@ -4968,7 +5250,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Bangsal A.4",
                     "status_snap": "TERISI",
-                    "catatan_awal": ""
+                    "kode_ss": "d9c58552-b7c5-44ad-ad54-0a9b1bb4a6ee",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: d9c58552-b7c5-44ad-ad54-0a9b1bb4a6ee"
                 },
                 {
                     "no": 112,
@@ -4977,7 +5260,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Bangsal A.5",
                     "status_snap": "TERISI",
-                    "catatan_awal": ""
+                    "kode_ss": "24836e23-39f7-4ce1-9333-714427da7507",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 24836e23-39f7-4ce1-9333-714427da7507"
                 },
                 {
                     "no": 113,
@@ -4985,8 +5269,9 @@
                     "bangsal": "Ruang Nuri",
                     "kelas": "Kelas III",
                     "kamar": "Bangsal A.6",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "347a3f97-9fe4-4e53-b2ec-7daf673b4b14",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 347a3f97-9fe4-4e53-b2ec-7daf673b4b14"
                 },
                 {
                     "no": 114,
@@ -4995,7 +5280,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Bangsal A.7",
                     "status_snap": "TERISI",
-                    "catatan_awal": ""
+                    "kode_ss": "5d0cd488-99c5-47f5-9b5a-a45d3cb7aab0",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 5d0cd488-99c5-47f5-9b5a-a45d3cb7aab0"
                 },
                 {
                     "no": 115,
@@ -5004,7 +5290,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Bangsal B.1",
                     "status_snap": "TERISI",
-                    "catatan_awal": ""
+                    "kode_ss": "33dcf7bc-e8b4-4493-b759-620875807823",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 33dcf7bc-e8b4-4493-b759-620875807823"
                 },
                 {
                     "no": 116,
@@ -5013,7 +5300,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Bangsal B.2",
                     "status_snap": "TERISI",
-                    "catatan_awal": ""
+                    "kode_ss": "1a6957cf-1668-4f46-a943-37411b5f9c4d",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 1a6957cf-1668-4f46-a943-37411b5f9c4d"
                 },
                 {
                     "no": 117,
@@ -5021,8 +5309,9 @@
                     "bangsal": "Ruang Nuri",
                     "kelas": "Kelas III",
                     "kamar": "Bangsal B.3",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "2edece85-4467-4e37-b08c-51b2ab582bf6",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 2edece85-4467-4e37-b08c-51b2ab582bf6"
                 },
                 {
                     "no": 118,
@@ -5031,7 +5320,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Bangsal B.4",
                     "status_snap": "TERISI",
-                    "catatan_awal": ""
+                    "kode_ss": "aecd62d4-f55d-47bc-b93a-ad11ab3dac5a",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: aecd62d4-f55d-47bc-b93a-ad11ab3dac5a"
                 },
                 {
                     "no": 119,
@@ -5039,8 +5329,9 @@
                     "bangsal": "Ruang Nuri",
                     "kelas": "Kelas III",
                     "kamar": "Bangsal B.5",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "c91d9771-d5a2-4046-aef0-5bfa488a3fdc",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: c91d9771-d5a2-4046-aef0-5bfa488a3fdc"
                 },
                 {
                     "no": 120,
@@ -5049,7 +5340,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Bangsal B.6",
                     "status_snap": "TERISI",
-                    "catatan_awal": ""
+                    "kode_ss": "6d84a16a-6fb8-4507-9fe6-dbad5e95159b",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 6d84a16a-6fb8-4507-9fe6-dbad5e95159b"
                 },
                 {
                     "no": 121,
@@ -5058,7 +5350,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Bangsal B.7",
                     "status_snap": "TERISI",
-                    "catatan_awal": ""
+                    "kode_ss": "930cbba0-c101-415d-92df-c5c160e44080",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 930cbba0-c101-415d-92df-c5c160e44080"
                 },
                 {
                     "no": 122,
@@ -5067,7 +5360,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Bangsal C.1",
                     "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "kode_ss": "0016237a-2055-4404-a77b-0c3b2fe76152",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 0016237a-2055-4404-a77b-0c3b2fe76152"
                 },
                 {
                     "no": 123,
@@ -5076,7 +5370,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Bangsal C.2",
                     "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "kode_ss": "112f5134-7edd-4096-b39b-1335ea6e2002",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 112f5134-7edd-4096-b39b-1335ea6e2002"
                 },
                 {
                     "no": 124,
@@ -5084,8 +5379,9 @@
                     "bangsal": "Ruang Nuri",
                     "kelas": "Kelas III",
                     "kamar": "Bangsal C.3",
-                    "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "status_snap": "TERISI",
+                    "kode_ss": "cf3435ae-8f65-427f-bade-eb6465c8c747",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: cf3435ae-8f65-427f-bade-eb6465c8c747"
                 },
                 {
                     "no": 125,
@@ -5094,7 +5390,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Bangsal C.4",
                     "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "kode_ss": "49178425-5a6a-4977-9763-142c0405aa40",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 49178425-5a6a-4977-9763-142c0405aa40"
                 },
                 {
                     "no": 126,
@@ -5103,7 +5400,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Bangsal D.1",
                     "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "kode_ss": "30ebec8b-8cbe-42ec-97ea-47b546ac5d26",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 30ebec8b-8cbe-42ec-97ea-47b546ac5d26"
                 },
                 {
                     "no": 127,
@@ -5112,7 +5410,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Bangsal D.2",
                     "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "kode_ss": "ad741f70-ba3a-4eea-914e-f6f1e2307452",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: ad741f70-ba3a-4eea-914e-f6f1e2307452"
                 },
                 {
                     "no": 128,
@@ -5121,7 +5420,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Bangsal D.3",
                     "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "kode_ss": "04e5e16f-bab5-4b66-835f-f9b97101e147",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 04e5e16f-bab5-4b66-835f-f9b97101e147"
                 },
                 {
                     "no": 129,
@@ -5130,7 +5430,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Bangsal D.4",
                     "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "kode_ss": "beb833c6-5574-4df5-9b81-d7d1db91744b",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: beb833c6-5574-4df5-9b81-d7d1db91744b"
                 },
                 {
                     "no": 130,
@@ -5139,7 +5440,8 @@
                     "kelas": "Kelas III",
                     "kamar": "Seklusi I",
                     "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "kode_ss": "a94ab392-387d-4646-8ba7-bcfa84bf58da",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: a94ab392-387d-4646-8ba7-bcfa84bf58da"
                 },
                 {
                     "no": 131,
@@ -5148,14 +5450,15 @@
                     "kelas": "Kelas III",
                     "kamar": "Seklusi II",
                     "status_snap": "KOSONG",
-                    "catatan_awal": ""
+                    "kode_ss": "425d9c5c-94b1-4805-b2ab-b02a0245c935",
+                    "catatan_awal": "TERDAFTAR PRODUKSI: 425d9c5c-94b1-4805-b2ab-b02a0245c935"
                 }
             ],
             "guide_box": {
-                "title": "Panduan Pengisian Bagian 4 (Tim Rawat Inap / Kepala Ruang)",
+                "title": "Panduan Bagian 4 (Tim Rawat Inap — 131 / 131 Kamar & Ranjang SUDAH TERDAFTAR PRODUKSI)",
                 "ringkasan_items": [
-                    "Seluruh 131 unit kamar/tempat tidur pada 7 bangsal telah dikonfirmasi aktif (1 unit sudah terdaftar resmi di SATUSEHAT Produksi Kemenkes dan 130 unit sisanya siap pendaftaran batch).",
-                    "Uji pendaftaran produksi 1 kamar (ID 3: kamar I-C pada Ruang Murai/UPIP) berhasil memperoleh kode lokasi resmi Kemenkes: d2b735ce-67bf-407b-889f-8790b9dc2d47 (tersinkron di DB Online & DB Lokal)."
+                    "SELESAI 100%: Seluruh 131 dari 131 unit kamar/tempat tidur aktif pada 7 bangsal (94 ranjang/bd + 37 kamar/ro) telah resmi terdaftar di SATUSEHAT Produksi Kemenkes dan tersinkron di DB Online & DB Lokal (23 Des 2026).",
+                    "Kepala Ruang / Tim Rawat Inap cukup menggunakan tabel ini sebagai arsip verifikasi bila di kemudian hari terdapat perubahan nama kamar, penutupan ruang, atau penambahan bed baru."
                 ],
                 "panduan_items": [
                     "Kolom Status* (TERISI / KOSONG): Hanya potret kondisi kamar saat penarikan data (18 Des 2026) dan dapat berubah sewaktu-waktu.",
@@ -8351,7 +8654,7 @@
             "legacy_pdf_url": "assets/docs/LEMBAR_KERJA_TERPADU_UNIT_RS_SATUSEHAT_TERBARU.pdf",
             "mode": "on_demand_web_pdf",
             "source_name": "Dinamis dari data/satusehat_portal_data.json",
-            "updated_at": "23 Dec 2026 12:15 WIB",
+            "updated_at": "23 Dec 2026 14:03 WIB",
             "size_kb": 1098.1,
             "exists": true
         }
