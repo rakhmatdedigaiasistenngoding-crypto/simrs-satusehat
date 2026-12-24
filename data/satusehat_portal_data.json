@@ -3,7 +3,7 @@
         "app_name": "simrs-satusehat",
         "title": "Portal Kesiapan, Roadmap, & Progres Implementasi SATUSEHAT — SIMRS Jasmine",
         "subtitle": "Kepatuhan SE Dirjen Keslan No. RS.01.04/D/8399/2026 • RSJD Provinsi Lampung (Kode 1000266393)",
-        "generated_at": "24 Dec 2026 16:54 WIB",
+        "generated_at": "24 Dec 2026 17:59 WIB",
         "fasyankes_code": "1000266393",
         "transition_end": "2026-12-31",
         "effective_date": "2027-01-01",
@@ -1301,18 +1301,18 @@
             ]
         },
         "dashboard_16": {
-            "updated_at": "24 Dec 2026 16:54 WIB",
+            "updated_at": "24 Dec 2026 17:59 WIB",
             "pdf_lembar_kerja": {
                 "url": "lembar-kerja.html",
                 "print_url": "lembar-kerja.html?autoprint=1",
                 "legacy_pdf_url": "assets/docs/LEMBAR_KERJA_TERPADU_UNIT_RS_SATUSEHAT_TERBARU.pdf",
                 "mode": "on_demand_web_pdf",
                 "source_name": "Dinamis dari data/satusehat_portal_data.json",
-                "updated_at": "24 Dec 2026 16:54 WIB",
+                "updated_at": "24 Dec 2026 17:59 WIB",
                 "size_kb": 1098.1,
                 "exists": true
             },
-            "note_policy": "Menampilkan seluruh 22 Item (16 Poin Wajib SE 8399/2026 [6 Modul + 10 Resource] | 6 Kolom Rapor Tambahan Berbingkai Oranye). Catatan: (1) hasil uji coba lokal → DB Online yang berhasil (Commit #1–#10 MR !1, termasuk Lab 202508000709 = 8/8 Obs + DiagReport & mini-batch 20 RJ akhir Agu 2026: #4 20/20, #5 10/20, #15 10/20) tetap dihitung terhubung dengan catatan menunggu merge MR !1 & git pull Kominfo; (2) batas keras backfill <= 2026-08-31 23:59:59 (Sep–Des 2026 utuh; filter lanjut no_reg < 202608004066); (3) 24 LOINC PASTI + 22 KFA (10 tunggal + 12 merek tunggal) tersimpan Online→Lokal.",
+            "note_policy": "Menampilkan seluruh 22 Item (16 Poin Wajib SE 8399/2026 [6 Modul + 10 Resource] | 6 Kolom Rapor Tambahan Berbingkai Oranye). Catatan: (1) angka \"1%\" pada kolom Real berarti persentase volume record hasil uji live (bukan batas 1 data) beserta tanggal/waktunya; (2) hasil uji coba lokal → DB Online yang berhasil (Commit #1–#10 MR !1 + #11 Alergi 202512002378) tetap dihitung terhubung (14/16 & 20/22 = 90,9%), sementara batch massal sisanya dieksekusi dari server Kominfo pasca-merge MR !1; (3) batas keras backfill <= 2026-08-31 23:59:59 (Sep–Des 2026 utuh; filter lanjut no_reg < 202608004066).",
             "rapor_16_columns": [
                 {
                     "col_no": 1,
@@ -1441,10 +1441,10 @@
                     "fhir": "AllergyIntolerance",
                     "in_se16": false,
                     "ref": "K-ALERGI",
-                    "nov_val": "0",
-                    "status_tone": "orange",
-                    "wave": "GEL-A",
-                    "action": "Fix typo medication + 4 kode_ss"
+                    "nov_val": "0 → 1 Live",
+                    "status_tone": "ok",
+                    "wave": "LIVE*",
+                    "action": "Tembus live 202512002378 (58327882-...); 3 baris lain kode_ss kosong"
                 },
                 {
                     "col_no": 12,
@@ -1560,7 +1560,7 @@
             "overall_progress": {
                 "title": "Progres Keseluruhan Integrasi SATUSEHAT (22 Item: 16 Wajib SE | 6 Tambahan)",
                 "subtitle": "Perbandingan 3 Nilai Progres: Awal (Rapor Nov 2026) → Real Saat Ini (DB Online 24 Des 2026) → Proyeksi Sekarang (Pasca Rilis Lokal & MR !1)",
-                "formula_note": "Empat ukuran ditampilkan jujur & terpisah: (1) Skor Resmi Rapor Kemenkes (75% → 75% → ~94%), (2) Keterisian 16 Kolom Rapor Kemenkes [Total | Wajib SE | Luar 16]: 7/16 (6/10 | 1/6) → 13/16 (9/10 | 4/6)* → 14/16 (9/10 | 5/6) (*termasuk 6 Specimen & 3 DiagReport Online + uji live #4, #5, #15, & #16 menunggu merge MR !1), (3) Keterhubungan 22 Item (≥1 record berhasil sinkron): 13/22 (59,1%) → 19/22 (86,4%, sisa 3: Alergi, Rad, Imun) → 20/22 (90,9%, sisa 2: Rad & Imun), dan (4) Rata-rata Volume Record 22 Item: 25,4% → 27,6% → 53,7%.",
+                "formula_note": "Empat ukuran ditampilkan jujur & terpisah: (1) Skor Resmi Rapor Kemenkes (75% → 75% → ~94%), (2) Keterisian 16 Kolom Rapor Kemenkes [Total | Wajib SE | Luar 16]: 7/16 (6/10 | 1/6) → 14/16 (9/10 | 5/6)* → 14/16 (9/10 | 5/6) (*termasuk uji live #4, #5, #11 Alergi, #15, #16, serta Lab #9/#10 menunggu merge MR !1 & batch Kominfo), (3) Keterhubungan 22 Item (≥1 record berhasil sinkron): 13/22 (59,1%) → 20/22 (90,9%, sisa 2: #13 Rad & #14 Imun!) → 20/22 (90,9%, sisa 2: Rad & Imun), dan (4) Rata-rata Volume Record 22 Item: 25,4% → 27,6% → 53,7%.",
                 "stages": [
                     {
                         "key": "awal",
@@ -1582,14 +1582,14 @@
                         "label": "2. Nilai Real Sekarang (DB Online)",
                         "rapor_text": "75%",
                         "rapor_pct": 75,
-                        "cols_text": "13/16 (9/10 | 4/6)",
-                        "cols_pct": 81.3,
-                        "items22_text": "19/22 (15/16 | 4/6)",
-                        "avg_text": "86,4%",
-                        "avg_pct": 86.4,
+                        "cols_text": "14/16 (9/10 | 5/6)",
+                        "cols_pct": 87.5,
+                        "items22_text": "20/22 (15/16 | 5/6)",
+                        "avg_text": "90,9%",
+                        "avg_pct": 90.9,
                         "avg_label": "Terhubung (≥1) 22 Item",
                         "avg16_text": "32,4%",
-                        "desc": "Indikator ≥1 record sinkron: 19/22 terhubung (sisa 3: #11 Alergi, #13 Radiologi, #14 Imunisasi). Termasuk Commit #9 Lab UCUM (8/8 Obs + Specimen + DiagReport) & Commit #10 + mini-batch 20 RJ akhir Agu 2026 (#4 20/20, #5 10/20, #15 10/20; filter lanjut no_reg < 202608004066, Sep–Des utuh; tunggu merge MR !1). Rata-rata volume 22 Item: 27,6%.",
+                        "desc": "Indikator ≥1 record sinkron: 20/22 terhubung (90,9% — sisa 2: #13 Radiologi DICOM/PACS & #14 Imunisasi/vaksin!). Termasuk uji live #11 Alergi (24 Des 17:57 WIB, 58327882-...), Commit #9 Lab UCUM, & Commit #10 + mini-batch 20 RJ Agu 2026; batch sisanya menunggu server Kominfo pasca-merge MR !1. Rata-rata volume 22 Item: 27,6%.",
                         "tone": "info"
                     },
                     {
@@ -1610,6 +1610,14 @@
                 ]
             },
             "work_log": [
+                {
+                    "waktu": "24 Des 2026 17:57 WIB",
+                    "lokasi": "Online → Mirror → Lokal",
+                    "items": "K-ALERGI, M3, M4, R4, R8, R10, K-DIET, K-EP, K-GIZI",
+                    "masalah": "Satu-satunya kandidat siap #11 Alergi (id_alergi=2, 202512002378) masih tgl_keluar NULL (3 baris lain id=1,3,4 kosong kode_ss & nama_alergi), serta arti angka \"1%\" & sisa volume siap kirim ke Kominfo perlu diperjelas di dashboard.",
+                    "pekerjaan": "Memutihkan 1 baris tgl_keluar 202512002378 (2025-12-16 13:06:10 bukti antrian_poli.jam_selesai, backup 0 PII) di Online/Mirror/Lokal, uji live GET /api/sync/rawat-jalan/202512002378 (.env pulih exact_match=true), & memperjelas keterangan transparansi 1%/sisa/Kominfo pada portal.",
+                    "hasil": "TEMBUS LIVE #11 ALERGI! AllergyIntolerance UUID 58327882-4e30-4c0c-ac90-f0a40c497445 (HTTP 200) → Real NAIK ke 14/16 kolom (9/10 | 5/6) & 20/22 item (90,9%)! Sisa hanya 2: #13 Radiologi & #14 Imunisasi."
+                },
                 {
                     "waktu": "24 Des 2026 16:36 WIB",
                     "lokasi": "Online → GitLab MR !1",
@@ -1681,14 +1689,6 @@
                     "masalah": "Uji live pertama Rawat Inap (202612000394) menangkap 2 bug produksi nyata: PATCH /Location memakai Content-Type application/json (ditolak Kemenkes) & payload RFC 6902 memecah /operationalStatus/*.",
                     "pekerjaan": "Memperbaiki Content-Type application/json-patch+json (SatuSehat.php) dan objek tunggal RFC 6902 /operationalStatus v2-0116 (RawatInapController.php), uji ulang live 1 kunjungan Ranap (202612000394), audit APPROVE 0 BLOCKER, push commit 8afc68a ke MR !1, & pulihkan .env lokal byte-for-byte.",
                     "hasil": "TEMBUS PRODUKSI! HTTP 200 dengan 25 UUID FHIR resmi Kemenkes (Encounter fe7df0d2-... + 11 anamnesis/TTV + diag/leave_rs + 12 farmasi inpatient). MR !1 siap di-merge Maintainer."
-                },
-                {
-                    "waktu": "24 Des 2026 02:56 WIB",
-                    "lokasi": "Online → Lokal",
-                    "items": "M2, M4, R1",
-                    "masalah": "Sisa 3 RJ TRANSFER KE RAWAT INAP & 15 IGD PULANG berbukti resep hari yang sama (Jan–Agu 2026) masih kosong tgl_keluar (2 baris IGD false-link 202604002803 & 202606001100 berhasil dideteksi & dikecualikan).",
-                    "pekerjaan": "Menjalankan pemutihan atomik terverifikasi (backup JSON 0 PII, 0 lintas hari) di DB Online → Mirror → Lokal sambil tetap membiarkan 4 Ranap PULANG, 23 IGD PULANG tanpa resep, 116 IGD DIRAWAT, BATAL, & seluruh Sep–Des 2026.",
-                    "hasil": "TUNTAS 18/18 (after_rj_transfer = 0; Audit Independen APPROVE 0 BLOCKER)."
                 }
             ],
             "kpi_cards": [
@@ -1701,10 +1701,10 @@
                 },
                 {
                     "label": "Kolom Rapor Kemenkes",
-                    "value": "7/16 → 13/16 → 14/16",
-                    "sub": "6 kolom di luar 16 SE ditandai Frame Oranye",
+                    "value": "7/16 → 14/16 → 14/16",
+                    "sub": "6 kolom di luar 16 SE ditandai Frame Oranye (sisa #13 Rad & #14 Imun)",
                     "pct": 87.5,
-                    "tone": "warn"
+                    "tone": "ok"
                 },
                 {
                     "label": "Rata-rata 16 Poin Wajib",
@@ -1769,15 +1769,15 @@
                     "cakupan_terkait": "Mengirim 8 dari 10 Resource: R1 Kunjungan, R2 Diagnosis, R3 TTV, R4 Tindakan, R5 Resep, R6 Tebus Obat, R7 & R10 Penunjang",
                     "alasan_awam": "Hambatan teknis Rawat Inap KINI SUDAH TUNTAS 100% & TERBUKTI TEMBUS PRODUKSI KEMENKES: (1) seluruh 131/131 unit kamar/ranjang aktif pada 7 bangsal resmi terdaftar di SATUSEHAT Produksi, (2) seluruh kode P1/P2 + 2 hotfix live PATCH RFC 6902 sudah masuk MR !1 (8afc68a), dan (3) uji coba live kunjungan Ranap pertama (202612000394, Ruang Murai/UPIP) berhasil HTTP 200 dengan 25 UUID FHIR resmi Kemenkes (Encounter + 11 anamnesis/TTV + diagnosis/pulang + 12 farmasi inpatient).",
                     "anchor": "item-M3",
-                    "updated_at": "24 Des 2026 03:45 WIB",
+                    "updated_at": "24 Des 2026 17:57 WIB",
                     "pct_sebelum": 2,
                     "pct_real": 1,
                     "pct_proyeksi": 65,
                     "pct_sekarang": 65,
-                    "pct_label": "Real Online 1/684 TEMBUS (25 UUID!) • Proyeksi ~65%",
-                    "card_status": "TEMBUS PRODUKSI! Ranap 202612000394 (25 UUID FHIR) + MR !1 siap merge",
+                    "pct_label": "1% = 1 Uji Live (24 Des 03:45 WIB) dari 500 Siap • Proyeksi ~65%",
+                    "card_status": "1 uji live (202612000394, 25 UUID) / 500 siap Agu 2026; 499 sisa tunggu Kominfo MR !1",
                     "penyebab_sebelum": "0/831 terkirim; tgl_keluar terbalik, PATCH header/RFC 6902 salah, 2 model salah tabel, 131 kamar dulu belum kode_ss.",
-                    "progres_sekarang": "131/131 (100%) kamar produksi resmi terdaftar + 1 kunjungan Ranap PERTAMA (202612000394) SUDAH TEMBUS SATUSEHAT PRODUKSI (HTTP 200, 25 UUID FHIR termasuk Encounter fe7df0d2-... & 3x4 Medication inpatient)! 2 hotfix PATCH RFC 6902 (8afc68a) sudah masuk MR !1 menunggu merge Maintainer."
+                    "progres_sekarang": "1% di bar = 1 uji live 24 Des 2026 03:45 WIB (202612000394, HTTP 200, 25 UUID FHIR termasuk Encounter fe7df0d2-... & 12 farmasi inpatient). Total siap kirim Jan–Agu 2026 (PULANG, tgl_keluar terisi, IHS lengkap): 500 kunjungan (total master 684). Sisa 499 kunjungan sengaja ditahan untuk dieksekusi batch dari server Kominfo pasca-merge MR !1 (131/131 kamar sudah terdaftar; 2 hotfix PATCH RFC 6902 8afc68a ada di MR !1)."
                 },
                 {
                     "no": 4,
@@ -1788,15 +1788,15 @@
                     "cakupan_terkait": "Mengirim 7 dari 10 Resource: R1 Kunjungan, R2 Diagnosis, R3 TTV, R4 Tindakan, R5 Resep, R6 Tebus Obat, R7 Penunjang",
                     "alasan_awam": "Sebelumnya 5 dokter jaga IGD tahun 2026 belum punya Nomor ID SATUSEHAT (akibat NIK kosong atau kurang 16 angka) sehingga hampir seluruh kunjungan IGD ditolak Kemenkes. Kini 100% dokter IGD sudah punya ID resmi, tinggal melengkapi kode standar tindakan IGD dan memastikan dokter jaga mengisi diagnosis sebelum pasien keluar IGD.",
                     "anchor": "item-M4",
-                    "updated_at": "24 Des 2026 05:05 WIB",
+                    "updated_at": "24 Des 2026 17:57 WIB",
                     "pct_sebelum": 8,
                     "pct_real": 10,
                     "pct_proyeksi": 72,
                     "pct_sekarang": 72,
-                    "pct_label": "Real Online 10% • Proyeksi 72% (1.093 Siap)",
-                    "card_status": "100% dokter IGD ber-IHS & typo UI beres; 1.093/1.509 siap kirim",
+                    "pct_label": "196 Terkirim (incl. uji 24 Des 09:49 WIB) dari 339 Siap Agu • Proyeksi 72%",
+                    "card_status": "196/339 siap Agu 2026 terkirim (proyeksi 1.093/1.509); sisa tunggu Kominfo MR !1",
                     "penyebab_sebelum": "5 dokter IGD dulu kosong IHS (697/698 kunj Jul-Des tertahan) + guard dokter terbalik.",
-                    "progres_sekarang": "100% dokter jaga IGD ber-IHS (Online saat ini terkirim 143/1.509 = 9,5%, proyeksi siap kirim 1.093/1.509 = 72,4%) + guard dokter P1 & typo < ?php IGD Jiwa beres."
+                    "progres_sekarang": "100% dokter jaga IGD ber-IHS. Di DB Online sudah terkirim 196 kunjungan (termasuk uji live 24 Des 2026 09:49 WIB, 202612003064). Total siap kirim Jan–Agu 2026: 339 kunjungan (proyeksi 1.093/1.509 = 72,4%). Sisa kunjungan sengaja ditahan untuk dieksekusi batch dari server Kominfo pasca-merge MR !1 (guard dokter P1 & typo IGD Jiwa sudah beres)."
                 },
                 {
                     "no": 5,
@@ -1902,15 +1902,15 @@
                     "cakupan_terkait": "Berasal dari 4 Modul Wajib: M2 Rawat Jalan, M3 Rawat Inap, M4 IGD, & M6 Penunjang",
                     "alasan_awam": "Catatan tindakan medis belum terkirim penuh karena banyak nama tarif layanan/tindakan di SIMRS (terutama di IGD, Rawat Inap, dan Radiologi) belum dipasangi kode tindakan standar Kemenkes (ICD-9-CM/SNOMED), ditambah modul pengirim Rawat Inap belum memiliki fitur pengirim tindakan.",
                     "anchor": "item-R4",
-                    "updated_at": "24 Des 2026 16:16 WIB",
+                    "updated_at": "24 Des 2026 17:57 WIB",
                     "pct_sebelum": 0,
                     "pct_real": 1,
                     "pct_proyeksi": 45,
                     "pct_sekarang": 45,
-                    "pct_label": "TEMBUS LIVE (21 sampel: 1 + 20 batch Agu, fc020aa) • Proyeksi 45%",
-                    "card_status": "21 live Procedure (202612003519 + 20/20 batch RJ Agu 2026); tunggu MR !1",
+                    "pct_label": "1% = 21 Live (24 Des 11:16 & 16:16 WIB) • Proyeksi 45%",
+                    "card_status": "21 live Procedure (1 uji + 20/20 Agu 2026); ribuan sisa tunggu Kominfo MR !1",
                     "penyebab_sebelum": "6 bug Procedure CI3 + bug whereNull() Laravel + 40.140/40.145 kode_kategori_snomed NULL (Rule 10462).",
-                    "progres_sekarang": "TEMBUS LIVE 21 Procedure (fc020aa MR !1): sampel RJ 202612003519 (ServiceRequest d6439ea8-... & Procedure b7899cf3-...) + Mini-Batch 20/20 OK RJ akhir Agustus 2026 (202608004094 s.d. 202608004066, <= 2026-08-31 23:59:59, Sep–Des utuh). Category SNOMED opsional saat kosong. 40.063/40.101 tindakan RJ siap (lanjut Kominfo: no_reg < 202608004066)."
+                    "progres_sekarang": "1% di bar = volume 21 sampel live (bukan batas 1 data): 1 uji 24 Des 11:16 WIB (202612003519, ServiceRequest d6439ea8-... & Procedure b7899cf3-...) + 20/20 OK mini-batch Agu 24 Des 16:16 WIB (202608004094 s.d. 202608004066, <= 2026-08-31 23:59:59, Sep–Des utuh). Ribuan sisa tindakan RJ (40.063/40.101 siap) ditahan untuk dijalankan dari server Kominfo pasca-merge MR !1 (filter: no_reg < 202608004066)."
                 },
                 {
                     "no": 11,
@@ -1978,15 +1978,15 @@
                     "cakupan_terkait": "Berasal dari 1 Modul Wajib: M6 Pelayanan Penunjang (Khusus Instalasi Laboratorium)",
                     "alasan_awam": "Data sampel Lab sebagian besar gagal terkirim karena di dalam SIMRS baru 7 jenis pemeriksaan Lab yang sudah dipasangi kode jenis sampel standar Kemenkes (darah vena, urine, serum), sedangkan pemeriksaan lainnya masih kosong kode sampelnya.",
                     "anchor": "item-R8",
-                    "updated_at": "24 Des 2026 16:07 WIB",
+                    "updated_at": "24 Des 2026 17:57 WIB",
                     "pct_sebelum": 0,
                     "pct_real": 1,
                     "pct_proyeksi": 5,
                     "pct_sekarang": 5,
-                    "pct_label": "Real Online 7 Specimen (Commit #9) • Proyeksi 5%",
-                    "card_status": "6 Online + 1 live 202508000709 (141353de-...); 5 jenis sampel siap cek PDF Lab",
+                    "pct_label": "1% = 6 Online + 1 Uji Live (24 Des 16:07 WIB) • Proyeksi 5%",
+                    "card_status": "7 Specimen (data 2025: 13 baris terisi, 2026: 0); tunggu Lab & Kominfo MR !1",
                     "penyebab_sebelum": "Baru 7 jenis tes (23 baris) terpetakan di lab_layanan_pasien_spesimen; DB Online awal hanya 6 specimen.",
-                    "progres_sekarang": "6 Specimen Online + 1 TEMBUS LIVE Commit #9 (013920e, 24 Des 16:07 WIB): Lab 202508000709 (no_periksa 202508080003, id_pm 395) mendapat Specimen 141353de-931a-4b99-9a60-1045a747d718! Sisa 5 baris spesimen kosong + 108 LOINC tercetak pada PDF Unit Lab."
+                    "progres_sekarang": "1% di bar = 6 Specimen Online + 1 uji live 24 Des 2026 16:07 WIB (Commit #9 013920e, 202508000709, id_pm 395, Specimen 141353de-931a-4b99-9a60-1045a747d718). Sisanya terbatas karena di DB Online baru 13 baris spesimen_code terisi (seluruhnya 2025; 2026 masih 0) — menunggu Analis Lab melengkapi 5 baris spesimen kosong + 108 LOINC, lalu eksekusi dari server Kominfo pasca-merge MR !1."
                 },
                 {
                     "no": 15,
@@ -2016,15 +2016,15 @@
                     "cakupan_terkait": "Berasal dari 1 Modul Wajib: M6 Pelayanan Penunjang (Laboratorium & Radiologi)",
                     "alasan_awam": "Laporan hasil akhir Lab/Radiologi merupakan tahap paling ujung: sistem Kemenkes otomatis menolaknya apabila dua kiriman prasyarat sebelumnya — yaitu data sampel Lab (R8) dan angka rincian hasil tes Lab (R3) — belum berhasil terkirim lebih dulu.",
                     "anchor": "item-R10",
-                    "updated_at": "24 Des 2026 16:07 WIB",
+                    "updated_at": "24 Des 2026 17:57 WIB",
                     "pct_sebelum": 0,
                     "pct_real": 1,
                     "pct_proyeksi": 5,
                     "pct_sekarang": 5,
-                    "pct_label": "TEMBUS LIVE 8/8 Obs + DiagReport (013920e) • Proyeksi 5%",
-                    "card_status": "3 Online + 1 live 202508000709 (8/8 Obs LOINC + DiagReport e377e646); tunggu MR !1",
+                    "pct_label": "1% = 5 DiagReport + 8/8 Obs Live (24 Des 16:07 WIB) • Proyeksi 5%",
+                    "card_status": "5 DiagReport Online + 8/8 Obs live (013920e); 2026: 0 spesimen, tunggu Lab & MR !1",
                     "penyebab_sebelum": "Observation Lab 0, spesimen kurang, satuan lokal juta sel/mm² ditolak UCUM (RuleNumber 10012), return error array mentah.",
-                    "progres_sekarang": "TEMBUS LIVE Commit #9 (013920e, 24 Des 16:07 WIB): normalizeUcumUnit() (24 satuan lab, fix RuleNumber 10012) & null-safe fallbackError di 13 titik — Lab 202508000709 (id_pm 395) tembus 8/8 Observation LOINC + DiagnosticReport e377e646-6fc3-456e-bc51-c75c419eb032! Menunggu MR !1 & ACC Lab."
+                    "progres_sekarang": "1% di bar = 5 DiagReport di DB Online (termasuk uji live Commit #9 013920e, 24 Des 2026 16:07 WIB pada 202508000709 id_pm 395: normalizeUcumUnit() 24 satuan lab, fix RuleNumber 10012 → 8/8 Observation LOINC + DiagnosticReport e377e646-6fc3-456e-bc51-c75c419eb032). Sisanya terbatas karena spesimen 2026 masih 0 — menunggu Analis Lab melengkapi spesimen & sisa 84 LOINC + merge MR !1 Kominfo."
                 },
                 {
                     "no": 17,
@@ -2035,17 +2035,17 @@
                     "judul": "Diet / Composition (Resume Medis & Diet)",
                     "item_dimaksud": "Kolom Rapor Kemenkes #5 — DI LUAR 16 Poin Wajib SE (Resource: Composition)",
                     "cakupan_terkait": "Terhubung dengan M2 Rawat Jalan, M3 Rawat Inap, & M4 IGD (POST /Composition aktif di Laravel)",
-                    "alasan_awam": "Kolom Diet (Composition) di Rapor Kemenkes masih kosong karena SIMRS baru mengirim 1 data uji coba resume medis/composition. Padahal kode pengirimnya sudah aktif di aplikasi, namun belum dijalankan untuk kunjungan pulang massal tahun 2026.",
+                    "alasan_awam": "Kolom Diet (Composition) di Rapor Kemenkes sebelumnya kosong karena fitur resume medis/composition belum dijalankan massal. Kini sudah berhasil 11 data uji live di SIMRS, sementara ribuan kunjungan pulang Jan–Agu 2026 lainnya menunggu dieksekusi batch dari server Kominfo pasca-merge MR !1.",
                     "anchor": "nov-rsj-diet",
-                    "updated_at": "24 Des 2026 16:36 WIB",
+                    "updated_at": "24 Des 2026 17:57 WIB",
                     "pct_sebelum": 0,
                     "pct_real": 1,
                     "pct_proyeksi": 45,
                     "pct_sekarang": 45,
-                    "pct_label": "TEMBUS LIVE (11 sampel: 1 + 10/10 batch Agu, 814bdc8) • Proyeksi 45%",
-                    "card_status": "11 live Composition (202612003519 + 10/10 RJ Agu, Commit #10 814bdc8); tunggu MR !1",
+                    "pct_label": "1% = 11 Live (24 Des 11:45 & 16:36 WIB) dari 3.471 Siap • Proyeksi 45%",
+                    "card_status": "11/3.471 siap Agu 2026 (Commit #10 814bdc8); sisa tunggu Kominfo MR !1",
                     "penyebab_sebelum": "Rapor Nov 2026 kosong; 0 keluhan_utama di DB Online, 5 bug payload _resumeMedis(), & bug state-reuse kunjungan saat loop in-process.",
-                    "progres_sekarang": "TEMBUS LIVE 11 Composition (a59471a + Commit #10 814bdc8 MR !1, 24 Des 16:36 WIB): fix 1 baris state-reuse resumeMedis() terverifikasi live 10/10 OK pada RJ akhir Agustus 2026 (202608004093 s.d. 202608004068, idempotent HTTP 200) + sampel 202612003519 (9cf29020-...). Membuka 14.273+ RJ ber-diagnosis_primary (Sep–Des utuh; tunggu merge MR !1 & Kominfo)."
+                    "progres_sekarang": "1% di bar = volume 11 sampel live (1 uji 24 Des 11:45 WIB 202612003519 9cf29020-... + 10/10 OK mini-batch Agu 24 Des 16:36 WIB 202608004093 s.d. 202608004068 pasca Commit #10 814bdc8). Total siap kirim Jan–Agu 2026: 3.471 kunjungan RJ (14.273+ total ber-diagnosis_primary). Sisa ditahan untuk dijalankan dari server Kominfo pasca-merge MR !1 (Sep–Des utuh; filter: no_reg < 202608004066)."
                 },
                 {
                     "no": 18,
@@ -2056,17 +2056,17 @@
                     "judul": "Intoleransi Alergi (AllergyIntolerance)",
                     "item_dimaksud": "Kolom Rapor Kemenkes #11 — DI LUAR 16 Poin Wajib SE (Pendukung SSRME / R11 & F4)",
                     "cakupan_terkait": "Terhubung dengan M2 Rawat Jalan, M3 Rawat Inap, & M4 IGD (wajib tampil di SATUSEHAT Mobile)",
-                    "alasan_awam": "Alergi belum masuk ke Kemenkes karena petugas baru sedikit menginput riwayat alergi pasien (10 catatan lokal / 4 Online) dan sebagian kode alerginya masih kosong (4 baris). Sementara di kode API lokal, mapping kategori obat (\"medicine\" ke \"medication\") sudah aktif dan skip guard kode_ss kosong sudah ditambahkan.",
+                    "alasan_awam": "1 dari 4 baris riwayat alergi di DB Online (id_alergi=2, 202512002378) sudah TEMBUS LIVE AllergyIntolerance ke Kemenkes. Tiga baris lainnya (id_alergi=1, 3, 4) belum bisa dikirim karena kode alergi (kode_ss) & nama alergi kosong, serta pada id 1 & 4 pasien juga belum ber-IHS.",
                     "anchor": "item-R11",
-                    "updated_at": "24 Des 2026 05:00 WIB",
+                    "updated_at": "24 Des 2026 17:57 WIB",
                     "pct_sebelum": 0,
-                    "pct_real": 0,
+                    "pct_real": 1,
                     "pct_proyeksi": 60,
                     "pct_sekarang": 60,
-                    "pct_label": "Real Online 0% (0/10 ss_id) • Proyeksi 60%",
-                    "card_status": "Guard API lokal A.1 beres; tinggal lengkapi 4 kode_ss kosong",
-                    "penyebab_sebelum": "Rapor Nov 2026 kosong; pasien_alergi lokal 10 baris (0 ss_id, 4 kode_ss NULL).",
-                    "progres_sekarang": "Bug array 2D CI3 + skip guard kode_ss kosong di RJ/Ranap Laravel selesai lokal (23 Des); mapping FHIR \"medicine\"=>\"medication\" terverifikasi aktif. Tinggal isi kode_ss kosong & tambah input alergi."
+                    "pct_label": "1% = 1 Live (24 Des 17:57 WIB) dari 4 Baris DB Online • Proyeksi 60%",
+                    "card_status": "TEMBUS LIVE 1/4 (id_alergi=2, 58327882-...); 3 baris lain kode_ss & nama kosong",
+                    "penyebab_sebelum": "Rapor Nov 2026 kosong; id_alergi=2 (202512002378) dulu tertahan tgl_keluar NULL, sementara id_alergi=1,3,4 kosong kode_ss & nama_alergi.",
+                    "progres_sekarang": "TEMBUS LIVE KEMENKES (24 Des 2026 17:57 WIB): pasca pemutihan 1 baris tgl_keluar 202512002378 (2025-12-16 13:06:10 sesuai antrian_poli.jam_selesai), AllergyIntolerance id_alergi=2 (medicine→medication, kode_ss 372651006) berhasil HTTP 200 dengan UUID 58327882-4e30-4c0c-ac90-f0a40c497445 di integrasi_satusehat_rawat_jalan.alergi_obat (catatan teknis: pasien_alergi.ss_id belum ter-backfill otomatis). 3 baris lain TIDAK BISA dikirim saat ini: id_alergi=1 (202510000852: kode_ss/nama kosong & pasien tanpa IHS), id_alergi=3 (202610001869: kode_ss/nama kosong), id_alergi=4 (202612003085: kode_ss/nama kosong & pasien tanpa IHS) — menunggu konfirmasi RM/klinis."
                 },
                 {
                     "no": 19,
@@ -2121,15 +2121,15 @@
                     "cakupan_terkait": "Belum terhubung modul mana pun (0 kode API di JasmineSatuSehat/CI3)",
                     "alasan_awam": "Episode Perawatan adalah pencatatan satu rangkaian perawatan jangka panjang yang menghubungkan beberapa kunjungan berulang dari pasien yang sama dalam satu program terapi berkelanjutan (misalnya kontrol rutin gangguan jiwa kronis atau rehabilitasi NAPZA). Fitur ini berada di luar 16 syarat wajib SE, namun dihitung dalam kelengkapan 16 kolom Rapor Kemenkes.",
                     "anchor": "nov-rsj-ep",
-                    "updated_at": "24 Des 2026 16:16 WIB",
+                    "updated_at": "24 Des 2026 17:57 WIB",
                     "pct_sebelum": 0,
                     "pct_real": 1,
                     "pct_proyeksi": 45,
                     "pct_sekarang": 45,
-                    "pct_label": "TEMBUS LIVE (11 sampel: 1 + 10 batch Agu, Commit #7) • Proyeksi 45%",
-                    "card_status": "11 live EpisodeOfCare (202612003519 + 10/20 RJ Agu 2026); tunggu MR !1",
+                    "pct_label": "1% = 11 Live (24 Des 12:25 & 16:16 WIB) dari 3.517 Siap • Proyeksi 45%",
+                    "card_status": "11/3.517 siap Agu 2026 (Commit #7 10de93d); sisa tunggu Kominfo MR !1",
                     "penyebab_sebelum": "Belum ada tabel, model, controller, maupun route EpisodeOfCare di JasmineSatuSehat/CI3.",
-                    "progres_sekarang": "TEMBUS LIVE 11 EpisodeOfCare (Commit #7 10de93d MR !1): sampel RJ 202612003519 (b0681e42-...) + 10/20 UUID baru mini-batch RJ akhir Agustus 2026 (202608004093 s.d. 202608004068; 10 lainnya belum ada diagnosis_primary). Tabel integrasi_satusehat_episode_of_care aktif Online & Lokal (Sep–Des utuh; tunggu merge MR !1 & Kominfo)."
+                    "progres_sekarang": "1% di bar = volume 11 sampel live (1 uji 24 Des 12:25 WIB 202612003519 b0681e42-... + 10/20 UUID baru mini-batch Agu 24 Des 16:16 WIB 202608004093 s.d. 202608004068; 10 lainnya belum ada diagnosis_primary). Total siap kirim Jan–Agu 2026: 3.517 kunjungan RJ ber-diagnosis_primary. Sisa ditahan untuk dijalankan dari server Kominfo pasca-merge MR !1 (Sep–Des utuh; filter: no_reg < 202608004066)."
                 },
                 {
                     "no": 22,
@@ -2142,15 +2142,15 @@
                     "cakupan_terkait": "Terhubung modul Gizi (asuhan_gizi=2 & skrining_gizi=2 di 2026; 9/9 petugas/role Gizi ber-IHS)",
                     "alasan_awam": "Struktur tabel & form modul Gizi sudah lengkap dan 100% petugas/role Gizi (9/9) sudah ber-IHS. Saat ini data gizi harian masih dicatat di Excel manual (baru 2 data di SIMRS) dan kode pengirim NutritionOrder masih dimatikan. Tersedia 2.020 kunjungan Des 2026 (2.005 RJ + 15 IGD) yang sudah siap sinkron beserta 49 Ranap Des/aktif (34 masuk Des, 39 ber-IHS).",
                     "anchor": "nov-rsj-gizi",
-                    "updated_at": "24 Des 2026 15:13 WIB",
+                    "updated_at": "24 Des 2026 17:57 WIB",
                     "pct_sebelum": 0,
                     "pct_real": 1,
                     "pct_proyeksi": 35,
                     "pct_sekarang": 35,
-                    "pct_label": "TEMBUS LIVE (1 sampel, Commit #8 169f502) • Proyeksi 35%",
-                    "card_status": "TEMBUS LIVE Ranap 202612000394 (NutritionOrder 982cba5f-...); tunggu MR !1",
+                    "pct_label": "1% = 1 Live (24 Des 15:13 WIB) • Data SIMRS Baru 2 Baris • Proyeksi 35%",
+                    "card_status": "1 live (202612000394, 169f502); baru 2 asuhan/skrining gizi — tunggu Excel Gizi & MR !1",
                     "penyebab_sebelum": "NutritionOrder masih dikomentari di RJ/Ranap/IGDController (active_POST=0); data asuhan_gizi masih 2 baris & isian diet teks bebas.",
-                    "progres_sekarang": "TEMBUS LIVE KEMENKES (24 Des 15:13 WIB, Commit #8 169f502 MR !1): endpoint GET /api/sync/nutrition-order/{no_reg} aktif & Ranap 202612000394 mendapat NutritionOrder 982cba5f-6fbe-4255-83f1-538df994a14c! Excel internal Des 2026 (2.020 RJ/IGD + 49 Ranap) siap diisi Instalasi Gizi (menunggu merge MR !1 & git pull Kominfo)."
+                    "progres_sekarang": "1% di bar = 1 uji live 24 Des 2026 15:13 WIB (Commit #8 169f502 MR !1, Ranap 202612000394, NutritionOrder 982cba5f-6fbe-4255-83f1-538df994a14c). Total data di DB Online saat ini baru 2 baris asuhan_gizi & 2 skrining_gizi — sisanya menunggu Instalasi Gizi mengisi Excel internal Des 2026 (2.020 RJ/IGD + 49 Ranap) untuk diimpor lalu disinkronkan dari server Kominfo pasca-merge MR !1."
                 }
             ]
         }
@@ -2159,7 +2159,7 @@
         "meta": {
             "title": "Lembar Kerja Konfirmasi Terpadu Unit RS & Draft Usulan LOINC Pre-Filled — SATUSEHAT",
             "subtitle": "RS Jiwa Daerah Provinsi Lampung (Kode Fasyankes 1000266393) • Generate PDF On-Demand A4 • Dokumen Internal 0 PII",
-            "updated_at": "24 Dec 2026 16:54 WIB",
+            "updated_at": "24 Dec 2026 17:59 WIB",
             "playbook_url": "https://satusehat.kemkes.go.id/platform/docs/id/playbook/",
             "mode": "on_demand_web_pdf",
             "cards": [
@@ -8595,7 +8595,7 @@
             "legacy_pdf_url": "assets/docs/LEMBAR_KERJA_TERPADU_UNIT_RS_SATUSEHAT_TERBARU.pdf",
             "mode": "on_demand_web_pdf",
             "source_name": "Dinamis dari data/satusehat_portal_data.json",
-            "updated_at": "24 Dec 2026 16:54 WIB",
+            "updated_at": "24 Dec 2026 17:59 WIB",
             "size_kb": 1098.1,
             "exists": true
         }
