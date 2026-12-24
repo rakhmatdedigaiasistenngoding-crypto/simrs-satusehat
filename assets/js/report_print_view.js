@@ -810,7 +810,7 @@
             const ovHtml = ov && Array.isArray(ov.stages)
                 ? '<div style="margin:6px 0 8px; padding:7px 9px; border:1px solid #cbd5e1; border-radius:6px; background:#f8fafc; font-size:8.5pt;">' +
                     '<b>' + this.esc(ov.title || 'Progres Keseluruhan') + ':</b> ' +
-                    ov.stages.map((st) => this.esc(st.label) + ' = <b>Rapor ' + this.esc(st.rapor_text || '') + '</b>' + (st.cols_text ? ' [' + this.esc(st.cols_text) + ']' : '') + ' (Rata-rata 16 SE: <b>' + this.esc(st.avg_text || '') + '</b>)').join(' &rarr; ') +
+                    ov.stages.map((st) => this.esc(st.label) + ' = <b>Rapor ' + this.esc(st.rapor_text || '') + '</b>' + (st.cols_text ? ' [' + this.esc(st.cols_text) + ']' : '') + (st.items22_text ? ' {22 Item: ' + this.esc(st.items22_text) + '}' : '') + ' (' + this.esc(st.avg_label || 'Rata-rata 22 Item') + ': <b>' + this.esc(st.avg_text || '') + '</b>)').join(' &rarr; ') +
                   '</div>'
                 : '';
             const strat = Array.isArray(d16.strategy_100) ? d16.strategy_100 : [];

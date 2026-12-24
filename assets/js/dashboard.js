@@ -313,13 +313,14 @@
                             '<div class="dash16-stage-lbl">' + esc(st.label) + '</div>' +
                             '<div class="dash16-stage-metrics">' +
                                 '<div class="dash16-stage-rapor">' + esc(st.rapor_text || (rPct + '%')) + '<small>Rapor Resmi</small></div>' +
-                                '<div class="dash16-stage-avg">' + esc(st.avg_text || (aPct + '%')) + '<small>Rata-rata 16 SE</small></div>' +
+                                '<div class="dash16-stage-avg">' + esc(st.avg_text || (aPct + '%')) + '<small>' + esc(st.avg_label || 'Rata-rata 22 Item') + '</small></div>' +
                             '</div>' +
-                            (st.cols_text ? '<div class="dash16-stage-cols">&#128202; Kolom Rapor Kemenkes: ' + esc(st.cols_text) + '</div>' : '') +
+                            (st.items22_text ? '<div class="dash16-stage-cols">&#128203; 22 Item (16 SE | 6 Ext): ' + esc(st.items22_text) + '</div>' : '') +
+                            (st.cols_text ? '<div class="dash16-stage-cols">&#128202; Kolom Rapor (Wajib | Luar): ' + esc(st.cols_text) + '</div>' : '') +
                             '<div class="dash16-stage-bars">' +
                                 '<div class="dash16-stage-bar-row"><span>Rapor</span><div class="dash16-dual-track"><div class="' + barCls + '" style="width:' + rPct + '%;"></div></div><span>' + esc(st.rapor_text || (rPct + '%')) + '</span></div>' +
                                 (st.cols_text ? '<div class="dash16-stage-bar-row"><span>Kolom</span><div class="dash16-dual-track"><div class="dash16-dual-cols" style="width:' + cPct + '%;"></div></div><span>' + esc(st.cols_text) + '</span></div>' : '') +
-                                '<div class="dash16-stage-bar-row"><span>16 SE</span><div class="dash16-dual-track"><div class="' + barCls + '" style="width:' + aPct + '%;"></div></div><span>' + esc(st.avg_text || (aPct + '%')) + '</span></div>' +
+                                '<div class="dash16-stage-bar-row"><span>22 Item</span><div class="dash16-dual-track"><div class="' + barCls + '" style="width:' + aPct + '%;"></div></div><span>' + esc(st.avg_text || (aPct + '%')) + '</span></div>' +
                             '</div>' +
                             '<div class="dash16-stage-desc">' + esc(st.desc || '') + '</div>' +
                         '</div>';

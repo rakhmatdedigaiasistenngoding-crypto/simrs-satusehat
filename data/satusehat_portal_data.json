@@ -3,7 +3,7 @@
         "app_name": "simrs-satusehat",
         "title": "Portal Kesiapan, Roadmap, & Progres Implementasi SATUSEHAT — SIMRS Jasmine",
         "subtitle": "Kepatuhan SE Dirjen Keslan No. RS.01.04/D/8399/2026 • RSJD Provinsi Lampung (Kode 1000266393)",
-        "generated_at": "24 Dec 2026 10:27 WIB",
+        "generated_at": "24 Dec 2026 10:35 WIB",
         "fasyankes_code": "1000266393",
         "transition_end": "2026-12-31",
         "effective_date": "2027-01-01",
@@ -189,17 +189,17 @@
                 "punya_ss_code": "0"
             },
             {
-                "kategori_tarif": "Layanan Laundry",
-                "total": "1",
-                "punya_ss_code": "0"
-            },
-            {
                 "kategori_tarif": "Pelayanan Farmasi",
                 "total": "1",
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Layanan Administrasi",
+                "total": "1",
+                "punya_ss_code": "0"
+            },
+            {
+                "kategori_tarif": "Layanan Laundry",
                 "total": "1",
                 "punya_ss_code": "0"
             }
@@ -1301,18 +1301,18 @@
             ]
         },
         "dashboard_16": {
-            "updated_at": "24 Dec 2026 10:27 WIB",
+            "updated_at": "24 Dec 2026 10:35 WIB",
             "pdf_lembar_kerja": {
                 "url": "lembar-kerja.html",
                 "print_url": "lembar-kerja.html?autoprint=1",
                 "legacy_pdf_url": "assets/docs/LEMBAR_KERJA_TERPADU_UNIT_RS_SATUSEHAT_TERBARU.pdf",
                 "mode": "on_demand_web_pdf",
                 "source_name": "Dinamis dari data/satusehat_portal_data.json",
-                "updated_at": "24 Dec 2026 10:27 WIB",
+                "updated_at": "24 Dec 2026 10:35 WIB",
                 "size_kb": 1098.1,
                 "exists": true
             },
-            "note_policy": "Menampilkan 16 Poin Wajib SE 8399/2026 (6 Modul + 10 Resource) DITAMBAH 6 Kolom Rapor Kemenkes di luar 16 Poin SE yang ditandai FRAME ORANYE (Diet/Composition, Intoleransi Alergi, Impresi Klinis, Imunisasi, Episode Perawatan, Instruksi Gizi) sehingga mencakup 100% seluruh 16 kolom tabel Rapor Kemenkes (SS/Excel). Catatan: (1) hasil uji coba lokal → DB Online yang sudah berhasil (mis. Ranap 202612000394 = 25 UUID FHIR) tetap dihitung berhasil dengan catatan menunggu merge MR !1 & git pull server Kominfo; (2) 24 LOINC PASTI + 10 KFA tunggal sudah tersimpan Online→Lokal (24 Des 2026).",
+            "note_policy": "Menampilkan seluruh 22 Item (16 Poin Wajib SE 8399/2026 [6 Modul + 10 Resource] | 6 Kolom Rapor Tambahan Berbingkai Oranye). Catatan: (1) hasil uji coba lokal → DB Online yang sudah berhasil (mis. Ranap 202612000394 = 25 UUID FHIR & Lab 202611001684 = 7 ServiceRequest) tetap dihitung berhasil dengan catatan menunggu merge MR !1 & git pull server Kominfo; (2) 24 LOINC PASTI + 10 KFA tunggal sudah tersimpan Online→Lokal (24 Des 2026).",
             "rapor_16_columns": [
                 {
                     "col_no": 1,
@@ -1558,20 +1558,23 @@
                 }
             ],
             "overall_progress": {
-                "title": "Progres Keseluruhan Integrasi SATUSEHAT RSJD Provinsi Lampung",
-                "subtitle": "Perbandingan 3 Nilai Progres: Awal (Rapor Nov 2026) → Real Saat Ini (DB Online 24 Des 2026) → Proyeksi Sekarang (Jika Perbaikan Lokal Diterapkan)",
-                "formula_note": "Tiga ukuran ditampilkan berdampingan & jujur: (1) Skor Resmi Rapor Kemenkes (baseline 75%), (2) Keterisian 16 Kolom Tabel Rapor Kemenkes (7/16 → 7/16 → 8/16, target Fast-Track Gelombang A–D menuju 16/16 = 100%), dan (3) Rata-rata 16 Poin Wajib SE (30,6% → 32,1% → 56,4%).",
+                "title": "Progres Keseluruhan Integrasi SATUSEHAT (22 Item: 16 Wajib SE | 6 Tambahan)",
+                "subtitle": "Perbandingan 3 Nilai Progres: Awal (Rapor Nov 2026) → Real Saat Ini (DB Online 24 Des 2026) → Proyeksi Sekarang (Pasca Rilis Lokal & MR !1)",
+                "formula_note": "Tiga ukuran ditampilkan jujur & terpisah: (1) Skor Resmi Rapor Kemenkes (75% → 75% → ~81%), (2) Keterisian 16 Kolom Rapor Kemenkes [Total | Wajib SE | Luar 16]: 7/16 (6/10 | 1/6) → 7/16 (6/10 | 1/6) → 8/16 (7/10 | 1/6), dan (3) 22 Item Dashboard [Total | 16 Wajib SE | 6 Tambahan]: 16/22 (15/16 | 1/6) → 13/22 (12/16 | 1/6) → 19/22 (15/16 | 4/6) • Rata-rata 22 Item: 25,9% → 27,2% → 51,1%.",
                 "stages": [
                     {
                         "key": "awal",
                         "label": "1. Nilai Awal (Baseline)",
                         "rapor_text": "75%",
                         "rapor_pct": 75,
-                        "cols_text": "7 / 16 kolom",
+                        "cols_text": "7/16 (6/10 | 1/6)",
                         "cols_pct": 43.8,
-                        "avg_text": "30,6%",
-                        "avg_pct": 30.6,
-                        "desc": "Rapor resmi Kemenkes Nov 2026: 7/16 kolom terisi (Kunjungan, Diagnosis, Observasi, Resep, Penebusan, Layan Lanjut, & Impresi Klinis).",
+                        "items22_text": "16/22 (15/16 | 1/6)",
+                        "avg_text": "25,9%",
+                        "avg_pct": 25.9,
+                        "avg_label": "Rata-rata 22 Item",
+                        "avg16_text": "30,6%",
+                        "desc": "Rapor resmi Kemenkes Nov 2026: 7/16 kolom aktif (6/10 | 1/6 — #12 Impresi Klinis sudah aktif). Rata-rata 16 Wajib SE: 30,6% • 22 Item: 25,9%.",
                         "tone": "slate"
                     },
                     {
@@ -1579,11 +1582,14 @@
                         "label": "2. Nilai Real Sekarang (DB Online)",
                         "rapor_text": "75%",
                         "rapor_pct": 75,
-                        "cols_text": "7 / 16 kolom",
+                        "cols_text": "7/16 (6/10 | 1/6)",
                         "cols_pct": 43.8,
-                        "avg_text": "32,1%",
-                        "avg_pct": 32.1,
-                        "desc": "Kondisi nyata produksi DB Online (24 Des 2026): volume RJ naik (13.522 → 15.404), IGD (111 → 143), +22.459 tgl_keluar diputihkan, +24 LOINC PASTI & +10 KFA tunggal tersimpan, 1 sampel Ranap live (202612000394, 25 UUID FHIR — uji coba lokal → DB Online, menunggu tindakan Kominfo). Masih 7/16 kolom rapor karena MR !1 belum di-pull Kominfo.",
+                        "items22_text": "13/22 (12/16 | 1/6)",
+                        "avg_text": "27,2%",
+                        "avg_pct": 27.2,
+                        "avg_label": "Rata-rata 22 Item",
+                        "avg16_text": "32,1%",
+                        "desc": "DB Online (24 Des 2026): +22.459 tgl_keluar diputihkan, +24 LOINC PASTI & +10 KFA tunggal tersimpan, 1 sampel Ranap live (202612000394, 25 UUID) & Lab (202611001684, 7 ServiceRequest) — uji coba lokal → DB Online, menunggu MR !1 & Kominfo. Rata-rata 16 Wajib SE: 32,1%.",
                         "tone": "info"
                     },
                     {
@@ -1591,11 +1597,14 @@
                         "label": "3. Nilai Proyeksi (Hasil Kerja Saat Ini)",
                         "rapor_text": "~81%",
                         "rapor_pct": 81,
-                        "cols_text": "8 / 16 kolom",
+                        "cols_text": "8/16 (7/10 | 1/6)",
                         "cols_pct": 50,
-                        "avg_text": "56,4%",
-                        "avg_pct": 56.4,
-                        "desc": "Jika hasil kerja yg SUDAH selesai diterapkan ke Online: membuka Tindakan (8/16 kolom) & rata-rata 16 Poin SE melonjak ke 56,4% (Gelombang A → 12/16!).",
+                        "items22_text": "19/22 (15/16 | 4/6)",
+                        "avg_text": "51,1%",
+                        "avg_pct": 51.1,
+                        "avg_label": "Rata-rata 22 Item",
+                        "avg16_text": "56,4%",
+                        "desc": "Pasca merge MR !1 & perbaikan bug #4 Procedure (RawatJalanController:410/416): membuka Tindakan (8/16 = 7/10 | 1/6), rata-rata 16 Wajib SE 56,4% • 22 Item 51,1% (Gelombang A → 12/16!).",
                         "tone": "ok"
                     }
                 ]
@@ -2128,7 +2137,7 @@
         "meta": {
             "title": "Lembar Kerja Konfirmasi Terpadu Unit RS & Draft Usulan LOINC Pre-Filled — SATUSEHAT",
             "subtitle": "RS Jiwa Daerah Provinsi Lampung (Kode Fasyankes 1000266393) • Generate PDF On-Demand A4 • Dokumen Internal 0 PII",
-            "updated_at": "24 Dec 2026 10:27 WIB",
+            "updated_at": "24 Dec 2026 10:35 WIB",
             "playbook_url": "https://satusehat.kemkes.go.id/platform/docs/id/playbook/",
             "mode": "on_demand_web_pdf",
             "cards": [
@@ -8564,7 +8573,7 @@
             "legacy_pdf_url": "assets/docs/LEMBAR_KERJA_TERPADU_UNIT_RS_SATUSEHAT_TERBARU.pdf",
             "mode": "on_demand_web_pdf",
             "source_name": "Dinamis dari data/satusehat_portal_data.json",
-            "updated_at": "24 Dec 2026 10:27 WIB",
+            "updated_at": "24 Dec 2026 10:35 WIB",
             "size_kb": 1098.1,
             "exists": true
         }
