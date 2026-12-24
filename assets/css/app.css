@@ -2706,6 +2706,124 @@ body.sb-aud-teknis .rpt-sheet .dual-box-nonteknis { display: none !important; }
     padding: 6px 10px;
 }
 
+/* Rangkuman Perkembangan Integrasi SATUSEHAT (terstruktur, non-teknis) */
+.rk-summary-box {
+    margin-top: 10px;
+    font-size: 12px;
+    line-height: 1.58;
+    color: #334155;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #0d9488;
+    border-radius: 10px;
+    padding: 12px 14px;
+}
+.rk-summary-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 5px;
+}
+.rk-summary-intro {
+    color: #475569;
+    margin: 0 0 10px 0;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed #e2e8f0;
+}
+.rk-sec {
+    margin-top: 10px;
+}
+.rk-sec-title {
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 4px;
+}
+.rk-sec-lead {
+    margin: 0 0 4px 18px;
+    color: #334155;
+}
+.rk-bullets {
+    margin: 4px 0 6px 0;
+    padding-left: 34px;
+    list-style-type: disc;
+}
+.rk-bullets li {
+    margin-bottom: 3px;
+}
+.rk-sub-list {
+    margin: 4px 0 4px 20px;
+    padding: 0;
+}
+.rk-sub-item {
+    margin-top: 6px;
+}
+.rk-sub-head {
+    display: flex;
+    gap: 6px;
+    align-items: flex-start;
+    color: #1e293b;
+}
+.rk-sub-lbl {
+    font-weight: 800;
+    color: #0f172a;
+    flex: 0 0 auto;
+    min-width: 22px;
+}
+.rk-sub-item .rk-bullets {
+    padding-left: 42px;
+    margin-top: 3px;
+}
+.rk-table-wrap {
+    margin: 8px 0 4px 18px;
+    overflow-x: auto;
+}
+.rk-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    overflow: hidden;
+}
+.rk-table th {
+    background: #e2e8f0;
+    color: #0f172a;
+    font-weight: 700;
+    text-align: center;
+    padding: 6px 8px;
+    border-bottom: 1px solid #cbd5e1;
+    border-right: 1px solid #cbd5e1;
+}
+.rk-table th:first-child {
+    text-align: left;
+}
+.rk-table td {
+    padding: 5px 8px;
+    text-align: center;
+    border-bottom: 1px solid #e2e8f0;
+    border-right: 1px solid #e2e8f0;
+    color: #1e293b;
+}
+.rk-table td:first-child {
+    text-align: left;
+    font-weight: 600;
+}
+.rk-table th:last-child,
+.rk-table td:last-child {
+    border-right: 0;
+}
+.rk-table tr:last-child td {
+    border-bottom: 0;
+}
+.rk-hl {
+    background: #fef08a;
+    color: #713f12;
+    font-weight: 700;
+    padding: 0 4px;
+    border-radius: 4px;
+}
+
 .dash16-cards-section {
     margin: 12px 0 16px;
 }

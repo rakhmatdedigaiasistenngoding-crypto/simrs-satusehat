@@ -3,7 +3,7 @@
         "app_name": "simrs-satusehat",
         "title": "Portal Kesiapan, Roadmap, & Progres Implementasi SATUSEHAT — SIMRS Jasmine",
         "subtitle": "Kepatuhan SE Dirjen Keslan No. RS.01.04/D/8399/2026 • RSJD Provinsi Lampung (Kode 1000266393)",
-        "generated_at": "24 Dec 2026 17:59 WIB",
+        "generated_at": "24 Dec 2026 18:42 WIB",
         "fasyankes_code": "1000266393",
         "transition_end": "2026-12-31",
         "effective_date": "2027-01-01",
@@ -1301,14 +1301,14 @@
             ]
         },
         "dashboard_16": {
-            "updated_at": "24 Dec 2026 17:59 WIB",
+            "updated_at": "24 Dec 2026 18:42 WIB",
             "pdf_lembar_kerja": {
                 "url": "lembar-kerja.html",
                 "print_url": "lembar-kerja.html?autoprint=1",
                 "legacy_pdf_url": "assets/docs/LEMBAR_KERJA_TERPADU_UNIT_RS_SATUSEHAT_TERBARU.pdf",
                 "mode": "on_demand_web_pdf",
                 "source_name": "Dinamis dari data/satusehat_portal_data.json",
-                "updated_at": "24 Dec 2026 17:59 WIB",
+                "updated_at": "24 Dec 2026 18:42 WIB",
                 "size_kb": 1098.1,
                 "exists": true
             },
@@ -1561,6 +1561,99 @@
                 "title": "Progres Keseluruhan Integrasi SATUSEHAT (22 Item: 16 Wajib SE | 6 Tambahan)",
                 "subtitle": "Perbandingan 3 Nilai Progres: Awal (Rapor Nov 2026) → Real Saat Ini (DB Online 24 Des 2026) → Proyeksi Sekarang (Pasca Rilis Lokal & MR !1)",
                 "formula_note": "Empat ukuran ditampilkan jujur & terpisah: (1) Skor Resmi Rapor Kemenkes (75% → 75% → ~94%), (2) Keterisian 16 Kolom Rapor Kemenkes [Total | Wajib SE | Luar 16]: 7/16 (6/10 | 1/6) → 14/16 (9/10 | 5/6)* → 14/16 (9/10 | 5/6) (*termasuk uji live #4, #5, #11 Alergi, #15, #16, serta Lab #9/#10 menunggu merge MR !1 & batch Kominfo), (3) Keterhubungan 22 Item (≥1 record berhasil sinkron): 13/22 (59,1%) → 20/22 (90,9%, sisa 2: #13 Rad & #14 Imun!) → 20/22 (90,9%, sisa 2: Rad & Imun), dan (4) Rata-rata Volume Record 22 Item: 25,4% → 27,6% → 53,7%.",
+                "summary_box": {
+                    "title": "Rangkuman Perkembangan Integrasi SATUSEHAT",
+                    "intro": "Bagian ini menyajikan gambaran singkat perkembangan integrasi SATUSEHAT RSJD Provinsi Lampung dalam bahasa non-teknis — mencakup jumlah item yang sudah dan belum terhubung, tabel perbandingan persentase, ringkasan jumlah data yang sudah terkirim, serta alasan kondisi di lapangan.",
+                    "sec1": {
+                        "title": "(1) Jumlah Item yang Harus Disinkronkan & Persentase Capaian",
+                        "lead": "Dari seluruh **22 item** yang dipantau, saat ini ==20 item berhasil terhubung== dan ==2 item belum==:",
+                        "bullets": [
+                            "**6 Modul Wajib:** **Semua (6/6)** berhasil sinkron.",
+                            "**10 Resource Wajib:** **9 berhasil** sinkron, **1 belum** (Radiologi).",
+                            "**6 Kolom Tambahan (di luar 16 SE):** **5 berhasil** sinkron, **1 belum** (Imunisasi)."
+                        ],
+                        "table_headers": [
+                            "Ukuran Capaian",
+                            "Awal (Rapor Nov 2026)",
+                            "Real Saat Ini",
+                            "Proyeksi Pasca MR !1"
+                        ],
+                        "table_rows": [
+                            [
+                                "Keterhubungan 22 Item (≥1 data berhasil)",
+                                "59,1% (13/22)",
+                                "==90,9% (20/22)==",
+                                "==90,9% (20/22)=="
+                            ],
+                            [
+                                "Kolom Rapor Kemenkes (16 kolom)",
+                                "7/16",
+                                "==14/16==",
+                                "==14/16=="
+                            ],
+                            [
+                                "Skor Rapor Kemenkes",
+                                "75%",
+                                "75%",
+                                "==~94%=="
+                            ],
+                            [
+                                "Rata-rata Volume Record (22 item)",
+                                "25,4%",
+                                "27,6%",
+                                "==53,7%=="
+                            ]
+                        ]
+                    },
+                    "sec2": {
+                        "title": "(2) Jumlah Data / Volume Record yang Sudah Disinkronkan (Berhasil / Total)",
+                        "lead": "Secara volume data keseluruhan, rata-rata kiriman saat ini berada di **25,4% (Awal)** → ==27,6% (Real)== → ==53,7% (Proyeksi)==, dengan rincian:",
+                        "subitems": [
+                            {
+                                "label": "(a)",
+                                "text": "Kunjungan total ==15.601 / 46.997== (Rawat Jalan **15.404 / 44.804**, IGD **196 / 1.509**, Rawat Inap **1 / 684**)."
+                            },
+                            {
+                                "label": "(b)",
+                                "text": "Layanan klinis & obat yang sudah mengalir rutin (Diagnosis **18.545**, Observasi **20.733**, Resep **37.291**, Tebus Obat **38.167**, Impresi Klinis **13.050**, Layan Lanjut **1.450**)."
+                            },
+                            {
+                                "label": "(c)",
+                                "text": "Item yang baru terbuka lewat uji coba & mini-batch akhir Agustus (Tindakan **21**, Resume Medis/Diet **11**, Episode Perawatan **11**, Spesimen Lab **7**, Laporan Diagnostik **5**, Instruksi Gizi **1**, Alergi **1**)."
+                            }
+                        ]
+                    },
+                    "sec3": {
+                        "title": "(3) Keterangan Progres & Penyebab di Lapangan",
+                        "subitems": [
+                            {
+                                "label": "(a)",
+                                "heading": "Sudah berhasil & sebagian sudah terkirim, namun sisanya masih banyak (Kunjungan RJ/IGD/Ranap, Tindakan, Resume Medis, Episode Perawatan, Diagnosis, Resep/Tebus Obat):",
+                                "bullets": [
+                                    "Ratusan hingga ribuan data periode Jan–Agu 2026 sebenarnya ==sudah siap dikirim== (Ranap ==500 siap==, IGD ==339 siap==, Resume Medis ==3.471 siap==, Episode Perawatan ==3.517 siap==), tetapi sengaja ditahan untuk dikirim massal dari **server Kominfo setelah pembaruan sistem disetujui**.",
+                                    "Sementara sebagian data lainnya masih tertahan karena kendala di lapangan: jam pulang pasien belum terisi, dokter belum mengisi diagnosis, NIK pasien belum padan Dukcapil, obat belum punya kode kamus obat/kemasan, serta data **Sep–Des 2026** yang sementara masih ditahan."
+                                ]
+                            },
+                            {
+                                "label": "(b)",
+                                "heading": "Baru berhasil uji sampel (1%), sisanya terbatas karena syarat data unit belum lengkap:",
+                                "bullets": [
+                                    "**Spesimen & Laporan Lab** baru sampel karena mayoritas jenis pemeriksaan Lab 2026 belum dipasangi kode sampel & kode kamus Lab (menunggu konfirmasi Analis Lab).",
+                                    "**Instruksi Gizi** baru **1** sampel karena pencatatan gizi harian masih di Excel luar SIMRS (baru **2** data di SIMRS, menunggu isian Instalasi Gizi).",
+                                    "**Alergi** baru **1 dari 4** catatan yang lengkap (**3** catatan lain belum berisi nama & kode alergi serta sebagian pasien tanpa ID SATUSEHAT, menunggu konfirmasi Rekam Medis/dokter)."
+                                ]
+                            },
+                            {
+                                "label": "(c)",
+                                "heading": "Belum bisa disinkronkan sama sekali (==2 item==):",
+                                "bullets": [
+                                    "**Radiologi** membutuhkan sambungan alat rontgen ke server gambar medis digital (**PACS/DICOM**) karena Kemenkes tidak menerima foto biasa.",
+                                    "**Imunisasi** belum berjalan karena RS Khusus Jiwa tidak menyelenggarakan layanan vaksinasi rutin (menunggu keputusan manajemen: mengirim vaksin tertentu seperti TT IGD/pegawai atau mengajukan surat keterangan kekhususan RS Jiwa)."
+                                ]
+                            }
+                        ]
+                    }
+                },
                 "stages": [
                     {
                         "key": "awal",
@@ -2159,7 +2252,7 @@
         "meta": {
             "title": "Lembar Kerja Konfirmasi Terpadu Unit RS & Draft Usulan LOINC Pre-Filled — SATUSEHAT",
             "subtitle": "RS Jiwa Daerah Provinsi Lampung (Kode Fasyankes 1000266393) • Generate PDF On-Demand A4 • Dokumen Internal 0 PII",
-            "updated_at": "24 Dec 2026 17:59 WIB",
+            "updated_at": "24 Dec 2026 18:42 WIB",
             "playbook_url": "https://satusehat.kemkes.go.id/platform/docs/id/playbook/",
             "mode": "on_demand_web_pdf",
             "cards": [
@@ -8595,7 +8688,7 @@
             "legacy_pdf_url": "assets/docs/LEMBAR_KERJA_TERPADU_UNIT_RS_SATUSEHAT_TERBARU.pdf",
             "mode": "on_demand_web_pdf",
             "source_name": "Dinamis dari data/satusehat_portal_data.json",
-            "updated_at": "24 Dec 2026 17:59 WIB",
+            "updated_at": "24 Dec 2026 18:42 WIB",
             "size_kb": 1098.1,
             "exists": true
         }

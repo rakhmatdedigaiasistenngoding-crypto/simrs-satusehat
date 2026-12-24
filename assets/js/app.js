@@ -1448,7 +1448,63 @@
                         '</div>';
                     }).join('') +
                 '</div>' +
-                (ov.formula_note ? '<div class="dash16-overall-foot">&#128204; ' + esc(ov.formula_note).replace(/(\(\d+\))/g, '<b style="color:#0f172a;">$1</b>') + '</div>' : '') +
+                (function (ov) {
+                    function fmtRk(t) {
+                        return esc(String(t || ''))
+                            .replace(/==([^=]+)==/g, '<mark class="rk-hl">$1</mark>')
+                            .replace(/\*\*([^*]+)\*\*/g, '<b style="color:#0f172a;">$1</b>')
+                            .replace(/(\(\d+\))/g, '<b style="color:#0f172a;">$1</b>');
+                    }
+                    const sb = ov.summary_box;
+                    if (!sb) {
+                        return ov.formula_note ? '<div class="dash16-overall-foot">&#128204; ' + esc(ov.formula_note).replace(/(\(\d+\))/g, '<b style="color:#0f172a;">$1</b>') + '</div>' : '';
+                    }
+                    let h = '<div class="rk-summary-box">';
+                    h += '<div class="rk-summary-title">&#128204; ' + esc(sb.title || 'Rangkuman Perkembangan Integrasi SATUSEHAT') + '</div>';
+                    if (sb.intro) h += '<p class="rk-summary-intro">' + fmtRk(sb.intro) + '</p>';
+                    if (sb.sec1) {
+                        h += '<div class="rk-sec">';
+                        h += '<div class="rk-sec-title">' + fmtRk(sb.sec1.title) + '</div>';
+                        if (sb.sec1.lead) h += '<p class="rk-sec-lead">' + fmtRk(sb.sec1.lead) + '</p>';
+                        if (Array.isArray(sb.sec1.bullets) && sb.sec1.bullets.length) {
+                            h += '<ul class="rk-bullets">' + sb.sec1.bullets.map((b) => '<li>' + fmtRk(b) + '</li>').join('') + '</ul>';
+                        }
+                        if (Array.isArray(sb.sec1.table_rows) && sb.sec1.table_rows.length) {
+                            h += '<div class="rk-table-wrap"><table class="rk-table"><thead><tr>' +
+                                (sb.sec1.table_headers || []).map((th) => '<th>' + esc(th) + '</th>').join('') +
+                                '</tr></thead><tbody>' +
+                                sb.sec1.table_rows.map((row) => '<tr>' + row.map((c) => '<td>' + fmtRk(c) + '</td>').join('') + '</tr>').join('') +
+                                '</tbody></table></div>';
+                        }
+                        h += '</div>';
+                    }
+                    if (sb.sec2) {
+                        h += '<div class="rk-sec">';
+                        h += '<div class="rk-sec-title">' + fmtRk(sb.sec2.title) + '</div>';
+                        if (sb.sec2.lead) h += '<p class="rk-sec-lead">' + fmtRk(sb.sec2.lead) + '</p>';
+                        if (Array.isArray(sb.sec2.subitems) && sb.sec2.subitems.length) {
+                            h += '<div class="rk-sub-list">' + sb.sec2.subitems.map((si) =>
+                                '<div class="rk-sub-item"><div class="rk-sub-head"><span class="rk-sub-lbl">' + esc(si.label) + '</span><span>' + fmtRk(si.text) + '</span></div></div>'
+                            ).join('') + '</div>';
+                        }
+                        h += '</div>';
+                    }
+                    if (sb.sec3) {
+                        h += '<div class="rk-sec">';
+                        h += '<div class="rk-sec-title">' + fmtRk(sb.sec3.title) + '</div>';
+                        if (Array.isArray(sb.sec3.subitems) && sb.sec3.subitems.length) {
+                            h += '<div class="rk-sub-list">' + sb.sec3.subitems.map((si) =>
+                                '<div class="rk-sub-item">' +
+                                    '<div class="rk-sub-head"><span class="rk-sub-lbl">' + esc(si.label) + '</span><span><b>' + fmtRk(si.heading) + '</b></span></div>' +
+                                    (Array.isArray(si.bullets) && si.bullets.length ? '<ul class="rk-bullets">' + si.bullets.map((b) => '<li>' + fmtRk(b) + '</li>').join('') + '</ul>' : '') +
+                                '</div>'
+                            ).join('') + '</div>';
+                        }
+                        h += '</div>';
+                    }
+                    h += '</div>';
+                    return h;
+                })(ov) +
             '</div>'
         ) : '';
         const itemCards = d16.items.map((it, idx) => {
