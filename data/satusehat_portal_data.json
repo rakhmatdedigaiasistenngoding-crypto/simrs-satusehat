@@ -3,7 +3,7 @@
         "app_name": "simrs-satusehat",
         "title": "Portal Kesiapan, Roadmap, & Progres Implementasi SATUSEHAT — SIMRS Jasmine",
         "subtitle": "Kepatuhan SE Dirjen Keslan No. RS.01.04/D/8399/2026 • RSJD Provinsi Lampung (Kode 1000266393)",
-        "generated_at": "24 Dec 2026 11:48 WIB",
+        "generated_at": "24 Dec 2026 12:28 WIB",
         "fasyankes_code": "1000266393",
         "transition_end": "2026-12-31",
         "effective_date": "2027-01-01",
@@ -28,7 +28,7 @@
             },
             "obat_kfa": {
                 "total": "2933",
-                "ber_kfa": "2830"
+                "ber_kfa": "2841"
             }
         },
         "encounter": {
@@ -189,17 +189,17 @@
                 "punya_ss_code": "0"
             },
             {
+                "kategori_tarif": "Layanan Laundry",
+                "total": "1",
+                "punya_ss_code": "0"
+            },
+            {
                 "kategori_tarif": "Pelayanan Farmasi",
                 "total": "1",
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Layanan Administrasi",
-                "total": "1",
-                "punya_ss_code": "0"
-            },
-            {
-                "kategori_tarif": "Layanan Laundry",
                 "total": "1",
                 "punya_ss_code": "0"
             }
@@ -1301,14 +1301,14 @@
             ]
         },
         "dashboard_16": {
-            "updated_at": "24 Dec 2026 11:48 WIB",
+            "updated_at": "24 Dec 2026 12:28 WIB",
             "pdf_lembar_kerja": {
                 "url": "lembar-kerja.html",
                 "print_url": "lembar-kerja.html?autoprint=1",
                 "legacy_pdf_url": "assets/docs/LEMBAR_KERJA_TERPADU_UNIT_RS_SATUSEHAT_TERBARU.pdf",
                 "mode": "on_demand_web_pdf",
                 "source_name": "Dinamis dari data/satusehat_portal_data.json",
-                "updated_at": "24 Dec 2026 11:48 WIB",
+                "updated_at": "24 Dec 2026 12:28 WIB",
                 "size_kb": 1098.1,
                 "exists": true
             },
@@ -1489,10 +1489,10 @@
                     "fhir": "EpisodeOfCare",
                     "in_se16": false,
                     "ref": "K-EP",
-                    "nov_val": "0",
-                    "status_tone": "orange",
-                    "wave": "GEL-C",
-                    "action": "Bangun sender episode jiwa/NAPZA"
+                    "nov_val": "0 → 1 Live",
+                    "status_tone": "ok",
+                    "wave": "LIVE*",
+                    "action": "Tembus live 202612003519 (Commit #7); tunggu merge MR !1"
                 },
                 {
                     "col_no": 16,
@@ -1560,7 +1560,7 @@
             "overall_progress": {
                 "title": "Progres Keseluruhan Integrasi SATUSEHAT (22 Item: 16 Wajib SE | 6 Tambahan)",
                 "subtitle": "Perbandingan 3 Nilai Progres: Awal (Rapor Nov 2026) → Real Saat Ini (DB Online 24 Des 2026) → Proyeksi Sekarang (Pasca Rilis Lokal & MR !1)",
-                "formula_note": "Tiga ukuran ditampilkan jujur & terpisah: (1) Skor Resmi Rapor Kemenkes (75% → 75% → ~87%), (2) Keterisian 16 Kolom Rapor Kemenkes [Total | Wajib SE | Luar 16]: 7/16 (6/10 | 1/6) → 9/16 (7/10 | 2/6)* → 9/16 (7/10 | 2/6) (*termasuk uji coba live #4 Procedure & #5 Composition menunggu merge MR !1), dan (3) 22 Item Dashboard [Total | 16 Wajib SE | 6 Tambahan]: 16/22 (15/16 | 1/6) → 15/22 (13/16 | 2/6) → 19/22 (15/16 | 4/6) • Rata-rata 22 Item: 25,9% → 27,3% → 51,1%.",
+                "formula_note": "Tiga ukuran ditampilkan jujur & terpisah: (1) Skor Resmi Rapor Kemenkes (75% → 75% → ~93%), (2) Keterisian 16 Kolom Rapor Kemenkes [Total | Wajib SE | Luar 16]: 7/16 (6/10 | 1/6) → 10/16 (7/10 | 3/6)* → 10/16 (7/10 | 3/6) (*termasuk uji coba live #4 Procedure, #5 Composition, & #15 EpisodeOfCare menunggu merge MR !1), dan (3) 22 Item Dashboard [Total | 16 Wajib SE | 6 Tambahan]: 16/22 (15/16 | 1/6) → 16/22 (13/16 | 3/6) → 20/22 (15/16 | 5/6) • Rata-rata 22 Item: 25,9% → 27,5% → 53,3%.",
                 "stages": [
                     {
                         "key": "awal",
@@ -1582,34 +1582,42 @@
                         "label": "2. Nilai Real Sekarang (DB Online)",
                         "rapor_text": "75%",
                         "rapor_pct": 75,
-                        "cols_text": "9/16 (7/10 | 2/6)",
-                        "cols_pct": 56.3,
-                        "items22_text": "15/22 (13/16 | 2/6)",
-                        "avg_text": "27,3%",
-                        "avg_pct": 27.3,
+                        "cols_text": "10/16 (7/10 | 3/6)",
+                        "cols_pct": 62.5,
+                        "items22_text": "16/22 (13/16 | 3/6)",
+                        "avg_text": "27,5%",
+                        "avg_pct": 27.5,
                         "avg_label": "Rata-rata 22 Item",
-                        "avg16_text": "32,2%",
-                        "desc": "DB Online (24 Des 2026): +22.459 tgl_keluar diputihkan, +24 LOINC PASTI & +10 KFA tunggal, sampel live Ranap (202612000394, 25 UUID), Lab (202611001684, 7 ServiceRequest), #4 Tindakan (d6439ea8 / b7899cf3), & #5 Composition (9cf29020) — uji coba lokal → DB Online, menunggu MR !1 & Kominfo. Rata-rata 16 Wajib SE: 32,2%.",
+                        "avg16_text": "32,3%",
+                        "desc": "DB Online (24 Des 2026): +22.459 tgl_keluar diputihkan, +24 LOINC PASTI & +22 KFA (10 tunggal + 12 merek tunggal), sampel live Ranap (25 UUID), Lab (7 SR), #4 Tindakan (b7899cf3), #5 Composition (9cf29020), & #15 EpisodeOfCare (b0681e42) — menunggu merge MR !1 & Kominfo. Rata-rata 16 Wajib SE: 32,3%.",
                         "tone": "info"
                     },
                     {
                         "key": "proyeksi",
                         "label": "3. Nilai Proyeksi (Hasil Kerja Saat Ini)",
-                        "rapor_text": "~87%",
-                        "rapor_pct": 87,
-                        "cols_text": "9/16 (7/10 | 2/6)",
-                        "cols_pct": 56.3,
-                        "items22_text": "19/22 (15/16 | 4/6)",
-                        "avg_text": "51,1%",
-                        "avg_pct": 51.1,
+                        "rapor_text": "~93%",
+                        "rapor_pct": 93,
+                        "cols_text": "10/16 (7/10 | 3/6)",
+                        "cols_pct": 62.5,
+                        "items22_text": "20/22 (15/16 | 5/6)",
+                        "avg_text": "53,3%",
+                        "avg_pct": 53.3,
                         "avg_label": "Rata-rata 22 Item",
-                        "avg16_text": "56,4%",
-                        "desc": "Pasca merge MR !1 (fc020aa RawatJalanController:410/425 & a59471a Composition): membuka #4 Tindakan + #5 Composition (9/16 = 7/10 | 2/6), rata-rata 16 Wajib SE 56,4% • 22 Item 51,1% (Gelombang A → 12/16!).",
+                        "avg16_text": "56,6%",
+                        "desc": "Pasca merge MR !1 (fc020aa, a59471a, & Commit #7 K-EP + parity IGD/Ranap): membuka #4 Tindakan, #5 Composition, & #15 EpisodeOfCare (10/16 = 7/10 | 3/6), rata-rata 16 Wajib SE 56,6% • 22 Item 53,3% (Gelombang A → 12/16!).",
                         "tone": "ok"
                     }
                 ]
             },
             "work_log": [
+                {
+                    "waktu": "24 Des 2026 12:25 WIB",
+                    "lokasi": "Online → GitLab MR !1",
+                    "items": "M5, K-EP, IGD/RI",
+                    "masalah": "Kolom #15 EpisodeOfCare belum ada tabel/API sama sekali, 12 KFA merek tunggal masih kosong, & IGD/Ranap belum parity SNOMED opsional (Rule 10462).",
+                    "pekerjaan": "Membuat tabel integrasi_satusehat_episode_of_care (Online & Lokal), membangun Model/Controller/Route EpisodeOfCare (type=pac), parity SNOMED opsional IGD/Ranap, menyimpan 12 KFA merek tunggal (Online=12, Lokal=11), uji live RJ 202612003519, audit APPROVE 0 BLOCKER, & push Commit #7 ke MR !1.",
+                    "hasil": "TEMBUS LIVE! HTTP 200 dengan EpisodeOfCare UUID b0681e42-8a25-45dd-8784-7418d329a06d (menuju 10/16 = 7/10 | 3/6; menunggu merge MR !1 & git pull Kominfo)."
+                },
                 {
                     "waktu": "24 Des 2026 11:45 WIB",
                     "lokasi": "Online → GitLab MR !1",
@@ -1681,14 +1689,6 @@
                     "masalah": "22.441 kunjungan Rawat Jalan PULANG Jan–Agu 2026 di DB Online masih kosong tgl_keluar sehingga tertolak SATUSEHAT.",
                     "pekerjaan": "Menjalankan pemutihan atomik tervalidasi (98,0% bukti jam asli RSJD, 0 lintas hari baru, backup JSON 2,75 MB 0 PII) pada DB Online → Mirror (DB Lokal 22.330 sudah selesai 22 Des) sambil menahan 3 Transfer, 425 Batal, & 3.472 Sep–Des.",
                     "hasil": "TUNTAS 22.441/22.441 (after_null_pulang = 0 di DB Online & Mirror; 0 lintas hari dari batch ini)."
-                },
-                {
-                    "waktu": "23 Des 2026 13:54 WIB",
-                    "lokasi": "Online → Lokal",
-                    "items": "M3, R1",
-                    "masalah": "131 unit kamar/ranjang Rawat Inap pada 7 bangsal belum memiliki kode_ss lokasi produksi SATUSEHAT.",
-                    "pekerjaan": "Mendaftarkan seluruh 131/131 unit aktif (1 uji awal ID 3 I-C + 130 batch; 94 ranjang/bd + 37 kamar/ro; managingOrganization Unit Rawat Inap & partOf bangsal) ke API Produksi Kemenkes serta menyinkronkan ke DB Online → Mirror → DB Lokal.",
-                    "hasil": "TUNTAS 100% (131/131 HTTP 201 Created, 0 gagal) — seluruh kamar/bed Rawat Inap kini ber-kode_ss produksi resmi."
                 }
             ],
             "kpi_cards": [
@@ -1708,9 +1708,9 @@
                 },
                 {
                     "label": "Rata-rata 16 Poin Wajib",
-                    "value": "30,6% → 32,2% → 56,4%",
+                    "value": "30,6% → 32,3% → 56,6%",
                     "sub": "Awal → Real DB Online → Proyeksi Pasca Rilis",
-                    "pct": 56.4,
+                    "pct": 56.6,
                     "tone": "ok"
                 },
                 {
@@ -1807,15 +1807,15 @@
                     "cakupan_terkait": "Mengirim 2 dari 10 Resource: R5 Peresepan Obat & R6 Pengambilan/Penyerahan Obat (lintas Poli, IGD, & Ranap)",
                     "alasan_awam": "Kemenkes mewajibkan setiap obat yang diresepkan memiliki dua kode kamus nasional sekaligus: Kode Nama Obat (KFA) dan Kode Bentuk Sediaan/Kemasan (Tablet, Ampul, Krim, Sirup). Bila ada 1 obat saja di dalam resep yang kode KFA atau kode bentuk kemasannya masih kosong di SIMRS, Kemenkes langsung menolak pengiriman resep tersebut.",
                     "anchor": "item-M5",
-                    "updated_at": "24 Des 2026 04:05 WIB",
+                    "updated_at": "24 Des 2026 12:24 WIB",
                     "pct_sebelum": 70,
-                    "pct_real": 72,
-                    "pct_proyeksi": 85,
-                    "pct_sekarang": 85,
-                    "pct_label": "Real Online 72% • Proyeksi 85% (Fix 10024/10030)",
+                    "pct_real": 74,
+                    "pct_proyeksi": 87,
+                    "pct_sekarang": 87,
+                    "pct_label": "Real Online 74% (+22 KFA!) • Proyeksi 87%",
                     "card_status": "11 satuan pasti & guard KFA Non-Racikan/Racikan lulus Staging",
                     "penyebab_sebelum": "11 satuan signa/kemasan kosong (error 10025/10030), tabrakan ID 1..4 di Laravel, & 113 obat tanpa KFA (error 10024).",
-                    "progres_sekarang": "Satuan signa 8/8, satuan barang 75/79, KFA 2.830/2.933 (96,5%), +10 KFA tunggal disimpan Online→Mirror→Lokal (24 Des 2026, menunggu cek etiket 3 varian TUBE/BOTOL). + guard KFA Non-Racikan & Racikan aktif."
+                    "progres_sekarang": "Satuan signa 8/8, satuan barang 75/79, KFA 2.841/2.933 (96,9%), +10 KFA tunggal + 12 KFA merek tunggal disimpan Online→Lokal (24 Des 2026, menunggu cek etiket 3 varian TUBE/BOTOL). + guard KFA Non-Racikan & Racikan aktif."
                 },
                 {
                     "no": 6,
@@ -2121,15 +2121,15 @@
                     "cakupan_terkait": "Belum terhubung modul mana pun (0 kode API di JasmineSatuSehat/CI3)",
                     "alasan_awam": "Episode Perawatan adalah pencatatan satu rangkaian perawatan jangka panjang yang menghubungkan beberapa kunjungan berulang dari pasien yang sama dalam satu program terapi berkelanjutan (misalnya kontrol rutin gangguan jiwa kronis atau rehabilitasi NAPZA). Fitur ini berada di luar 16 syarat wajib SE, namun dihitung dalam kelengkapan 16 kolom Rapor Kemenkes.",
                     "anchor": "nov-rsj-ep",
-                    "updated_at": "22 Des 2026 16:00 WIB",
+                    "updated_at": "24 Des 2026 12:25 WIB",
                     "pct_sebelum": 0,
-                    "pct_real": 0,
-                    "pct_proyeksi": 0,
-                    "pct_sekarang": 0,
-                    "pct_label": "Real 0% • Proyeksi 0% (Keputusan Manajemen)",
-                    "card_status": "Opsi: bangun Gelombang C atau fokus 16 wajib SE dahulu",
-                    "penyebab_sebelum": "Tidak ada endpoint EpisodeOfCare di JasmineSatuSehat maupun CI3 (hanya 4 RS di Lampung yang sudah terisi).",
-                    "progres_sekarang": "Menunggu keputusan Manajemen/Komite Medik (Gelombang C): (1) jadwalkan pengembangan EpisodeOfCare jiwa/NAPZA, atau (2) tunda sementara & fokus pada 16 syarat wajib SE."
+                    "pct_real": 1,
+                    "pct_proyeksi": 45,
+                    "pct_sekarang": 45,
+                    "pct_label": "TEMBUS LIVE (1 sampel, Commit #7) • Proyeksi 45%",
+                    "card_status": "TEMBUS LIVE RJ 202612003519 (EpisodeOfCare b0681e42-...); tunggu MR !1",
+                    "penyebab_sebelum": "Belum ada tabel, model, controller, maupun route EpisodeOfCare di JasmineSatuSehat/CI3.",
+                    "progres_sekarang": "TEMBUS LIVE KEMENKES (24 Des 12:25 WIB, Commit #7 MR !1): tabel integrasi_satusehat_episode_of_care dibuat (Online & Lokal), endpoint GET /api/sync/episode-of-care/{no_reg} aktif, & RJ 202612003519 mendapat EpisodeOfCare b0681e42-8a25-45dd-8784-7418d329a06d (type=pac, status=active, diagnosis Condition 714d2fd4-...). Menunggu merge MR !1 & git pull Kominfo."
                 },
                 {
                     "no": 22,
@@ -2159,7 +2159,7 @@
         "meta": {
             "title": "Lembar Kerja Konfirmasi Terpadu Unit RS & Draft Usulan LOINC Pre-Filled — SATUSEHAT",
             "subtitle": "RS Jiwa Daerah Provinsi Lampung (Kode Fasyankes 1000266393) • Generate PDF On-Demand A4 • Dokumen Internal 0 PII",
-            "updated_at": "24 Dec 2026 11:48 WIB",
+            "updated_at": "24 Dec 2026 12:28 WIB",
             "playbook_url": "https://satusehat.kemkes.go.id/platform/docs/id/playbook/",
             "mode": "on_demand_web_pdf",
             "cards": [
@@ -5846,7 +5846,7 @@
             ],
             "intisari": "==Modul Obat merupakan aset terkuat RSJD (`96,1%` KFA & `65.867` baris RJ terkirim)==, tetapi **masih `0` di Rawat Inap** (`53` di IGD), `2` ruang Apotek belum ber-`ss_id`, dan dirusak oleh *Dead Zone* E-Resep (`46,7%` sampel).",
             "bukti_non_teknis": "1) Obat Poli Rawat Jalan sangat aktif terkirim (`37.291` peresepan & `38.167` penebusan per Nov 2026), namun untuk **Rawat Inap masih 0**, ruangan Depo Apotek & Apotek belum punya ID ruangan SATUSEHAT (`KRS-13`), serta bug antrean membuat `46,7%` resep baru Rawat Jalan terjebak hilang di layar Apotek (`KRS-15`).",
-            "bukti_teknis": "- `jasminersj_lokal`: `farmasi_master_barang.kode_kfa = 2830/2933` (`96,1%`); `integrasi_satu_sehat_rawat_jalan_obat = 69419`; `igd_obat = 63`; `rawat_inap_obat = 0`.\n- Bug `Service_integrasi.php:1626` (`$o->jenis_kemasan`) + temuan E-Resep `#31–#37` (`Depo_apotek_proses_data.php`, `Pembayaran.php`).",
+            "bukti_teknis": "- `jasminersj_lokal`: `farmasi_master_barang.kode_kfa = 2841/2933` (`96,1%`); `integrasi_satu_sehat_rawat_jalan_obat = 69419`; `igd_obat = 63`; `rawat_inap_obat = 0`.\n- Bug `Service_integrasi.php:1626` (`$o->jenis_kemasan`) + temuan E-Resep `#31–#37` (`Depo_apotek_proses_data.php`, `Pembayaran.php`).",
             "img_keys": [
                 "ss_eresep_manajemen_alur_hilang",
                 "ss_eresep_teknis_forensik_db"
@@ -5870,7 +5870,7 @@
             ],
             "intisari_html": "<p><mark class=\"sb-hl-yellow\">Modul Obat merupakan aset terkuat RSJD (<code>96,1%</code> KFA &amp; <code>65.867</code> baris RJ terkirim)</mark>, tetapi <strong>masih <code>0</code> di Rawat Inap</strong> (<code>53</code> di IGD), <code>2</code> ruang Apotek belum ber-<code>ss_id</code>, dan dirusak oleh <em>Dead Zone</em> E-Resep (<code>46,7%</code> sampel).</p>",
             "non_teknis_html": "<ol>\n<li>Obat Poli Rawat Jalan sangat aktif terkirim (<code>37.291</code> peresepan &amp; <code>38.167</code> penebusan per Nov 2026), namun untuk <strong>Rawat Inap masih 0</strong>, ruangan Depo Apotek &amp; Apotek belum punya ID ruangan SATUSEHAT (<code>KRS-13</code>), serta bug antrean membuat <code>46,7%</code> resep baru Rawat Jalan terjebak hilang di layar Apotek (<code>KRS-15</code>).</li>\n</ol>",
-            "teknis_html": "<ul>\n<li><code>jasminersj_lokal</code>: <code>farmasi_master_barang.kode_kfa = 2830/2933</code> (<code>96,1%</code>); <code>integrasi_satu_sehat_rawat_jalan_obat = 69419</code>; <code>igd_obat = 63</code>; <code>rawat_inap_obat = 0</code>.</li>\n<li>Bug <code>Service_integrasi.php:1626</code> (<code>$o-&gt;jenis_kemasan</code>) + temuan E-Resep <code>#31–#37</code> (<code>Depo_apotek_proses_data.php</code>, <code>Pembayaran.php</code>).</li>\n</ul>",
+            "teknis_html": "<ul>\n<li><code>jasminersj_lokal</code>: <code>farmasi_master_barang.kode_kfa = 2841/2933</code> (<code>96,1%</code>); <code>integrasi_satu_sehat_rawat_jalan_obat = 69419</code>; <code>igd_obat = 63</code>; <code>rawat_inap_obat = 0</code>.</li>\n<li>Bug <code>Service_integrasi.php:1626</code> (<code>$o-&gt;jenis_kemasan</code>) + temuan E-Resep <code>#31–#37</code> (<code>Depo_apotek_proses_data.php</code>, <code>Pembayaran.php</code>).</li>\n</ul>",
             "solusi_html": "<p>Daftarkan <code>ss_id</code> ruang Apotek/Depo + sisa 113 KFA, perbaiki bug <code>$o</code> di <code>Service_integrasi.php:1626</code>, sambungkan obat IGD/Ranap pasca-Encounter S3, dan jalankan perbaikan 6 Fase E-Resep (<code>KRS-15</code>).</p>"
         },
         {
@@ -6206,7 +6206,7 @@
             ],
             "intisari": "Peresepan RJ sangat tinggi (`37.291` & KFA `96,1%`), namun ==perlu melengkapi sisa `113` obat KFA== serta mengaktifkan pengiriman resep untuk **Rawat Inap (`0`) & IGD (`53`)**.",
             "bukti_non_teknis": "Resep dokter Rawat Jalan sudah terhubung baik ke Kemenkes berkat tingginya kode obat KFA (`96,1%`), tinggal memperluas ke resep bangsal Rawat Inap dan IGD.",
-            "bukti_teknis": "`farmasi_master_barang` `2830/2933`; `Service_integrasi.php` mengirim `MedicationRequest` pada alur RJTL.",
+            "bukti_teknis": "`farmasi_master_barang` `2841/2933`; `Service_integrasi.php` mengirim `MedicationRequest` pada alur RJTL.",
             "img_keys": [
                 "ss_eresep_manajemen_alur_hilang"
             ],
@@ -6229,7 +6229,7 @@
             ],
             "intisari_html": "<p>Peresepan RJ sangat tinggi (<code>37.291</code> &amp; KFA <code>96,1%</code>), namun <mark class=\"sb-hl-yellow\">perlu melengkapi sisa <code>113</code> obat KFA</mark> serta mengaktifkan pengiriman resep untuk <strong>Rawat Inap (<code>0</code>) &amp; IGD (<code>53</code>)</strong>.</p>",
             "non_teknis_html": "<p>Resep dokter Rawat Jalan sudah terhubung baik ke Kemenkes berkat tingginya kode obat KFA (<code>96,1%</code>), tinggal memperluas ke resep bangsal Rawat Inap dan IGD.</p>",
-            "teknis_html": "<p><code>farmasi_master_barang</code> <code>2830/2933</code>; <code>Service_integrasi.php</code> mengirim <code>MedicationRequest</code> pada alur RJTL.</p>",
+            "teknis_html": "<p><code>farmasi_master_barang</code> <code>2841/2933</code>; <code>Service_integrasi.php</code> mengirim <code>MedicationRequest</code> pada alur RJTL.</p>",
             "solusi_html": "<p>Lengkapi sisa <code>113</code> kode KFA obat aktif di S1 dan hubungkan pengiriman resep IGD/Ranap pasca-Encounter S3.</p>"
         },
         {
@@ -8595,7 +8595,7 @@
             "legacy_pdf_url": "assets/docs/LEMBAR_KERJA_TERPADU_UNIT_RS_SATUSEHAT_TERBARU.pdf",
             "mode": "on_demand_web_pdf",
             "source_name": "Dinamis dari data/satusehat_portal_data.json",
-            "updated_at": "24 Dec 2026 11:48 WIB",
+            "updated_at": "24 Dec 2026 12:28 WIB",
             "size_kb": 1098.1,
             "exists": true
         }
