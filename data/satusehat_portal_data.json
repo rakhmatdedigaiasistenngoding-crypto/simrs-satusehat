@@ -3,7 +3,7 @@
         "app_name": "simrs-satusehat",
         "title": "Portal Kesiapan, Roadmap, & Progres Implementasi SATUSEHAT — SIMRS Jasmine",
         "subtitle": "Kepatuhan SE Dirjen Keslan No. RS.01.04/D/8399/2026 • RSJD Provinsi Lampung (Kode 1000266393)",
-        "generated_at": "24 Dec 2026 11:24 WIB",
+        "generated_at": "24 Dec 2026 11:48 WIB",
         "fasyankes_code": "1000266393",
         "transition_end": "2026-12-31",
         "effective_date": "2027-01-01",
@@ -189,17 +189,17 @@
                 "punya_ss_code": "0"
             },
             {
-                "kategori_tarif": "Layanan Laundry",
-                "total": "1",
-                "punya_ss_code": "0"
-            },
-            {
                 "kategori_tarif": "Pelayanan Farmasi",
                 "total": "1",
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Layanan Administrasi",
+                "total": "1",
+                "punya_ss_code": "0"
+            },
+            {
+                "kategori_tarif": "Layanan Laundry",
                 "total": "1",
                 "punya_ss_code": "0"
             }
@@ -1301,14 +1301,14 @@
             ]
         },
         "dashboard_16": {
-            "updated_at": "24 Dec 2026 11:24 WIB",
+            "updated_at": "24 Dec 2026 11:48 WIB",
             "pdf_lembar_kerja": {
                 "url": "lembar-kerja.html",
                 "print_url": "lembar-kerja.html?autoprint=1",
                 "legacy_pdf_url": "assets/docs/LEMBAR_KERJA_TERPADU_UNIT_RS_SATUSEHAT_TERBARU.pdf",
                 "mode": "on_demand_web_pdf",
                 "source_name": "Dinamis dari data/satusehat_portal_data.json",
-                "updated_at": "24 Dec 2026 11:24 WIB",
+                "updated_at": "24 Dec 2026 11:48 WIB",
                 "size_kb": 1098.1,
                 "exists": true
             },
@@ -1357,10 +1357,10 @@
                     "fhir": "Procedure",
                     "in_se16": true,
                     "ref": "R4",
-                    "nov_val": "0",
-                    "status_tone": "fail",
-                    "wave": "GEL-A",
-                    "action": "Rilis 6 bug Procedure CI3 + sync RJ"
+                    "nov_val": "0 → 1 Live",
+                    "status_tone": "ok",
+                    "wave": "LIVE*",
+                    "action": "Tembus live 202612003519 (fc020aa); tunggu merge MR !1"
                 },
                 {
                     "col_no": 5,
@@ -1369,10 +1369,10 @@
                     "fhir": "Composition",
                     "in_se16": false,
                     "ref": "K-DIET",
-                    "nov_val": "0",
-                    "status_tone": "orange",
-                    "wave": "GEL-A",
-                    "action": "Jalankan POST /Composition RJ PULANG"
+                    "nov_val": "0 → 1 Live",
+                    "status_tone": "ok",
+                    "wave": "LIVE*",
+                    "action": "Tembus live 202612003519 (a59471a); tunggu merge MR !1"
                 },
                 {
                     "col_no": 6,
@@ -1560,7 +1560,7 @@
             "overall_progress": {
                 "title": "Progres Keseluruhan Integrasi SATUSEHAT (22 Item: 16 Wajib SE | 6 Tambahan)",
                 "subtitle": "Perbandingan 3 Nilai Progres: Awal (Rapor Nov 2026) → Real Saat Ini (DB Online 24 Des 2026) → Proyeksi Sekarang (Pasca Rilis Lokal & MR !1)",
-                "formula_note": "Tiga ukuran ditampilkan jujur & terpisah: (1) Skor Resmi Rapor Kemenkes (75% → 75% → ~81%), (2) Keterisian 16 Kolom Rapor Kemenkes [Total | Wajib SE | Luar 16]: 7/16 (6/10 | 1/6) → 7/16 (6/10 | 1/6) → 8/16 (7/10 | 1/6), dan (3) 22 Item Dashboard [Total | 16 Wajib SE | 6 Tambahan]: 16/22 (15/16 | 1/6) → 13/22 (12/16 | 1/6) → 19/22 (15/16 | 4/6) • Rata-rata 22 Item: 25,9% → 27,2% → 51,1%.",
+                "formula_note": "Tiga ukuran ditampilkan jujur & terpisah: (1) Skor Resmi Rapor Kemenkes (75% → 75% → ~87%), (2) Keterisian 16 Kolom Rapor Kemenkes [Total | Wajib SE | Luar 16]: 7/16 (6/10 | 1/6) → 9/16 (7/10 | 2/6)* → 9/16 (7/10 | 2/6) (*termasuk uji coba live #4 Procedure & #5 Composition menunggu merge MR !1), dan (3) 22 Item Dashboard [Total | 16 Wajib SE | 6 Tambahan]: 16/22 (15/16 | 1/6) → 15/22 (13/16 | 2/6) → 19/22 (15/16 | 4/6) • Rata-rata 22 Item: 25,9% → 27,3% → 51,1%.",
                 "stages": [
                     {
                         "key": "awal",
@@ -1582,34 +1582,50 @@
                         "label": "2. Nilai Real Sekarang (DB Online)",
                         "rapor_text": "75%",
                         "rapor_pct": 75,
-                        "cols_text": "7/16 (6/10 | 1/6)",
-                        "cols_pct": 43.8,
-                        "items22_text": "13/22 (12/16 | 1/6)",
-                        "avg_text": "27,2%",
-                        "avg_pct": 27.2,
+                        "cols_text": "9/16 (7/10 | 2/6)",
+                        "cols_pct": 56.3,
+                        "items22_text": "15/22 (13/16 | 2/6)",
+                        "avg_text": "27,3%",
+                        "avg_pct": 27.3,
                         "avg_label": "Rata-rata 22 Item",
-                        "avg16_text": "32,1%",
-                        "desc": "DB Online (24 Des 2026): +22.459 tgl_keluar diputihkan, +24 LOINC PASTI & +10 KFA tunggal tersimpan, 1 sampel Ranap live (202612000394, 25 UUID) & Lab (202611001684, 7 ServiceRequest) — uji coba lokal → DB Online, menunggu MR !1 & Kominfo. Rata-rata 16 Wajib SE: 32,1%.",
+                        "avg16_text": "32,2%",
+                        "desc": "DB Online (24 Des 2026): +22.459 tgl_keluar diputihkan, +24 LOINC PASTI & +10 KFA tunggal, sampel live Ranap (202612000394, 25 UUID), Lab (202611001684, 7 ServiceRequest), #4 Tindakan (d6439ea8 / b7899cf3), & #5 Composition (9cf29020) — uji coba lokal → DB Online, menunggu MR !1 & Kominfo. Rata-rata 16 Wajib SE: 32,2%.",
                         "tone": "info"
                     },
                     {
                         "key": "proyeksi",
                         "label": "3. Nilai Proyeksi (Hasil Kerja Saat Ini)",
-                        "rapor_text": "~81%",
-                        "rapor_pct": 81,
-                        "cols_text": "8/16 (7/10 | 1/6)",
-                        "cols_pct": 50,
+                        "rapor_text": "~87%",
+                        "rapor_pct": 87,
+                        "cols_text": "9/16 (7/10 | 2/6)",
+                        "cols_pct": 56.3,
                         "items22_text": "19/22 (15/16 | 4/6)",
                         "avg_text": "51,1%",
                         "avg_pct": 51.1,
                         "avg_label": "Rata-rata 22 Item",
                         "avg16_text": "56,4%",
-                        "desc": "Pasca merge MR !1 & perbaikan bug #4 Procedure (RawatJalanController:410/416): membuka Tindakan (8/16 = 7/10 | 1/6), rata-rata 16 Wajib SE 56,4% • 22 Item 51,1% (Gelombang A → 12/16!).",
+                        "desc": "Pasca merge MR !1 (fc020aa RawatJalanController:410/425 & a59471a Composition): membuka #4 Tindakan + #5 Composition (9/16 = 7/10 | 2/6), rata-rata 16 Wajib SE 56,4% • 22 Item 51,1% (Gelombang A → 12/16!).",
                         "tone": "ok"
                     }
                 ]
             },
             "work_log": [
+                {
+                    "waktu": "24 Des 2026 11:45 WIB",
+                    "lokasi": "Online → GitLab MR !1",
+                    "items": "M2, K-DIET",
+                    "masalah": "0 baris keluhan_utama terisi di DB Online & 5 bug payload lama di _resumeMedis() (keluhan_penyerta/procedure/obat kosong, rasional_klinis salah Condition, kontrol_balik array ganda) menahan seluruh 45.738 kunjungan RJ mengirim Composition (#5).",
+                    "pekerjaan": "Memperbaiki 5 bug payload _resumeMedis(), menambah filter section kosong, melonggarkan syarat resumeMedis() ke (keluhan_utama || diagnosis_primary), uji live RJ 202612003519, audit APPROVE 0 BLOCKER, & push Commit #6 (a59471a) ke MR !1.",
+                    "hasil": "TEMBUS LIVE! HTTP 200 dengan Composition UUID 9cf29020-6ee0-4bd1-97dd-0f55c96b64de (membuka 14.273+ RJ ber-diagnosis_primary; menunggu merge MR !1 & git pull Kominfo)."
+                },
+                {
+                    "waktu": "24 Des 2026 11:16 WIB",
+                    "lokasi": "Online → GitLab MR !1",
+                    "items": "M2, R4",
+                    "masalah": "Bug whereNull() di RawatJalanController:410/425 & 40.140/40.145 kode_kategori_snomed NULL (RuleNumber 10462) menahan seluruh pengiriman Tindakan/Procedure RJ 2026.",
+                    "pekerjaan": "Memperbaiki single-pass tindakan di bundle(), skip ss_code kosong, updateOrCreate, category SNOMED kondisional, null-guard resumeMedis(), uji live RJ 202612003519, audit APPROVE 0 BLOCKER, & push Commit #5 (fc020aa) ke MR !1.",
+                    "hasil": "TEMBUS LIVE! HTTP 200 dengan ServiceRequest d6439ea8-... & Procedure b7899cf3-... (uji coba lokal → DB Online, menunggu merge MR !1 & git pull Kominfo)."
+                },
                 {
                     "waktu": "24 Des 2026 09:49 WIB",
                     "lokasi": "Online → GitLab MR !1",
@@ -1673,22 +1689,6 @@
                     "masalah": "131 unit kamar/ranjang Rawat Inap pada 7 bangsal belum memiliki kode_ss lokasi produksi SATUSEHAT.",
                     "pekerjaan": "Mendaftarkan seluruh 131/131 unit aktif (1 uji awal ID 3 I-C + 130 batch; 94 ranjang/bd + 37 kamar/ro; managingOrganization Unit Rawat Inap & partOf bangsal) ke API Produksi Kemenkes serta menyinkronkan ke DB Online → Mirror → DB Lokal.",
                     "hasil": "TUNTAS 100% (131/131 HTTP 201 Created, 0 gagal) — seluruh kamar/bed Rawat Inap kini ber-kode_ss produksi resmi."
-                },
-                {
-                    "waktu": "23 Des 2026 13:52 WIB",
-                    "lokasi": "Lokal",
-                    "items": "M5, R5, R6",
-                    "masalah": "13 dari 39 obat kemasan campuran (2 pada 73 TUBE & 11 pada 74 BOTOL) belum memiliki kode KFA di SIMRS (pemicu RuleNumber 10024).",
-                    "pekerjaan": "Menarik kandidat resmi dari API KFA v2 Kemenkes (POV generik 9200xxxx & POA merek 9300xxxx) sebagai Usulan Kode KFA pada daftar konfirmasi Farmasi tanpa menyentuh DB sebelum ACC Apoteker.",
-                    "hasil": "13/13 obat kosong kini memiliki Usulan Kode KFA resmi Kemenkes siap dicentang ACC oleh Tim Farmasi."
-                },
-                {
-                    "waktu": "23 Des 2026 08:08 WIB",
-                    "lokasi": "Lokal",
-                    "items": "K-GIZI",
-                    "masalah": "Kolom Instruksi Gizi (NutritionOrder) & Diet masih 0 pada Rapor Kemenkes karena pencatatan asuhan gizi selama ini masih di luar SIMRS.",
-                    "pekerjaan": "Memverifikasi 9/9 petugas Gizi sudah ber-IHS (100%) serta memetakan 2.020 kunjungan RJ/IGD Des 2026 siap sinkron dan struktur 72 kolom asuhan_gizi + 37 kolom skrining_gizi untuk 49 kunjungan Rawat Inap.",
-                    "hasil": "Data kunjungan & struktur isian Gizi Desember 2026 siap diisi Instalasi Gizi untuk injeksi ke SIMRS."
                 }
             ],
             "kpi_cards": [
@@ -1708,7 +1708,7 @@
                 },
                 {
                     "label": "Rata-rata 16 Poin Wajib",
-                    "value": "30,6% → 32,1% → 56,4%",
+                    "value": "30,6% → 32,2% → 56,4%",
                     "sub": "Awal → Real DB Online → Proyeksi Pasca Rilis",
                     "pct": 56.4,
                     "tone": "ok"
@@ -1731,7 +1731,7 @@
                     "cakupan_terkait": "Menjadi syarat induk bagi R1 (Kunjungan) serta seluruh R2–R10",
                     "alasan_awam": "Kemenkes wajib mencocokkan Nomor ID Resmi SATUSEHAT (IHS) milik Pasien, Dokter/Petugas, dan Ruangan sebelum menerima data berobat. ID gagal ditarik otomatis apabila NIK KTP di SIMRS tidak sinkron dengan data Dukcapil/Kemenkes — baik karena NIK masih kosong, format NIK anomali (kurang/lebih dari 16 angka, ada huruf/spasi, atau angka sementara), maupun NIK belum cocok di Dukcapil/SISDMK — ditambah 13 ruangan layanan belum didaftarkan ID lokasinya.",
                     "anchor": "item-M1",
-                    "updated_at": "22 Des 2026 17:30 WIB",
+                    "updated_at": "23 Des 2026 19:15 WIB",
                     "pct_sebelum": 60,
                     "pct_real": 83,
                     "pct_proyeksi": 91,
@@ -1904,10 +1904,10 @@
                     "anchor": "item-R4",
                     "updated_at": "24 Des 2026 11:16 WIB",
                     "pct_sebelum": 5,
-                    "pct_real": 0,
+                    "pct_real": 1,
                     "pct_proyeksi": 45,
                     "pct_sekarang": 45,
-                    "pct_label": "1 Sampel Live (fc020aa) • Proyeksi 45%",
+                    "pct_label": "TEMBUS LIVE (1 sampel, fc020aa) • Proyeksi 45%",
                     "card_status": "TEMBUS LIVE RJ 202612003519 (ServiceRequest+Procedure); tunggu merge MR !1",
                     "penyebab_sebelum": "6 bug Procedure CI3 + bug whereNull() Laravel + 40.140/40.145 kode_kategori_snomed NULL (Rule 10462).",
                     "progres_sekarang": "TEMBUS LIVE KEMENKES (24 Des 11:16 WIB, commit fc020aa di MR !1): RJ 202612003519 (99.79) mendapat ServiceRequest d6439ea8-... & Procedure b7899cf3-...! Category SNOMED kini opsional saat kosong. 40.063/40.101 tindakan RJ siap (uji coba lokal → DB Online, menunggu merge MR !1 & git pull Kominfo)."
@@ -2037,15 +2037,15 @@
                     "cakupan_terkait": "Terhubung dengan M2 Rawat Jalan, M3 Rawat Inap, & M4 IGD (POST /Composition aktif di Laravel)",
                     "alasan_awam": "Kolom Diet (Composition) di Rapor Kemenkes masih kosong karena SIMRS baru mengirim 1 data uji coba resume medis/composition. Padahal kode pengirimnya sudah aktif di aplikasi, namun belum dijalankan untuk kunjungan pulang massal tahun 2026.",
                     "anchor": "nov-rsj-diet",
-                    "updated_at": "24 Des 2026 11:20 WIB",
+                    "updated_at": "24 Des 2026 11:45 WIB",
                     "pct_sebelum": 0,
-                    "pct_real": 0,
+                    "pct_real": 1,
                     "pct_proyeksi": 45,
                     "pct_sekarang": 45,
-                    "pct_label": "Real Online 0% (1 uji lokal) • Proyeksi 45%",
-                    "card_status": "POST /Composition aktif di API; siap dibuka di Gelombang A",
-                    "penyebab_sebelum": "Rapor Nov 2026 kosong; kolom resume_medis RJ baru 1 baris uji & diet_nutrition_order 0.",
-                    "progres_sekarang": "Infrastruktur Composition aktif di RawatJalanController/RawatInap/IGD; syarat: Encounter + keluhan_utama + status PULANG."
+                    "pct_label": "TEMBUS LIVE (1 sampel, a59471a) • Proyeksi 45%",
+                    "card_status": "TEMBUS LIVE RJ 202612003519 (Composition 9cf29020-...); tunggu MR !1",
+                    "penyebab_sebelum": "Rapor Nov 2026 kosong; 0 keluhan_utama terisi di DB Online + 5 bug payload lama di _resumeMedis().",
+                    "progres_sekarang": "TEMBUS LIVE KEMENKES (24 Des 11:45 WIB, commit a59471a di MR !1): 5 bug payload _resumeMedis() beres & syarat keluhan_utama diperlonggar (keluhan_utama || diagnosis_primary). RJ 202612003519 mendapat Composition 9cf29020-...! Membuka 14.273+ kunjungan RJ ber-diagnosis_primary (uji coba lokal → DB Online, menunggu merge MR !1 & git pull Kominfo)."
                 },
                 {
                     "no": 18,
@@ -2159,7 +2159,7 @@
         "meta": {
             "title": "Lembar Kerja Konfirmasi Terpadu Unit RS & Draft Usulan LOINC Pre-Filled — SATUSEHAT",
             "subtitle": "RS Jiwa Daerah Provinsi Lampung (Kode Fasyankes 1000266393) • Generate PDF On-Demand A4 • Dokumen Internal 0 PII",
-            "updated_at": "24 Dec 2026 11:24 WIB",
+            "updated_at": "24 Dec 2026 11:48 WIB",
             "playbook_url": "https://satusehat.kemkes.go.id/platform/docs/id/playbook/",
             "mode": "on_demand_web_pdf",
             "cards": [
@@ -8595,7 +8595,7 @@
             "legacy_pdf_url": "assets/docs/LEMBAR_KERJA_TERPADU_UNIT_RS_SATUSEHAT_TERBARU.pdf",
             "mode": "on_demand_web_pdf",
             "source_name": "Dinamis dari data/satusehat_portal_data.json",
-            "updated_at": "24 Dec 2026 11:24 WIB",
+            "updated_at": "24 Dec 2026 11:48 WIB",
             "size_kb": 1098.1,
             "exists": true
         }
