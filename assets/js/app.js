@@ -1448,7 +1448,7 @@
                         '</div>';
                     }).join('') +
                 '</div>' +
-                (ov.formula_note ? '<div class="dash16-overall-foot">&#128204; ' + esc(ov.formula_note) + '</div>' : '') +
+                (ov.formula_note ? '<div class="dash16-overall-foot">&#128204; ' + esc(ov.formula_note).replace(/(\(\d+\))/g, '<b style="color:#0f172a;">$1</b>') + '</div>' : '') +
             '</div>'
         ) : '';
         const itemCards = d16.items.map((it, idx) => {

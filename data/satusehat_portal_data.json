@@ -3,7 +3,7 @@
         "app_name": "simrs-satusehat",
         "title": "Portal Kesiapan, Roadmap, & Progres Implementasi SATUSEHAT — SIMRS Jasmine",
         "subtitle": "Kepatuhan SE Dirjen Keslan No. RS.01.04/D/8399/2026 • RSJD Provinsi Lampung (Kode 1000266393)",
-        "generated_at": "24 Dec 2026 15:18 WIB",
+        "generated_at": "24 Dec 2026 15:29 WIB",
         "fasyankes_code": "1000266393",
         "transition_end": "2026-12-31",
         "effective_date": "2027-01-01",
@@ -959,15 +959,15 @@
                         "has_ss_id": "0"
                     },
                     {
-                        "category": "environment",
-                        "cnt": "2",
-                        "has_kode_ss": "1",
-                        "has_ss_id": "0"
-                    },
-                    {
                         "category": "medicine",
                         "cnt": "2",
                         "has_kode_ss": "2",
+                        "has_ss_id": "0"
+                    },
+                    {
+                        "category": "environment",
+                        "cnt": "2",
+                        "has_kode_ss": "1",
                         "has_ss_id": "0"
                     }
                 ]
@@ -1301,14 +1301,14 @@
             ]
         },
         "dashboard_16": {
-            "updated_at": "24 Dec 2026 15:18 WIB",
+            "updated_at": "24 Dec 2026 15:29 WIB",
             "pdf_lembar_kerja": {
                 "url": "lembar-kerja.html",
                 "print_url": "lembar-kerja.html?autoprint=1",
                 "legacy_pdf_url": "assets/docs/LEMBAR_KERJA_TERPADU_UNIT_RS_SATUSEHAT_TERBARU.pdf",
                 "mode": "on_demand_web_pdf",
                 "source_name": "Dinamis dari data/satusehat_portal_data.json",
-                "updated_at": "24 Dec 2026 15:18 WIB",
+                "updated_at": "24 Dec 2026 15:29 WIB",
                 "size_kb": 1098.1,
                 "exists": true
             },
@@ -1417,10 +1417,10 @@
                     "fhir": "Specimen",
                     "in_se16": true,
                     "ref": "R8",
-                    "nov_val": "0",
-                    "status_tone": "fail",
-                    "wave": "GEL-A",
-                    "action": "Isi 5 spesimen kosong (PDF Lab)"
+                    "nov_val": "0 → 6 Online",
+                    "status_tone": "ok",
+                    "wave": "AKTIF*",
+                    "action": "6 specimen aktif di DB Online; isi 4 spesimen id_pm=395 (PDF Lab)"
                 },
                 {
                     "col_no": 10,
@@ -1429,10 +1429,10 @@
                     "fhir": "DiagnosticReport",
                     "in_se16": true,
                     "ref": "R10",
-                    "nov_val": "0",
-                    "status_tone": "fail",
-                    "wave": "GEL-A",
-                    "action": "Fix Observation LOINC + ACC Lab"
+                    "nov_val": "0 → 3 Online",
+                    "status_tone": "ok",
+                    "wave": "AKTIF*",
+                    "action": "3 DiagReport aktif di DB Online; fix UCUM 10012 + ACC Lab"
                 },
                 {
                     "col_no": 11,
@@ -1560,7 +1560,7 @@
             "overall_progress": {
                 "title": "Progres Keseluruhan Integrasi SATUSEHAT (22 Item: 16 Wajib SE | 6 Tambahan)",
                 "subtitle": "Perbandingan 3 Nilai Progres: Awal (Rapor Nov 2026) → Real Saat Ini (DB Online 24 Des 2026) → Proyeksi Sekarang (Pasca Rilis Lokal & MR !1)",
-                "formula_note": "Tiga ukuran ditampilkan jujur & terpisah: (1) Skor Resmi Rapor Kemenkes (75% → 75% → ~94%), (2) Keterisian 16 Kolom Rapor Kemenkes [Total | Wajib SE | Luar 16]: 7/16 (6/10 | 1/6) → 11/16 (7/10 | 4/6)* → 11/16 (7/10 | 4/6) (*termasuk uji coba live #4, #5, #15, & #16 menunggu merge MR !1), dan (3) 22 Item Dashboard [Total | 16 Wajib SE | 6 Tambahan]: 16/22 (15/16 | 1/6) → 17/22 (13/16 | 4/6) → 20/22 (15/16 | 5/6) • Rata-rata 22 Item: 25,9% → 27,5% → 53,7%.",
+                "formula_note": "Empat ukuran ditampilkan jujur & terpisah: (1) Skor Resmi Rapor Kemenkes (75% → 75% → ~94%), (2) Keterisian 16 Kolom Rapor Kemenkes [Total | Wajib SE | Luar 16]: 7/16 (6/10 | 1/6) → 13/16 (9/10 | 4/6)* → 14/16 (9/10 | 5/6) (*termasuk 6 Specimen & 3 DiagReport Online + uji live #4, #5, #15, & #16 menunggu merge MR !1), (3) Keterhubungan 22 Item (≥1 record berhasil sinkron): 13/22 (59,1%) → 19/22 (86,4%, sisa 3: Alergi, Rad, Imun) → 20/22 (90,9%, sisa 2: Rad & Imun), dan (4) Rata-rata Volume Record 22 Item: 25,4% → 27,6% → 53,7%.",
                 "stages": [
                     {
                         "key": "awal",
@@ -1569,12 +1569,12 @@
                         "rapor_pct": 75,
                         "cols_text": "7/16 (6/10 | 1/6)",
                         "cols_pct": 43.8,
-                        "items22_text": "16/22 (15/16 | 1/6)",
-                        "avg_text": "25,9%",
-                        "avg_pct": 25.9,
-                        "avg_label": "Rata-rata 22 Item",
-                        "avg16_text": "30,6%",
-                        "desc": "Rapor resmi Kemenkes Nov 2026: 7/16 kolom aktif (6/10 | 1/6 — #12 Impresi Klinis sudah aktif). Rata-rata 16 Wajib SE: 30,6% • 22 Item: 25,9%.",
+                        "items22_text": "13/22 (12/16 | 1/6)",
+                        "avg_text": "59,1%",
+                        "avg_pct": 59.1,
+                        "avg_label": "Terhubung (≥1) 22 Item",
+                        "avg16_text": "29,9%",
+                        "desc": "Rapor resmi Kemenkes Nov 2026: 7/16 kolom aktif (6/10 | 1/6 — sisa 9 kolom belum sinkron). Rata-rata volume record 22 Item: 25,4% (16 SE: 29,9%).",
                         "tone": "slate"
                     },
                     {
@@ -1582,14 +1582,14 @@
                         "label": "2. Nilai Real Sekarang (DB Online)",
                         "rapor_text": "75%",
                         "rapor_pct": 75,
-                        "cols_text": "11/16 (7/10 | 4/6)",
-                        "cols_pct": 68.8,
-                        "items22_text": "17/22 (13/16 | 4/6)",
-                        "avg_text": "27,5%",
-                        "avg_pct": 27.5,
-                        "avg_label": "Rata-rata 22 Item",
-                        "avg16_text": "32,3%",
-                        "desc": "DB Online (24 Des 2026): +22.459 tgl_keluar, +24 LOINC PASTI & +22 KFA, sampel live Ranap (25 UUID), Lab (7 SR + 1 Obs LOINC 5669c723), #4 Tindakan (b7899cf3), #5 Composition (9cf29020), #15 EpisodeOfCare (b0681e42), & #16 NutritionOrder (982cba5f) — menunggu MR !1 & Kominfo. Rata-rata 16 Wajib SE: 32,3%.",
+                        "cols_text": "13/16 (9/10 | 4/6)",
+                        "cols_pct": 81.3,
+                        "items22_text": "19/22 (15/16 | 4/6)",
+                        "avg_text": "86,4%",
+                        "avg_pct": 86.4,
+                        "avg_label": "Terhubung (≥1) 22 Item",
+                        "avg16_text": "32,4%",
+                        "desc": "Indikator ≥1 record sinkron: 19/22 terhubung (sisa 3: #11 Alergi, #13 Radiologi, #14 Imunisasi). Termasuk 6 Specimen & 3 DiagReport Online + uji live #4, #5, #15, & #16 (menunggu merge MR !1 & Kominfo). Rata-rata volume 22 Item: 27,6%.",
                         "tone": "info"
                     },
                     {
@@ -1597,14 +1597,14 @@
                         "label": "3. Nilai Proyeksi (Hasil Kerja Saat Ini)",
                         "rapor_text": "~94%",
                         "rapor_pct": 94,
-                        "cols_text": "11/16 (7/10 | 4/6)",
-                        "cols_pct": 68.8,
+                        "cols_text": "14/16 (9/10 | 5/6)",
+                        "cols_pct": 87.5,
                         "items22_text": "20/22 (15/16 | 5/6)",
-                        "avg_text": "53,7%",
-                        "avg_pct": 53.7,
-                        "avg_label": "Rata-rata 22 Item",
+                        "avg_text": "90,9%",
+                        "avg_pct": 90.9,
+                        "avg_label": "Terhubung (≥1) 22 Item",
                         "avg16_text": "56,6%",
-                        "desc": "Pasca merge MR !1 (8 commits, 15 files): membuka #4 Tindakan, #5 Composition, #15 EpisodeOfCare, & #16 NutritionOrder (11/16 = 7/10 | 4/6), rata-rata 16 Wajib SE 56,6% • 22 Item 53,7% (sisa #9/#10/#11/#13/#14).",
+                        "desc": "Pasca merge MR !1 + #11 Alergi: 20/22 item (90,9%) & 14/16 kolom Rapor terhubung (sisa 2: #13 Radiologi DICOM/PACS & #14 Imunisasi/vaksin). Rata-rata volume 22 Item: 53,7%.",
                         "tone": "ok"
                     }
                 ]
@@ -1708,7 +1708,7 @@
                 },
                 {
                     "label": "Rata-rata 16 Poin Wajib",
-                    "value": "30,6% → 32,3% → 56,6%",
+                    "value": "29,9% → 32,4% → 56,6%",
                     "sub": "Awal → Real DB Online → Proyeksi Pasca Rilis",
                     "pct": 56.6,
                     "tone": "ok"
@@ -1903,7 +1903,7 @@
                     "alasan_awam": "Catatan tindakan medis belum terkirim penuh karena banyak nama tarif layanan/tindakan di SIMRS (terutama di IGD, Rawat Inap, dan Radiologi) belum dipasangi kode tindakan standar Kemenkes (ICD-9-CM/SNOMED), ditambah modul pengirim Rawat Inap belum memiliki fitur pengirim tindakan.",
                     "anchor": "item-R4",
                     "updated_at": "24 Des 2026 11:16 WIB",
-                    "pct_sebelum": 5,
+                    "pct_sebelum": 0,
                     "pct_real": 1,
                     "pct_proyeksi": 45,
                     "pct_sekarang": 45,
@@ -1979,11 +1979,11 @@
                     "alasan_awam": "Data sampel Lab sebagian besar gagal terkirim karena di dalam SIMRS baru 7 jenis pemeriksaan Lab yang sudah dipasangi kode jenis sampel standar Kemenkes (darah vena, urine, serum), sedangkan pemeriksaan lainnya masih kosong kode sampelnya.",
                     "anchor": "item-R8",
                     "updated_at": "24 Des 2026 04:05 WIB",
-                    "pct_sebelum": 4,
-                    "pct_real": 0,
+                    "pct_sebelum": 0,
+                    "pct_real": 1,
                     "pct_proyeksi": 5,
                     "pct_sekarang": 5,
-                    "pct_label": "Real Online 0% (6 bar) • Proyeksi 5%",
+                    "pct_label": "Real Online 6 Specimen • Proyeksi 5%",
                     "card_status": "Baru 6 specimen Online; 5 jenis sampel siap cek PDF Unit Lab",
                     "penyebab_sebelum": "Baru 7 jenis tes (23 baris) terpetakan di lab_layanan_pasien_spesimen; DB Online hanya 6 specimen.",
                     "progres_sekarang": "5 baris spesimen kosong + 108 LOINC sudah tercetak pada PDF Terpadu Konfirmasi Unit Lab."
@@ -2017,11 +2017,11 @@
                     "alasan_awam": "Laporan hasil akhir Lab/Radiologi merupakan tahap paling ujung: sistem Kemenkes otomatis menolaknya apabila dua kiriman prasyarat sebelumnya — yaitu data sampel Lab (R8) dan angka rincian hasil tes Lab (R3) — belum berhasil terkirim lebih dulu.",
                     "anchor": "item-R10",
                     "updated_at": "24 Des 2026 04:05 WIB",
-                    "pct_sebelum": 2,
-                    "pct_real": 0,
+                    "pct_sebelum": 0,
+                    "pct_real": 1,
                     "pct_proyeksi": 5,
                     "pct_sekarang": 5,
-                    "pct_label": "Real Online 0% (3 bar) • Proyeksi 5%",
+                    "pct_label": "Real Online 3 DiagReport • Proyeksi 5%",
                     "card_status": "3 baris Online; fix LOINC + guard DiagReport aktif lokal",
                     "penyebab_sebelum": "Observation Lab 0, spesimen kurang, return error array mentah di Laravel.",
                     "progres_sekarang": "Return error JSON P1, switch LOINC observationHasilLab(), & guard diagnostikReportLab() aktif lokal (Re-Audit #55b APPROVE); menunggu ACC Lab di lembar-kerja.html."
@@ -2159,7 +2159,7 @@
         "meta": {
             "title": "Lembar Kerja Konfirmasi Terpadu Unit RS & Draft Usulan LOINC Pre-Filled — SATUSEHAT",
             "subtitle": "RS Jiwa Daerah Provinsi Lampung (Kode Fasyankes 1000266393) • Generate PDF On-Demand A4 • Dokumen Internal 0 PII",
-            "updated_at": "24 Dec 2026 15:18 WIB",
+            "updated_at": "24 Dec 2026 15:29 WIB",
             "playbook_url": "https://satusehat.kemkes.go.id/platform/docs/id/playbook/",
             "mode": "on_demand_web_pdf",
             "cards": [
@@ -8595,7 +8595,7 @@
             "legacy_pdf_url": "assets/docs/LEMBAR_KERJA_TERPADU_UNIT_RS_SATUSEHAT_TERBARU.pdf",
             "mode": "on_demand_web_pdf",
             "source_name": "Dinamis dari data/satusehat_portal_data.json",
-            "updated_at": "24 Dec 2026 15:18 WIB",
+            "updated_at": "24 Dec 2026 15:29 WIB",
             "size_kb": 1098.1,
             "exists": true
         }
