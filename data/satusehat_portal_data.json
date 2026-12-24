@@ -3,7 +3,7 @@
         "app_name": "simrs-satusehat",
         "title": "Portal Kesiapan, Roadmap, & Progres Implementasi SATUSEHAT — SIMRS Jasmine",
         "subtitle": "Kepatuhan SE Dirjen Keslan No. RS.01.04/D/8399/2026 • RSJD Provinsi Lampung (Kode 1000266393)",
-        "generated_at": "24 Dec 2026 04:07 WIB",
+        "generated_at": "24 Dec 2026 10:27 WIB",
         "fasyankes_code": "1000266393",
         "transition_end": "2026-12-31",
         "effective_date": "2027-01-01",
@@ -189,17 +189,17 @@
                 "punya_ss_code": "0"
             },
             {
+                "kategori_tarif": "Layanan Laundry",
+                "total": "1",
+                "punya_ss_code": "0"
+            },
+            {
                 "kategori_tarif": "Pelayanan Farmasi",
                 "total": "1",
                 "punya_ss_code": "0"
             },
             {
                 "kategori_tarif": "Layanan Administrasi",
-                "total": "1",
-                "punya_ss_code": "0"
-            },
-            {
-                "kategori_tarif": "Layanan Laundry",
                 "total": "1",
                 "punya_ss_code": "0"
             }
@@ -1301,14 +1301,14 @@
             ]
         },
         "dashboard_16": {
-            "updated_at": "24 Dec 2026 04:07 WIB",
+            "updated_at": "24 Dec 2026 10:27 WIB",
             "pdf_lembar_kerja": {
                 "url": "lembar-kerja.html",
                 "print_url": "lembar-kerja.html?autoprint=1",
                 "legacy_pdf_url": "assets/docs/LEMBAR_KERJA_TERPADU_UNIT_RS_SATUSEHAT_TERBARU.pdf",
                 "mode": "on_demand_web_pdf",
                 "source_name": "Dinamis dari data/satusehat_portal_data.json",
-                "updated_at": "24 Dec 2026 04:07 WIB",
+                "updated_at": "24 Dec 2026 10:27 WIB",
                 "size_kb": 1098.1,
                 "exists": true
             },
@@ -1602,6 +1602,14 @@
             },
             "work_log": [
                 {
+                    "waktu": "24 Des 2026 09:49 WIB",
+                    "lokasi": "Online → GitLab MR !1",
+                    "items": "M2, M3, M4, M6, R1, R7",
+                    "masalah": "Smoke test 5 sampel menangkap 2 bug PHP 8 HTTP 500 pada kunjungan lama CI3: integrasi_* null (RawatJalanController:89) & antrianNurstation->jam_panggil null (RawatJalanController:995). Juga ditarik 41 usulan KFA v2 obat aktif 2026.",
+                    "pekerjaan": "Menambahkan null-guard firstOrCreate() integrasi_* di RJ/IGD/Ranap + fallback jam_panggil ?? tgl_reg, uji ulang live Lab 202611001684, audit APPROVE 0 BLOCKER, push ac9bb6c ke MR !1 (4 commits, 11 berkas), & catat 4 temuan baru ke Modul Temuan SIMRS.",
+                    "hasil": "TUNTAS! Lab 202611001684 HTTP 200 (7 ServiceRequest Lab baru id 2284–2290); Rajal 202612003474 & 202612003519 HTTP 200; IGD 202612003064 Encounter baru 96f06138-...; .env lokal pulih byte-for-byte."
+                },
+                {
                     "waktu": "24 Des 2026 04:05 WIB",
                     "lokasi": "Online → Lokal",
                     "items": "M5, M6, R3, R5, R6, R10",
@@ -1672,14 +1680,6 @@
                     "masalah": "Kolom Instruksi Gizi (NutritionOrder) & Diet masih 0 pada Rapor Kemenkes karena pencatatan asuhan gizi selama ini masih di luar SIMRS.",
                     "pekerjaan": "Memverifikasi 9/9 petugas Gizi sudah ber-IHS (100%) serta memetakan 2.020 kunjungan RJ/IGD Des 2026 siap sinkron dan struktur 72 kolom asuhan_gizi + 37 kolom skrining_gizi untuk 49 kunjungan Rawat Inap.",
                     "hasil": "Data kunjungan & struktur isian Gizi Desember 2026 siap diisi Instalasi Gizi untuk injeksi ke SIMRS."
-                },
-                {
-                    "waktu": "23 Des 2026 01:28 WIB",
-                    "lokasi": "Lokal",
-                    "items": "M3, M6, R3, R10, K-ALERGI",
-                    "masalah": "Bug kode API Lab (masih SNOMED bukan LOINC), alergi kode_ss kosong (10030), _prognosis undefined properti dokter, model Ranap salah tabel, & error duplikat 20002.",
-                    "pekerjaan": "Memperbaiki observationHasilLab(), diagnostikReportLab(), _alergi(), _prognosis(), 3 model Ranap, guard kamar BUG-API-13, helper recoverEncounter20002(), & TrackController case 2 + track_ranap.blade.php.",
-                    "hasil": "php -l lulus 9/9, Re-Audit #55b APPROVE (0 BLOCKER); siap lanjut _medicationReq & _tindakan_procedure Ranap."
                 }
             ],
             "kpi_cards": [
@@ -2128,7 +2128,7 @@
         "meta": {
             "title": "Lembar Kerja Konfirmasi Terpadu Unit RS & Draft Usulan LOINC Pre-Filled — SATUSEHAT",
             "subtitle": "RS Jiwa Daerah Provinsi Lampung (Kode Fasyankes 1000266393) • Generate PDF On-Demand A4 • Dokumen Internal 0 PII",
-            "updated_at": "24 Dec 2026 04:07 WIB",
+            "updated_at": "24 Dec 2026 10:27 WIB",
             "playbook_url": "https://satusehat.kemkes.go.id/platform/docs/id/playbook/",
             "mode": "on_demand_web_pdf",
             "cards": [
@@ -8564,7 +8564,7 @@
             "legacy_pdf_url": "assets/docs/LEMBAR_KERJA_TERPADU_UNIT_RS_SATUSEHAT_TERBARU.pdf",
             "mode": "on_demand_web_pdf",
             "source_name": "Dinamis dari data/satusehat_portal_data.json",
-            "updated_at": "24 Dec 2026 04:07 WIB",
+            "updated_at": "24 Dec 2026 10:27 WIB",
             "size_kb": 1098.1,
             "exists": true
         }
@@ -9099,6 +9099,46 @@
             }
         ],
         "temuan_simrs": [
+            {
+                "id_temuan": 63,
+                "nama_temuan": "[AUDIT-SS-054D] Kode KFA Bersama 93001134 (ID 60/61/62/175), 41 Usulan KFA v2 Aktif 2026, & 2 IGD False-Link",
+                "modul_terkait": "SATUSEHAT, Farmasi (KFA), IGD, Rekam Medis",
+                "status_perbaikan": "Perlu Tindak Lanjut Unit Farmasi & RM",
+                "impact_group": "lainnya",
+                "intisari_html": "<p>Batch PASTI (24L+10K &amp; 18 tgl_keluar) tuntas; 1 temuan KFA bersama, 41 KFA v2, &amp; 2 IGD false-link ditahan aman untuk verifikasi unit.</p>",
+                "non_teknis_html": "<p>Satu kode obat infus yang dipakai bersamaan oleh 3–4 jenis cairan berbeda, 41 usulan kode obat aktif 2026, serta 2 kunjungan IGD ulang ditandai agar dicek Farmasi &amp; Rekam Medis sebelum diubah.</p>",
+                "teknis_html": "<p>Pre-flight backups: preflight_backup_loinc24_kfa10_20261224_040528.json &amp; preflight_backup_pemutihan_transfer_igd18_20261224_025535.json.</p>"
+            },
+            {
+                "id_temuan": 62,
+                "nama_temuan": "[ERR-SS-054C] HTTP 500 Null-Pointer integrasi_* (Kunjungan Lama CI3) & antrianNurstation->jam_panggil",
+                "modul_terkait": "SATUSEHAT, Rawat Jalan, IGD, Rawat Inap, Laboratorium",
+                "status_perbaikan": "Siap Uji & Merge (Terbukti Live 7 ServiceRequest Lab Baru)",
+                "impact_group": "lainnya",
+                "intisari_html": "<p>Dua bug HTTP 500 pada kunjungan lama CI3 &amp; antrean kosong telah diperbaiki di 3 controller dan terbukti live pada 202611001684.</p>",
+                "non_teknis_html": "<p>Kunjungan lama dari SIMRS utama dan pasien tanpa antrean perawat tidak lagi gagal saat disinkronkan lewat API SATUSEHAT.</p>",
+                "teknis_html": "<p>firstOrCreate on IntegrasiSatuSehat{RawatJalan,IGD,RawatInap} + null-coalescing antrianNurstation-&gt;jam_panggil ?? tgl_reg.</p>"
+            },
+            {
+                "id_temuan": 61,
+                "nama_temuan": "[ERR-SS-054B] PATCH /Location Ditolak Kemenkes (Content-Type & Sub-Path RFC 6902 /operationalStatus)",
+                "modul_terkait": "SATUSEHAT, Rawat Inap, JasmineSatuSehat (Laravel 10)",
+                "status_perbaikan": "Siap Uji & Merge (Terbukti Tembus Produksi 25 UUID FHIR)",
+                "impact_group": "lainnya",
+                "intisari_html": "<p>Rawat Inap RSJD resmi menembus SATUSEHAT Produksi Kemenkes (25 UUID FHIR) setelah 2 hotfix PATCH RFC 6902.</p>",
+                "non_teknis_html": "<p>Dua hambatan pembaruan status kamar Rawat Inap di server Kemenkes berhasil diperbaiki sehingga 1 kunjungan Rawat Inap pertama sukses penuh terkirim.</p>",
+                "teknis_html": "<p>SatuSehat.php (fetch/fetchKFA/fetchConsent) + RawatInapController.php (L91 Occupied, L2248 Unoccupied json-patch).</p>"
+            },
+            {
+                "id_temuan": 60,
+                "nama_temuan": "[ERR-SS-054A] Guard Lingkungan Keras di AppServiceProvider::boot() Berisiko HTTP 500 di Server Kominfo",
+                "modul_terkait": "SATUSEHAT, JasmineSatuSehat (Laravel 10 /satu-sehat-api/)",
+                "status_perbaikan": "Siap Uji & Merge (Menunggu Maintainer Merge MR !1)",
+                "impact_group": "lainnya",
+                "intisari_html": "<p>Guard DB/env dipindahkan dari boot() ke SatuSehat::__construct() agar bebas risiko HTTP 500 di server Kominfo.</p>",
+                "non_teknis_html": "<p>Pengaman anti salah database dirapikan agar tidak berisiko mematikan layanan API SATUSEHAT di server Kominfo.</p>",
+                "teknis_html": "<p>AppServiceProvider.php identik 9b2065c; SatuSehat.php assertEnvironmentDbSafety(?string $baseUrl = null) memblokir Kunci 1 (production -&gt; DB lokal) dan Kunci 2 (staging URL -&gt; jasminersj_simrs) sebelum Authenticate().</p>"
+            },
             {
                 "id_temuan": 59,
                 "nama_temuan": "[ERR-G-053] Kebocoran File Internal (.agents/, ai_simrs/) ke Repo Utama pada MR !21 & Divergensi Branch full-2026",
