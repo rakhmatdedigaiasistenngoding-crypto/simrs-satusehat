@@ -1570,7 +1570,7 @@
             '<div class="dash16-cards-grid" style="margin:10px 0 12px;">' + itemCards + '</div>' +
             '<div class="dash16-note">&#8505; ' + esc(d16.note_policy || '') + '</div>' +
             '<div class="table-wrap"><table class="data-table" id="dash16Table">' +
-                '<thead><tr><th style="width:4%; text-align:center;">No</th><th style="width:20%;">Kode &amp; Rincian Item Wajib</th><th style="width:5%; text-align:right;">% Awal</th><th style="width:15%;">Progres (Awal / Real / Proy)</th><th style="width:22%;">Alasan Belum Bisa Sinkron (Bahasa Awam)</th><th style="width:16%;">Penyebab Sebelumnya</th><th style="width:18%;">Volume Progres Sekarang &amp; Sisa</th></tr></thead>' +
+                '<thead><tr><th style="width:4%; text-align:center;">No</th><th style="width:20%;">Kode &amp; Rincian Item Wajib</th><th style="width:5%; text-align:right;">% Awal</th><th style="width:15%;">Progres (Awal / Real / Proy)</th><th style="width:22%;">Alasan Belum Bisa Sinkron</th><th style="width:16%;">Penyebab Sebelumnya</th><th style="width:18%;">Volume Progres Sekarang &amp; Sisa</th></tr></thead>' +
                 '<tbody>' + rows + '</tbody>' +
             '</table></div>' +
         '</section>';

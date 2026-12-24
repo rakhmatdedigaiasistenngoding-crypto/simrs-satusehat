@@ -3,7 +3,7 @@
         "app_name": "simrs-satusehat",
         "title": "Portal Kesiapan, Roadmap, & Progres Implementasi SATUSEHAT — SIMRS Jasmine",
         "subtitle": "Kepatuhan SE Dirjen Keslan No. RS.01.04/D/8399/2026 • RSJD Provinsi Lampung (Kode 1000266393)",
-        "generated_at": "24 Dec 2026 18:42 WIB",
+        "generated_at": "24 Dec 2026 19:08 WIB",
         "fasyankes_code": "1000266393",
         "transition_end": "2026-12-31",
         "effective_date": "2027-01-01",
@@ -1301,14 +1301,14 @@
             ]
         },
         "dashboard_16": {
-            "updated_at": "24 Dec 2026 18:42 WIB",
+            "updated_at": "24 Dec 2026 19:08 WIB",
             "pdf_lembar_kerja": {
                 "url": "lembar-kerja.html",
                 "print_url": "lembar-kerja.html?autoprint=1",
                 "legacy_pdf_url": "assets/docs/LEMBAR_KERJA_TERPADU_UNIT_RS_SATUSEHAT_TERBARU.pdf",
                 "mode": "on_demand_web_pdf",
                 "source_name": "Dinamis dari data/satusehat_portal_data.json",
-                "updated_at": "24 Dec 2026 18:42 WIB",
+                "updated_at": "24 Dec 2026 19:08 WIB",
                 "size_kb": 1098.1,
                 "exists": true
             },
@@ -1563,7 +1563,7 @@
                 "formula_note": "Empat ukuran ditampilkan jujur & terpisah: (1) Skor Resmi Rapor Kemenkes (75% → 75% → ~94%), (2) Keterisian 16 Kolom Rapor Kemenkes [Total | Wajib SE | Luar 16]: 7/16 (6/10 | 1/6) → 14/16 (9/10 | 5/6)* → 14/16 (9/10 | 5/6) (*termasuk uji live #4, #5, #11 Alergi, #15, #16, serta Lab #9/#10 menunggu merge MR !1 & batch Kominfo), (3) Keterhubungan 22 Item (≥1 record berhasil sinkron): 13/22 (59,1%) → 20/22 (90,9%, sisa 2: #13 Rad & #14 Imun!) → 20/22 (90,9%, sisa 2: Rad & Imun), dan (4) Rata-rata Volume Record 22 Item: 25,4% → 27,6% → 53,7%.",
                 "summary_box": {
                     "title": "Rangkuman Perkembangan Integrasi SATUSEHAT",
-                    "intro": "Bagian ini menyajikan gambaran singkat perkembangan integrasi SATUSEHAT RSJD Provinsi Lampung dalam bahasa non-teknis — mencakup jumlah item yang sudah dan belum terhubung, tabel perbandingan persentase, ringkasan jumlah data yang sudah terkirim, serta alasan kondisi di lapangan.",
+                    "intro": "Bagian ini menyajikan gambaran singkat perkembangan integrasi SATUSEHAT RSJD Provinsi Lampung — mencakup jumlah item yang sudah dan belum terhubung, tabel perbandingan persentase, ringkasan jumlah data yang sudah terkirim, serta alasan kondisi di lapangan.",
                     "sec1": {
                         "title": "(1) Jumlah Item yang Harus Disinkronkan & Persentase Capaian",
                         "lead": "Dari seluruh **22 item** yang dipantau, saat ini ==20 item berhasil terhubung== dan ==2 item belum==:",
@@ -2252,7 +2252,7 @@
         "meta": {
             "title": "Lembar Kerja Konfirmasi Terpadu Unit RS & Draft Usulan LOINC Pre-Filled — SATUSEHAT",
             "subtitle": "RS Jiwa Daerah Provinsi Lampung (Kode Fasyankes 1000266393) • Generate PDF On-Demand A4 • Dokumen Internal 0 PII",
-            "updated_at": "24 Dec 2026 18:42 WIB",
+            "updated_at": "24 Dec 2026 19:08 WIB",
             "playbook_url": "https://satusehat.kemkes.go.id/platform/docs/id/playbook/",
             "mode": "on_demand_web_pdf",
             "cards": [
@@ -8688,7 +8688,7 @@
             "legacy_pdf_url": "assets/docs/LEMBAR_KERJA_TERPADU_UNIT_RS_SATUSEHAT_TERBARU.pdf",
             "mode": "on_demand_web_pdf",
             "source_name": "Dinamis dari data/satusehat_portal_data.json",
-            "updated_at": "24 Dec 2026 18:42 WIB",
+            "updated_at": "24 Dec 2026 19:08 WIB",
             "size_kb": 1098.1,
             "exists": true
         }

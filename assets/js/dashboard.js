@@ -579,10 +579,10 @@
         const tableSecHtml = wrapCollapsibleSec(
             'sec-table16',
             '&#128202; Progres Pekerjaan Seluruh Poin (' + totalItems + ' Item)',
-            'Catatan kebijakan + rincian lengkap alasan bahasa awam, penyebab sebelumnya, &amp; progres &bull; Klik + untuk membuka',
+            'Catatan kebijakan + rincian lengkap alasan, penyebab sebelumnya, &amp; progres &bull; Klik + untuk membuka',
             '<div class="dash16-note" style="margin-top:0;">&#8505; ' + esc(d16.note_policy || '') + '</div>' +
             '<div class="table-wrap"><table class="data-table" id="dash16Table">' +
-                '<thead><tr><th style="width:3.5%; text-align:center;">No</th><th style="width:21%;">Kode, Nama, &amp; Rincian Item</th><th style="width:5%; text-align:right;">% Awal</th><th style="width:15%;">Progres (Awal / Real / Proy)</th><th style="width:21.5%;">Alasan Belum Bisa Sinkron ke SS (Bahasa Awam)</th><th style="width:16%;">Penyebab &amp; Total Sebelumnya</th><th style="width:18%;">Volume Progres Sekarang &amp; Sisa</th></tr></thead>' +
+                '<thead><tr><th style="width:3.5%; text-align:center;">No</th><th style="width:21%;">Kode, Nama, &amp; Rincian Item</th><th style="width:5%; text-align:right;">% Awal</th><th style="width:15%;">Progres (Awal / Real / Proy)</th><th style="width:21.5%;">Alasan Belum Bisa Sinkron ke SS</th><th style="width:16%;">Penyebab &amp; Total Sebelumnya</th><th style="width:18%;">Volume Progres Sekarang &amp; Sisa</th></tr></thead>' +
                 '<tbody>' + rows + '</tbody>' +
             '</table></div>',
             'dash16-acc-table'

@@ -843,7 +843,7 @@
                 ovHtml + stratHtml +
                 '<p class="rpt-sub-note">' + this.esc(d16.note_policy || '') + '</p>' +
                 '<table class="detail-table"><colgroup><col style="width:4%;"><col style="width:20%;"><col style="width:5%;"><col style="width:13%;"><col style="width:23%;"><col style="width:16%;"><col style="width:19%;"></colgroup>' +
-                '<thead><tr><th style="text-align:center;">No</th><th>Kode &amp; Rincian Item</th><th style="text-align:right;">% Awal</th><th style="text-align:center;">Real vs Proyeksi</th><th>Alasan Belum Bisa Sinkron (Bahasa Awam)</th><th>Penyebab Sebelumnya</th><th>Volume Progres Sekarang &amp; Sisa</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+                '<thead><tr><th style="text-align:center;">No</th><th>Kode &amp; Rincian Item</th><th style="text-align:right;">% Awal</th><th style="text-align:center;">Real vs Proyeksi</th><th>Alasan Belum Bisa Sinkron</th><th>Penyebab Sebelumnya</th><th>Volume Progres Sekarang &amp; Sisa</th></tr></thead><tbody>' + rows + '</tbody></table>' +
             '</div>';
         }
 
