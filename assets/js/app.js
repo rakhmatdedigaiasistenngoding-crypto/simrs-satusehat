@@ -1491,6 +1491,7 @@
                     '<div class="dash16-dual-row"><span style="width:36px; color:#1d4ed8;">Real</span><div class="dash16-dual-track"><div class="dash16-dual-real" style="width:' + pReal + '%;"></div></div><span style="width:28px; text-align:right; font-weight:700; color:#1d4ed8;">' + pReal + '%</span></div>' +
                     '<div class="dash16-dual-row"><span style="width:36px; color:#047857;">Proy</span><div class="dash16-dual-track"><div class="dash16-dual-proj" style="width:' + pProj + '%;"></div></div><span style="width:28px; text-align:right; font-weight:700; color:#047857;">' + pProj + '%</span></div>' +
                     '<div style="font-size:10.5px; font-weight:700; color:#0f766e;">' + esc(it.pct_label || '') + '</div>' +
+                    (it.updated_at ? '<div class="dash16-item-upd" style="margin-top:4px; font-size:10px; color:#64748b; font-weight:600; border-top:1px dashed #e2e8f0; padding-top:3px;">&#128338; Update: ' + esc(it.updated_at) + '</div>' : '') +
                 '</div></td>' +
                 '<td class="dash16-awam-cell">' + esc(it.alasan_awam || '-') + '</td>' +
                 '<td>' + esc(it.penyebab_sebelum) + '</td>' +

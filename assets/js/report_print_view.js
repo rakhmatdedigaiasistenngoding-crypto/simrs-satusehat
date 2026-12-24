@@ -830,7 +830,9 @@
                         (it.cakupan_terkait ? '<div style="font-size:7.8pt; color:#475569;">' + this.esc(it.cakupan_terkait) + '</div>' : '') +
                     '</td>' +
                     '<td style="text-align:right;">' + this.esc(String(it.pct_sebelum)) + '%</td>' +
-                    '<td style="text-align:center;"><b>Real: ' + this.esc(String(pReal)) + '%<br>Proy: ' + this.esc(String(pProj)) + '%</b><div style="font-size:7.5pt; color:#475569;">' + this.esc(it.pct_label || '') + '</div></td>' +
+                    '<td style="text-align:center;"><b>Real: ' + this.esc(String(pReal)) + '%<br>Proy: ' + this.esc(String(pProj)) + '%</b><div style="font-size:7.5pt; color:#475569;">' + this.esc(it.pct_label || '') + '</div>' +
+                        (it.updated_at ? '<div style="font-size:7pt; color:#64748b; margin-top:2px;">Update: ' + this.esc(it.updated_at) + '</div>' : '') +
+                    '</td>' +
                     '<td>' + this.esc(it.alasan_awam || '-') + '</td>' +
                     '<td>' + this.esc(it.penyebab_sebelum) + '</td>' +
                     '<td>' + this.esc(it.progres_sekarang) + '</td>' +
