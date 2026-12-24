@@ -3,7 +3,7 @@
         "app_name": "simrs-satusehat",
         "title": "Portal Kesiapan, Roadmap, & Progres Implementasi SATUSEHAT — SIMRS Jasmine",
         "subtitle": "Kepatuhan SE Dirjen Keslan No. RS.01.04/D/8399/2026 • RSJD Provinsi Lampung (Kode 1000266393)",
-        "generated_at": "24 Dec 2026 15:29 WIB",
+        "generated_at": "24 Dec 2026 16:54 WIB",
         "fasyankes_code": "1000266393",
         "transition_end": "2026-12-31",
         "effective_date": "2027-01-01",
@@ -15,7 +15,7 @@
     "live_summary": {
         "master": {
             "pasien_2026_ihs": {
-                "total": "8537",
+                "total": "8541",
                 "ber_ihs": "7010"
             },
             "dokter_ihs": {
@@ -38,27 +38,27 @@
                 "no_tgl_keluar": "3917"
             },
             "igd": {
-                "total": "1475",
+                "total": "1488",
                 "sent": "113"
             },
             "ranap": {
-                "total": "830",
+                "total": "831",
                 "sent": "0"
             }
         },
         "resource_metrics": {
-            "latest_reg_at": "2026-12-23 19:50:00",
-            "rj_cond_2026": 9960,
+            "latest_reg_at": "2026-12-24 14:12:59",
+            "rj_cond_2026": 9961,
             "rj_ttv_2026": 7922,
-            "diag_reg_2026": 45297,
+            "diag_reg_2026": 45307,
             "tind_rj_sent": 2,
             "tind_igd_sent": 1,
             "tind_ri_sent": 0,
-            "resep_rj_2026": 44078,
-            "obat_rj_sent": 69419,
+            "resep_rj_2026": 44079,
+            "obat_rj_sent": 69420,
             "obat_igd_sent": 63,
-            "obat_ri_sent": 0,
-            "lab_srv_sent": 2283,
+            "obat_ri_sent": 3,
+            "lab_srv_sent": 2290,
             "lab_spec_sent": 8,
             "lab_obs_sent": 0,
             "lab_diag_sent": 5,
@@ -601,16 +601,16 @@
             },
             {
                 "table_name": "integrasi_satusehat_rawat_jalan",
-                "row_count": 25024,
+                "row_count": 25026,
                 "min_at": "2025-01-23 04:25:44",
-                "max_at": "2026-12-23 15:29:45",
+                "max_at": "2026-12-24 09:46:06",
                 "activity_status": "Aktif (Des 2026)"
             },
             {
                 "table_name": "integrasi_satusehat_rawat_jalan_lab",
-                "row_count": 2283,
+                "row_count": 2290,
                 "min_at": "2025-08-06 15:51:59",
-                "max_at": "2026-12-23 14:44:53",
+                "max_at": "2026-12-24 09:47:30",
                 "activity_status": "Aktif (Des 2026)"
             },
             {
@@ -636,9 +636,9 @@
             },
             {
                 "table_name": "integrasi_satu_sehat_igd",
-                "row_count": 196,
+                "row_count": 197,
                 "min_at": "2025-02-14 11:22:42",
-                "max_at": "2026-12-17 13:51:02",
+                "max_at": "2026-12-24 04:58:45",
                 "activity_status": "Aktif (Des 2026)"
             },
             {
@@ -657,10 +657,10 @@
             },
             {
                 "table_name": "integrasi_satu_sehat_rawat_inap_obat",
-                "row_count": 0,
-                "min_at": "",
-                "max_at": "",
-                "activity_status": "Kosong (0)"
+                "row_count": 3,
+                "min_at": "2026-12-24 03:34:24",
+                "max_at": "2026-12-24 03:34:26",
+                "activity_status": "Aktif (Des 2026)"
             },
             {
                 "table_name": "integrasi_satu_sehat_rawat_inap_tindakan",
@@ -671,7 +671,7 @@
             },
             {
                 "table_name": "integrasi_satu_sehat_rawat_jalan_obat",
-                "row_count": 69419,
+                "row_count": 69420,
                 "min_at": "2025-02-03 04:14:29",
                 "max_at": "2025-08-06 01:00:28",
                 "activity_status": "Terhenti 2025-08-06"
@@ -692,8 +692,8 @@
                     "nama_dokter": "Annisa Aprilia",
                     "status_ihs": "ADA_IHS",
                     "kunj_h1": "106",
-                    "kunj_h2": "159",
-                    "kunj_tot": "265",
+                    "kunj_h2": "171",
+                    "kunj_tot": "277",
                     "sent_tot": "0"
                 },
                 {
@@ -712,8 +712,8 @@
                     "nama_dokter": "Rika Septicia Hasan",
                     "status_ihs": "ADA_IHS",
                     "kunj_h1": "81",
-                    "kunj_h2": "141",
-                    "kunj_tot": "222",
+                    "kunj_h2": "142",
+                    "kunj_tot": "223",
                     "sent_tot": "19"
                 },
                 {
@@ -900,12 +900,12 @@
                 },
                 {
                     "ym": "2026-12",
-                    "tot": "81",
+                    "tot": "94",
                     "sent": "2",
-                    "dok_ihs": "81",
-                    "pas_ihs": "53",
-                    "has_keluar": "55",
-                    "all_4_ok": "35",
+                    "dok_ihs": "94",
+                    "pas_ihs": "56",
+                    "has_keluar": "63",
+                    "all_4_ok": "37",
                     "bulan_nama": "Bulan Desember"
                 }
             ],
@@ -934,11 +934,11 @@
                 "tindakan_rj_last_at": "2025-02-18 14:42:54",
                 "tindakan_igd_sent": 1,
                 "tindakan_igd_last_at": "2025-02-18 14:42:54",
-                "lab_antrian_2026_tot": 4704,
-                "lab_antrian_2026_aktif": 4315,
-                "lab_periksa_2026_tot": 4237,
-                "lab_periksa_2026_selesai": 4199,
-                "lab_srv_sent": 2283,
+                "lab_antrian_2026_tot": 4708,
+                "lab_antrian_2026_aktif": 4319,
+                "lab_periksa_2026_tot": 4241,
+                "lab_periksa_2026_selesai": 4203,
+                "lab_srv_sent": 2290,
                 "lab_spec_sent": 8,
                 "lab_spec_min": "2025-08-10 23:16:22",
                 "lab_spec_max": "2025-08-13 09:58:02",
@@ -959,15 +959,15 @@
                         "has_ss_id": "0"
                     },
                     {
-                        "category": "medicine",
-                        "cnt": "2",
-                        "has_kode_ss": "2",
-                        "has_ss_id": "0"
-                    },
-                    {
                         "category": "environment",
                         "cnt": "2",
                         "has_kode_ss": "1",
+                        "has_ss_id": "0"
+                    },
+                    {
+                        "category": "medicine",
+                        "cnt": "2",
+                        "has_kode_ss": "2",
                         "has_ss_id": "0"
                     }
                 ]
@@ -1301,18 +1301,18 @@
             ]
         },
         "dashboard_16": {
-            "updated_at": "24 Dec 2026 15:29 WIB",
+            "updated_at": "24 Dec 2026 16:54 WIB",
             "pdf_lembar_kerja": {
                 "url": "lembar-kerja.html",
                 "print_url": "lembar-kerja.html?autoprint=1",
                 "legacy_pdf_url": "assets/docs/LEMBAR_KERJA_TERPADU_UNIT_RS_SATUSEHAT_TERBARU.pdf",
                 "mode": "on_demand_web_pdf",
                 "source_name": "Dinamis dari data/satusehat_portal_data.json",
-                "updated_at": "24 Dec 2026 15:29 WIB",
+                "updated_at": "24 Dec 2026 16:54 WIB",
                 "size_kb": 1098.1,
                 "exists": true
             },
-            "note_policy": "Menampilkan seluruh 22 Item (16 Poin Wajib SE 8399/2026 [6 Modul + 10 Resource] | 6 Kolom Rapor Tambahan Berbingkai Oranye). Catatan: (1) hasil uji coba lokal → DB Online yang sudah berhasil (mis. Ranap 202612000394 = 25 UUID FHIR & Lab 202611001684 = 7 ServiceRequest) tetap dihitung berhasil dengan catatan menunggu merge MR !1 & git pull server Kominfo; (2) 24 LOINC PASTI + 10 KFA tunggal sudah tersimpan Online→Lokal (24 Des 2026).",
+            "note_policy": "Menampilkan seluruh 22 Item (16 Poin Wajib SE 8399/2026 [6 Modul + 10 Resource] | 6 Kolom Rapor Tambahan Berbingkai Oranye). Catatan: (1) hasil uji coba lokal → DB Online yang berhasil (Commit #1–#10 MR !1, termasuk Lab 202508000709 = 8/8 Obs + DiagReport & mini-batch 20 RJ akhir Agu 2026: #4 20/20, #5 10/20, #15 10/20) tetap dihitung terhubung dengan catatan menunggu merge MR !1 & git pull Kominfo; (2) batas keras backfill <= 2026-08-31 23:59:59 (Sep–Des 2026 utuh; filter lanjut no_reg < 202608004066); (3) 24 LOINC PASTI + 22 KFA (10 tunggal + 12 merek tunggal) tersimpan Online→Lokal.",
             "rapor_16_columns": [
                 {
                     "col_no": 1,
@@ -1357,10 +1357,10 @@
                     "fhir": "Procedure",
                     "in_se16": true,
                     "ref": "R4",
-                    "nov_val": "0 → 1 Live",
+                    "nov_val": "0 → 21 Live",
                     "status_tone": "ok",
                     "wave": "LIVE*",
-                    "action": "Tembus live 202612003519 (fc020aa); tunggu merge MR !1"
+                    "action": "1 sampel + 20/20 batch RJ Agu 2026 (fc020aa); tunggu MR !1"
                 },
                 {
                     "col_no": 5,
@@ -1369,10 +1369,10 @@
                     "fhir": "Composition",
                     "in_se16": false,
                     "ref": "K-DIET",
-                    "nov_val": "0 → 1 Live",
+                    "nov_val": "0 → 11 Live",
                     "status_tone": "ok",
                     "wave": "LIVE*",
-                    "action": "Tembus live 202612003519 (a59471a); tunggu merge MR !1"
+                    "action": "1 sampel + 10/10 RJ Agu 2026 (Commit #10 814bdc8); tunggu MR !1"
                 },
                 {
                     "col_no": 6,
@@ -1417,10 +1417,10 @@
                     "fhir": "Specimen",
                     "in_se16": true,
                     "ref": "R8",
-                    "nov_val": "0 → 6 Online",
+                    "nov_val": "0 → 7 Live",
                     "status_tone": "ok",
                     "wave": "AKTIF*",
-                    "action": "6 specimen aktif di DB Online; isi 4 spesimen id_pm=395 (PDF Lab)"
+                    "action": "6 Online + 1 live 202508000709 (013920e); isi 4 spesimen id_pm=395"
                 },
                 {
                     "col_no": 10,
@@ -1429,10 +1429,10 @@
                     "fhir": "DiagnosticReport",
                     "in_se16": true,
                     "ref": "R10",
-                    "nov_val": "0 → 3 Online",
+                    "nov_val": "0 → 4 Live",
                     "status_tone": "ok",
                     "wave": "AKTIF*",
-                    "action": "3 DiagReport aktif di DB Online; fix UCUM 10012 + ACC Lab"
+                    "action": "3 Online + 1 live 8/8 Obs + DiagReport (013920e); tunggu ACC Lab"
                 },
                 {
                     "col_no": 11,
@@ -1489,10 +1489,10 @@
                     "fhir": "EpisodeOfCare",
                     "in_se16": false,
                     "ref": "K-EP",
-                    "nov_val": "0 → 1 Live",
+                    "nov_val": "0 → 11 Live",
                     "status_tone": "ok",
                     "wave": "LIVE*",
-                    "action": "Tembus live 202612003519 (Commit #7); tunggu merge MR !1"
+                    "action": "1 sampel + 10/20 RJ Agu 2026 (Commit #7); tunggu MR !1"
                 },
                 {
                     "col_no": 16,
@@ -1589,7 +1589,7 @@
                         "avg_pct": 86.4,
                         "avg_label": "Terhubung (≥1) 22 Item",
                         "avg16_text": "32,4%",
-                        "desc": "Indikator ≥1 record sinkron: 19/22 terhubung (sisa 3: #11 Alergi, #13 Radiologi, #14 Imunisasi). Termasuk 6 Specimen & 3 DiagReport Online + uji live #4, #5, #15, & #16 (menunggu merge MR !1 & Kominfo). Rata-rata volume 22 Item: 27,6%.",
+                        "desc": "Indikator ≥1 record sinkron: 19/22 terhubung (sisa 3: #11 Alergi, #13 Radiologi, #14 Imunisasi). Termasuk Commit #9 Lab UCUM (8/8 Obs + Specimen + DiagReport) & Commit #10 + mini-batch 20 RJ akhir Agu 2026 (#4 20/20, #5 10/20, #15 10/20; filter lanjut no_reg < 202608004066, Sep–Des utuh; tunggu merge MR !1). Rata-rata volume 22 Item: 27,6%.",
                         "tone": "info"
                     },
                     {
@@ -1604,12 +1604,28 @@
                         "avg_pct": 90.9,
                         "avg_label": "Terhubung (≥1) 22 Item",
                         "avg16_text": "56,6%",
-                        "desc": "Pasca merge MR !1 + #11 Alergi: 20/22 item (90,9%) & 14/16 kolom Rapor terhubung (sisa 2: #13 Radiologi DICOM/PACS & #14 Imunisasi/vaksin). Rata-rata volume 22 Item: 53,7%.",
+                        "desc": "Pasca merge MR !1 (10 commits, 15 files) + #11 Alergi: 20/22 item (90,9%) & 14/16 kolom Rapor terhubung (sisa 2: #13 Radiologi DICOM/PACS & #14 Imunisasi/vaksin). Rata-rata volume 22 Item: 53,7%.",
                         "tone": "ok"
                     }
                 ]
             },
             "work_log": [
+                {
+                    "waktu": "24 Des 2026 16:36 WIB",
+                    "lokasi": "Online → GitLab MR !1",
+                    "items": "M2, R4, K-DIET, K-EP",
+                    "masalah": "Pada mini-batch 20 RJ akhir Agustus 2026 (202608004094 s.d. 202608004066), #5 Composition awalnya 0/20 akibat bug state-reuse $this->kunjungan di resumeMedis() saat loop in-process.",
+                    "pekerjaan": "Memperbaiki 1 baris guard no_reg di RawatJalanController::resumeMedis(), uji live #5 Composition 10 kunjungan RJ ber-diagnosis_primary (1 instance bersama), audit l5-reviewer APPROVE 0 BLOCKER, backup v9, & push Commit #10 (814bdc8) ke MR !1 (10 commits, 15 files).",
+                    "hasil": "TUNTAS! Mini-Batch 20 RJ (<= 2026-08-31, Sep–Des utuh): #4 Procedure 20/20, #5 Composition 10/20 (10/10 OK!), #15 EpisodeOfCare 10/20 UUID baru. Filter lanjut Kominfo: tgl_reg <= '2026-08-31 23:59:59' AND no_reg < '202608004066'."
+                },
+                {
+                    "waktu": "24 Des 2026 16:07 WIB",
+                    "lokasi": "Online → GitLab MR !1",
+                    "items": "M6, R3, R8, R10",
+                    "masalah": "Satuan lokal lab juta sel/mm² ditolak validator UCUM SATUSEHAT (RuleNumber 10012) & 13 titik fallbackError() belum null-safe saat data()->issue kosong.",
+                    "pekerjaan": "Menambahkan normalizeUcumUnit() (24 satuan lab_pemeriksaan_hasil) & null-safe fallbackError di RawatJalanController.php, uji live Lab 202508000709 (no_periksa 202508080003, id_pm 395), audit APPROVE 0 BLOCKER, & push Commit #9 (013920e) ke MR !1.",
+                    "hasil": "TEMBUS LIVE LAB! ServiceRequest 7e65e5d2-..., Specimen 141353de-..., 8/8 Observation LOINC, & DiagnosticReport e377e646-6fc3-456e-bc51-c75c419eb032 (menunggu MR !1 & ACC Lab)."
+                },
                 {
                     "waktu": "24 Des 2026 15:13 WIB",
                     "lokasi": "Online → GitLab MR !1",
@@ -1673,37 +1689,21 @@
                     "masalah": "Sisa 3 RJ TRANSFER KE RAWAT INAP & 15 IGD PULANG berbukti resep hari yang sama (Jan–Agu 2026) masih kosong tgl_keluar (2 baris IGD false-link 202604002803 & 202606001100 berhasil dideteksi & dikecualikan).",
                     "pekerjaan": "Menjalankan pemutihan atomik terverifikasi (backup JSON 0 PII, 0 lintas hari) di DB Online → Mirror → Lokal sambil tetap membiarkan 4 Ranap PULANG, 23 IGD PULANG tanpa resep, 116 IGD DIRAWAT, BATAL, & seluruh Sep–Des 2026.",
                     "hasil": "TUNTAS 18/18 (after_rj_transfer = 0; Audit Independen APPROVE 0 BLOCKER)."
-                },
-                {
-                    "waktu": "24 Des 2026 02:23 WIB",
-                    "lokasi": "GitLab Fork (MR !1)",
-                    "items": "M1–M6",
-                    "masalah": "Guard lingkungan sebelumnya di AppServiceProvider::boot() berisiko HTTP 500 menyeluruh bila APP_ENV/DB_DATABASE server Kominfo tidak identik.",
-                    "pekerjaan": "Opsi A: mengembalikan AppServiceProvider.php identik origin/master, memindahkan guard defensif (database.default dinamis + tanpa extract()) ke SatuSehat.php, lulus 17/17 matriks uji & lint PHP 8.0/8.4, push commit a90303a (11 berkas, 0 .env).",
-                    "hasil": "APPROVE 0 BLOCKER — bebas risiko HTTP 500 saat boot & php artisan optimize:clear."
-                },
-                {
-                    "waktu": "23 Des 2026 15:15 WIB",
-                    "lokasi": "Lokal",
-                    "items": "M3, R4, R5, R6",
-                    "masalah": "RawatInapController belum memiliki _tindakan_procedure & _medicationReq, serta _dispenseResep/_administrasiResep warisan berisiko duplikat N^2 & memakai kategori outpatient.",
-                    "pekerjaan": "Merampungkan P2 Akhir RawatInapController.php (delegasi Muse Code muse-spark-1.3 + pengerasan Zero-Trust): _tindakan_procedure, resolveSatuanObat, _medicationReq (updateOrCreate + inpatient), serta pengerasan _dispenseResep & _administrasiResep per id_resep_detail.",
-                    "hasil": "P1 + P2 Rawat Inap TUNTAS 100% di lokal (php -l lulus); paket kode siap dirilis ke server RSJ."
                 }
             ],
             "kpi_cards": [
                 {
                     "label": "Rapor Kemenkes (Nov 2026)",
-                    "value": "75% → 75% → ~81%",
-                    "sub": "Awal 75% • Real 75% • Proyeksi ~81% (Target 100%)",
-                    "pct": 81,
+                    "value": "75% → 75% → ~94%",
+                    "sub": "Awal 75% • Real 75% • Proyeksi ~94% (Target 100%)",
+                    "pct": 94,
                     "tone": "info"
                 },
                 {
                     "label": "Kolom Rapor Kemenkes",
-                    "value": "7/16 → 7/16 → 8/16",
+                    "value": "7/16 → 13/16 → 14/16",
                     "sub": "6 kolom di luar 16 SE ditandai Frame Oranye",
-                    "pct": 50,
+                    "pct": 87.5,
                     "tone": "warn"
                 },
                 {
@@ -1716,7 +1716,7 @@
                 {
                     "label": "IHS Pegawai, Dokter, & Pasien",
                     "value": "295/343 • 30/31",
-                    "sub": "100% dok aktif '26 • Pasien 7.010/8.537",
+                    "sub": "100% dok aktif '26 • Pasien 7.010/8.541",
                     "pct": 82.1,
                     "tone": "ok"
                 }
@@ -1738,8 +1738,8 @@
                     "pct_sekarang": 91,
                     "pct_label": "Real DB Online 83% • Proyeksi 91%",
                     "card_status": "100% dok kunj '26 ber-IHS; +453 pas, +15 peg Online→Lokal",
-                    "penyebab_sebelum": "Dokter 17/32 (53,1%), Pegawai aktif 138/358, Pasien 2026 6.514/8.537, Ruang 27/27 (13 kosong ss_id).",
-                    "progres_sekarang": "Dokter 30/31 (96,8%; 100% dokter kunjungan 2026 sudah ber-IHS, sisa 1 akun nonaktif), Pegawai aktif 295/343 (86%; Fiskaria ID 319 selesai, 1 konflik ID 263 vs 203 ditahan cek SDM), Pasien 7.010/8.537, Ruang 27/27."
+                    "penyebab_sebelum": "Dokter 17/32 (53,1%), Pegawai aktif 138/358, Pasien 2026 6.514/8.541, Ruang 27/27 (13 kosong ss_id).",
+                    "progres_sekarang": "Dokter 30/31 (96,8%; 100% dokter kunjungan 2026 sudah ber-IHS, sisa 1 akun nonaktif), Pegawai aktif 295/343 (86%; Fiskaria ID 319 selesai, 1 konflik ID 263 vs 203 ditahan cek SDM), Pasien 7.010/8.541, Ruang 27/27."
                 },
                 {
                     "no": 2,
@@ -1776,7 +1776,7 @@
                     "pct_sekarang": 65,
                     "pct_label": "Real Online 1/684 TEMBUS (25 UUID!) • Proyeksi ~65%",
                     "card_status": "TEMBUS PRODUKSI! Ranap 202612000394 (25 UUID FHIR) + MR !1 siap merge",
-                    "penyebab_sebelum": "0/830 terkirim; tgl_keluar terbalik, PATCH header/RFC 6902 salah, 2 model salah tabel, 131 kamar dulu belum kode_ss.",
+                    "penyebab_sebelum": "0/831 terkirim; tgl_keluar terbalik, PATCH header/RFC 6902 salah, 2 model salah tabel, 131 kamar dulu belum kode_ss.",
                     "progres_sekarang": "131/131 (100%) kamar produksi resmi terdaftar + 1 kunjungan Ranap PERTAMA (202612000394) SUDAH TEMBUS SATUSEHAT PRODUKSI (HTTP 200, 25 UUID FHIR termasuk Encounter fe7df0d2-... & 3x4 Medication inpatient)! 2 hotfix PATCH RFC 6902 (8afc68a) sudah masuk MR !1 menunggu merge Maintainer."
                 },
                 {
@@ -1852,7 +1852,7 @@
                     "pct_sekarang": 80,
                     "pct_label": "Real Online 33% • Proyeksi 80% (Prasyarat Siap)",
                     "card_status": "RJ 15.404 + IGD 143 terkirim Online; proyeksi 80% pasca rilis",
-                    "penyebab_sebelum": "RJ 26,5%, IGD 7,7%, Ranap 0% (26.247 RJ dulu tanpa tgl_keluar).",
+                    "penyebab_sebelum": "RJ 26,5%, IGD 7,6%, Ranap 0% (26.247 RJ dulu tanpa tgl_keluar).",
                     "progres_sekarang": "+22.330 tgl_keluar RJ lokal terisi, +453 IHS pasien, 100% dokter kunjungan 2026 ber-IHS (30/31 master), 295/343 pegawai aktif ber-IHS, + Guardrail Online/Lokal aktif."
                 },
                 {
@@ -1871,7 +1871,7 @@
                     "pct_sekarang": 75,
                     "pct_label": "Real Online 55% • Proyeksi 75% (Fix BUG-API-08)",
                     "card_status": "9.913 Condition RJ Online; fix format waktu lulus uji Staging",
-                    "penyebab_sebelum": "Rajal terkirim (9.960); Ranap >48j masih 30,5% kosong & IGD >24j 44,2% kosong.",
+                    "penyebab_sebelum": "Rajal terkirim (9.961); Ranap >48j masih 30,5% kosong & IGD >24j 44,2% kosong.",
                     "progres_sekarang": "Bug format waktu (BUG-API-08) P1 beres & terbukti terkirim di uji Staging; proyeksi terdorong ke 75% saat RJ Jan-Agu & IGD terkirim."
                 },
                 {
@@ -1902,15 +1902,15 @@
                     "cakupan_terkait": "Berasal dari 4 Modul Wajib: M2 Rawat Jalan, M3 Rawat Inap, M4 IGD, & M6 Penunjang",
                     "alasan_awam": "Catatan tindakan medis belum terkirim penuh karena banyak nama tarif layanan/tindakan di SIMRS (terutama di IGD, Rawat Inap, dan Radiologi) belum dipasangi kode tindakan standar Kemenkes (ICD-9-CM/SNOMED), ditambah modul pengirim Rawat Inap belum memiliki fitur pengirim tindakan.",
                     "anchor": "item-R4",
-                    "updated_at": "24 Des 2026 11:16 WIB",
+                    "updated_at": "24 Des 2026 16:16 WIB",
                     "pct_sebelum": 0,
                     "pct_real": 1,
                     "pct_proyeksi": 45,
                     "pct_sekarang": 45,
-                    "pct_label": "TEMBUS LIVE (1 sampel, fc020aa) • Proyeksi 45%",
-                    "card_status": "TEMBUS LIVE RJ 202612003519 (ServiceRequest+Procedure); tunggu merge MR !1",
+                    "pct_label": "TEMBUS LIVE (21 sampel: 1 + 20 batch Agu, fc020aa) • Proyeksi 45%",
+                    "card_status": "21 live Procedure (202612003519 + 20/20 batch RJ Agu 2026); tunggu MR !1",
                     "penyebab_sebelum": "6 bug Procedure CI3 + bug whereNull() Laravel + 40.140/40.145 kode_kategori_snomed NULL (Rule 10462).",
-                    "progres_sekarang": "TEMBUS LIVE KEMENKES (24 Des 11:16 WIB, commit fc020aa di MR !1): RJ 202612003519 (99.79) mendapat ServiceRequest d6439ea8-... & Procedure b7899cf3-...! Category SNOMED kini opsional saat kosong. 40.063/40.101 tindakan RJ siap (uji coba lokal → DB Online, menunggu merge MR !1 & git pull Kominfo)."
+                    "progres_sekarang": "TEMBUS LIVE 21 Procedure (fc020aa MR !1): sampel RJ 202612003519 (ServiceRequest d6439ea8-... & Procedure b7899cf3-...) + Mini-Batch 20/20 OK RJ akhir Agustus 2026 (202608004094 s.d. 202608004066, <= 2026-08-31 23:59:59, Sep–Des utuh). Category SNOMED opsional saat kosong. 40.063/40.101 tindakan RJ siap (lanjut Kominfo: no_reg < 202608004066)."
                 },
                 {
                     "no": 11,
@@ -1966,7 +1966,7 @@
                     "pct_sekarang": 35,
                     "pct_label": "Real Online 28% • Proyeksi 35% (Lab P1 Rapi)",
                     "card_status": "2.274 Lab ServiceRequest terkirim Online; PDF konfirmasi siap",
-                    "penyebab_sebelum": "Parsial Lab (2.283); Radiologi 0; IGD/Ranap 0.",
+                    "penyebab_sebelum": "Parsial Lab (2.290); Radiologi 0; IGD/Ranap 0.",
                     "progres_sekarang": "Error JSON Lab P1 dirapikan; menunggu mapping spesimen/LOINC Lab & Radiologi."
                 },
                 {
@@ -1978,15 +1978,15 @@
                     "cakupan_terkait": "Berasal dari 1 Modul Wajib: M6 Pelayanan Penunjang (Khusus Instalasi Laboratorium)",
                     "alasan_awam": "Data sampel Lab sebagian besar gagal terkirim karena di dalam SIMRS baru 7 jenis pemeriksaan Lab yang sudah dipasangi kode jenis sampel standar Kemenkes (darah vena, urine, serum), sedangkan pemeriksaan lainnya masih kosong kode sampelnya.",
                     "anchor": "item-R8",
-                    "updated_at": "24 Des 2026 04:05 WIB",
+                    "updated_at": "24 Des 2026 16:07 WIB",
                     "pct_sebelum": 0,
                     "pct_real": 1,
                     "pct_proyeksi": 5,
                     "pct_sekarang": 5,
-                    "pct_label": "Real Online 6 Specimen • Proyeksi 5%",
-                    "card_status": "Baru 6 specimen Online; 5 jenis sampel siap cek PDF Unit Lab",
-                    "penyebab_sebelum": "Baru 7 jenis tes (23 baris) terpetakan di lab_layanan_pasien_spesimen; DB Online hanya 6 specimen.",
-                    "progres_sekarang": "5 baris spesimen kosong + 108 LOINC sudah tercetak pada PDF Terpadu Konfirmasi Unit Lab."
+                    "pct_label": "Real Online 7 Specimen (Commit #9) • Proyeksi 5%",
+                    "card_status": "6 Online + 1 live 202508000709 (141353de-...); 5 jenis sampel siap cek PDF Lab",
+                    "penyebab_sebelum": "Baru 7 jenis tes (23 baris) terpetakan di lab_layanan_pasien_spesimen; DB Online awal hanya 6 specimen.",
+                    "progres_sekarang": "6 Specimen Online + 1 TEMBUS LIVE Commit #9 (013920e, 24 Des 16:07 WIB): Lab 202508000709 (no_periksa 202508080003, id_pm 395) mendapat Specimen 141353de-931a-4b99-9a60-1045a747d718! Sisa 5 baris spesimen kosong + 108 LOINC tercetak pada PDF Unit Lab."
                 },
                 {
                     "no": 15,
@@ -2016,15 +2016,15 @@
                     "cakupan_terkait": "Berasal dari 1 Modul Wajib: M6 Pelayanan Penunjang (Laboratorium & Radiologi)",
                     "alasan_awam": "Laporan hasil akhir Lab/Radiologi merupakan tahap paling ujung: sistem Kemenkes otomatis menolaknya apabila dua kiriman prasyarat sebelumnya — yaitu data sampel Lab (R8) dan angka rincian hasil tes Lab (R3) — belum berhasil terkirim lebih dulu.",
                     "anchor": "item-R10",
-                    "updated_at": "24 Des 2026 04:05 WIB",
+                    "updated_at": "24 Des 2026 16:07 WIB",
                     "pct_sebelum": 0,
                     "pct_real": 1,
                     "pct_proyeksi": 5,
                     "pct_sekarang": 5,
-                    "pct_label": "Real Online 3 DiagReport • Proyeksi 5%",
-                    "card_status": "3 baris Online; fix LOINC + guard DiagReport aktif lokal",
-                    "penyebab_sebelum": "Observation Lab 0, spesimen kurang, return error array mentah di Laravel.",
-                    "progres_sekarang": "Return error JSON P1, switch LOINC observationHasilLab(), & guard diagnostikReportLab() aktif lokal (Re-Audit #55b APPROVE); menunggu ACC Lab di lembar-kerja.html."
+                    "pct_label": "TEMBUS LIVE 8/8 Obs + DiagReport (013920e) • Proyeksi 5%",
+                    "card_status": "3 Online + 1 live 202508000709 (8/8 Obs LOINC + DiagReport e377e646); tunggu MR !1",
+                    "penyebab_sebelum": "Observation Lab 0, spesimen kurang, satuan lokal juta sel/mm² ditolak UCUM (RuleNumber 10012), return error array mentah.",
+                    "progres_sekarang": "TEMBUS LIVE Commit #9 (013920e, 24 Des 16:07 WIB): normalizeUcumUnit() (24 satuan lab, fix RuleNumber 10012) & null-safe fallbackError di 13 titik — Lab 202508000709 (id_pm 395) tembus 8/8 Observation LOINC + DiagnosticReport e377e646-6fc3-456e-bc51-c75c419eb032! Menunggu MR !1 & ACC Lab."
                 },
                 {
                     "no": 17,
@@ -2037,15 +2037,15 @@
                     "cakupan_terkait": "Terhubung dengan M2 Rawat Jalan, M3 Rawat Inap, & M4 IGD (POST /Composition aktif di Laravel)",
                     "alasan_awam": "Kolom Diet (Composition) di Rapor Kemenkes masih kosong karena SIMRS baru mengirim 1 data uji coba resume medis/composition. Padahal kode pengirimnya sudah aktif di aplikasi, namun belum dijalankan untuk kunjungan pulang massal tahun 2026.",
                     "anchor": "nov-rsj-diet",
-                    "updated_at": "24 Des 2026 11:45 WIB",
+                    "updated_at": "24 Des 2026 16:36 WIB",
                     "pct_sebelum": 0,
                     "pct_real": 1,
                     "pct_proyeksi": 45,
                     "pct_sekarang": 45,
-                    "pct_label": "TEMBUS LIVE (1 sampel, a59471a) • Proyeksi 45%",
-                    "card_status": "TEMBUS LIVE RJ 202612003519 (Composition 9cf29020-...); tunggu MR !1",
-                    "penyebab_sebelum": "Rapor Nov 2026 kosong; 0 keluhan_utama terisi di DB Online + 5 bug payload lama di _resumeMedis().",
-                    "progres_sekarang": "TEMBUS LIVE KEMENKES (24 Des 11:45 WIB, commit a59471a di MR !1): 5 bug payload _resumeMedis() beres & syarat keluhan_utama diperlonggar (keluhan_utama || diagnosis_primary). RJ 202612003519 mendapat Composition 9cf29020-...! Membuka 14.273+ kunjungan RJ ber-diagnosis_primary (uji coba lokal → DB Online, menunggu merge MR !1 & git pull Kominfo)."
+                    "pct_label": "TEMBUS LIVE (11 sampel: 1 + 10/10 batch Agu, 814bdc8) • Proyeksi 45%",
+                    "card_status": "11 live Composition (202612003519 + 10/10 RJ Agu, Commit #10 814bdc8); tunggu MR !1",
+                    "penyebab_sebelum": "Rapor Nov 2026 kosong; 0 keluhan_utama di DB Online, 5 bug payload _resumeMedis(), & bug state-reuse kunjungan saat loop in-process.",
+                    "progres_sekarang": "TEMBUS LIVE 11 Composition (a59471a + Commit #10 814bdc8 MR !1, 24 Des 16:36 WIB): fix 1 baris state-reuse resumeMedis() terverifikasi live 10/10 OK pada RJ akhir Agustus 2026 (202608004093 s.d. 202608004068, idempotent HTTP 200) + sampel 202612003519 (9cf29020-...). Membuka 14.273+ RJ ber-diagnosis_primary (Sep–Des utuh; tunggu merge MR !1 & Kominfo)."
                 },
                 {
                     "no": 18,
@@ -2084,10 +2084,10 @@
                     "pct_real": 85,
                     "pct_proyeksi": 92,
                     "pct_sekarang": 92,
-                    "pct_label": "SUDAH AKTIF • 13.050 (Nov) → 23.852 lokal",
+                    "pct_label": "SUDAH AKTIF • 13.050 (Nov) → 23.854 lokal",
                     "card_status": "SUDAH TERISI (13.050 Nov 2026); naik otomatis saat RJ/IGD dirilis",
                     "penyebab_sebelum": "Sebagian tertahan mengikuti kunjungan RJ tanpa tgl_keluar & dokter IGD lama.",
-                    "progres_sekarang": "Tercatat rasional_klinis RJ 23.790 + IGD 62 baris (3 active POST di RJ/Ranap & 2 di IGD)."
+                    "progres_sekarang": "Tercatat rasional_klinis RJ 23.792 + IGD 62 baris (3 active POST di RJ/Ranap & 2 di IGD)."
                 },
                 {
                     "no": 20,
@@ -2121,15 +2121,15 @@
                     "cakupan_terkait": "Belum terhubung modul mana pun (0 kode API di JasmineSatuSehat/CI3)",
                     "alasan_awam": "Episode Perawatan adalah pencatatan satu rangkaian perawatan jangka panjang yang menghubungkan beberapa kunjungan berulang dari pasien yang sama dalam satu program terapi berkelanjutan (misalnya kontrol rutin gangguan jiwa kronis atau rehabilitasi NAPZA). Fitur ini berada di luar 16 syarat wajib SE, namun dihitung dalam kelengkapan 16 kolom Rapor Kemenkes.",
                     "anchor": "nov-rsj-ep",
-                    "updated_at": "24 Des 2026 12:25 WIB",
+                    "updated_at": "24 Des 2026 16:16 WIB",
                     "pct_sebelum": 0,
                     "pct_real": 1,
                     "pct_proyeksi": 45,
                     "pct_sekarang": 45,
-                    "pct_label": "TEMBUS LIVE (1 sampel, Commit #7) • Proyeksi 45%",
-                    "card_status": "TEMBUS LIVE RJ 202612003519 (EpisodeOfCare b0681e42-...); tunggu MR !1",
+                    "pct_label": "TEMBUS LIVE (11 sampel: 1 + 10 batch Agu, Commit #7) • Proyeksi 45%",
+                    "card_status": "11 live EpisodeOfCare (202612003519 + 10/20 RJ Agu 2026); tunggu MR !1",
                     "penyebab_sebelum": "Belum ada tabel, model, controller, maupun route EpisodeOfCare di JasmineSatuSehat/CI3.",
-                    "progres_sekarang": "TEMBUS LIVE KEMENKES (24 Des 12:25 WIB, Commit #7 MR !1): tabel integrasi_satusehat_episode_of_care dibuat (Online & Lokal), endpoint GET /api/sync/episode-of-care/{no_reg} aktif, & RJ 202612003519 mendapat EpisodeOfCare b0681e42-8a25-45dd-8784-7418d329a06d (type=pac, status=active, diagnosis Condition 714d2fd4-...). Menunggu merge MR !1 & git pull Kominfo."
+                    "progres_sekarang": "TEMBUS LIVE 11 EpisodeOfCare (Commit #7 10de93d MR !1): sampel RJ 202612003519 (b0681e42-...) + 10/20 UUID baru mini-batch RJ akhir Agustus 2026 (202608004093 s.d. 202608004068; 10 lainnya belum ada diagnosis_primary). Tabel integrasi_satusehat_episode_of_care aktif Online & Lokal (Sep–Des utuh; tunggu merge MR !1 & Kominfo)."
                 },
                 {
                     "no": 22,
@@ -2159,7 +2159,7 @@
         "meta": {
             "title": "Lembar Kerja Konfirmasi Terpadu Unit RS & Draft Usulan LOINC Pre-Filled — SATUSEHAT",
             "subtitle": "RS Jiwa Daerah Provinsi Lampung (Kode Fasyankes 1000266393) • Generate PDF On-Demand A4 • Dokumen Internal 0 PII",
-            "updated_at": "24 Dec 2026 15:29 WIB",
+            "updated_at": "24 Dec 2026 16:54 WIB",
             "playbook_url": "https://satusehat.kemkes.go.id/platform/docs/id/playbook/",
             "mode": "on_demand_web_pdf",
             "cards": [
@@ -5422,11 +5422,11 @@
             "gizi_stats": {
                 "staff_total": 9,
                 "staff_ihs": 9,
-                "rj_siap": 2063,
-                "igd_siap": 15,
-                "total_siap": 2078,
-                "ranap_total": 52,
-                "ranap_des": 37,
+                "rj_siap": 2064,
+                "igd_siap": 16,
+                "total_siap": 2080,
+                "ranap_total": 53,
+                "ranap_des": 38,
                 "ranap_ihs": 43,
                 "excel_name": "LEMBAR_KERJA_ISIAN_MODUL_GIZI_DESEMBER_2026.xlsx"
             },
@@ -5449,7 +5449,7 @@
                     "title": "Pengumpulan Data Gizi Desember 2026 untuk Laporan Kemenkes",
                     "bullets": [
                         "Kesiapan Petugas: Seluruh 9 dari 9 petugas terkait Gizi (100%) sudah memiliki Nomor ID SATUSEHAT (IHS).",
-                        "Daftar Pasien Bulan Desember 2026: Tersedia 2.078 kunjungan siap kirim (2.063 Rawat Jalan dan 15 IGD) yang data kunjungannya sudah masuk ke SATUSEHAT, ditambah 52 kunjungan Rawat Inap (37 masuk bulan Desember; dapat langsung diisi sekarang menggunakan Nomor Registrasi & Nomor RM sambil menunggu pengiriman modul Rawat Inap aktif).",
+                        "Daftar Pasien Bulan Desember 2026: Tersedia 2.080 kunjungan siap kirim (2.064 Rawat Jalan dan 16 IGD) yang data kunjungannya sudah masuk ke SATUSEHAT, ditambah 53 kunjungan Rawat Inap (38 masuk bulan Desember; dapat langsung diisi sekarang menggunakan Nomor Registrasi & Nomor RM sambil menunggu pengiriman modul Rawat Inap aktif).",
                         "Berkas Excel Lembar Isian: Berkas Excel khusus Instalasi Gizi sudah disiapkan (dapat diunduh melalui menu Cetak & Download di bagian atas halaman ini). Berkas berisi daftar pasien tersebut hanya digunakan untuk keperluan internal rumah sakit dan tidak diunggah atau disebarkan ke publik. Bagi pasien yang sudah pulang, data gizi cukup diisi pada berkas Excel ini untuk selanjutnya dimasukkan ke SIMRS oleh Tim IT."
                     ]
                 },
@@ -5575,7 +5575,7 @@
             ],
             "intisari": "==Pendaftaran sudah punya modul Patient/Location/Encounter awal==, namun ==!15 dari 32 dokter belum ber-IHS, 13 dari 27 ruangan ber-ss_id NULL, dan 40 reg unit 12/14/16/17 yatim tanpa master_unit== sehingga mencegah sinkronisasi unit terkait.",
             "bukti_non_teknis": "1) Dari 8.381 pasien unik tahun 2026, baru **76,9%** (`6.447`) yang memiliki ID IHS SATUSEHAT.\n2) Baru **17 dari 32 dokter** (`53,1%`) serta **14 dari 27 ruangan** (`51,9%`) yang terdaftar ID resminya — ruangan seperti Poliklinik Psikologi, Napza, Gigi, Anak, Penyakit Dalam, Syaraf, MCU, Fisioterapi, dan Apotek belum terdaftar.\n3) Sebanyak `40` registrasi kunjungan memakai kode unit lama yang tidak terhubung ke tabel master unit.",
-            "bukti_teknis": "- `jasminersj_lokal`: pasien 2026 `7010/8537`; dokter `30/31`; ruangan `27/27` (`13` null di Lampiran L2).\n- Controller eksisting: `Mc_master_data.php:1658` (sync `Location`), `Pendaftaran.php:582`, & `Pendaftaran_detail_proses.php:3518` (trigger `Encounter AMB`).",
+            "bukti_teknis": "- `jasminersj_lokal`: pasien 2026 `7010/8541`; dokter `30/31`; ruangan `27/27` (`13` null di Lampiran L2).\n- Controller eksisting: `Mc_master_data.php:1658` (sync `Location`), `Pendaftaran.php:582`, & `Pendaftaran_detail_proses.php:3518` (trigger `Encounter AMB`).",
             "img_keys": [
                 "ss_satusehat_manajemen_gap_nov2026",
                 "ss_satusehat_teknis_db_code_evidence"
@@ -5599,7 +5599,7 @@
             ],
             "intisari_html": "<p><mark class=\"sb-hl-yellow\">Pendaftaran sudah punya modul Patient/Location/Encounter awal</mark>, namun <mark class=\"sb-hl-pink\">15 dari 32 dokter belum ber-IHS, 13 dari 27 ruangan ber-ss_id NULL, dan 40 reg unit 12/14/16/17 yatim tanpa master_unit</mark> sehingga mencegah sinkronisasi unit terkait.</p>",
             "non_teknis_html": "<ol>\n<li>Dari 8.381 pasien unik tahun 2026, baru <strong>76,9%</strong> (<code>6.447</code>) yang memiliki ID IHS SATUSEHAT.</li>\n<li>Baru <strong>17 dari 32 dokter</strong> (<code>53,1%</code>) serta <strong>14 dari 27 ruangan</strong> (<code>51,9%</code>) yang terdaftar ID resminya — ruangan seperti Poliklinik Psikologi, Napza, Gigi, Anak, Penyakit Dalam, Syaraf, MCU, Fisioterapi, dan Apotek belum terdaftar.</li>\n<li>Sebanyak <code>40</code> registrasi kunjungan memakai kode unit lama yang tidak terhubung ke tabel master unit.</li>\n</ol>",
-            "teknis_html": "<ul>\n<li><code>jasminersj_lokal</code>: pasien 2026 <code>7010/8537</code>; dokter <code>30/31</code>; ruangan <code>27/27</code> (<code>13</code> null di Lampiran L2).</li>\n<li>Controller eksisting: <code>Mc_master_data.php:1658</code> (sync <code>Location</code>), <code>Pendaftaran.php:582</code>, &amp; <code>Pendaftaran_detail_proses.php:3518</code> (trigger <code>Encounter AMB</code>).</li>\n</ul>",
+            "teknis_html": "<ul>\n<li><code>jasminersj_lokal</code>: pasien 2026 <code>7010/8541</code>; dokter <code>30/31</code>; ruangan <code>27/27</code> (<code>13</code> null di Lampiran L2).</li>\n<li>Controller eksisting: <code>Mc_master_data.php:1658</code> (sync <code>Location</code>), <code>Pendaftaran.php:582</code>, &amp; <code>Pendaftaran_detail_proses.php:3518</code> (trigger <code>Encounter AMB</code>).</li>\n</ul>",
             "solusi_html": "<p>Tunjuk PIC Kepegawaian &amp; Rekam Medis pada Gelombang S1 (<code>KRS-13</code>) untuk melengkapi NIK/IHS <code>15</code> dokter &amp; sinkron <code>13</code> ruangan via fitur master yang sudah ada + tambah retry lookup IHS pasien saat daftar ulang.</p>"
         },
         {
@@ -5640,7 +5640,7 @@
             ],
             "intisari": "==Poli Rawat Jalan menyumbang hampir seluruh capaian Nov 2026 (`11.972` kunjungan sent)==, tetapi ==!3.917 kunjungan 2026 menggantung tanpa jam keluar (`tgl_keluar`)== dan ==!38.244 tindakan RJTL macet akibat 1 bug array==.",
             "bukti_non_teknis": "1) Sepanjang 2026 terdapat `45.134` kunjungan Poli Rawat Jalan, tetapi baru **26.5% (`11.972`)** yang tercatat selesai di SATUSEHAT.\n2) Penyebab utamanya adalah **3.917 kunjungan tidak memiliki catatan jam keluar** di sistem, ditambah kesalahan program yang membuat puluhan ribu tindakan poli tidak ikut terkirim.",
-            "bukti_teknis": "- `jasminersj_lokal`: RJ 2026 `11972/45134` (`no_tgl_keluar = 3917`); `integrasi_satusehat_rawat_jalan = 25024` baris; `integrasi_satu_sehat_rawat_jalan_tindakan = 2` baris sejak Feb 2025.\n- `Service_integrasi.php:44` memanggil `die()` saat `tgl_keluar` kosong, dan `L591` merusak indeks array `$resourceTindakan`.",
+            "bukti_teknis": "- `jasminersj_lokal`: RJ 2026 `11972/45134` (`no_tgl_keluar = 3917`); `integrasi_satusehat_rawat_jalan = 25026` baris; `integrasi_satu_sehat_rawat_jalan_tindakan = 2` baris sejak Feb 2025.\n- `Service_integrasi.php:44` memanggil `die()` saat `tgl_keluar` kosong, dan `L591` merusak indeks array `$resourceTindakan`.",
             "img_keys": [
                 "ss_satusehat_manajemen_gap_nov2026",
                 "ss_satusehat_teknis_db_code_evidence"
@@ -5664,13 +5664,13 @@
             ],
             "intisari_html": "<p><mark class=\"sb-hl-yellow\">Poli Rawat Jalan menyumbang hampir seluruh capaian Nov 2026 (<code>11.972</code> kunjungan sent)</mark>, tetapi <mark class=\"sb-hl-pink\">3.917 kunjungan 2026 menggantung tanpa jam keluar (<code>tgl_keluar</code>)</mark> dan <mark class=\"sb-hl-pink\">38.244 tindakan RJTL macet akibat 1 bug array</mark>.</p>",
             "non_teknis_html": "<ol>\n<li>Sepanjang 2026 terdapat <code>45.134</code> kunjungan Poli Rawat Jalan, tetapi baru <strong>26.5% (<code>11.972</code>)</strong> yang tercatat selesai di SATUSEHAT.</li>\n<li>Penyebab utamanya adalah <strong>3.917 kunjungan tidak memiliki catatan jam keluar</strong> di sistem, ditambah kesalahan program yang membuat puluhan ribu tindakan poli tidak ikut terkirim.</li>\n</ol>",
-            "teknis_html": "<ul>\n<li><code>jasminersj_lokal</code>: RJ 2026 <code>11972/45134</code> (<code>no_tgl_keluar = 3917</code>); <code>integrasi_satusehat_rawat_jalan = 25024</code> baris; <code>integrasi_satu_sehat_rawat_jalan_tindakan = 2</code> baris sejak Feb 2025.</li>\n<li><code>Service_integrasi.php:44</code> memanggil <code>die()</code> saat <code>tgl_keluar</code> kosong, dan <code>L591</code> merusak indeks array <code>$resourceTindakan</code>.</li>\n</ul>",
+            "teknis_html": "<ul>\n<li><code>jasminersj_lokal</code>: RJ 2026 <code>11972/45134</code> (<code>no_tgl_keluar = 3917</code>); <code>integrasi_satusehat_rawat_jalan = 25026</code> baris; <code>integrasi_satu_sehat_rawat_jalan_tindakan = 2</code> baris sejak Feb 2025.</li>\n<li><code>Service_integrasi.php:44</code> memanggil <code>die()</code> saat <code>tgl_keluar</code> kosong, dan <code>L591</code> merusak indeks array <code>$resourceTindakan</code>.</li>\n</ul>",
             "solusi_html": "<p>Perbaiki 4 baris bug fatal di <code>Service_integrasi.php</code> + terapkan SOP &amp; mekanisme otomatis penutupan jam keluar poli (sinkron dengan perbaikan async klik Selesai poli <code>#35</code>).</p>"
         },
         {
             "id": "M3",
             "judul": "Modul Rawat Inap (Admission/Bangsal, CPPT/Diagnosis 2x24 Jam, & Pulang)",
-            "status_label": "Kritis (0% Encounter • 0/830 2026)",
+            "status_label": "Kritis (0% Encounter • 0/831 2026)",
             "pct": 2,
             "badge_cls": "fail",
             "citations": [
@@ -5707,9 +5707,9 @@
                     "label": "L6: Temuan #17"
                 }
             ],
-            "intisari": "==!Titik Kritis #1 RSJD: Layanan Rawat Inap 2026 masih **0%** terkirim (`0` dari `830` pasien masuk)== dan `30,5%` (`191/627`) pasien pulang `> 48` jam tidak punya diagnosa tertulis.",
-            "bukti_non_teknis": "1) Dari seluruh `830` pasien opname/Rawat Inap tahun 2026 (mayoritas pasien BPJS JKN), ==!belum ada satu pun data masuk dan keluar bangsal yang terkirim ke SATUSEHAT (`0%`)!==.\n2) Selain itu hampir sepertiga (`30,5%`) pasien yang pulang melewati batas 2 hari belum memiliki catatan diagnosa resmi di sistem, dan tarif layanan Ranap (`47` item) belum dipetakan kode SATUSEHAT-nya.",
-            "bukti_teknis": "- `jasminersj_lokal`: `enc2026 Ranap = 0/830`; `integrasi_satusehat_rawat_inap = 1` baris; `integrasi_satu_sehat_rawat_inap_obat = 0`, `_tindakan = 0`, `_lab = 0`, `_rad = 0`.\n- `tarif_pelayanan_master.ss_code` `Rawat Inap = 0/47`; Ranap pulang >48j `191/627` (`30,5%`) tanpa baris `pasien_diagnosa`; bug `tgl_keluar\\t` pada kamar Ranap (`#17`).",
+            "intisari": "==!Titik Kritis #1 RSJD: Layanan Rawat Inap 2026 masih **0%** terkirim (`0` dari `831` pasien masuk)== dan `30,5%` (`191/627`) pasien pulang `> 48` jam tidak punya diagnosa tertulis.",
+            "bukti_non_teknis": "1) Dari seluruh `831` pasien opname/Rawat Inap tahun 2026 (mayoritas pasien BPJS JKN), ==!belum ada satu pun data masuk dan keluar bangsal yang terkirim ke SATUSEHAT (`0%`)!==.\n2) Selain itu hampir sepertiga (`30,5%`) pasien yang pulang melewati batas 2 hari belum memiliki catatan diagnosa resmi di sistem, dan tarif layanan Ranap (`47` item) belum dipetakan kode SATUSEHAT-nya.",
+            "bukti_teknis": "- `jasminersj_lokal`: `enc2026 Ranap = 0/831`; `integrasi_satusehat_rawat_inap = 1` baris; `integrasi_satu_sehat_rawat_inap_obat = 0`, `_tindakan = 0`, `_lab = 0`, `_rad = 0`.\n- `tarif_pelayanan_master.ss_code` `Rawat Inap = 0/47`; Ranap pulang >48j `191/627` (`30,5%`) tanpa baris `pasien_diagnosa`; bug `tgl_keluar\\t` pada kamar Ranap (`#17`).",
             "img_keys": [
                 "ss_satusehat_manajemen_gap_nov2026",
                 "ss_satusehat_teknis_db_code_evidence"
@@ -5731,15 +5731,15 @@
                     "label": "KMK 1596/2024 (Verif DPJP 24j)"
                 }
             ],
-            "intisari_html": "<p><mark class=\"sb-hl-pink\">Titik Kritis #1 RSJD: Layanan Rawat Inap 2026 masih <strong>0%</strong> terkirim (<code>0</code> dari <code>830</code> pasien masuk)</mark> dan <code>30,5%</code> (<code>191/627</code>) pasien pulang <code>&gt; 48</code> jam tidak punya diagnosa tertulis.</p>",
-            "non_teknis_html": "<ol>\n<li>Dari seluruh <code>830</code> pasien opname/Rawat Inap tahun 2026 (mayoritas pasien BPJS JKN), <mark class=\"sb-hl-pink\">belum ada satu pun data masuk dan keluar bangsal yang terkirim ke SATUSEHAT (<code>0%</code>)</mark>.</li>\n<li>Selain itu hampir sepertiga (<code>30,5%</code>) pasien yang pulang melewati batas 2 hari belum memiliki catatan diagnosa resmi di sistem, dan tarif layanan Ranap (<code>47</code> item) belum dipetakan kode SATUSEHAT-nya.</li>\n</ol>",
-            "teknis_html": "<ul>\n<li><code>jasminersj_lokal</code>: <code>enc2026 Ranap = 0/830</code>; <code>integrasi_satusehat_rawat_inap = 1</code> baris; <code>integrasi_satu_sehat_rawat_inap_obat = 0</code>, <code>_tindakan = 0</code>, <code>_lab = 0</code>, <code>_rad = 0</code>.</li>\n<li><code>tarif_pelayanan_master.ss_code</code> <code>Rawat Inap = 0/47</code>; Ranap pulang &gt;48j <code>191/627</code> (<code>30,5%</code>) tanpa baris <code>pasien_diagnosa</code>; bug <code>tgl_keluar\\t</code> pada kamar Ranap (<code>#17</code>).</li>\n</ul>",
+            "intisari_html": "<p><mark class=\"sb-hl-pink\">Titik Kritis #1 RSJD: Layanan Rawat Inap 2026 masih <strong>0%</strong> terkirim (<code>0</code> dari <code>831</code> pasien masuk)</mark> dan <code>30,5%</code> (<code>191/627</code>) pasien pulang <code>&gt; 48</code> jam tidak punya diagnosa tertulis.</p>",
+            "non_teknis_html": "<ol>\n<li>Dari seluruh <code>831</code> pasien opname/Rawat Inap tahun 2026 (mayoritas pasien BPJS JKN), <mark class=\"sb-hl-pink\">belum ada satu pun data masuk dan keluar bangsal yang terkirim ke SATUSEHAT (<code>0%</code>)</mark>.</li>\n<li>Selain itu hampir sepertiga (<code>30,5%</code>) pasien yang pulang melewati batas 2 hari belum memiliki catatan diagnosa resmi di sistem, dan tarif layanan Ranap (<code>47</code> item) belum dipetakan kode SATUSEHAT-nya.</li>\n</ol>",
+            "teknis_html": "<ul>\n<li><code>jasminersj_lokal</code>: <code>enc2026 Ranap = 0/831</code>; <code>integrasi_satusehat_rawat_inap = 1</code> baris; <code>integrasi_satu_sehat_rawat_inap_obat = 0</code>, <code>_tindakan = 0</code>, <code>_lab = 0</code>, <code>_rad = 0</code>.</li>\n<li><code>tarif_pelayanan_master.ss_code</code> <code>Rawat Inap = 0/47</code>; Ranap pulang &gt;48j <code>191/627</code> (<code>30,5%</code>) tanpa baris <code>pasien_diagnosa</code>; bug <code>tgl_keluar\\t</code> pada kamar Ranap (<code>#17</code>).</li>\n</ul>",
             "solusi_html": "<p>Bangun jembatan layanan OOP khusus Rawat Inap (<code>Encounter IMP</code> masuk-bangsal-pulang + <code>Condition</code> + <code>Procedure</code>), petakan 47 tarif Ranap, dan pasang banner pengingat non-blocking DPJP sebelum pasien dipulangkan.</p>"
         },
         {
             "id": "M4",
             "judul": "Modul IGD (Gawat Darurat, Triage/TTV, Diagnosa <= 24 Jam, & Transfer)",
-            "status_label": "Kritis (7.7% • 113/1475 2026)",
+            "status_label": "Kritis (7.6% • 113/1488 2026)",
             "pct": 8,
             "badge_cls": "fail",
             "citations": [
@@ -5776,9 +5776,9 @@
                     "label": "L4: Klaim JKN IGD 7,7%"
                 }
             ],
-            "intisari": "==!Capaian IGD 2026 baru **7.7%** (`113/1475`)==; seluruh `94` tarif tindakan IGD ber-`ss_code = 0`, baru `17,9%` kunjungan IGD memakai dokter ber-IHS, & `44,2%` kasus `> 24` jam tanpa diagnosis.",
+            "intisari": "==!Capaian IGD 2026 baru **7.6%** (`113/1488`)==; seluruh `94` tarif tindakan IGD ber-`ss_code = 0`, baru `17,9%` kunjungan IGD memakai dokter ber-IHS, & `44,2%` kasus `> 24` jam tanpa diagnosis.",
             "bukti_non_teknis": "1) Dari `1.428` kunjungan IGD di 2026 (bahkan di November 2026 sempat turun ke `2,2%`), hanya `111` yang terkirim ke SATUSEHAT.\n2) Sebanyak `94` jenis tarif tindakan IGD belum memiliki kode pemetaan standar Kemenkes, dan `44,2%` kunjungan IGD yang lewat 24 jam belum dilengkapi kode diagnosa oleh dokter jaga.",
-            "bukti_teknis": "- `jasminersj_lokal`: `IGD 2026 = 113/1475` (`7.7%`); `integrasi_satu_sehat_igd = 196` baris; `_obat = 63`; `_tindakan = 1`.\n- `tarif_pelayanan_master.ss_code` `Instalasi Gawat Darurat = 0/94`; cakupan dokter IHS di IGD hanya `17,9%`.",
+            "bukti_teknis": "- `jasminersj_lokal`: `IGD 2026 = 113/1488` (`7.6%`); `integrasi_satu_sehat_igd = 197` baris; `_obat = 63`; `_tindakan = 1`.\n- `tarif_pelayanan_master.ss_code` `Instalasi Gawat Darurat = 0/94`; cakupan dokter IHS di IGD hanya `17,9%`.",
             "img_keys": [
                 "ss_satusehat_manajemen_gap_nov2026"
             ],
@@ -5799,9 +5799,9 @@
                     "label": "KMK 1423/2022 (Metadata RME IGD)"
                 }
             ],
-            "intisari_html": "<p><mark class=\"sb-hl-pink\">Capaian IGD 2026 baru <strong>7.7%</strong> (<code>113/1475</code>)</mark>; seluruh <code>94</code> tarif tindakan IGD ber-<code>ss_code = 0</code>, baru <code>17,9%</code> kunjungan IGD memakai dokter ber-IHS, &amp; <code>44,2%</code> kasus <code>&gt; 24</code> jam tanpa diagnosis.</p>",
+            "intisari_html": "<p><mark class=\"sb-hl-pink\">Capaian IGD 2026 baru <strong>7.6%</strong> (<code>113/1488</code>)</mark>; seluruh <code>94</code> tarif tindakan IGD ber-<code>ss_code = 0</code>, baru <code>17,9%</code> kunjungan IGD memakai dokter ber-IHS, &amp; <code>44,2%</code> kasus <code>&gt; 24</code> jam tanpa diagnosis.</p>",
             "non_teknis_html": "<ol>\n<li>Dari <code>1.428</code> kunjungan IGD di 2026 (bahkan di November 2026 sempat turun ke <code>2,2%</code>), hanya <code>111</code> yang terkirim ke SATUSEHAT.</li>\n<li>Sebanyak <code>94</code> jenis tarif tindakan IGD belum memiliki kode pemetaan standar Kemenkes, dan <code>44,2%</code> kunjungan IGD yang lewat 24 jam belum dilengkapi kode diagnosa oleh dokter jaga.</li>\n</ol>",
-            "teknis_html": "<ul>\n<li><code>jasminersj_lokal</code>: <code>IGD 2026 = 113/1475</code> (<code>7.7%</code>); <code>integrasi_satu_sehat_igd = 196</code> baris; <code>_obat = 63</code>; <code>_tindakan = 1</code>.</li>\n<li><code>tarif_pelayanan_master.ss_code</code> <code>Instalasi Gawat Darurat = 0/94</code>; cakupan dokter IHS di IGD hanya <code>17,9%</code>.</li>\n</ul>",
+            "teknis_html": "<ul>\n<li><code>jasminersj_lokal</code>: <code>IGD 2026 = 113/1488</code> (<code>7.6%</code>); <code>integrasi_satu_sehat_igd = 197</code> baris; <code>_obat = 63</code>; <code>_tindakan = 1</code>.</li>\n<li><code>tarif_pelayanan_master.ss_code</code> <code>Instalasi Gawat Darurat = 0/94</code>; cakupan dokter IHS di IGD hanya <code>17,9%</code>.</li>\n</ul>",
             "solusi_html": "<p>Lengkapi IHS dokter jaga IGD + petakan 94 tarif IGD di S1, lalu aktifkan pengiriman otomatis <code>Encounter EMER</code>, <code>Condition</code>, &amp; <code>Procedure</code> IGD pada Gelombang S3.</p>"
         },
         {
@@ -5846,7 +5846,7 @@
             ],
             "intisari": "==Modul Obat merupakan aset terkuat RSJD (`96,1%` KFA & `65.867` baris RJ terkirim)==, tetapi **masih `0` di Rawat Inap** (`53` di IGD), `2` ruang Apotek belum ber-`ss_id`, dan dirusak oleh *Dead Zone* E-Resep (`46,7%` sampel).",
             "bukti_non_teknis": "1) Obat Poli Rawat Jalan sangat aktif terkirim (`37.291` peresepan & `38.167` penebusan per Nov 2026), namun untuk **Rawat Inap masih 0**, ruangan Depo Apotek & Apotek belum punya ID ruangan SATUSEHAT (`KRS-13`), serta bug antrean membuat `46,7%` resep baru Rawat Jalan terjebak hilang di layar Apotek (`KRS-15`).",
-            "bukti_teknis": "- `jasminersj_lokal`: `farmasi_master_barang.kode_kfa = 2841/2933` (`96,1%`); `integrasi_satu_sehat_rawat_jalan_obat = 69419`; `igd_obat = 63`; `rawat_inap_obat = 0`.\n- Bug `Service_integrasi.php:1626` (`$o->jenis_kemasan`) + temuan E-Resep `#31–#37` (`Depo_apotek_proses_data.php`, `Pembayaran.php`).",
+            "bukti_teknis": "- `jasminersj_lokal`: `farmasi_master_barang.kode_kfa = 2841/2933` (`96,1%`); `integrasi_satu_sehat_rawat_jalan_obat = 69420`; `igd_obat = 63`; `rawat_inap_obat = 0`.\n- Bug `Service_integrasi.php:1626` (`$o->jenis_kemasan`) + temuan E-Resep `#31–#37` (`Depo_apotek_proses_data.php`, `Pembayaran.php`).",
             "img_keys": [
                 "ss_eresep_manajemen_alur_hilang",
                 "ss_eresep_teknis_forensik_db"
@@ -5870,7 +5870,7 @@
             ],
             "intisari_html": "<p><mark class=\"sb-hl-yellow\">Modul Obat merupakan aset terkuat RSJD (<code>96,1%</code> KFA &amp; <code>65.867</code> baris RJ terkirim)</mark>, tetapi <strong>masih <code>0</code> di Rawat Inap</strong> (<code>53</code> di IGD), <code>2</code> ruang Apotek belum ber-<code>ss_id</code>, dan dirusak oleh <em>Dead Zone</em> E-Resep (<code>46,7%</code> sampel).</p>",
             "non_teknis_html": "<ol>\n<li>Obat Poli Rawat Jalan sangat aktif terkirim (<code>37.291</code> peresepan &amp; <code>38.167</code> penebusan per Nov 2026), namun untuk <strong>Rawat Inap masih 0</strong>, ruangan Depo Apotek &amp; Apotek belum punya ID ruangan SATUSEHAT (<code>KRS-13</code>), serta bug antrean membuat <code>46,7%</code> resep baru Rawat Jalan terjebak hilang di layar Apotek (<code>KRS-15</code>).</li>\n</ol>",
-            "teknis_html": "<ul>\n<li><code>jasminersj_lokal</code>: <code>farmasi_master_barang.kode_kfa = 2841/2933</code> (<code>96,1%</code>); <code>integrasi_satu_sehat_rawat_jalan_obat = 69419</code>; <code>igd_obat = 63</code>; <code>rawat_inap_obat = 0</code>.</li>\n<li>Bug <code>Service_integrasi.php:1626</code> (<code>$o-&gt;jenis_kemasan</code>) + temuan E-Resep <code>#31–#37</code> (<code>Depo_apotek_proses_data.php</code>, <code>Pembayaran.php</code>).</li>\n</ul>",
+            "teknis_html": "<ul>\n<li><code>jasminersj_lokal</code>: <code>farmasi_master_barang.kode_kfa = 2841/2933</code> (<code>96,1%</code>); <code>integrasi_satu_sehat_rawat_jalan_obat = 69420</code>; <code>igd_obat = 63</code>; <code>rawat_inap_obat = 0</code>.</li>\n<li>Bug <code>Service_integrasi.php:1626</code> (<code>$o-&gt;jenis_kemasan</code>) + temuan E-Resep <code>#31–#37</code> (<code>Depo_apotek_proses_data.php</code>, <code>Pembayaran.php</code>).</li>\n</ul>",
             "solusi_html": "<p>Daftarkan <code>ss_id</code> ruang Apotek/Depo + sisa 113 KFA, perbaiki bug <code>$o</code> di <code>Service_integrasi.php:1626</code>, sambungkan obat IGD/Ranap pasca-Encounter S3, dan jalankan perbaikan 6 Fase E-Resep (<code>KRS-15</code>).</p>"
         },
         {
@@ -5911,7 +5911,7 @@
             ],
             "intisari": "==!Seluruh hilir Penunjang di rapor Nov 2026 masih bernilai **0** (`Specimen`, `DiagnosticReport`, `Radiologi`)!== — Lab baru punya order (`1.450`), sementara Radiologi (`25` order 2026) 100% kosong teks, file, maupun DICOM.",
             "bukti_non_teknis": "1) **Laboratorium:** Permintaan Lab sudah mulai tercatat (`1.450` di rapor Kemenkes), tetapi pengiriman sampel darah/urin (`Specimen`), hasil angka Lab (`Observation`), dan laporan final (`DiagnosticReport`) masih hampir kosong.\n2) **Radiologi:** Seluruh `48` tarif Radiologi belum dipetakan kode SATUSEHAT, dan sepanjang 2026 belum ada hasil baca dokter maupun file/foto DICOM di database (`KRS-13`).",
-            "bukti_teknis": "- `jasminersj_lokal`: `integrasi_satusehat_rawat_jalan_lab = 2283` (`8` specimen, `0` observation, `5` diagnostic_report di staging); `lab_observation = 0`; `rawat_jalan_rad = 0`, `rawat_inap_lab = 0`, `rawat_inap_rad = 0`.\n- `tarif_pelayanan_master.ss_code`: `Lab 38/53`, `Radiologi 0/48`; `lab_layanan_pasien_spesimen` baru memetakan `7` jenis tes; `radiologi_pasien` 2026 (`25` order) `0` teks/file/DICOM.",
+            "bukti_teknis": "- `jasminersj_lokal`: `integrasi_satusehat_rawat_jalan_lab = 2290` (`8` specimen, `0` observation, `5` diagnostic_report di staging); `lab_observation = 0`; `rawat_jalan_rad = 0`, `rawat_inap_lab = 0`, `rawat_inap_rad = 0`.\n- `tarif_pelayanan_master.ss_code`: `Lab 38/53`, `Radiologi 0/48`; `lab_layanan_pasien_spesimen` baru memetakan `7` jenis tes; `radiologi_pasien` 2026 (`25` order) `0` teks/file/DICOM.",
             "img_keys": [
                 "ss_satusehat_manajemen_gap_nov2026",
                 "ss_satusehat_teknis_db_code_evidence"
@@ -5950,7 +5950,7 @@
             ],
             "intisari_html": "<p><mark class=\"sb-hl-pink\">Seluruh hilir Penunjang di rapor Nov 2026 masih bernilai <strong>0</strong> (<code>Specimen</code>, <code>DiagnosticReport</code>, <code>Radiologi</code>)</mark> — Lab baru punya order (<code>1.450</code>), sementara Radiologi (<code>25</code> order 2026) 100% kosong teks, file, maupun DICOM.</p>",
             "non_teknis_html": "<ol>\n<li><strong>Laboratorium:</strong> Permintaan Lab sudah mulai tercatat (<code>1.450</code> di rapor Kemenkes), tetapi pengiriman sampel darah/urin (<code>Specimen</code>), hasil angka Lab (<code>Observation</code>), dan laporan final (<code>DiagnosticReport</code>) masih hampir kosong.</li>\n<li><strong>Radiologi:</strong> Seluruh <code>48</code> tarif Radiologi belum dipetakan kode SATUSEHAT, dan sepanjang 2026 belum ada hasil baca dokter maupun file/foto DICOM di database (<code>KRS-13</code>).</li>\n</ol>",
-            "teknis_html": "<ul>\n<li><code>jasminersj_lokal</code>: <code>integrasi_satusehat_rawat_jalan_lab = 2283</code> (<code>8</code> specimen, <code>0</code> observation, <code>5</code> diagnostic_report di staging); <code>lab_observation = 0</code>; <code>rawat_jalan_rad = 0</code>, <code>rawat_inap_lab = 0</code>, <code>rawat_inap_rad = 0</code>.</li>\n<li><code>tarif_pelayanan_master.ss_code</code>: <code>Lab 38/53</code>, <code>Radiologi 0/48</code>; <code>lab_layanan_pasien_spesimen</code> baru memetakan <code>7</code> jenis tes; <code>radiologi_pasien</code> 2026 (<code>25</code> order) <code>0</code> teks/file/DICOM.</li>\n</ul>",
+            "teknis_html": "<ul>\n<li><code>jasminersj_lokal</code>: <code>integrasi_satusehat_rawat_jalan_lab = 2290</code> (<code>8</code> specimen, <code>0</code> observation, <code>5</code> diagnostic_report di staging); <code>lab_observation = 0</code>; <code>rawat_jalan_rad = 0</code>, <code>rawat_inap_lab = 0</code>, <code>rawat_inap_rad = 0</code>.</li>\n<li><code>tarif_pelayanan_master.ss_code</code>: <code>Lab 38/53</code>, <code>Radiologi 0/48</code>; <code>lab_layanan_pasien_spesimen</code> baru memetakan <code>7</code> jenis tes; <code>radiologi_pasien</code> 2026 (<code>25</code> order) <code>0</code> teks/file/DICOM.</li>\n</ul>",
             "solusi_html": "<p>Tetapkan kebijakan DICOM vs hasil baca bertahap (<code>KRS-13</code>), lengkapi <code>15</code> LOINC Lab + <code>48</code> LOINC Rad + <code>38</code> spesimen Lab di S1, lalu bangun sender FHIR Lab &amp; Radiologi pada Gelombang S4.</p>"
         }
     ],
@@ -5958,7 +5958,7 @@
         {
             "id": "R1",
             "judul": "1. Kunjungan (Encounter) — Rajal, IGD, & Rawat Inap",
-            "status_label": "RJ 26.5% • IGD 7.7% • Ranap 0%",
+            "status_label": "RJ 26.5% • IGD 7.6% • Ranap 0%",
             "pct": 25,
             "badge_cls": "fail",
             "citations": [
@@ -5987,7 +5987,7 @@
                     "label": "L4: Klaim JKN Encounter"
                 }
             ],
-            "intisari": "Resource induk paling vital. ==!Rawat Inap 0% (`0/830`) & IGD 7.7% (`113/1.475`)== serta ==`3.917` RJ tanpa `tgl_keluar`== menahan seluruh resource klinis lain di bawahnya.",
+            "intisari": "Resource induk paling vital. ==!Rawat Inap 0% (`0/831`) & IGD 7.6% (`113/1.488`)== serta ==`3.917` RJ tanpa `tgl_keluar`== menahan seluruh resource klinis lain di bawahnya.",
             "bukti_non_teknis": "Jika kunjungan pasien tidak dibuka & ditutup lengkap dengan jam masuk dan jam keluar (`Encounter`), maka diagnosis, tindakan, obat, dan hasil lab tidak bisa ditempelkan di SATUSEHAT.",
             "bukti_teknis": "`Pendaftaran_detail_proses.php:3518` hanya kirim `arrived AMB` Rajal; `Service_integrasi.php:44` `die()` jika `tgl_keluar` NULL; `0` bridge `IMP` Rawat Inap & `EMER` IGD aktif lengkap hingga `finished`.",
             "img_keys": [
@@ -6011,7 +6011,7 @@
                     "label": "Playbook FHIR R4 (Encounter AMB/EMER/IMP)"
                 }
             ],
-            "intisari_html": "<p>Resource induk paling vital. <mark class=\"sb-hl-pink\">Rawat Inap 0% (<code>0/830</code>) &amp; IGD 7.7% (<code>113/1.475</code>)</mark> serta <mark class=\"sb-hl-yellow\"><code>3.917</code> RJ tanpa <code>tgl_keluar</code></mark> menahan seluruh resource klinis lain di bawahnya.</p>",
+            "intisari_html": "<p>Resource induk paling vital. <mark class=\"sb-hl-pink\">Rawat Inap 0% (<code>0/831</code>) &amp; IGD 7.6% (<code>113/1.488</code>)</mark> serta <mark class=\"sb-hl-yellow\"><code>3.917</code> RJ tanpa <code>tgl_keluar</code></mark> menahan seluruh resource klinis lain di bawahnya.</p>",
             "non_teknis_html": "<p>Jika kunjungan pasien tidak dibuka &amp; ditutup lengkap dengan jam masuk dan jam keluar (<code>Encounter</code>), maka diagnosis, tindakan, obat, dan hasil lab tidak bisa ditempelkan di SATUSEHAT.</p>",
             "teknis_html": "<p><code>Pendaftaran_detail_proses.php:3518</code> hanya kirim <code>arrived AMB</code> Rajal; <code>Service_integrasi.php:44</code> <code>die()</code> jika <code>tgl_keluar</code> NULL; <code>0</code> bridge <code>IMP</code> Rawat Inap &amp; <code>EMER</code> IGD aktif lengkap hingga <code>finished</code>.</p>",
             "solusi_html": "<p>Tutup jam keluar Poli teratur (<code>S2</code>), aktifkan OOP bridge siklus hidup <code>Encounter</code> Ranap &amp; IGD (<code>S3</code>), dan sinkronkan dengan pengisian IHS dokter/ruangan (<code>S1</code>).</p>"
@@ -6318,7 +6318,7 @@
             ],
             "intisari": "Sudah terkirim `1.450` untuk sebagian `Lab Klinis` (`38/53`), tetapi ==**`0`** untuk seluruh order Radiologi (`0/48` kode LOINC) maupun penunjang Rawat Inap (`0`)==.",
             "bukti_non_teknis": "Saat dokter meminta foto Rontgen atau pemeriksaan penunjang pasien rawat inap, order layanan belum terkirim otomatis karena kode LOINC Radiologi belum diisi dan modul Ranap belum tersambung.",
-            "bukti_teknis": "`tarif_pelayanan_master.ss_code`: `Lab 38/53` vs `Radiologi 0/48`; `integrasi_satusehat_rawat_jalan_lab = 2283` vs `rad = 0` & `inap_lab/rad = 0`.",
+            "bukti_teknis": "`tarif_pelayanan_master.ss_code`: `Lab 38/53` vs `Radiologi 0/48`; `integrasi_satusehat_rawat_jalan_lab = 2290` vs `rad = 0` & `inap_lab/rad = 0`.",
             "img_keys": [
                 "ss_satusehat_teknis_db_code_evidence"
             ],
@@ -6356,7 +6356,7 @@
             ],
             "intisari_html": "<p>Sudah terkirim <code>1.450</code> untuk sebagian <code>Lab Klinis</code> (<code>38/53</code>), tetapi <mark class=\"sb-hl-yellow\"><strong><code>0</code></strong> untuk seluruh order Radiologi (<code>0/48</code> kode LOINC) maupun penunjang Rawat Inap (<code>0</code>)</mark>.</p>",
             "non_teknis_html": "<p>Saat dokter meminta foto Rontgen atau pemeriksaan penunjang pasien rawat inap, order layanan belum terkirim otomatis karena kode LOINC Radiologi belum diisi dan modul Ranap belum tersambung.</p>",
-            "teknis_html": "<p><code>tarif_pelayanan_master.ss_code</code>: <code>Lab 38/53</code> vs <code>Radiologi 0/48</code>; <code>integrasi_satusehat_rawat_jalan_lab = 2283</code> vs <code>rad = 0</code> &amp; <code>inap_lab/rad = 0</code>.</p>",
+            "teknis_html": "<p><code>tarif_pelayanan_master.ss_code</code>: <code>Lab 38/53</code> vs <code>Radiologi 0/48</code>; <code>integrasi_satusehat_rawat_jalan_lab = 2290</code> vs <code>rad = 0</code> &amp; <code>inap_lab/rad = 0</code>.</p>",
             "solusi_html": "<p>Isi <code>15</code> sisa <code>ss_code</code> Lab + <code>48</code> <code>ss_code</code> Radiologi pada Gelombang S1, lalu aktifkan pengiriman <code>ServiceRequest</code> lintas Poli/IGD/Ranap.</p>"
         },
         {
@@ -7261,13 +7261,13 @@
     "forensic_chapter6": {
         "overview": {
             "intisari_html": "<p><mark class=\"sb-hl-yellow\">Angka <strong>75%</strong> pada rapor Kemenkes (<code>data satu sehat per nov 2026.pdf</code>) adalah proporsi jenis data/resource yang pernah menerima kiriman (<code>&gt; 0</code>), <strong>bukan</strong> berarti <code>75%</code> seluruh pasien RSJD sudah terkirim</mark>. Item yang tampil di kisaran <code>&gt; 0%</code> hingga <code>&lt; 10%</code> di database terbagi menjadi <strong>3 pola akar masalah</strong>: (1) <mark class=\"sb-hl-yellow\">jalur masih hidup tetapi tercekik syarat berantai 4 data sekaligus (<code>AND</code>) &amp; kekosongan Nomor IHS Dokter IGD sejak Juli 2026</mark>, (2) <mark class=\"sb-hl-yellow\">hanya sisa uji coba singkat tahun 2025 yang terhenti total 16–22 bulan lalu</mark>, serta (3) <mark class=\"sb-hl-yellow\">adanya service bridging pengirim eksternal di server produksi di luar kode aplikasi PHP <code>sim-rsj-new</code></mark>.</p>",
-            "non_teknis_html": "<ol>\n<li><strong>Makna Sebenarnya Angka 75%:</strong> Pada rapor Kemenkes November 2026, nilai <code>75%</code> hanya menghitung berapa banyak jenis catatan medis yang kolomnya tidak nol (sebagian besar ditopang Rawat Jalan). Pada kenyataannya, kunjungan Rawat Jalan yang berhasil terkirim baru <strong><code>11972</code> dari <code>45134</code> (<code>26,53%</code>)</strong>, dan IGD baru <strong><code>113</code> dari <code>1475</code> (<code>7,66%</code>)</strong>.</li>\n<li><strong>Mengapa Ada Item Sudah Jalan (<code>&gt; 0%</code>) Namun Capaiannya Tetap di Bawah <code>10%</code>?</strong><ul>\n<li><strong>Jalur masih aktif, tapi syaratnya terlalu ketat (pola IGD):</strong> Unit IGD tetap mengirim data sampai hari ini, tetapi kalau <strong>1 saja</strong> dari 4 syarat kosong — misalnya <strong>Nomor IHS Dokter Jaga</strong>, <strong>Nomor IHS Pasien</strong>, <strong>Tanggal Pulang / Pindah Pasien</strong>, atau <strong>Kode Lokasi Ruangan</strong> — seluruh kunjungan langsung gagal terkirim.</li>\n<li><strong>Sebenarnya bukan jalan rendah, melainkan sisa uji coba lama:</strong> Beberapa item (<code>Tindakan Medis</code>, <code>Sampel Lab</code>, <code>Laporan Diagnostik Lab</code>, dan <code>Rawat Inap</code>) sebenarnya pernah diuji coba hanya 1–3 hari di tahun <strong>2025</strong>, lalu mati total hingga sekarang.</li>\n</ul>\n</li>\n</ol>",
-            "teknis_html": "<ol>\n<li><strong>Pemindaian Repo (<code>0</code> File PHP Menulis ke <code>integrasi_satusehat_*</code>):</strong> Tidak ada satu pun berkas di <code>application/</code> (<code>sim-rsj-new</code>) yang menjalankan <code>INSERT</code> ke <code>15</code> tabel <code>integrasi_satu*</code> (<code>L3</code>), padahal tabel <code>integrasi_satusehat_rawat_jalan</code> (<code>25.024</code>), <code>integrasi_satu_sehat_igd</code> (<code>196</code>), dan <code>integrasi_satusehat_rawat_jalan_lab</code> (<code>2.283</code>) tetap bertambah hingga <strong><code>2026-12-23 15:29</code></strong>.</li>\n<li><strong>Implikasi Arsitektur Service Bridging Eksternal:</strong> Di server produksi berjalan <strong>worker/daemon pengirim terpisah</strong> di luar kode CI3 <code>sim-rsj-new</code>:<ul>\n<li><strong>IGD &amp; Rawat Jalan (<code>Aktif Des 2026</code>):</strong> Worker eksternal masih hidup; begitu <strong>Nomor IHS Dokter</strong> &amp; <strong>Tanggal Pulang / Pindah Pasien (<code>tgl_keluar</code>)</strong> dilengkapi, kiriman dapat langsung mengalir.</li>\n<li><strong>Tindakan, Lab Spesimen, Laporan Diagnostik, &amp; Ranap (<code>Sisa Uji Coba 2025</code>):</strong> Selain memperbaiki bug <code>Service_integrasi.php</code> dan melengkapi master di DB, Tim IT wajib mengecek apakah job worker eksternal di server produksi untuk 4 modul tersebut memang dimatikan atau belum diaktifkan.</li>\n</ul>\n</li>\n</ol>",
+            "non_teknis_html": "<ol>\n<li><strong>Makna Sebenarnya Angka 75%:</strong> Pada rapor Kemenkes November 2026, nilai <code>75%</code> hanya menghitung berapa banyak jenis catatan medis yang kolomnya tidak nol (sebagian besar ditopang Rawat Jalan). Pada kenyataannya, kunjungan Rawat Jalan yang berhasil terkirim baru <strong><code>11972</code> dari <code>45134</code> (<code>26,53%</code>)</strong>, dan IGD baru <strong><code>113</code> dari <code>1488</code> (<code>7,59%</code>)</strong>.</li>\n<li><strong>Mengapa Ada Item Sudah Jalan (<code>&gt; 0%</code>) Namun Capaiannya Tetap di Bawah <code>10%</code>?</strong><ul>\n<li><strong>Jalur masih aktif, tapi syaratnya terlalu ketat (pola IGD):</strong> Unit IGD tetap mengirim data sampai hari ini, tetapi kalau <strong>1 saja</strong> dari 4 syarat kosong — misalnya <strong>Nomor IHS Dokter Jaga</strong>, <strong>Nomor IHS Pasien</strong>, <strong>Tanggal Pulang / Pindah Pasien</strong>, atau <strong>Kode Lokasi Ruangan</strong> — seluruh kunjungan langsung gagal terkirim.</li>\n<li><strong>Sebenarnya bukan jalan rendah, melainkan sisa uji coba lama:</strong> Beberapa item (<code>Tindakan Medis</code>, <code>Sampel Lab</code>, <code>Laporan Diagnostik Lab</code>, dan <code>Rawat Inap</code>) sebenarnya pernah diuji coba hanya 1–3 hari di tahun <strong>2025</strong>, lalu mati total hingga sekarang.</li>\n</ul>\n</li>\n</ol>",
+            "teknis_html": "<ol>\n<li><strong>Pemindaian Repo (<code>0</code> File PHP Menulis ke <code>integrasi_satusehat_*</code>):</strong> Tidak ada satu pun berkas di <code>application/</code> (<code>sim-rsj-new</code>) yang menjalankan <code>INSERT</code> ke <code>15</code> tabel <code>integrasi_satu*</code> (<code>L3</code>), padahal tabel <code>integrasi_satusehat_rawat_jalan</code> (<code>25.026</code>), <code>integrasi_satu_sehat_igd</code> (<code>197</code>), dan <code>integrasi_satusehat_rawat_jalan_lab</code> (<code>2.290</code>) tetap bertambah hingga <strong><code>2026-12-24 09:46</code></strong>.</li>\n<li><strong>Implikasi Arsitektur Service Bridging Eksternal:</strong> Di server produksi berjalan <strong>worker/daemon pengirim terpisah</strong> di luar kode CI3 <code>sim-rsj-new</code>:<ul>\n<li><strong>IGD &amp; Rawat Jalan (<code>Aktif Des 2026</code>):</strong> Worker eksternal masih hidup; begitu <strong>Nomor IHS Dokter</strong> &amp; <strong>Tanggal Pulang / Pindah Pasien (<code>tgl_keluar</code>)</strong> dilengkapi, kiriman dapat langsung mengalir.</li>\n<li><strong>Tindakan, Lab Spesimen, Laporan Diagnostik, &amp; Ranap (<code>Sisa Uji Coba 2025</code>):</strong> Selain memperbaiki bug <code>Service_integrasi.php</code> dan melengkapi master di DB, Tim IT wajib mengecek apakah job worker eksternal di server produksi untuk 4 modul tersebut memang dimatikan atau belum diaktifkan.</li>\n</ul>\n</li>\n</ol>",
             "patterns": [
                 {
                     "kode": "POLA-1",
                     "judul": "Jalur Aktif, Tercekik Syarat Berantai (AND) & Master Kosong",
-                    "contoh": "Encounter IGD (7,66% = 113/1475), Obat IGD (53 baris, berhenti Jun 2026), & Rawat Jalan (26,53%)",
+                    "contoh": "Encounter IGD (7,59% = 113/1488), Obat IGD (53 baris, berhenti Jun 2026), & Rawat Jalan (26,53%)",
                     "status": "Aktif s.d. Des 2026",
                     "badge_cls": "warn",
                     "akar": "Pengiriman menuntut 4 syarat sekaligus terpenuhi (Tanggal Pulang/Pindah, Nomor IHS Pasien, Kode Ruangan SATUSEHAT, dan Nomor IHS Dokter). Kosongnya 1 elemen langsung menggagalkan seluruh kunjungan."
@@ -7291,7 +7291,7 @@
             ]
         },
         "igd_case": {
-            "intisari_html": "<p><mark class=\"sb-hl-yellow\">Penyebab utama capaian IGD hanya <strong>7,66% (<code>113</code> dari <code>1475</code>)</strong> adalah anjloknya kiriman sejak <strong>Bulan Juli 2026</strong>: <code>Bulan Juli (0 kunjungan), Bulan Agustus (0 kunjungan), Bulan September (4 kunjungan), Bulan Oktober (0 kunjungan), Bulan November (3 kunjungan), Bulan Desember (1 kunjungan)</code></mark>. <mark class=\"sb-hl-pink\">Faktor pemicu utamanya: <code>697</code> dari <code>698</code> kunjungan IGD Semester 2 (<code>99,86%</code>) ditangani oleh <strong>5 Dokter Jaga IGD</strong> yang <strong>Nomor IHS Dokter (<code>practitioner_ihs_number</code>)</strong>-nya masih <strong>KOSONG</strong> di master pegawai</mark></p>",
+            "intisari_html": "<p><mark class=\"sb-hl-yellow\">Penyebab utama capaian IGD hanya <strong>7,59% (<code>113</code> dari <code>1488</code>)</strong> adalah anjloknya kiriman sejak <strong>Bulan Juli 2026</strong>: <code>Bulan Juli (0 kunjungan), Bulan Agustus (0 kunjungan), Bulan September (4 kunjungan), Bulan Oktober (0 kunjungan), Bulan November (3 kunjungan), Bulan Desember (1 kunjungan)</code></mark>. <mark class=\"sb-hl-pink\">Faktor pemicu utamanya: <code>697</code> dari <code>698</code> kunjungan IGD Semester 2 (<code>99,86%</code>) ditangani oleh <strong>5 Dokter Jaga IGD</strong> yang <strong>Nomor IHS Dokter (<code>practitioner_ihs_number</code>)</strong>-nya masih <strong>KOSONG</strong> di master pegawai</mark></p>",
             "flow_steps": [
                 {
                     "step": "1. Loket Pendaftaran IGD",
@@ -7470,12 +7470,12 @@
                     }
                 ],
                 "tech_ref": "tech-t5",
-                "intisari_html": "<p><mark class=\"sb-hl-yellow\">Permintaan Lab (<code>ServiceRequest</code>) sebenarnya sudah aktif mengalir setiap hari hingga hari ini (<strong><code>2.283</code> baris</strong> di <code>integrasi_satusehat_rawat_jalan_lab</code>), tetapi <strong>tahap berikutnya yaitu <code>Specimen</code> baru terisi <code>8</code> baris saja (<code>0,36%</code>) yang semuanya berasal dari uji coba 3 hari pada <code>10–13 Agustus 2025</code></strong></mark>. Sementara pada tahun 2026 sudah ada <strong><code>4.315</code> antrean Lab aktif</strong>.</p>",
+                "intisari_html": "<p><mark class=\"sb-hl-yellow\">Permintaan Lab (<code>ServiceRequest</code>) sebenarnya sudah aktif mengalir setiap hari hingga hari ini (<strong><code>2.290</code> baris</strong> di <code>integrasi_satusehat_rawat_jalan_lab</code>), tetapi <strong>tahap berikutnya yaitu <code>Specimen</code> baru terisi <code>8</code> baris saja (<code>0,36%</code>) yang semuanya berasal dari uji coba 3 hari pada <code>10–13 Agustus 2025</code></strong></mark>. Sementara pada tahun 2026 sudah ada <strong><code>4.319</code> antrean Lab aktif</strong>.</p>",
                 "flow_steps": [
                     {
                         "step": "1. Order / Permintaan Lab dari Poli, IGD, atau Bangsal",
-                        "detail": "Dokter/Perawat (via Standing Order `KRS-01`) mengirim order pemeriksaan ke `lab_antrian` (`tgl_dikirim`). Tahap ini memicu pengiriman `ServiceRequest` ke SATUSEHAT (`2.283` baris aktif).",
-                        "detail_html": "<p>Dokter/Perawat (via Standing Order <code>KRS-01</code>) mengirim order pemeriksaan ke <code>lab_antrian</code> (<code>tgl_dikirim</code>). Tahap ini memicu pengiriman <code>ServiceRequest</code> ke SATUSEHAT (<code>2.283</code> baris aktif).</p>"
+                        "detail": "Dokter/Perawat (via Standing Order `KRS-01`) mengirim order pemeriksaan ke `lab_antrian` (`tgl_dikirim`). Tahap ini memicu pengiriman `ServiceRequest` ke SATUSEHAT (`2.290` baris aktif).",
+                        "detail_html": "<p>Dokter/Perawat (via Standing Order <code>KRS-01</code>) mengirim order pemeriksaan ke <code>lab_antrian</code> (<code>tgl_dikirim</code>). Tahap ini memicu pengiriman <code>ServiceRequest</code> ke SATUSEHAT (<code>2.290</code> baris aktif).</p>"
                     },
                     {
                         "step": "2. Pengambilan & Penerimaan Sampel oleh Petugas / Analis Lab",
@@ -7546,7 +7546,7 @@
                     }
                 ],
                 "tech_ref": "tech-t5",
-                "intisari_html": "<p><mark class=\"sb-hl-yellow\">Sepanjang tahun 2026 sudah ada <strong><code>4.199</code> pemeriksaan Laboratorium berstatus selesai (<code>status_periksa = &#039;Y&#039;</code>)</strong>, tetapi pengiriman <code>Observation</code> hasil Lab masih <strong><code>0</code> baris</strong> dan <code>DiagnosticReport</code> baru <strong><code>5</code> baris sisa tes pada <code>12–13 Agustus 2025</code></strong></mark>. Tanpa menerbitkan hasil Lab &amp; bacaan Radiologi sebagai <code>DiagnosticReport</code>, rapor Kemenkes tetap bernilai merah (<code>0</code>).</p>",
+                "intisari_html": "<p><mark class=\"sb-hl-yellow\">Sepanjang tahun 2026 sudah ada <strong><code>4.203</code> pemeriksaan Laboratorium berstatus selesai (<code>status_periksa = &#039;Y&#039;</code>)</strong>, tetapi pengiriman <code>Observation</code> hasil Lab masih <strong><code>0</code> baris</strong> dan <code>DiagnosticReport</code> baru <strong><code>5</code> baris sisa tes pada <code>12–13 Agustus 2025</code></strong></mark>. Tanpa menerbitkan hasil Lab &amp; bacaan Radiologi sebagai <code>DiagnosticReport</code>, rapor Kemenkes tetap bernilai merah (<code>0</code>).</p>",
                 "flow_steps": [
                     {
                         "step": "1. Input Hasil Pemeriksaan oleh Analis Lab",
@@ -7569,8 +7569,8 @@
                         "detail_html": "<p>Service bridging menggabungkan referensi <code>ServiceRequest</code> + <code>Specimen</code> + daftar <code>Observation</code> + <code>Encounter</code> (ber-<strong>Nomor IHS Pasien</strong> &amp; <strong>Tanggal Pulang/Pindah</strong>) menjadi 1 <code>DiagnosticReport</code> (Lab dan nantinya Radiologi) ke <code>integrasi_satusehat_rawat_jalan_lab.diagnostic_report</code>.</p>"
                     }
                 ],
-                "non_teknis_html": "<ul>\n<li><strong>Mengapa Sudah Ada 4.199 Hasil Lab Selesai, Tetapi Laporan Diagnostiknya Nol?</strong> Analis dan Dokter Lab sudah menuntaskan pemeriksaan di SIMRS, tetapi sistem belum menerjemahkan tiap angka hasil Lab (seperti kadar Hb/gula darah) menjadi pesan standar Kemenkes (<code>Observation</code>) dan laporan penutupnya (<code>DiagnosticReport</code>).</li>\n<li><strong>Catatan Radiologi (<code>29</code> Order 2026):</strong> Untuk Radiologi juga masih <code>0</code> karena belum ada hasil baca teks/file/DICOM di database (<code>KRS-13</code>). Maka jalur <strong>tercepat sebelum 31 Desember</strong> adalah menyalakan <code>DiagnosticReport</code> dari <strong><code>4.199</code> hasil Lab</strong> yang datanya sudah ada, lalu disusul bacaan klinis Radiologi.</li>\n</ul>",
-                "teknis_html": "<ol>\n<li><strong>Akar Cacat Empiris:</strong><ul>\n<li><code>integrasi_satusehat_rawat_jalan_lab.observation</code> = <code>0</code>, <code>integrasi_satusehat_rawat_jalan_lab_observation</code> = <code>0</code>, dan <code>integrasi_satusehat_rawat_jalan_lab.diagnostic_report</code> hanya <code>5</code> baris pada <strong><code>2025-08-12 s.d. 2025-08-13</code></strong>.</li>\n<li><code>lab_pemeriksaan_satuan</code> = <code>0</code> baris, sehingga pemetaan satuan UCUM &amp; kode LOINC di level parameter (<code>lab_layanan_hasil</code>) belum terhubung ke pengirim FHIR.</li>\n<li>Pastikan <code>Encounter</code> kunjungan asal (<code>unit</code> RJ, IGD, dan Ranap) sudah memiliki <code>ss_id_encounter</code> agar <code>DiagnosticReport</code> tidak ditolak.</li>\n</ul>\n</li>\n<li><strong>Solusi Konkret agar Segera Terkirim:</strong><ul>\n<li>Lengkapi tabel referensi kode <strong>LOINC + satuan UCUM</strong> pada <code>lab_layanan_hasil</code> untuk parameter Lab yang paling sering diperiksa di 2026 (<code>4.199</code> pemeriksaan selesai).</li>\n<li>Pastikan <code>id_dokter_pj</code> pada <code>lab_pemeriksaan</code> terpetakan ke <code>pegawai.practitioner_ihs_number</code>.</li>\n<li>Bangun/aktifkan generator bundle <strong><code>Specimen</code> -&gt; <code>Observation</code> -&gt; <code>DiagnosticReport</code></strong> saat <code>status_periksa = &#039;Y&#039;</code> (dan koordinasikan pengaktifan worker <code>diagnostic_report</code> pada service bridging server produksi).</li>\n</ul>\n</li>\n</ol>"
+                "non_teknis_html": "<ul>\n<li><strong>Mengapa Sudah Ada 4.203 Hasil Lab Selesai, Tetapi Laporan Diagnostiknya Nol?</strong> Analis dan Dokter Lab sudah menuntaskan pemeriksaan di SIMRS, tetapi sistem belum menerjemahkan tiap angka hasil Lab (seperti kadar Hb/gula darah) menjadi pesan standar Kemenkes (<code>Observation</code>) dan laporan penutupnya (<code>DiagnosticReport</code>).</li>\n<li><strong>Catatan Radiologi (<code>29</code> Order 2026):</strong> Untuk Radiologi juga masih <code>0</code> karena belum ada hasil baca teks/file/DICOM di database (<code>KRS-13</code>). Maka jalur <strong>tercepat sebelum 31 Desember</strong> adalah menyalakan <code>DiagnosticReport</code> dari <strong><code>4.203</code> hasil Lab</strong> yang datanya sudah ada, lalu disusul bacaan klinis Radiologi.</li>\n</ul>",
+                "teknis_html": "<ol>\n<li><strong>Akar Cacat Empiris:</strong><ul>\n<li><code>integrasi_satusehat_rawat_jalan_lab.observation</code> = <code>0</code>, <code>integrasi_satusehat_rawat_jalan_lab_observation</code> = <code>0</code>, dan <code>integrasi_satusehat_rawat_jalan_lab.diagnostic_report</code> hanya <code>5</code> baris pada <strong><code>2025-08-12 s.d. 2025-08-13</code></strong>.</li>\n<li><code>lab_pemeriksaan_satuan</code> = <code>0</code> baris, sehingga pemetaan satuan UCUM &amp; kode LOINC di level parameter (<code>lab_layanan_hasil</code>) belum terhubung ke pengirim FHIR.</li>\n<li>Pastikan <code>Encounter</code> kunjungan asal (<code>unit</code> RJ, IGD, dan Ranap) sudah memiliki <code>ss_id_encounter</code> agar <code>DiagnosticReport</code> tidak ditolak.</li>\n</ul>\n</li>\n<li><strong>Solusi Konkret agar Segera Terkirim:</strong><ul>\n<li>Lengkapi tabel referensi kode <strong>LOINC + satuan UCUM</strong> pada <code>lab_layanan_hasil</code> untuk parameter Lab yang paling sering diperiksa di 2026 (<code>4.203</code> pemeriksaan selesai).</li>\n<li>Pastikan <code>id_dokter_pj</code> pada <code>lab_pemeriksaan</code> terpetakan ke <code>pegawai.practitioner_ihs_number</code>.</li>\n<li>Bangun/aktifkan generator bundle <strong><code>Specimen</code> -&gt; <code>Observation</code> -&gt; <code>DiagnosticReport</code></strong> saat <code>status_periksa = &#039;Y&#039;</code> (dan koordinasikan pengaktifan worker <code>diagnostic_report</code> pada service bridging server produksi).</li>\n</ul>\n</li>\n</ol>"
             },
             {
                 "id": "F4",
@@ -8595,7 +8595,7 @@
             "legacy_pdf_url": "assets/docs/LEMBAR_KERJA_TERPADU_UNIT_RS_SATUSEHAT_TERBARU.pdf",
             "mode": "on_demand_web_pdf",
             "source_name": "Dinamis dari data/satusehat_portal_data.json",
-            "updated_at": "24 Dec 2026 15:29 WIB",
+            "updated_at": "24 Dec 2026 16:54 WIB",
             "size_kb": 1098.1,
             "exists": true
         }
